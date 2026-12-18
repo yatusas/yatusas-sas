@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estos es un TIPO de residuo (y no una fuente)?",
+    "opciones": ["Doméstico", "Electrónico", "Industrial", "Agrícola"],
+    "correcta": 1,
+    "explicacion": "Doméstico, industrial y agrícola son fuentes (de dónde vienen). Electrónico es un tipo (qué es el residuo)."
+  },
+  {
+    "pregunta": "¿Cuándo un residuo se convierte en contaminación?",
+    "opciones": ["Cuando entra al ambiente más rápido de lo que se puede degradar o volver inocuo", "Siempre que llega a un ecosistema", "Solo cuando es de plástico", "Solo cuando se quema"],
+    "correcta": 0,
+    "explicacion": "Los ecosistemas absorben algunos residuos; hay contaminación cuando el ritmo de ingreso supera su capacidad de transformarlos."
+  },
+  {
+    "pregunta": "¿Cuál es la opción MÁS sostenible para gestionar los residuos?",
+    "opciones": ["Incinerarlos para producir electricidad", "Reciclarlos todos", "Exportarlos a otro país", "Reducir el consumo para generar menos residuos"],
+    "correcta": 3,
+    "explicacion": "Lo que no se consume no se convierte en basura. Reducir está en lo más alto de la jerarquía."
+  },
+  {
+    "pregunta": "Limpiar el plástico de una mancha de basura en el océano es un ejemplo de estrategia de…",
+    "opciones": ["Prevención", "Reducción", "Restauración", "Economía lineal"],
+    "correcta": 2,
+    "explicacion": "Actúa después del daño: es restauración. Suele ser cara, lenta y menos eficaz que prevenir."
+  },
+  {
+    "pregunta": "¿Cuál es un inconveniente de los rellenos sanitarios?",
+    "opciones": ["Liberan metano, que es un gas de efecto invernadero", "Son mucho más caros que la incineración", "Destruyen los residuos por completo", "Producen electricidad sin contaminar"],
+    "correcta": 0,
+    "explicacion": "Los restos orgánicos se descomponen sin oxígeno y liberan metano; además pueden formar lixiviados y el espacio se acaba."
+  }
+]

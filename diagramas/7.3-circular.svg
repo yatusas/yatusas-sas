@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+<title>Economía circular: el recorrido de un celular</title>
+<desc>Un ciclo de seis pasos alrededor de la idea de economía circular. 1, diseño duradero y reparable. 2, fabricación con material reciclado. 3, uso cuidadoso para alargar su vida. 4, reparación y venta de segunda mano. 5, recolección en un punto de acopio, no en la basura. 6, reciclaje para recuperar metales como oro, cobre y cobalto, que vuelven a la fabricación.</desc>
+<defs>
+  <marker id="f73a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#A16207"/></marker>
+</defs>
+
+<g fill="none" stroke="#A16207" stroke-width="5" marker-end="url(#f73a)">
+  <path d="M415 58A220 140 0 0 1 481 83"/>
+  <path d="M555 161A220 140 0 0 1 555 219"/>
+  <path d="M481 297A220 140 0 0 1 415 322"/>
+  <path d="M265 322A220 140 0 0 1 199 297"/>
+  <path d="M125 219A220 140 0 0 1 125 161"/>
+  <path d="M199 83A220 140 0 0 1 265 58"/>
+</g>
+
+<g class="surge" style="--d:.05s"><g data-titulo="Economía circular" data-info="Los productos se diseñan para **durar**, **repararse**, **reutilizarse** y **reciclarse**. Lo contrario es la economía **lineal**: extraer, fabricar, usar y **tirar**.">
+  <ellipse class="marco" cx="340" cy="190" rx="140" ry="62" fill="#FACC15" fill-opacity=".3" stroke="#A16207" stroke-width="3"/>
+  <rect x="322" y="146" width="36" height="58" rx="6" fill="#334155"/><rect x="327" y="152" width="26" height="40" rx="2" fill="#38BDF8"/>
+  <text x="340" y="222" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Economía circular</text>
+  <text x="340" y="238" text-anchor="middle" font-size="10.5" class="t-suave">no termina en la basura</text></g></g>
+
+<g font-size="10.5" class="t-blanco" text-anchor="middle">
+<g class="surge" style="--d:.2s"><g data-titulo="1. Diseño" data-info="Todo empieza en el **diseño**: piezas que se puedan **cambiar** (batería, pantalla), tornillos en lugar de pegamento y materiales fáciles de **separar** para reciclar.">
+  <rect class="marco" x="270" y="28" width="140" height="44" rx="12" fill="#15803D"/>
+  <text x="340" y="46" font-size="13" font-weight="800">1. Diseño</text><text x="340" y="63">duradero y reparable</text></g></g>
+<g class="surge" style="--d:.35s"><g data-titulo="2. Fabricación" data-info="Se fabrica usando metales y plásticos **reciclados** en lugar de extraer nuevos de la mina, y con **energía renovable**.">
+  <rect class="marco" x="460" y="98" width="140" height="44" rx="12" fill="#4D7C0F"/>
+  <text x="530" y="116" font-size="13" font-weight="800">2. Fabricación</text><text x="530" y="133">con material reciclado</text></g></g>
+<g class="surge" style="--d:.5s"><g data-titulo="3. Uso" data-info="Usarlo **más tiempo**: funda y protector, actualizaciones de software, no cambiarlo solo por moda.">
+  <rect class="marco" x="460" y="238" width="140" height="44" rx="12" fill="#0369A1"/>
+  <text x="530" y="256" font-size="13" font-weight="800">3. Uso</text><text x="530" y="273">cuidarlo más tiempo</text></g></g>
+<g class="surge" style="--d:.65s"><g data-titulo="4. Reparación y segunda mano" data-info="Si se malogra, **repararlo**. Si ya no lo quieres, **venderlo** o regalarlo: alguien más lo usa y se evita fabricar uno nuevo.">
+  <rect class="marco" x="270" y="308" width="140" height="44" rx="12" fill="#6D28D9"/>
+  <text x="340" y="326" font-size="13" font-weight="800">4. Reparación</text><text x="340" y="343">y segunda mano</text></g></g>
+<g class="surge" style="--d:.8s"><g data-titulo="5. Recolección" data-info="Al final de su vida, va a un **punto de acopio** de residuos electrónicos, **nunca a la basura común**, donde podría liberar plomo y mercurio.">
+  <rect class="marco" x="80" y="238" width="140" height="44" rx="12" fill="#C2410C"/>
+  <text x="150" y="256" font-size="13" font-weight="800">5. Recolección</text><text x="150" y="273">punto de acopio</text></g></g>
+<g class="surge" style="--d:.95s"><g data-titulo="6. Reciclaje" data-info="En plantas seguras (no quemando cables al aire libre, como pasaba en Agbogbloshie) se recuperan **oro**, **cobre**, **cobalto** y otros materiales, que **vuelven** a la fabricación.">
+  <rect class="marco" x="80" y="98" width="140" height="44" rx="12" fill="#A16207"/>
+  <text x="150" y="116" font-size="13" font-weight="800">6. Reciclaje</text><text x="150" y="133">oro, cobre, cobalto</text></g></g>
+</g>
+</svg>

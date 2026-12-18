@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 384">
+<title>Jerarquía de la gestión de residuos</title>
+<desc>Una pirámide invertida de cinco niveles, de lo más sostenible arriba a lo menos sostenible abajo: reducir y prevenir; reutilizar; reciclar y compostar; recuperar energía; y relleno sanitario. Debajo, separada, la restauración y limpieza, que se usa cuando el daño ya ocurrió.</desc>
+<defs>
+  <marker id="f73b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+</defs>
+
+<path d="M26 318V34" stroke="#15803D" stroke-width="5" marker-end="url(#f73b)"/>
+<text transform="translate(14 176) rotate(-90)" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">más sostenible</text>
+
+<g class="surge" style="--d:.1s"><g data-titulo="1. Reducir y prevenir" data-info="La opción **más sostenible**: lo que no se compra ni se fabrica no se convierte en basura. Comprar menos, evitar envases, elegir productos durables. Es una estrategia de **prevención**.">
+  <path class="marco" d="M60 16H640L615 72H85Z" fill="#15803D"/>
+  <text x="350" y="40" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">1. Reducir y prevenir</text>
+  <text x="350" y="60" text-anchor="middle" font-size="11" class="t-blanco">comprar menos, evitar envases</text></g></g>
+
+<g class="surge" style="--d:.25s"><g data-titulo="2. Reutilizar" data-info="Alargar la vida de los objetos: botellas retornables, **reparar**, comprar de **segunda mano**, usar la ropa vieja como trapo.">
+  <path class="marco" d="M88 78H612L587 134H113Z" fill="#4D7C0F"/>
+  <text x="350" y="102" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">2. Reutilizar</text>
+  <text x="350" y="122" text-anchor="middle" font-size="11" class="t-blanco">reparar, retornables, segunda mano</text></g></g>
+
+<g class="surge" style="--d:.4s"><g data-titulo="3. Reciclar y compostar" data-info="**Recuperar** materiales: el reciclaje ahorra materias primas y energía; el **compostaje** convierte los restos orgánicos en abono. Pero también gasta energía y no todo se puede reciclar.">
+  <path class="marco" d="M116 140H584L559 196H141Z" fill="#A16207"/>
+  <text x="350" y="164" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">3. Reciclar y compostar</text>
+  <text x="350" y="184" text-anchor="middle" font-size="11" class="t-blanco">recuperar materiales y abono</text></g></g>
+
+<g class="surge" style="--d:.55s"><g data-titulo="4. Recuperar energía" data-info="**Incinerar** los residuos para producir calor y **electricidad**. Reduce el volumen hasta un 80–90 %, pero contamina el aire y deja **cenizas tóxicas**.">
+  <path class="marco" d="M144 202H556L531 258H169Z" fill="#C2410C"/>
+  <text x="350" y="226" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">4. Recuperar energía</text>
+  <text x="350" y="246" text-anchor="middle" font-size="11" class="t-blanco">incineración con electricidad</text></g></g>
+
+<g class="surge" style="--d:.7s"><g data-titulo="5. Relleno sanitario" data-info="La opción **menos sostenible**: ocupa espacio que se acaba, libera **metano** y puede producir **lixiviados**. Es la última opción.">
+  <path class="marco" d="M172 264H528L503 320H197Z" fill="#B91C1C"/>
+  <text x="350" y="288" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">5. Relleno sanitario</text>
+  <text x="350" y="308" text-anchor="middle" font-size="11" class="t-blanco">enterrar lo que queda</text></g></g>
+
+<g class="surge" style="--d:.85s"><g data-titulo="Restaurar y limpiar" data-info="Las estrategias de **restauración** actúan **después** del daño: limpiar las manchas de basura del océano o recuperar un río. Son **caras**, **lentas** y a veces imposibles. Por eso **prevenir** es mejor que restaurar.">
+  <rect class="marco f-caja" x="130" y="334" width="440" height="40" rx="12" stroke="#64748B" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="350" y="359" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Restaurar y limpiar: cuando el daño ya ocurrió</text></g></g>
+</svg>
