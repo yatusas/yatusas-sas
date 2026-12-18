@@ -2,6 +2,8 @@
 
 - **Carpeta:** `D:\PROYECTOS CLAUDE\VIDEO IB\yatusas-sas\` (todo en el disco D).
 - **Encargo:** texto completo en la conversación del 17-12-2026 (ROL … LÍMITE DE USO). Fases con aprobación; guardar aquí después de cada subtema.
+- **Publicado (17-12-2026, pedido del usuario: enlace público y «nuevo proyecto» en GitHub):** https://yatusas.github.io/yatusas-sas/ · repositorio **público** https://github.com/yatusas/yatusas-sas (clon en `D:\PROYECTOS CLAUDE\GITHUB\yatusas-sas`). El sitio va en `docs/` (copia de `sitio/`); GitHub Pages publica `main` + `/docs`. No se suben `guia/`, `separatas/`, `guiones/` ni `reels/` (fuentes de terceros o material privado; están en `.gitignore`).
+  - **Para actualizar tras cada tema:** construir → copiar con robocopy `sitio` → `docs` y las carpetas de fuentes (contenido, datos, diagramas, flashcards, herramientas, logos, plantilla, quiz, recursos + build.mjs, README.md, ESTADO.md, cobertura.md) → commit y push con el Git portátil. Pages tarda ~1 min.
 - **Límite de uso:** el plan se reinicia a las 7:00 p. m. (hora de Lima). Al reanudar, leer este archivo primero. Nunca saltarse una aprobación pendiente.
 
 ## Aprobaciones
