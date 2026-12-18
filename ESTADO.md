@@ -14,7 +14,7 @@
 - Fuse.js no está en el disco: el buscador usa un índice propio sin internet (sin descargas).
 - [x] **APROBADO PILOTO** (17-12-2026).
 - [x] FASE 2: temas 2–8 (solo NM), de a un tema por vez. Temas 2, 3, 4 y 5 terminados y aprobados; Tema 6 terminado y aprobado («Aprobado, sigue al 7»). Tema 7 terminado y aprobado («Aprobado, sigue al 8»). Tema 8 terminado y aprobado («Aprobado, sigue»). **FASE 2 terminada.**
-- [ ] FASE 3: control (enlaces, capturas a 390 y 1440 px, Lighthouse ≥ 90, quizzes, glosario, [PENDIENTE]).
+- [ ] FASE 3: control (enlaces, capturas a 390 y 1440 px, Lighthouse ≥ 90, quizzes, glosario, [PENDIENTE]). **Terminada el 2026-12-18; espera revisión del usuario.** Detalle en «FASE 3 · Control final».
 
 ## Datos clave del inventario
 - NM 1.1–8.3: completo (separata + guiones).
@@ -75,4 +75,14 @@
 - Datos omitidos por no estar verificados: 450 ppm y 3–5 °C (separata 1.2), porcentajes «millennials» (1.1).
 - Revisado en el navegador: móvil (327–375 px) y escritorio (1440 px); modo claro y oscuro; buscador, tarjetas, quiz y progreso funcionan.
 - Servidor de prueba: `python -m http.server 8765 --directory sitio` (solo para revisar; el sitio también abre con doble clic).
-- Pendiente para la FASE 3: Lighthouse y capturas sin interfaz a 390 y 1440 px.
+- Lighthouse y capturas a 390 y 1440 px: hechos en la FASE 3 (ver abajo).
+
+## FASE 3 · Control final (2026-12-18)
+- **Compilación:** 27 subtemas, 482 términos, 791 entradas del buscador, 0 enlaces internos rotos. Único aviso: 3.3 [PENDIENTE].
+- **Quizzes y tarjetas:** validador sin problemas en los 27; en el navegador, las 135 preguntas responden «¡Correcto!» con la clave y el resumen final da 5/5; las tarjetas giran; 54 diagramas cargan; 0 imágenes rotas. Se cambió el orden de opciones en 1.2 (01230) y 1.3 (13012), porque la respuesta caía casi siempre en la B.
+- **Glosario y buscador:** 482 términos en orden alfabético, sin duplicados, todos con definición y enlace a su subtema; las 26 letras llevan a su ancla; el filtro funciona; el buscador encuentra «lluvia acida», «transicion demografica» y «Oroya».
+- **Contraste de diagramas:** medido texto por texto en los 3 fondos. Solo fallaban en modo noche los títulos rojo, verde y azul de 1.2 y 2.1; ahora usan las clases `t-rojo`, `t-verde` y `t-azul` (estilos.css), que cambian de tono según el fondo. Mínimo actual ≥ 3,76:1 (texto grande); en lectura se oscurecieron.
+- **390 y 1440 px:** las 40 páginas en los 3 fondos, sin desborde horizontal, sin «undefined», con logo y pie legal. Capturas revisadas: inicio, 8.3 (con diagrama) a 390 px; inicio y 6.2 a 1440 px.
+- **Lighthouse** (PageSpeed Insights sobre el sitio publicado, sin instalar nada): inicio, glosario y 8.3 en celular, y 2.1 en escritorio: 100 / 100 / 100 / 100 (rendimiento, accesibilidad, recomendaciones, SEO).
+- **Enlaces externos (114):** `herramientas/revisar_enlaces.ps1` → `herramientas/enlaces_resultado.txt`. Rotos de verdad y reemplazados por la página oficial vigente: 3.3 NPS lobos, 4.2 PUB Singapur (faltaba «www»), 6.1 Campra et al. 2008 (DOI verificado en Crossref), 7.3 What a Waste 2.0 (repositorio del Banco Mundial), 8.2 ONU 68 % urbano (UN DESA); 8.2 PeerJ ahora apunta a la página del artículo. Los 403 y 429 son bloqueos a programas (Mongabay, Wikimedia y otros abren en el navegador). Sin arreglo posible desde aquí: ALICIA/CONCYTEC (2.5) da error 502 del servidor y el PDF de Ciudad del Cabo (4.2) no responde desde Perú.
+- **Sigue [PENDIENTE]:** 3.3, ejemplo de hábitat con gestión activa (la separata no lo trae). Necesita material del usuario.
