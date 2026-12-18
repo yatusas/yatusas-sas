@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un pastizal tiene una productividad bruta de 25 000 kJ m⁻² año⁻¹ y pierde 15 000 kJ m⁻² año⁻¹ por respiración. ¿Cuál es su productividad neta?",
+    "opciones": ["40 000 kJ m⁻² año⁻¹", "15 000 kJ m⁻² año⁻¹", "10 000 kJ m⁻² año⁻¹", "1,67 kJ m⁻² año⁻¹"],
+    "correcta": 2,
+    "explicacion": "PN = PB − R = 25 000 − 15 000 = 10 000 kJ m⁻² año⁻¹."
+  },
+  {
+    "pregunta": "¿Qué explica **mejor** que las cadenas tróficas rara vez tengan más de 4 o 5 niveles?",
+    "opciones": ["En cada transferencia se pierde gran parte de la energía, sobre todo como calor en la respiración", "Los depredadores tope comen muy poco", "Los productores no captan energía suficiente del Sol", "La materia no se recicla en los ecosistemas"],
+    "correcta": 0,
+    "explicacion": "Por la segunda ley de la termodinámica, solo llega al siguiente nivel ≈10 % o menos de la energía; tras unos pocos niveles no queda suficiente para sostener otro."
+  },
+  {
+    "pregunta": "¿Qué tipo de pirámide ecológica **nunca** puede estar invertida?",
+    "opciones": ["La de números", "La de biomasa", "Cualquiera puede invertirse", "La de energía"],
+    "correcta": 3,
+    "explicacion": "La pirámide de energía mide el flujo por unidad de tiempo; como en cada nivel se pierde energía, siempre se estrecha hacia arriba. Las de números y biomasa pueden invertirse."
+  },
+  {
+    "pregunta": "Una garza come cientos de peces pequeños que contienen mercurio. Con los años, la garza tiene una concentración de mercurio mucho mayor que los peces. Este aumento **entre niveles** de la cadena se llama:",
+    "opciones": ["Bioacumulación", "Biomagnificación", "Eutrofización", "Productividad secundaria"],
+    "correcta": 1,
+    "explicacion": "La biomagnificación es el aumento de la concentración a lo largo de la cadena trófica. La bioacumulación ocurre dentro de un mismo organismo con el tiempo."
+  },
+  {
+    "pregunta": "¿Qué organismo secreta enzimas sobre la materia muerta y luego absorbe los productos digeridos?",
+    "opciones": ["Una lombriz de tierra (detritívoro)", "Una hiena (carroñero)", "Un hongo (saprótrofo)", "Una garrapata (parásito)"],
+    "correcta": 2,
+    "explicacion": "Los saprótrofos, como hongos y bacterias, digieren fuera de su cuerpo. La lombriz ingiere la materia muerta y la digiere por dentro."
+  }
+]

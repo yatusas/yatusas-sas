@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+<title>Comer plantas o comer carne: energía disponible</title>
+<desc>Dos caminos parten de 1000 unidades de energía en los cultivos. Camino izquierdo: las personas comen las plantas directamente y reciben unas 100 unidades, suficiente para muchas personas. Camino derecho: las plantas alimentan al ganado, que guarda unas 100 unidades, y las personas que comen la carne reciben solo unas 10 unidades, suficiente para muy pocas personas. En cada paso se pierde cerca del 90 % de la energía.</desc>
+<defs>
+  <marker id="f52b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+</defs>
+
+<!-- CULTIVOS -->
+<g class="surge" style="--d:.1s"><g data-titulo="Productores: los cultivos" data-info="Las plantas fijan la energía del Sol. Partimos de **1000 unidades** de energía en una hectárea de cultivo (número redondo para comparar).">
+  <rect class="marco" x="200" y="20" width="280" height="60" rx="14" fill="#16A34A" fill-opacity=".18" stroke="#15803D" stroke-width="3"/>
+  <text x="340" y="47" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Cultivos</text>
+  <text x="340" y="68" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">1000 unidades de energía</text></g></g>
+
+<!-- CAMINO VEGETAL -->
+<g class="surge" style="--d:.3s"><g data-titulo="Comer plantas (nivel trófico 2)" data-info="Si las personas comen los cultivos **directamente**, son **consumidores primarios**. Reciben cerca del **10 %**: unas **100 unidades**. La misma tierra alimenta a **muchas** personas.">
+  <path d="M270 82L170 196" stroke="transparent" stroke-width="26"/>
+  <path d="M270 82L176 190" stroke="#B45309" stroke-width="5" marker-end="url(#f52b)"/>
+  <rect class="marco f-caja" x="40" y="200" width="250" height="70" rx="14" stroke="#15803D" stroke-width="3"/>
+  <text x="165" y="228" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Personas comen plantas</text>
+  <text x="165" y="252" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">≈ 100 unidades</text>
+  <g fill="#15803D"><circle cx="70" cy="300" r="9"/><circle cx="100" cy="300" r="9"/><circle cx="130" cy="300" r="9"/><circle cx="160" cy="300" r="9"/><circle cx="190" cy="300" r="9"/><circle cx="220" cy="300" r="9"/><circle cx="250" cy="300" r="9"/>
+  <rect x="62" y="310" width="16" height="22" rx="5"/><rect x="92" y="310" width="16" height="22" rx="5"/><rect x="122" y="310" width="16" height="22" rx="5"/><rect x="152" y="310" width="16" height="22" rx="5"/><rect x="182" y="310" width="16" height="22" rx="5"/><rect x="212" y="310" width="16" height="22" rx="5"/><rect x="242" y="310" width="16" height="22" rx="5"/></g>
+  <text x="165" y="358" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">alimenta a muchas personas</text></g></g>
+
+<!-- CAMINO CARNE -->
+<g class="surge" style="--d:.5s"><g data-titulo="El ganado (nivel trófico 2)" data-info="Si los cultivos alimentan al **ganado**, la vaca usa casi toda la energía para **respirar**, moverse y mantener su calor. Solo cerca del **10 %** (unas **100 unidades**) queda en su cuerpo.">
+  <path d="M410 82L500 126" stroke="transparent" stroke-width="26"/>
+  <path d="M410 82L494 122" stroke="#B45309" stroke-width="5" marker-end="url(#f52b)"/>
+  <rect class="marco f-caja" x="430" y="128" width="220" height="60" rx="14" stroke="#B91C1C" stroke-width="3"/>
+  <text x="540" y="154" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Ganado</text>
+  <text x="540" y="176" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">≈ 100 unidades</text></g></g>
+
+<g class="surge" style="--d:.7s"><g data-titulo="Comer carne (nivel trófico 3)" data-info="Las personas que comen la carne son **consumidores secundarios**. Reciben otra vez cerca del **10 %**: unas **10 unidades**. La misma tierra alimenta a **muy pocas** personas. Por eso las dietas de **niveles tróficos bajos** son más sostenibles.">
+  <path d="M540 190V226" stroke="transparent" stroke-width="26"/>
+  <path d="M540 190V222" stroke="#B45309" stroke-width="5" marker-end="url(#f52b)"/>
+  <rect class="marco f-caja" x="430" y="228" width="220" height="60" rx="14" stroke="#B91C1C" stroke-width="3"/>
+  <text x="540" y="254" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Personas comen carne</text>
+  <text x="540" y="276" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">≈ 10 unidades</text>
+  <g fill="#B91C1C"><circle cx="540" cy="306" r="9"/><rect x="532" y="316" width="16" height="22" rx="5"/></g>
+  <text x="540" y="358" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">alimenta a pocas personas</text></g></g>
+
+<g class="surge" style="--d:.9s"><g data-titulo="¿A dónde va el 90 %?" data-info="En cada paso entre niveles tróficos se pierde cerca del **90 %** de la energía, sobre todo como **calor** de la respiración, y en partes que no se comen o no se digieren (2.2).">
+  <rect class="marco" x="300" y="300" width="120" height="56" rx="12" fill="#F59E0B" fill-opacity=".16" stroke="#B45309" stroke-width="2"/>
+  <text x="360" y="324" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">≈ 90 % se pierde</text>
+  <text x="360" y="342" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">en cada paso</text></g></g>
+</svg>

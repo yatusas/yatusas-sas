@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440">
+<title>El ciclo hidrológico como sistema de reservas y flujos</title>
+<desc>Siete casillas son reservas: atmósfera, glaciares, seres vivos, suelo, ríos y lagos, océanos y acuíferos. Flechas con nombre son flujos: evaporación desde el océano y advección hacia la atmósfera sobre tierra; precipitación sobre glaciares y sobre el suelo, donde el agua se infiltra; sublimación desde los glaciares; transpiración de los seres vivos; fusión de los glaciares hacia ríos y lagos; escorrentía del suelo a los ríos; percolación del suelo a los acuíferos; caudal del río y flujo subterráneo hacia el océano.</desc>
+<defs>
+  <marker id="f41a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+</defs>
+
+<!-- flujos -->
+<g fill="none" stroke-linecap="round">
+<g class="surge" style="--d:.6s"><g data-titulo="Evaporación y advección" data-info="**Evaporación:** el calor del Sol convierte el agua del océano en vapor (transformación). Es el mayor flujo hacia la atmósfera. **Advección:** el **viento** lleva ese vapor y las nubes **horizontalmente** hacia los continentes (transferencia).">
+  <path d="M612 268V100M604 78H438" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M612 268V100" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <path class="fluye" d="M612 80H440" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="602" y="190" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte" stroke="none">evaporación</text>
+  <text x="525" y="70" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">advección</text></g></g>
+<g class="surge" style="--d:.65s"><g data-titulo="Precipitación sobre los glaciares" data-info="El vapor se **condensa** en las nubes y cae por **gravedad** como lluvia o **nieve**. En la alta montaña, la nieve se acumula y alimenta los glaciares.">
+  <path d="M240 94Q170 102 122 138" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M240 94Q170 102 122 138" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="196" y="128" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">precipitación</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="Sublimación" data-info="El hielo pasa **directamente a vapor**, sin fundirse. Es importante en las cumbres secas y frías, con mucha radiación solar y viento.">
+  <path d="M60 138Q78 62 226 56" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M60 138Q78 62 226 56" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="62" y="56" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">sublimación</text></g></g>
+<g class="surge" style="--d:.75s"><g data-titulo="Precipitación e infiltración" data-info="Parte de la lluvia la **interceptan** las hojas. El resto llega al suelo y se **infiltra** (entra en él). Si llueve más rápido de lo que el suelo absorbe, o el suelo está saturado, el agua corre por encima: escorrentía.">
+  <path d="M262 94Q200 180 150 268" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M262 94Q200 180 150 266" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="172" y="214" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte" stroke="none">precipitación</text>
+  <text x="96" y="262" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">infiltración</text></g></g>
+<g class="surge" style="--d:.8s"><g data-titulo="Transpiración" data-info="Las plantas absorben agua del suelo y la liberan como **vapor** por los estomas de sus hojas. Sumada a la evaporación, forma la **evapotranspiración**, que en zonas áridas puede devolver a la atmósfera casi toda la lluvia.">
+  <path d="M318 168V98" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M318 168V98" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="326" y="140" font-size="13" font-weight="800" class="t-fuerte" stroke="none">transpiración</text></g></g>
+<g class="surge" style="--d:.85s"><g data-titulo="Fusión" data-info="El hielo de los glaciares se **funde** y alimenta ríos y lagunas, sobre todo en la estación seca. En los Andes, el retroceso de los glaciares amenaza esta fuente de agua (2.4).">
+  <path d="M150 194Q262 226 300 276" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M150 194Q262 226 300 274" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="232" y="250" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">fusión</text></g></g>
+<g class="surge" style="--d:.9s"><g data-titulo="Escorrentía superficial" data-info="Agua que **corre sobre el suelo** hasta los ríos. Aumenta con la lluvia intensa, el suelo saturado o compactado, la pendiente y las superficies impermeables de las ciudades.">
+  <path d="M222 300H296" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M222 300H294" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="259" y="336" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">escorrentía</text></g></g>
+<g class="surge" style="--d:.95s"><g data-titulo="Percolación" data-info="El agua se mueve **a través** del suelo hacia abajo, hasta las rocas permeables, donde **recarga** los acuíferos.">
+  <path d="M120 324V366" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M120 324V392H154" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="112" y="350" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte" stroke="none">percolación</text></g></g>
+<g class="surge" style="--d:1s"><g data-titulo="Caudal del río" data-info="El agua corre por un **cauce definido** hasta el mar, empujada por la **gravedad**. Cierra el ciclo devolviendo el agua al océano.">
+  <path d="M462 296H506" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M462 296H504" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="484" y="262" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">caudal</text></g></g>
+<g class="surge" style="--d:1.05s"><g data-titulo="Flujo de los acuíferos" data-info="El agua subterránea se mueve **lentamente** dentro de las rocas y termina saliendo a ríos, lagos o al mar. Puede permanecer en el acuífero desde días hasta decenas de miles de años.">
+  <path d="M442 396Q560 396 585 326" stroke="transparent" stroke-width="20"/>
+  <path class="fluye" d="M442 396Q560 396 584 328" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f41a)"/>
+  <text x="560" y="426" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte" stroke="none">flujo subterráneo</text></g></g>
+</g>
+
+<!-- reservas -->
+<g class="surge" style="--d:.05s"><g data-titulo="Atmósfera (≈ 0,001 %)" data-info="Guarda el agua como **vapor** y en las **nubes**, donde el vapor se **condensa** en gotas y libera calor. Es una reserva muy pequeña, pero el agua se renueva en **unos días**.">
+  <rect class="marco f-caja" x="230" y="40" width="200" height="54" rx="14" stroke="#60A5FA" stroke-width="3"/>
+  <text x="330" y="63" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Atmósfera</text>
+  <text x="330" y="83" text-anchor="middle" font-size="13" class="t-suave">vapor y nubes</text></g></g>
+<g class="surge" style="--d:.12s"><g data-titulo="Glaciares y casquetes (≈ 1,7 %)" data-info="La **mayor reserva de agua dulce**, aunque casi toda está en la Antártida y Groenlandia. El agua puede quedar allí cientos o miles de años.">
+  <rect class="marco f-caja" x="20" y="140" width="150" height="54" rx="14" stroke="#93C5FD" stroke-width="3"/>
+  <text x="95" y="173" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Glaciares</text></g></g>
+<g class="surge" style="--d:.19s"><g data-titulo="Seres vivos (≈ 0,0001 %)" data-info="El agua que contienen plantas y animales. Es la reserva más pequeña, pero las plantas mueven muchísima agua por **transpiración**.">
+  <rect class="marco f-caja" x="250" y="168" width="136" height="54" rx="14" stroke="#22C55E" stroke-width="3"/>
+  <text x="318" y="201" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Seres vivos</text></g></g>
+<g class="surge" style="--d:.26s"><g data-titulo="Suelo" data-info="El agua que queda entre las partículas del suelo después de infiltrarse. La usan las plantas; el exceso **percola** hacia los acuíferos o corre hacia los ríos.">
+  <rect class="marco f-caja" x="60" y="270" width="160" height="54" rx="14" stroke="#D97706" stroke-width="3"/>
+  <text x="140" y="303" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Suelo</text></g></g>
+<g class="surge" style="--d:.33s"><g data-titulo="Ríos y lagos (≈ 0,02 %)" data-info="El agua dulce **superficial**: la más fácil de usar, pero una fracción minúscula del total y a veces contaminada. En un río el agua permanece días o semanas; en un lago, años.">
+  <rect class="marco f-caja" x="300" y="270" width="160" height="54" rx="14" stroke="#3B82F6" stroke-width="3"/>
+  <text x="380" y="303" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Ríos y lagos</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="Océanos (≈ 96,5 %)" data-info="Casi toda el agua de la Tierra, **salada**. Es la principal fuente de evaporación. El agua puede permanecer en el océano miles de años.">
+  <rect class="marco" x="508" y="270" width="152" height="54" rx="14" fill="#1D4ED8" stroke="#1D4ED8" stroke-width="3"/>
+  <text x="584" y="303" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">Océanos</text></g></g>
+<g class="surge" style="--d:.47s"><g data-titulo="Acuíferos (≈ 1,7 %)" data-info="**Rocas permeables** que guardan agua subterránea. Se recargan por percolación. Algunos tienen agua de hace decenas de miles de años: si se extrae más que la **recarga**, se agotan.">
+  <rect class="marco f-caja" x="160" y="370" width="280" height="54" rx="14" stroke="#0EA5E9" stroke-width="3"/>
+  <text x="300" y="403" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Acuíferos</text></g></g>
+</svg>

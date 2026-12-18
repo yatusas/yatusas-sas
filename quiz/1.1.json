@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Valeria vive junto a un río contaminado y su hermano trabaja en la fábrica que lo contamina. Tienen posturas opuestas sobre cerrar la fábrica. ¿Qué factor explica **mejor** esa diferencia?",
+    "opciones": ["Sus distintas experiencias vividas y condiciones económicas", "Que uno de los dos no conoce la ciencia del agua", "Que comparten la misma cosmovisión", "Que la perspectiva es igual a un argumento"],
+    "correcta": 0,
+    "explicacion": "Las perspectivas se forman con la experiencia vivida, las condiciones económicas, las normas y otros factores. Dos personas de la misma familia pueden tener perspectivas distintas."
+  },
+  {
+    "pregunta": "En el sistema de valores ambientales (SVA), ¿cuál de estos elementos es una **salida**?",
+    "opciones": ["Los medios de comunicación", "La educación recibida", "La decisión de votar por una ley de reciclaje", "Las doctrinas religiosas"],
+    "correcta": 2,
+    "explicacion": "Medios, educación y religión son entradas. Los juicios, posiciones, elecciones y cursos de acción (como votar) son salidas del SVA."
+  },
+  {
+    "pregunta": "Una ciudad costera se queda sin agua. ¿Qué propuesta es típicamente **tecnocéntrica**?",
+    "opciones": ["Limitar el riego y conservar los humedales", "Construir una planta desalinizadora de agua de mar", "Reducir el consumo con campañas comunitarias", "Prohibir nuevas industrias que usan mucha agua"],
+    "correcta": 1,
+    "explicacion": "El tecnocentrismo confía en soluciones tecnológicas e innovadoras, como la desalinización. Conservar y limitar el uso son respuestas ecocéntricas."
+  },
+  {
+    "pregunta": "¿Qué afirmación describe correctamente al **antropocentrismo** en SAS?",
+    "opciones": ["La naturaleza vale más que la humanidad", "La tecnología resolverá cualquier problema sin cambiar hábitos", "Los humanos deben gestionar el planeta de forma sostenible con leyes, impuestos y regulación", "Cada persona debe vivir de forma totalmente autosuficiente"],
+    "correcta": 2,
+    "explicacion": "El antropocentrismo es la postura intermedia: los humanos gestionan el sistema global de forma sostenible, con regulación y consenso. La primera opción describe a la ecología profunda."
+  },
+  {
+    "pregunta": "¿Cuál es la principal diferencia entre una **perspectiva** y una **cosmovisión**?",
+    "opciones": ["La perspectiva es de una persona; la cosmovisión es compartida por un grupo", "La cosmovisión solo existe en culturas antiguas", "La perspectiva nunca cambia y la cosmovisión sí", "Son sinónimos en SAS"],
+    "correcta": 0,
+    "explicacion": "La perspectiva es individual (cómo una persona ve una situación). La cosmovisión es la lente compartida por un grupo o sociedad. Ambas pueden cambiar."
+  }
+]

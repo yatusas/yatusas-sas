@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estas frases describe el **clima** y no el tiempo meteorológico?",
+    "opciones": ["Hoy amaneció con neblina en Lima", "Esta semana habrá lluvias fuertes en Puno", "Ayer hubo vientos de 40 km/h en Paracas", "En Iquitos la temperatura media anual ronda los 26 °C y llueve casi todo el año"],
+    "correcta": 3,
+    "explicacion": "El clima es el promedio de las condiciones durante unos 30 años. Las demás frases describen condiciones de un momento o de pocos días: tiempo meteorológico."
+  },
+  {
+    "pregunta": "Según el modelo tricelular, ¿por qué hay grandes desiertos cerca de los 30° de latitud?",
+    "opciones": ["Porque allí el aire asciende y forma nubes", "Porque allí desciende aire seco de la célula de Hadley, que crea alta presión", "Porque allí se encuentran el aire polar y el tropical", "Porque allí la insolación es la más baja del planeta"],
+    "correcta": 1,
+    "explicacion": "El aire que subió en el ecuador pierde su humedad en forma de lluvia y desciende seco a unos 30°: alta presión, cielos despejados y muy poca lluvia."
+  },
+  {
+    "pregunta": "La selva tropical tiene la productividad más alta de los biomas terrestres, pero suelos pobres. ¿Por qué?",
+    "opciones": ["Porque la mayoría de los nutrientes está en la vegetación y la lluvia intensa lava el resto del suelo", "Porque no hay descomponedores", "Porque la temperatura es demasiado baja para descomponer la materia", "Porque recibe muy poca luz"],
+    "correcta": 0,
+    "explicacion": "Los nutrientes se reciclan muy rápido y se quedan en los árboles; la lluvia abundante provoca lixiviación del suelo."
+  },
+  {
+    "pregunta": "¿Cuál es el principal factor limitante de la productividad en la tundra?",
+    "opciones": ["El exceso de lluvia", "La falta de dióxido de carbono", "La baja temperatura, que frena la fotosíntesis y la descomposición", "La competencia entre árboles altos"],
+    "correcta": 2,
+    "explicacion": "El frío ralentiza las reacciones controladas por enzimas; además, el agua está congelada buena parte del año y la estación de crecimiento dura unas pocas semanas."
+  },
+  {
+    "pregunta": "Si la temperatura media de los Andes sigue subiendo, ¿qué cambio en los biomas es el **más** probable?",
+    "opciones": ["Los biomas de montaña bajarán hacia los valles", "Los biomas se desplazarán hacia mayores altitudes y los de cumbre se reducirán", "Los biomas no cambiarán porque dependen solo del suelo", "La tundra alpina se extenderá hacia la costa"],
+    "correcta": 1,
+    "explicacion": "Con el calentamiento, cada bioma encuentra su clima más arriba (desplazamiento altitudinal); los biomas de cumbre, como la tundra alpina y los glaciares, se quedan sin espacio."
+  }
+]

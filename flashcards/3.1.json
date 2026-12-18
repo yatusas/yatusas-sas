@@ -1,0 +1,17 @@
+[
+  {"frente": "Biodiversidad", "reverso": "Diversidad total de los sistemas vivos: de hábitats, de especies y genética."},
+  {"frente": "¿Qué nivel de biodiversidad conviene conservar primero y por qué?", "reverso": "La diversidad de hábitats: más hábitats → más especies → más genes."},
+  {"frente": "Diversidad genética y resiliencia", "reverso": "Más alelos = más probabilidad de que algunos individuos sobrevivan a un cambio (enfermedad, sequía)."},
+  {"frente": "Evolución", "reverso": "Cambio acumulativo de las características hereditarias de una población o especie."},
+  {"frente": "Las 4 ideas de la selección natural", "reverso": "Variación, sobreproducción, competencia por recursos limitados y supervivencia/reproducción diferencial."},
+  {"frente": "¿De dónde viene la variación?", "reverso": "De la reproducción sexual y de las mutaciones al azar."},
+  {"frente": "Selección natural vs. artificial", "reverso": "Natural: el ambiente «elige». Artificial: los humanos eligen qué individuos cruzar (cría selectiva)."},
+  {"frente": "Tortugas de Galápagos", "reverso": "Caparazón en «silla de montar» donde la vegetación es alta; en «cúpula» donde la comida está en el suelo."},
+  {"frente": "Especiación", "reverso": "Formación de especies nuevas: aislamiento reproductivo + selección natural distinta en cada ambiente."},
+  {"frente": "Riqueza vs. uniformidad", "reverso": "Riqueza: número de especies. Uniformidad: qué tan parecidas son sus abundancias."},
+  {"frente": "Índice recíproco de Simpson", "reverso": "D = N(N − 1) ÷ Σn(n − 1). Mínimo 1; sube con más riqueza y uniformidad."},
+  {"frente": "¿Por qué D es una medida relativa?", "reverso": "Solo sirve para comparar comunidades parecidas, con el mismo método de muestreo; no tiene escala absoluta."},
+  {"frente": "Curva de acumulación de especies", "reverso": "Muestra cuándo dejan de aparecer especies nuevas al aumentar el muestreo: indica si la muestra es suficiente."},
+  {"frente": "Punto crítico de biodiversidad", "reverso": "Área con muchas especies endémicas y amenazada. Ej.: Tumbes-Chocó-Magdalena."},
+  {"frente": "Colibrí cola de espátula", "reverso": "Endémico del Alto Utcubamba (Amazonas, Perú); Casi amenazado (UICN, 2023); 1000–2499 adultos según BirdLife."}
+]

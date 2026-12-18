@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270">
+<title>Niveles de organización ecológica</title>
+<desc>Cinco círculos cada vez más grandes unidos por flechas: individuo (una vicuña), población (varias vicuñas de un mismo lugar), comunidad (vicuñas, pastos y zorros), ecosistema (la comunidad más el suelo, el agua y el clima) y biosfera (toda la vida de la Tierra).</desc>
+<defs>
+  <marker id="f21a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+</defs>
+
+<g fill="none" stroke="#15803D" stroke-width="3" stroke-linecap="round" marker-end="url(#f21a)">
+  <path class="fluye" d="M98 120H128"/>
+  <path class="fluye" d="M221 120H250"/>
+  <path class="fluye" d="M359 120H387"/>
+  <path class="fluye" d="M512 120H529"/>
+</g>
+
+<!-- individuo -->
+<g class="surge" style="--d:.1s"><g data-titulo="Individuo" data-info="Un solo organismo, miembro de una **especie**. Ejemplo: una vicuña (*Vicugna vicugna*). Una especie es un grupo de organismos que pueden cruzarse y tener descendencia **fértil**.">
+  <circle class="marco f-caja" cx="60" cy="120" r="34" stroke="#15803D" stroke-width="2.5"/>
+  <ellipse cx="60" cy="126" rx="12" ry="8" fill="#D97706"/><path d="M68 122V104" stroke="#D97706" stroke-width="5" stroke-linecap="round"/><circle cx="69" cy="103" r="5" fill="#D97706"/>
+  <path d="M53 132v10M67 132v10" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+  <text x="60" y="214" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Individuo</text>
+  <text x="60" y="234" text-anchor="middle" font-size="14" class="t-suave">una vicuña</text></g></g>
+
+<!-- población -->
+<g class="surge" style="--d:.25s"><g data-titulo="Población" data-info="Organismos de la **misma especie** que viven en la **misma área** al **mismo tiempo** y pueden cruzarse. Ejemplo: las vicuñas de la Reserva Nacional Pampa Galeras (Ayacucho).">
+  <circle class="marco f-caja" cx="175" cy="120" r="42" stroke="#15803D" stroke-width="2.5"/>
+  <g fill="#D97706"><circle cx="158" cy="104" r="7"/><circle cx="182" cy="98" r="7"/><circle cx="196" cy="118" r="7"/><circle cx="165" cy="128" r="7"/><circle cx="186" cy="140" r="7"/><circle cx="150" cy="148" r="6"/></g>
+  <text x="175" y="214" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Población</text>
+  <text x="175" y="234" text-anchor="middle" font-size="14" class="t-suave">vicuñas de</text>
+  <text x="175" y="252" text-anchor="middle" font-size="14" class="t-suave">Pampa Galeras</text></g></g>
+
+<!-- comunidad -->
+<g class="surge" style="--d:.4s"><g data-titulo="Comunidad" data-info="Conjunto de **poblaciones de distintas especies** que interactúan en un lugar: vicuñas que comen ichu (herbivorismo), zorros andinos que cazan (depredación), aves, insectos…">
+  <circle class="marco f-caja" cx="305" cy="120" r="50" stroke="#15803D" stroke-width="2.5"/>
+  <g fill="#D97706"><circle cx="285" cy="104" r="6"/><circle cx="305" cy="96" r="6"/><circle cx="296" cy="122" r="6"/></g>
+  <g fill="#22C55E"><path d="M318 134l7-18 7 18z"/><path d="M276 140l7-18 7 18z"/><path d="M302 152l7-18 7 18z"/></g>
+  <g fill="#64748B"><circle cx="328" cy="104" r="6"/></g>
+  <g fill="#3B82F6"><circle cx="336" cy="128" r="4"/><circle cx="270" cy="118" r="4"/></g>
+  <text x="305" y="214" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Comunidad</text>
+  <text x="305" y="234" text-anchor="middle" font-size="14" class="t-suave">vicuñas, ichu,</text>
+  <text x="305" y="252" text-anchor="middle" font-size="14" class="t-suave">zorros, aves</text></g></g>
+
+<!-- ecosistema -->
+<g class="surge" style="--d:.55s"><g data-titulo="Ecosistema" data-info="La **comunidad** más el **ambiente físico** con el que interactúa: suelo, agua, clima, luz. Es un **sistema abierto**: entran y salen materia y energía (luz solar, lluvia, calor).">
+  <circle class="marco f-caja" cx="450" cy="120" r="58" stroke="#15803D" stroke-width="2.5"/>
+  <circle cx="474" cy="86" r="10" fill="#FACC15"/>
+  <g fill="#D97706"><circle cx="430" cy="100" r="6"/><circle cx="448" cy="94" r="6"/></g>
+  <g fill="#22C55E"><path d="M420 132l7-18 7 18z"/><path d="M452 130l7-18 7 18z"/><path d="M478 132l7-18 7 18z"/></g>
+  <path d="M398 142H502" stroke="#92400E" stroke-width="5" stroke-linecap="round"/>
+  <path d="M412 156q8-6 16 0t16 0 16 0 16 0" fill="none" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+  <text x="450" y="214" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Ecosistema</text>
+  <text x="450" y="234" text-anchor="middle" font-size="14" class="t-suave">comunidad +</text>
+  <text x="450" y="252" text-anchor="middle" font-size="14" class="t-suave">suelo, agua, clima</text></g></g>
+
+<!-- biosfera -->
+<g class="surge" style="--d:.7s"><g data-titulo="Biosfera" data-info="Todas las partes de la Tierra donde hay vida, del fondo del mar a las montañas. Se mantiene por sus interacciones con la **litosfera**, la **atmósfera** y la **hidrosfera**.">
+  <circle class="marco" cx="600" cy="120" r="66" fill="#3B82F6" stroke="#15803D" stroke-width="2.5"/>
+  <g fill="#22C55E"><path d="M566 92q14-14 30-6t10 22-20 18-20-10-6-20z"/><path d="M610 128q16-6 26 6t-6 26-24 4-8-20 12-16z"/><path d="M612 74q12-4 18 6t-8 12-12-6z"/></g>
+  <text x="600" y="214" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Biosfera</text>
+  <text x="600" y="234" text-anchor="middle" font-size="14" class="t-suave">toda la vida</text>
+  <text x="600" y="252" text-anchor="middle" font-size="14" class="t-suave">de la Tierra</text></g></g>
+</svg>

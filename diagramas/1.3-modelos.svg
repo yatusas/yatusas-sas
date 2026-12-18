@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+<title>Modelos débil y fuerte de sostenibilidad</title>
+<desc>A la izquierda, el modelo débil: tres círculos del mismo tamaño (ambiental, social y económico) que se superponen; la sostenibilidad está en el centro. A la derecha, el modelo fuerte: tres círculos anidados, con la economía dentro de la sociedad y ambas dentro del ambiente.</desc>
+<text x="170" y="26" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Modelo débil</text>
+<text x="510" y="26" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Modelo fuerte</text>
+<path class="s-linea" d="M340 40V310" stroke-width="2" stroke-dasharray="4 8" stroke-opacity=".35"/>
+
+<g class="surge" style="--d:.1s"><g data-titulo="Pilar ambiental (modelo débil)" data-info="Recursos, biodiversidad y contaminación. En el modelo débil pesa **igual** que los otros pilares, como si una pérdida de naturaleza pudiera compensarse con más riqueza.">
+  <circle class="marco" cx="122" cy="135" r="82" fill="#16A34A" fill-opacity=".28" stroke="#15803D" stroke-width="3"/>
+  <text x="92" y="118" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Ambiental</text></g></g>
+<g class="surge" style="--d:.2s"><g data-titulo="Pilar social (modelo débil)" data-info="Salud, educación, equidad, cultura y comunidad.">
+  <circle class="marco" cx="218" cy="135" r="82" fill="#2563EB" fill-opacity=".24" stroke="#1D4ED8" stroke-width="3"/>
+  <text x="250" y="118" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Social</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Pilar económico (modelo débil)" data-info="Producción, consumo, empleo e ingresos.">
+  <circle class="marco" cx="170" cy="218" r="82" fill="#D97706" fill-opacity=".26" stroke="#B45309" stroke-width="3"/>
+  <text x="170" y="272" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Económico</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="Zona sostenible (modelo débil)" data-info="Solo el **centro**, donde se cruzan los tres pilares, sería sostenible. Crítica: trata a la economía como si pudiera existir **fuera** del ambiente.">
+  <circle class="marco f-caja" cx="170" cy="163" r="20" stroke="#0D3B57" stroke-width="2.5"/>
+  <text x="170" y="169" text-anchor="middle" font-size="17" font-weight="800" class="t-fuerte">S</text></g></g>
+
+<g class="surge" style="--d:.15s"><g data-titulo="Ambiente (modelo fuerte)" data-info="El círculo **más grande**: el ambiente contiene a todo lo demás. Pone los **límites**: sin un ambiente sano no puede haber sociedad ni economía.">
+  <circle class="marco" cx="510" cy="178" r="138" fill="#16A34A" fill-opacity=".24" stroke="#15803D" stroke-width="3"/>
+  <text x="510" y="64" text-anchor="middle" font-size="17" font-weight="800" class="t-fuerte">Ambiente</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Sociedad (modelo fuerte)" data-info="La sociedad depende del ambiente (agua, aire, alimentos) y existe **dentro** de él.">
+  <circle class="marco" cx="510" cy="198" r="92" fill="#2563EB" fill-opacity=".24" stroke="#1D4ED8" stroke-width="3"/>
+  <text x="510" y="134" text-anchor="middle" font-size="17" font-weight="800" class="t-fuerte">Sociedad</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="Economía (modelo fuerte)" data-info="La economía es una parte de la sociedad: **no hay sostenibilidad económica sin sostenibilidad ambiental**. Este modelo refleja mejor la realidad.">
+  <circle class="marco" cx="510" cy="220" r="48" fill="#D97706" fill-opacity=".34" stroke="#B45309" stroke-width="3"/>
+  <text x="510" y="226" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Economía</text></g></g>
+</svg>

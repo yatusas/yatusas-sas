@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+<title>Flujo de energía en una cadena trófica</title>
+<desc>La luz solar entra a los productores. De ahí la energía pasa a los consumidores primarios, secundarios y terciarios con flechas cada vez más delgadas: con valores de ejemplo, 10 000, 1 000, 100 y 10 kilojulios. Desde cada nivel baja una flecha de calor hacia una franja que representa el calor perdido en la respiración.</desc>
+<defs>
+  <marker id="f22a" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  <marker id="f22b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f22c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D97706"/></marker>
+</defs>
+
+<!-- Sol -->
+<g class="surge" style="--d:.05s"><g data-titulo="Luz solar" data-info="La **entrada de energía** del ecosistema. Solo una parte pequeña de la luz que llega es captada por la clorofila; el resto se refleja, atraviesa las hojas o calienta el suelo.">
+  <circle class="marco" cx="100" cy="46" r="24" fill="#FACC15" stroke="#D97706" stroke-width="2"/>
+  <text x="136" y="52" font-size="15" font-weight="800" class="t-fuerte">Luz solar</text>
+  <path class="fluye" d="M100 72V114" stroke="#D97706" stroke-width="3.5" fill="none" marker-end="url(#f22c)"/></g></g>
+
+<!-- flechas de energía entre niveles -->
+<g fill="none" stroke="#15803D" stroke-linecap="butt" marker-end="url(#f22a)">
+  <path class="fluye" d="M162 155H190" stroke-width="12"/>
+  <path class="fluye" d="M322 155H350" stroke-width="7"/>
+  <path class="fluye" d="M482 155H510" stroke-width="3.5"/>
+</g>
+
+<!-- calor -->
+<g class="surge" style="--d:.8s"><g data-titulo="Calor perdido" data-info="En **cada** nivel, la mayor parte de la energía se pierde como **calor** en la respiración celular (2.ª ley de la termodinámica). También se pierde energía en lo que no se come, no se digiere y en los restos que aprovechan los descomponedores. El calor **no se recicla**.">
+  <g fill="none" stroke="#DC2626" stroke-width="3" stroke-linecap="round" marker-end="url(#f22b)">
+    <path class="fluye" d="M100 192q-8 12 0 24t0 22"/>
+    <path class="fluye" d="M260 192q-8 12 0 24t0 22"/>
+    <path class="fluye" d="M420 192q-8 12 0 24t0 22"/>
+    <path class="fluye" d="M580 192q-8 12 0 24t0 22"/>
+  </g>
+  <rect class="marco" x="40" y="248" width="600" height="42" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+  <text x="340" y="275" text-anchor="middle" font-size="16" font-weight="800" fill="#991B1B">Calor perdido en la respiración celular</text></g></g>
+
+<!-- niveles -->
+<g class="surge" style="--d:.15s"><g data-titulo="Productores" data-info="Plantas, algas y bacterias fotosintéticas. Transforman la luz en **energía química** (glucosa) y forman el **primer nivel trófico**. Con valores de ejemplo: 10 000 kJ m⁻² año⁻¹.">
+  <rect class="marco f-caja" x="40" y="120" width="120" height="70" rx="14" stroke="#22C55E" stroke-width="3"/>
+  <text x="100" y="148" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Productores</text>
+  <text x="100" y="172" text-anchor="middle" font-size="15" class="t-suave">10 000 kJ</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Consumidores primarios" data-info="Herbívoros. Reciben alrededor del **10 %** de la energía de los productores: en el ejemplo, 1 000 kJ m⁻² año⁻¹.">
+  <rect class="marco f-caja" x="200" y="120" width="120" height="70" rx="14" stroke="#FACC15" stroke-width="3"/>
+  <text x="260" y="148" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">C. primarios</text>
+  <text x="260" y="172" text-anchor="middle" font-size="15" class="t-suave">1 000 kJ</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="Consumidores secundarios" data-info="Carnívoros que comen herbívoros. En el ejemplo les llegan 100 kJ m⁻² año⁻¹: el **1 %** de lo que captaron los productores.">
+  <rect class="marco f-caja" x="360" y="120" width="120" height="70" rx="14" stroke="#F97316" stroke-width="3"/>
+  <text x="420" y="148" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">C. secundarios</text>
+  <text x="420" y="172" text-anchor="middle" font-size="15" class="t-suave">100 kJ</text></g></g>
+<g class="surge" style="--d:.6s"><g data-titulo="Consumidores terciarios" data-info="Depredadores tope. Les queda tan poca energía (10 kJ en el ejemplo) que no alcanzaría para otro nivel: por eso las cadenas tróficas rara vez superan **4 o 5 niveles**.">
+  <rect class="marco f-caja" x="520" y="120" width="120" height="70" rx="14" stroke="#DC2626" stroke-width="3"/>
+  <text x="580" y="148" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">C. terciarios</text>
+  <text x="580" y="172" text-anchor="middle" font-size="15" class="t-suave">10 kJ</text></g></g>
+
+<g class="surge" style="--d:.9s"><g data-titulo="Regla del 10 %" data-info="En promedio, solo pasa al siguiente nivel **alrededor del 10 % o menos** de la energía. Por eso las flechas son cada vez más delgadas. Eficiencia = energía del nivel siguiente ÷ energía del nivel anterior × 100.">
+  <rect class="marco" x="350" y="30" width="200" height="40" rx="20" fill="#15803D" stroke="#15803D" stroke-width="2"/>
+  <text x="450" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="#FFFFFF">≈ 10 % pasa al siguiente</text></g></g>
+
+<text x="340" y="320" text-anchor="middle" font-size="14" class="t-suave">Valores de ejemplo en kJ m⁻² año⁻¹ (regla del 10 %)</text>
+</svg>

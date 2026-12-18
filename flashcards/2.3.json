@@ -1,0 +1,14 @@
+[
+  { "frente": "¿Para qué sirven los **ciclos biogeoquímicos**?", "reverso": "Para que los elementos químicos (C, N…) **sigan disponibles** para los seres vivos: la materia se recicla." },
+  { "frente": "Reserva, sumidero y fuente", "reverso": "**Reserva**: en equilibrio. **Sumidero**: acumulación neta. **Fuente**: liberación neta." },
+  { "frente": "Reservas orgánicas vs. inorgánicas de carbono", "reverso": "**Orgánicas**: seres vivos, petróleo, gas natural. **Inorgánicas**: atmósfera, suelos, océanos." },
+  { "frente": "¿Qué es el **tiempo de residencia**?", "reverso": "El tiempo **medio** que un átomo de carbono permanece en una reserva. En los combustibles fósiles: cientos de millones de años." },
+  { "frente": "Seis procesos que mueven el carbono en los ecosistemas", "reverso": "Fotosíntesis, alimentación, defecación, respiración celular, muerte y descomposición." },
+  { "frente": "¿Qué es el **secuestro de carbono**?", "reverso": "Capturar CO₂ gaseoso de la atmósfera y almacenarlo en forma **sólida o líquida** (por ejemplo, en la madera de los árboles)." },
+  { "frente": "Bosque joven, maduro y quemado", "reverso": "Joven = **sumidero** (fotosíntesis > respiración). Maduro = **reserva** (equilibrio). Quemado = **fuente** (liberación neta)." },
+  { "frente": "¿Dónde está la mayor parte del carbono de un bosque?", "reverso": "En el **suelo**, más que en los árboles." },
+  { "frente": "Agricultura: ¿cuándo es sumidero y cuándo fuente?", "reverso": "**Sumidero**: rotación, cultivos de cobertura, labranza cero. **Fuente**: drenar humedales, monocultivos, labranza intensiva." },
+  { "frente": "¿Cómo se acidifica el océano?", "reverso": "El CO₂ disuelto forma iones hidrogenocarbonato e **H⁺**; el pH **baja** y cuesta depositar **CaCO₃** en conchas y corales." },
+  { "frente": "Cinco medidas para mitigar el impacto en el ciclo del carbono", "reverso": "Energías bajas en carbono, menos combustibles fósiles, menos alteración del suelo, menos deforestación y reforestar, secuestro artificial (CCS, captura directa del aire)." },
+  { "frente": "CCS vs. captura directa del aire", "reverso": "**CCS**: captura el CO₂ **donde se produce** y lo guarda bajo tierra. **Captura directa**: lo saca **del aire** con sorbentes químicos." }
+]

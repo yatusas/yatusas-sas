@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>Efecto invernadero natural e intensificado</title>
+<desc>Dos paneles. En ambos, la luz del Sol entra como radiación de onda corta, una parte se refleja y el resto calienta la superficie. La superficie emite radiación infrarroja de onda larga. Los gases de efecto invernadero de la atmósfera absorben parte y la reemiten hacia la superficie. En el panel natural hay pocos gases: buena parte de la radiación infrarroja escapa y la Tierra queda a unos 15 grados de media. En el panel intensificado hay más gases por las actividades humanas: escapa menos radiación, vuelve más a la superficie y la temperatura sube.</desc>
+<defs>
+  <marker id="f61e" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#CA8A04"/></marker>
+  <marker id="f61f" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+
+<!-- PANELES -->
+<g class="f-caja" stroke="#06B6D4" stroke-width="2"><rect x="10" y="40" width="320" height="330" rx="16"/><rect x="350" y="40" width="320" height="330" rx="16"/></g>
+<text x="170" y="28" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Natural</text>
+<text x="510" y="28" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Intensificado (actividades humanas)</text>
+
+<!-- ATMOSFERA -->
+<g class="surge" style="--d:.1s"><g data-titulo="Capa de gases de efecto invernadero (GEI)" data-info="Vapor de agua, **CO₂**, **metano** y **óxido nitroso** forman una especie de **manta**. En el panel intensificado hay **más moléculas**: los combustibles fósiles, la deforestación y la ganadería han aumentado su concentración.">
+  <rect class="marco" x="24" y="150" width="292" height="44" rx="10" fill="#06B6D4" fill-opacity=".16" stroke="#0E7490" stroke-width="2"/>
+  <rect class="marco" x="364" y="150" width="292" height="44" rx="10" fill="#06B6D4" fill-opacity=".3" stroke="#0E7490" stroke-width="2"/>
+  <g fill="#0E7490"><circle cx="110" cy="178" r="5"/><circle cx="170" cy="164" r="5"/><circle cx="230" cy="178" r="5"/><circle cx="290" cy="166" r="5"/>
+  <circle cx="440" cy="164" r="5"/><circle cx="462" cy="180" r="5"/><circle cx="496" cy="164" r="5"/><circle cx="516" cy="180" r="5"/><circle cx="546" cy="164" r="5"/><circle cx="574" cy="180" r="5"/><circle cx="598" cy="164" r="5"/><circle cx="620" cy="180" r="5"/><circle cx="642" cy="166" r="5"/></g>
+  <text x="30" y="177" font-size="13" font-weight="800" class="t-fuerte">GEI</text>
+  <text x="370" y="177" font-size="13" font-weight="800" class="t-fuerte">+GEI</text></g></g>
+
+<!-- SOL -->
+<g class="surge" style="--d:.25s"><g data-titulo="Luz del Sol (onda corta)" data-info="La radiación solar llega como **onda corta** (luz visible y ultravioleta) y **atraviesa** casi sin problema los gases de efecto invernadero. Una parte se **refleja** (albedo) en nubes, hielo y superficies claras.">
+  <circle cx="44" cy="70" r="18" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+  <circle cx="384" cy="70" r="18" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+  <path d="M54 90L76 296M394 90L416 296" stroke="transparent" stroke-width="22"/>
+  <g stroke="#CA8A04" stroke-width="5"><path d="M54 90L75 290" marker-end="url(#f61e)"/><path d="M394 90L415 290" marker-end="url(#f61e)"/></g>
+  <g stroke="#CA8A04" stroke-width="3" stroke-dasharray="6 5"><path d="M82 284L118 70" marker-end="url(#f61e)"/><path d="M422 284L458 70" marker-end="url(#f61e)"/></g>
+  <text x="70" y="62" font-size="12" font-weight="800" class="t-fuerte">reflejada</text>
+  <text x="410" y="62" font-size="12" font-weight="800" class="t-fuerte">reflejada</text></g></g>
+
+<!-- INFRARROJO SALE -->
+<g class="surge" style="--d:.45s"><g data-titulo="Radiación infrarroja que escapa" data-info="La superficie calentada emite **radiación infrarroja** (onda larga). Una parte **escapa al espacio**. En el panel intensificado escapa **menos**, porque hay más gases que la absorben.">
+  <path d="M150 300V60M490 300V60" stroke="transparent" stroke-width="22"/>
+  <path d="M150 296V66" stroke="#DC2626" stroke-width="7" marker-end="url(#f61f)"/>
+  <path d="M490 296V148" stroke="#DC2626" stroke-width="7"/>
+  <path d="M490 148V66" stroke="#DC2626" stroke-width="3" marker-end="url(#f61f)"/>
+  <text x="160" y="86" font-size="12" font-weight="800" class="t-fuerte">escapa</text>
+  <text x="500" y="86" font-size="12" font-weight="800" class="t-fuerte">escapa menos</text></g></g>
+
+<!-- INFRARROJO VUELVE -->
+<g class="surge" style="--d:.6s"><g data-titulo="Radiación reemitida hacia la superficie" data-info="Los GEI **absorben** parte de la radiación infrarroja y la **reemiten** en todas direcciones, también **hacia la superficie**. Natural: la Tierra queda a unos **15 °C** (sin GEI, unos **−18 °C**). Intensificado: vuelve **más** calor y la temperatura media **sube**: **calentamiento global**.">
+  <path d="M200 196V300M540 196V300M570 196V300" stroke="transparent" stroke-width="20"/>
+  <path d="M200 196V292" stroke="#DC2626" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#f61f)"/>
+  <path d="M540 196V292" stroke="#DC2626" stroke-width="5" stroke-dasharray="7 5" marker-end="url(#f61f)"/>
+  <path d="M570 196V292" stroke="#DC2626" stroke-width="5" stroke-dasharray="7 5" marker-end="url(#f61f)"/>
+  <text x="210" y="252" font-size="12" font-weight="800" class="t-fuerte">vuelve</text>
+  <text x="580" y="252" font-size="12" font-weight="800" class="t-fuerte">vuelve más</text></g></g>
+
+<!-- SUPERFICIE -->
+<g class="surge" style="--d:.75s"><g data-titulo="Superficie terrestre" data-info="Absorbe la luz del Sol, se **calienta** y emite **radiación infrarroja**. Su temperatura depende de **cuánta** radiación vuelve desde la atmósfera.">
+  <rect class="marco" x="24" y="300" width="292" height="54" rx="10" fill="#15803D" stroke="#14532D" stroke-width="2"/>
+  <rect class="marco" x="364" y="300" width="292" height="54" rx="10" fill="#15803D" stroke="#14532D" stroke-width="2"/>
+  <text x="170" y="333" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">≈ 15 °C de media</text>
+  <text x="510" y="333" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">más caliente ↑</text></g></g>
+
+<text x="340" y="392" text-anchor="middle" font-size="12" class="t-suave">Amarillo: onda corta (Sol) · rojo: infrarrojo (onda larga)</text>
+</svg>

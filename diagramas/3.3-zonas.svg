@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+<title>Zonas de una reserva de biosfera</title>
+<desc>Tres óvalos concéntricos. En el centro, la zona núcleo, con árboles, de protección estricta. Alrededor, la zona de amortiguamiento, con un sendero de investigación y turismo. Afuera, la zona de transición, con casas y cultivos de uso sostenible.</desc>
+
+<!-- transición -->
+<g class="surge" style="--d:.1s"><g data-titulo="Zona de transición" data-info="El anillo **exterior**. Aquí viven y trabajan las personas: agricultura, viviendas, turismo y manejo de recursos, siempre de forma **sostenible**. Une la reserva con las comunidades vecinas y les da beneficios, lo que aumenta su **apoyo** a la conservación.">
+  <ellipse class="marco" cx="340" cy="178" rx="318" ry="162" fill="#A78BFA" fill-opacity=".28" stroke="#7C3AED" stroke-width="2.5"/>
+  <text x="340" y="42" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Zona de transición</text>
+  <!-- casas y cultivos -->
+  <g stroke="#7C3AED" stroke-width="2" fill="#FDE68A">
+    <path d="M62 172l16-14 16 14v18H62z"/><path d="M574 160l16-14 16 14v18h-32z"/><path d="M600 200l14-12 14 12v16h-28z"/>
+  </g>
+  <g stroke="#65A30D" stroke-width="3" stroke-linecap="round"><path d="M60 214h40M60 224h40M60 234h40M560 232h40M560 242h40"/></g>
+  <text x="80" y="262" text-anchor="middle" font-size="13" class="t-suave">uso sostenible</text></g></g>
+
+<!-- amortiguamiento -->
+<g class="surge" style="--d:.25s"><g data-titulo="Zona de amortiguamiento" data-info="Rodea al núcleo y lo **protege** de las influencias de fuera: personas, agricultura, plagas, enfermedades. Se permiten actividades de bajo impacto, como la **investigación**, la educación ambiental y el **ecoturismo**. La mayoría de las áreas protegidas exitosas tienen una.">
+  <ellipse class="marco" cx="340" cy="190" rx="226" ry="118" fill="#8B5CF6" fill-opacity=".35" stroke="#6D28D9" stroke-width="2.5"/>
+  <text x="340" y="96" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Zona de amortiguamiento</text>
+  <path d="M140 200q30-30 60-10t50 0" fill="none" stroke="#6D28D9" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <text x="176" y="230" text-anchor="middle" font-size="13" class="t-suave">sendero</text></g></g>
+
+<!-- núcleo -->
+<g class="surge" style="--d:.4s"><g data-titulo="Zona núcleo" data-info="Área de **protección estricta**, sin actividades extractivas: solo monitoreo e investigación que no la alteren. Guarda las especies y los hábitats más valiosos. En la Reserva de Biosfera del **Manu**, el núcleo es el **Parque Nacional del Manu**.">
+  <ellipse class="marco" cx="370" cy="200" rx="120" ry="68" fill="#15803D" stroke="#14532D" stroke-width="2.5"/>
+  <g fill="#86EFAC"><circle cx="318" cy="242" r="10"/><circle cx="340" cy="238" r="12"/><circle cx="400" cy="240" r="11"/><circle cx="422" cy="236" r="9"/></g>
+  <text x="370" y="188" text-anchor="middle" font-size="17" font-weight="800" fill="#FFFFFF">Zona núcleo</text>
+  <text x="370" y="208" text-anchor="middle" font-size="13" fill="#DCFCE7">protección estricta</text></g></g>
+</svg>

@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un estudiante dice: «Este invierno fue muy frío, así que no hay calentamiento global». ¿Qué error comete?",
+    "opciones": ["Confunde el tiempo atmosférico de una estación con el clima, que se mide en 30 años o más", "Ninguno: un invierno frío prueba que el planeta se enfría", "Confunde el efecto invernadero con la capa de ozono", "Olvida que el CO₂ baja en invierno"],
+    "correcta": 0,
+    "explicacion": "El clima son las condiciones típicas durante 30 años o más. Un invierno frío es tiempo atmosférico y no desmiente una tendencia de largo plazo."
+  },
+  {
+    "pregunta": "¿Qué muestran los núcleos de hielo de la Antártida sobre los últimos 800 000 años?",
+    "opciones": ["Que el CO₂ nunca cambió hasta 1950", "Que la temperatura y el CO₂ no tienen relación", "Que el CO₂ y la temperatura subieron y bajaron juntos, y que hoy el CO₂ es el más alto de todo el registro", "Que los ciclos glaciales los causó el ser humano"],
+    "correcta": 2,
+    "explicacion": "Las burbujas de aire antiguo muestran una correlación positiva entre CO₂, metano y temperatura en los ciclos glaciales, y que los niveles actuales superan todo el registro."
+  },
+  {
+    "pregunta": "¿Cuál es un bucle de retroalimentación POSITIVA del cambio climático?",
+    "opciones": ["Más CO₂ → más fotosíntesis → menos CO₂", "Más calor → se derrite el hielo → menos albedo → más calor", "Más nubes bajas → más reflexión → menos calor", "Más lluvia → más vegetación → menos erosión"],
+    "correcta": 1,
+    "explicacion": "Al derretirse el hielo queda una superficie oscura que refleja menos y absorbe más energía: el calentamiento se refuerza a sí mismo."
+  },
+  {
+    "pregunta": "En el modelo de límites planetarios de 2009 se propuso no superar 350 ppm de CO₂. ¿Qué indica el valor actual?",
+    "opciones": ["Que estamos justo en el límite", "Que el límite no se aplica al CO₂", "Que estamos por debajo del límite", "Que el límite ya se cruzó, porque hoy hay más de 420 ppm"],
+    "correcta": 3,
+    "explicacion": "Hoy el CO₂ supera las 420 ppm, muy por encima de 350 ppm: las pruebas indican que el límite del cambio climático ya se cruzó."
+  },
+  {
+    "pregunta": "¿Por qué el retroceso de los glaciares andinos amenaza el agua de muchas comunidades?",
+    "opciones": ["Porque los glaciares guardan agua que alimenta los ríos en la época seca", "Porque el deshielo contamina el agua con metano", "Porque los glaciares producen lluvia", "Porque el agua de glaciar es salada"],
+    "correcta": 0,
+    "explicacion": "Los glaciares son reservas de agua que se liberan poco a poco. Al principio el deshielo da más agua, pero cuando el glaciar se reduce, los ríos llevan menos agua en la época seca."
+  }
+]

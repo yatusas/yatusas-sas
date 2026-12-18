@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Una muestra de agua tiene 9 mg/L de oxígeno disuelto. Tras 5 días a 20 °C y a oscuras tiene 3 mg/L. ¿Cuál es su DBO?",
+    "opciones": ["3 mg/L", "12 mg/L", "6 mg/L", "9 mg/L"],
+    "correcta": 2,
+    "explicacion": "DBO = O₂ inicial − O₂ final = 9 − 3 = 6 mg/L. Una DBO alta indica mucha materia orgánica."
+  },
+  {
+    "pregunta": "En la eutrofización, ¿qué consume la mayor parte del oxígeno disuelto del agua?",
+    "opciones": ["Las bacterias que descomponen las algas muertas", "Las algas vivas durante el día", "Los peces que se alimentan de algas", "Los nitratos al disolverse"],
+    "correcta": 0,
+    "explicacion": "Al morir las algas, las bacterias descomponedoras respiran y gastan el oxígeno: sube la DBO y llega la hipoxia o anoxia."
+  },
+  {
+    "pregunta": "¿Cuál de estas cadenas representa la retroalimentación positiva de la eutrofización?",
+    "opciones": ["Más nutrientes → menos algas → más oxígeno", "Más oxígeno → más peces → menos algas", "Menos luz → más plantas sumergidas → más oxígeno", "Más nutrientes → más muerte de organismos → más descomposición → más nutrientes"],
+    "correcta": 3,
+    "explicacion": "La descomposición libera nutrientes que alimentan más algas, que al morir causan más descomposición: el cambio se refuerza."
+  },
+  {
+    "pregunta": "Un municipio construye una planta que retira fosfatos de las aguas residuales antes de verterlas al lago. ¿Qué nivel de gestión aplica?",
+    "opciones": ["Nivel 1: cambiar la actividad humana", "Nivel 2: reducir la liberación del contaminante", "Nivel 3: limpiar y restaurar", "Ninguno: es una medida de monitoreo"],
+    "correcta": 1,
+    "explicacion": "El contaminante sigue produciéndose, pero se impide que llegue al ambiente: es el nivel 2."
+  },
+  {
+    "pregunta": "¿Por qué los microplásticos son peligrosos para las cadenas tróficas?",
+    "opciones": ["Porque se disuelven y aumentan la salinidad", "Porque producen oxígeno en exceso", "Porque absorben toxinas en su superficie que se acumulan y magnifican en los consumidores", "Porque se biodegradan muy rápido"],
+    "correcta": 2,
+    "explicacion": "Los microplásticos transportan contaminantes; al ser ingeridos, las toxinas se bioacumulan y se biomagnifican hasta los depredadores tope."
+  }
+]

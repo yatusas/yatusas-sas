@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un banco de semillas guarda semillas de variedades andinas de papa. Es un ejemplo de:",
+    "opciones": ["Conservación in situ", "Resilvestración", "Zona de amortiguamiento", "Conservación ex situ"],
+    "correcta": 3,
+    "explicacion": "Las semillas se conservan fuera de su hábitat natural: es conservación ex situ, que guarda diversidad genética para el futuro."
+  },
+  {
+    "pregunta": "«Las abejas silvestres polinizan cultivos y, sin ellas, bajaría la producción de alimentos.» ¿Qué tipo de argumento a favor de la conservación es?",
+    "opciones": ["Estético", "Ecológico, basado en servicios ecosistémicos", "Ético, basado en el valor intrínseco", "Ninguno: no es un argumento válido"],
+    "correcta": 1,
+    "explicacion": "La polinización es un servicio ecosistémico: es un argumento ecológico (con consecuencias económicas). Un argumento de valor intrínseco diría que las abejas valen por sí mismas."
+  },
+  {
+    "pregunta": "Dos reservas tienen la misma área. ¿Por qué la redonda suele conservar mejor la biodiversidad que una larga y estrecha?",
+    "opciones": ["Porque tiene menos efecto de borde y más hábitat interior", "Porque tiene más borde para que lleguen especies nuevas", "Porque es más fácil de cercar", "Porque los turistas pueden recorrerla más rápido"],
+    "correcta": 0,
+    "explicacion": "Con la misma área, el círculo tiene el menor perímetro: menos borde (más viento, calor, exóticas y cazadores) y más interior estable."
+  },
+  {
+    "pregunta": "¿Cuál es una **desventaja** de unir dos reservas con un corredor?",
+    "opciones": ["Permite el flujo de genes entre poblaciones", "Permite los movimientos estacionales", "Puede facilitar el paso de enfermedades, especies invasoras y cazadores furtivos", "Reduce los atropellos en las carreteras"],
+    "correcta": 2,
+    "explicacion": "Las otras tres opciones son ventajas. El corredor también puede propagar enfermedades o invasoras, y si es estrecho tiene mucho efecto de borde."
+  },
+  {
+    "pregunta": "Una sociedad con una perspectiva **ecocéntrica** probablemente preferiría:",
+    "opciones": ["Criar especies en zoológicos para atraer turistas", "Crear un gran banco de genes con alta tecnología", "Proteger hábitats in situ con la mínima intervención humana", "Explotar el bosque y compensar con plantaciones"],
+    "correcta": 2,
+    "explicacion": "La perspectiva ecocéntrica valora la biodiversidad por su valor intrínseco y prefiere estrategias in situ de baja intervención. Los zoológicos y bancos de genes encajan más con perspectivas antropocéntricas o tecnocéntricas."
+  }
+]

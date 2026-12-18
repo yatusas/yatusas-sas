@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+<title>Desalinización por ósmosis inversa</title>
+<desc>Una cámara con agua de mar y puntos de sal recibe presión desde la izquierda. En el centro hay una membrana semipermeable: las moléculas de agua la atraviesan hacia una cámara de agua dulce, pero la sal se queda. El agua dulce sale hacia un vaso. Por abajo sale la salmuera, agua muy salada que vuelve al mar.</desc>
+<defs>
+  <marker id="f42a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f42b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f42c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+</defs>
+
+<!-- AGUA DE MAR -->
+<g class="surge" style="--d:.1s"><g data-titulo="Agua de mar" data-info="Entra **agua de mar**, con muchas **sales disueltas** (los puntos naranjas). Así no sirve para beber ni para regar.">
+  <rect class="marco" x="70" y="60" width="252" height="170" rx="14" fill="#3B82F6" fill-opacity=".22" stroke="#3B82F6" stroke-width="2"/>
+  <text x="190" y="86" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Agua de mar</text>
+  <g fill="#F59E0B" stroke="#92400E" stroke-width="1"><circle cx="100" cy="120" r="5"/><circle cx="140" cy="150" r="5"/><circle cx="120" cy="195" r="5"/><circle cx="175" cy="125" r="5"/><circle cx="200" cy="175" r="5"/><circle cx="165" cy="205" r="5"/><circle cx="240" cy="140" r="5"/><circle cx="255" cy="200" r="5"/><circle cx="290" cy="120" r="5"/><circle cx="300" cy="165" r="5"/><circle cx="295" cy="210" r="5"/><circle cx="225" cy="110" r="5"/></g>
+  <g fill="#2563EB"><circle cx="110" cy="160" r="3.5"/><circle cx="150" cy="115" r="3.5"/><circle cx="190" cy="150" r="3.5"/><circle cx="215" cy="205" r="3.5"/><circle cx="265" cy="165" r="3.5"/><circle cx="140" cy="215" r="3.5"/></g></g></g>
+
+<!-- PRESIÓN -->
+<g class="surge" style="--d:.25s"><g data-titulo="Presión" data-info="Una **bomba** empuja el agua de mar con mucha **presión**. Por eso se llama ósmosis **inversa**: el agua va de la solución más salada a la menos salada, al revés de la ósmosis natural. Esa presión exige mucha **energía**.">
+  <path d="M10 145H56" stroke="transparent" stroke-width="30"/>
+  <path d="M10 145H52" stroke="#DC2626" stroke-width="12" marker-end="url(#f42b)"/>
+  <text x="36" y="124" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">presión</text></g></g>
+
+<!-- MEMBRANA -->
+<g class="surge" style="--d:.4s"><g data-titulo="Membrana semipermeable" data-info="La **membrana semipermeable** tiene poros tan pequeños que dejan pasar las **moléculas de agua** (flechas azules) pero **no la sal**.">
+  <text x="331" y="44" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">membrana semipermeable</text>
+  <path d="M331 56V234" stroke="#8B5CF6" stroke-width="7" stroke-dasharray="10 6"/>
+  <g stroke="#2563EB" stroke-width="3" fill="none"><path d="M300 120H362" marker-end="url(#f42a)"/><path d="M300 165H362" marker-end="url(#f42a)"/><path d="M300 205H362" marker-end="url(#f42a)"/></g></g></g>
+
+<!-- AGUA DULCE -->
+<g class="surge" style="--d:.55s"><g data-titulo="Agua dulce" data-info="Del otro lado queda **agua dulce**, casi sin sal, que se usa para beber, la industria o el riego. Así obtienen agua países como Singapur, Israel o Arabia Saudita.">
+  <rect class="marco" x="340" y="60" width="190" height="170" rx="14" fill="#60A5FA" fill-opacity=".12" stroke="#3B82F6" stroke-width="2"/>
+  <text x="435" y="86" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Agua dulce</text>
+  <g fill="#2563EB"><circle cx="390" cy="125" r="3.5"/><circle cx="420" cy="170" r="3.5"/><circle cx="460" cy="130" r="3.5"/><circle cx="490" cy="195" r="3.5"/><circle cx="400" cy="210" r="3.5"/><circle cx="470" cy="160" r="3.5"/></g>
+  <path d="M532 145H586" stroke="#2563EB" stroke-width="8" marker-end="url(#f42a)"/>
+  <path d="M602 118L612 192H646L656 118Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2"/>
+  <text x="629" y="214" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">para usar</text></g></g>
+
+<!-- SALMUERA -->
+<g class="surge" style="--d:.7s"><g data-titulo="Salmuera" data-info="La sal que no pasó queda en la **salmuera**, agua mucho más salada que el mar. Si se devuelve al mar sin cuidado, **daña a los organismos** cercanos. Es una de las grandes desventajas de la desalinización.">
+  <path d="M196 232V290H330" stroke="transparent" stroke-width="28" fill="none"/>
+  <path d="M196 232V290H326" stroke="#B45309" stroke-width="8" fill="none" marker-end="url(#f42c)"/>
+  <text x="352" y="295" font-size="14" font-weight="800" class="t-fuerte">salmuera muy salada: vuelve al mar</text></g></g>
+
+<text x="340" y="330" text-anchor="middle" font-size="12" class="t-suave">Puntos naranjas = sal · puntos azules = moléculas de agua</text>
+</svg>

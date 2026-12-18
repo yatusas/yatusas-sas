@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+<title>Área marina protegida y efecto de desborde</title>
+<desc>Vista desde arriba del mar. En el centro, un círculo verde es el área marina protegida, con peces grandes y numerosos. Cuatro flechas salen del círculo hacia afuera con peces pequeños y larvas: es el efecto de desborde. Fuera, en la zona de pesca, hay barcos que capturan esos peces.</desc>
+<defs>
+  <marker id="f43b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <g id="pez43"><ellipse rx="11" ry="5.5" fill="#F97316"/><path d="M-10 0l-8-6v12z" fill="#F97316"/><circle cx="6" cy="-1.5" r="1.4" fill="#1E293B"/></g>
+</defs>
+<rect x="10" y="10" width="660" height="320" rx="20" fill="#3B82F6" fill-opacity=".14"/>
+
+<!-- ZONA DE PESCA -->
+<g class="surge" style="--d:.1s"><g data-titulo="Zona de pesca" data-info="Fuera del área protegida se permite pescar con **permisos, cuotas y vedas**. Los pescadores de estas zonas suelen capturar **más** cuando hay un área protegida cerca, gracias al efecto de desborde.">
+  <g fill="#92400E" stroke="#78350F" stroke-width="1.5"><path d="M60 64h56l-9 14H69z"/><path d="M572 64h56l-9 14h-38z"/><path d="M60 276h56l-9 14H69z"/><path d="M572 276h56l-9 14h-38z"/></g>
+  <g class="s-linea" stroke-width="2"><path d="M88 64V40M600 64V40M88 276V252M600 276V252"/></g>
+  <g fill="#FDE68A" stroke="#B45309" stroke-width="1"><path d="M90 42l16 18H90z"/><path d="M602 42l16 18h-16z"/><path d="M90 254l16 18H90z"/><path d="M602 254l16 18h-16z"/></g>
+  <text x="88" y="110" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">zona de pesca</text>
+  <text x="600" y="320" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">zona de pesca</text></g></g>
+
+<!-- ÁREA PROTEGIDA -->
+<g class="surge" style="--d:.3s"><g data-titulo="Área marina protegida" data-info="Dentro está **prohibido o limitado** pescar. Los peces viven más, crecen **más grandes** y se **reproducen** más: el área es **refugio** y **zona de desove**, y protege la red trófica completa.">
+  <circle class="marco" cx="340" cy="170" r="96" fill="#22C55E" fill-opacity=".25" stroke="#16A34A" stroke-width="3"/>
+  <text x="340" y="112" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Área protegida</text>
+  <use href="#pez43" transform="translate(300 150) scale(1.5)"/><use href="#pez43" transform="translate(370 140) scale(1.6)"/>
+  <use href="#pez43" transform="translate(330 190) scale(1.5)"/><use href="#pez43" transform="translate(390 200) scale(1.4)"/>
+  <use href="#pez43" transform="translate(290 210) scale(1.3)"/>
+  <text x="340" y="244" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">refugio y desove</text></g></g>
+
+<!-- DESBORDE -->
+<g class="surge" style="--d:.55s"><g data-titulo="Efecto de desborde" data-info="Los huevos, las **larvas** y algunos adultos **salen** del área protegida hacia las zonas vecinas. Así, el área protegida ayuda a **mantener rendimientos sostenibles** en una zona de pesca mucho mayor.">
+  <g stroke="#2563EB" stroke-width="5" fill="none"><path d="M438 170H530" marker-end="url(#f43b)"/><path d="M242 170H150" marker-end="url(#f43b)"/><path d="M412 104L470 58" marker-end="url(#f43b)"/><path d="M268 236L210 282" marker-end="url(#f43b)"/></g>
+  <path d="M438 170H530M242 170H150M412 104L470 58M268 236L210 282" stroke="transparent" stroke-width="26"/>
+  <use href="#pez43" transform="translate(556 170) scale(.8)"/><use href="#pez43" transform="translate(126 170) scale(-.8 .8)"/>
+  <g fill="#F97316"><circle cx="488" cy="150" r="3"/><circle cx="500" cy="190" r="3"/><circle cx="190" cy="150" r="3"/><circle cx="180" cy="192" r="3"/></g>
+  <text x="508" y="128" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">desborde</text></g></g>
+
+<text x="340" y="352" text-anchor="middle" font-size="12" class="t-suave">Puntos naranjas = larvas · las flechas indican hacia dónde salen peces y larvas</text>
+</svg>

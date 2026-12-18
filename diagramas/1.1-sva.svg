@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+<title>El sistema de valores ambientales (SVA)</title>
+<desc>Siete entradas (educación, cosmovisiones, medios, cultura, economía, política y religión) llegan al SVA de una persona, que las procesa según sus valores y produce cuatro salidas: juicios, posiciones, elecciones y cursos de acción.</desc>
+<defs>
+  <marker id="f11a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C93A8"/></marker>
+  <marker id="f11b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F97316"/></marker>
+  <radialGradient id="g11" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#EA580C"/><stop offset="1" stop-color="#9A3412"/></radialGradient>
+</defs>
+<text x="120" y="30" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="2" class="t-suave">ENTRADAS</text>
+<text x="560" y="30" text-anchor="middle" font-size="15" font-weight="800" letter-spacing="2" class="t-suave">SALIDAS</text>
+
+<g fill="none" stroke="#7C93A8" stroke-width="2.5" stroke-linecap="round" marker-end="url(#f11a)">
+  <path class="trazo" style="--d:.1s" d="M222 67L288.8 156.4"/>
+  <path class="trazo" style="--d:.15s" d="M222 119L276.5 168"/>
+  <path class="trazo" style="--d:.2s" d="M222 171L263 189.6"/>
+  <path class="trazo" style="--d:.25s" d="M222 223L256 223"/>
+  <path class="trazo" style="--d:.3s" d="M222 275L263 256.4"/>
+  <path class="trazo" style="--d:.35s" d="M222 327L276.5 278"/>
+  <path class="trazo" style="--d:.4s" d="M222 379L288.8 289.6"/>
+</g>
+<g fill="none" stroke="#F97316" stroke-width="3" stroke-linecap="round" marker-end="url(#f11b)">
+  <path class="fluye" d="M402 169.4L456 121"/>
+  <path class="fluye" d="M418.8 200.3L456 189"/>
+  <path class="fluye" d="M418.8 245.7L456 257"/>
+  <path class="fluye" d="M402 276.6L456 325"/>
+</g>
+
+<g class="surge" style="--d:.05s"><g data-titulo="Entrada: educación" data-info="Lo que aprendemos en la escuela, la familia y otras experiencias formativas. Por ejemplo, estudiar cómo se forma el smog puede hacer que alguien apoye el transporte público.">
+  <rect class="marco f-caja" x="20" y="45" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="74" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Educación</text></g></g>
+<g class="surge" style="--d:.1s"><g data-titulo="Entrada: cosmovisiones" data-info="La lente **compartida** por el grupo al que pertenecemos (cultura, filosofía, ideología, religión y política). Hoy recibimos varias a la vez por internet y redes sociales.">
+  <rect class="marco f-caja" x="20" y="97" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="126" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Cosmovisiones</text></g></g>
+<g class="surge" style="--d:.15s"><g data-titulo="Entrada: medios de comunicación" data-info="Noticias, documentales, películas y redes sociales. Un documental como *Una verdad incómoda* (2006) cambió la forma en que mucha gente veía el cambio climático.">
+  <rect class="marco f-caja" x="20" y="149" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="178" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Medios</text></g></g>
+<g class="surge" style="--d:.2s"><g data-titulo="Entrada: influencias culturales" data-info="Costumbres, tradiciones y normas de la comunidad, por ejemplo, qué se come, cómo se usa la tierra o qué se considera sagrado.">
+  <rect class="marco f-caja" x="20" y="201" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="230" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Cultura</text></g></g>
+<g class="surge" style="--d:.25s"><g data-titulo="Entrada: factores económicos" data-info="El empleo, los ingresos y la riqueza de una persona o comunidad. Quien depende de una mina para vivir suele valorar que la minería continúe.">
+  <rect class="marco f-caja" x="20" y="253" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="282" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Economía</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Entrada: factores sociopolíticos" data-info="El sistema político y económico en que vivimos (por ejemplo, capitalismo o comunismo; democracia o autoritarismo) y sus leyes.">
+  <rect class="marco f-caja" x="20" y="305" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="334" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Política</text></g></g>
+<g class="surge" style="--d:.35s"><g data-titulo="Entrada: textos y doctrinas religiosas" data-info="Las creencias religiosas pueden enseñar a cuidar la creación o a ver ciertos lugares y seres vivos como sagrados.">
+  <rect class="marco f-caja" x="20" y="357" width="200" height="44" rx="22" stroke="#0F7B7D" stroke-width="2.5"/>
+  <text x="120" y="386" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Religión</text></g></g>
+
+<g class="surge" style="--d:.45s"><g data-titulo="El SVA (el proceso)" data-info="Es el **modelo** de cómo una persona procesa todas esas entradas según sus valores. Funciona dentro de un **sistema social**, por el que circulan información, ideas y personas.">
+  <circle class="marco" cx="340" cy="223" r="78" fill="url(#g11)" stroke="#FED7AA" stroke-width="3"/>
+  <circle cx="340" cy="223" r="66" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="2" stroke-dasharray="4 7"/>
+  <text x="340" y="226" text-anchor="middle" font-size="42" font-weight="800" fill="#FFFFFF">SVA</text>
+  <text x="340" y="254" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">tus valores</text></g></g>
+
+<g class="surge" style="--d:.6s"><g data-titulo="Salida: juicios" data-info="Opiniones sobre si algo está bien o mal. Por ejemplo: «talar este bosque es un error».">
+  <rect class="marco f-caja" x="460" y="96" width="200" height="50" rx="14" stroke="#F97316" stroke-width="2.5"/>
+  <text x="560" y="128" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Juicios</text></g></g>
+<g class="surge" style="--d:.68s"><g data-titulo="Salida: posiciones" data-info="La postura que tomamos en un debate, por ejemplo, a favor o en contra de un impuesto al carbono.">
+  <rect class="marco f-caja" x="460" y="164" width="200" height="50" rx="14" stroke="#F97316" stroke-width="2.5"/>
+  <text x="560" y="196" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Posiciones</text></g></g>
+<g class="surge" style="--d:.76s"><g data-titulo="Salida: elecciones" data-info="Lo que escogemos al consumir o votar: comprar un producto local, ir en bicicleta o votar por un candidato con propuestas ambientales.">
+  <rect class="marco f-caja" x="460" y="232" width="200" height="50" rx="14" stroke="#F97316" stroke-width="2.5"/>
+  <text x="560" y="264" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Elecciones</text></g></g>
+<g class="surge" style="--d:.84s"><g data-titulo="Salida: cursos de acción" data-info="Lo que hacemos: participar en una limpieza de playa, firmar una petición o unirse a una ONG.">
+  <rect class="marco f-caja" x="460" y="300" width="200" height="50" rx="14" stroke="#F97316" stroke-width="2.5"/>
+  <text x="560" y="332" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Acciones</text></g></g>
+</svg>

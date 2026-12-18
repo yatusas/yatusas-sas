@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Qué tipo de radiación ultravioleta es absorbida TOTALMENTE por la capa de ozono?",
+    "opciones": ["UVA", "UVB", "UVC", "Ninguna: todas llegan a la superficie"],
+    "correcta": 2,
+    "explicacion": "La UVC, de onda más corta y mayor energía, es absorbida toda. La UVB se absorbe en su mayoría y la UVA llega casi toda."
+  },
+  {
+    "pregunta": "¿Por qué la cantidad de ozono estratosférico se mantuvo constante durante largos períodos?",
+    "opciones": ["Porque el ozono no reacciona con nada", "Porque su formación y su destrucción ocurrían al mismo ritmo", "Porque los volcanes lo reponen cada año", "Porque la UV no llega a la estratosfera"],
+    "correcta": 1,
+    "explicacion": "Es un equilibrio dinámico: el ozono se forma y se destruye a la vez y al mismo ritmo."
+  },
+  {
+    "pregunta": "Un estudiante afirma: «El agujero de ozono es la principal causa del calentamiento global». ¿Qué es correcto?",
+    "opciones": ["La disminución del ozono no es una causa del calentamiento global", "Es correcto: deja entrar más calor infrarrojo", "Es correcto: el ozono es el principal GEI", "Solo es correcto en la Antártida"],
+    "correcta": 0,
+    "explicacion": "Son problemas distintos: el ozono filtra la UV; el calentamiento se debe a los GEI que retienen la radiación infrarroja."
+  },
+  {
+    "pregunta": "¿Por qué los CFC destruyen tanto ozono?",
+    "opciones": ["Porque absorben toda la luz visible", "Porque bajan la temperatura de la estratosfera", "Porque reaccionan con el oxígeno del suelo", "Porque liberan cloro, que destruye muchas moléculas de ozono sin gastarse"],
+    "correcta": 3,
+    "explicacion": "La UV rompe los CFC en la estratosfera y libera cloro, que actúa como catalizador: destruye una molécula de ozono tras otra."
+  },
+  {
+    "pregunta": "¿Qué factor ayudó MÁS al éxito del Protocolo de Montreal frente a los acuerdos climáticos?",
+    "opciones": ["Que no tenía plazos", "Que existían sustitutos de los CFC y pocas industrias los producían", "Que solo lo firmaron los países ricos", "Que prohibió los combustibles fósiles"],
+    "correcta": 1,
+    "explicacion": "Había alternativas y pocos productores, además de ayuda financiera y participación universal. Dejar los combustibles fósiles es mucho más difícil."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Qué organismos son los principales productores de las redes tróficas marinas?",
+    "opciones": ["El zooplancton", "Los peces herbívoros", "Los corales", "El fitoplancton"],
+    "correcta": 3,
+    "explicacion": "El fitoplancton hace fotosíntesis en la capa iluminada del mar: es la base de las redes tróficas marinas y produce cerca de la mitad del oxígeno."
+  },
+  {
+    "pregunta": "Una población de peces tiene una capacidad de carga de 8000 toneladas. ¿Con qué tamaño de población se obtiene, aproximadamente, el rendimiento máximo sostenible?",
+    "opciones": ["8000 toneladas", "4000 toneladas", "2000 toneladas", "16 000 toneladas"],
+    "correcta": 1,
+    "explicacion": "El RMS se obtiene cerca de la mitad de la capacidad de carga (K/2 = 4000 t), donde la población crece más rápido cada año."
+  },
+  {
+    "pregunta": "Redes y trampas abandonadas en el mar siguen atrapando peces y tortugas durante años. ¿Cómo se llama esta práctica?",
+    "opciones": ["Pesca fantasma", "Arrastre de fondo", "Captura incidental", "Pesca con explosivos"],
+    "correcta": 0,
+    "explicacion": "La pesca fantasma la causan artes de pesca perdidas o abandonadas; al ser de plástico, siguen atrapando animales durante décadas."
+  },
+  {
+    "pregunta": "¿Por qué aumentar el tamaño de la malla de las redes ayuda a que una pesquería sea sostenible?",
+    "opciones": ["Porque se capturan más peces adultos en menos tiempo", "Porque reduce el consumo de combustible de los barcos", "Porque deja escapar a los juveniles, que llegan a reproducirse", "Porque evita el blanqueamiento de los corales"],
+    "correcta": 2,
+    "explicacion": "Los peces jóvenes escapan, crecen, se reproducen y reponen la población."
+  },
+  {
+    "pregunta": "¿Cuál de estos es un impacto negativo de la acuicultura de salmón en jaulas?",
+    "opciones": ["Reduce el consumo de proteínas", "Contaminación por alimento sobrante y heces, y paso de enfermedades a peces silvestres", "Aumenta el pH del agua de mar", "Impide totalmente que los peces escapen"],
+    "correcta": 1,
+    "explicacion": "La acuicultura puede contaminar el agua, propagar enfermedades y parásitos y liberar peces escapados; además, el salmón se alimenta en parte con harina de peces silvestres."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estas medidas es de ADAPTACIÓN y no de mitigación?",
+    "opciones": ["Instalar paneles solares", "Cobrar un impuesto al carbono", "Construir un dique contra la subida del mar", "Reforestar una cuenca"],
+    "correcta": 2,
+    "explicacion": "El dique reduce los efectos del cambio climático (adaptación estructural). Los paneles, el impuesto y la reforestación reducen las causas (mitigación)."
+  },
+  {
+    "pregunta": "¿Qué estrategia de mitigación corresponde a «retirar CO₂ de la atmósfera»?",
+    "opciones": ["Captura y almacenamiento de carbono", "Pintar los techos de blanco", "Mejorar la eficiencia de los electrodomésticos", "Comer menos carne roja"],
+    "correcta": 0,
+    "explicacion": "La captura y almacenamiento de carbono quita CO₂ y lo guarda bajo tierra. Los techos blancos reducen el proceso de calentamiento; la eficiencia y la dieta reducen la producción de GEI."
+  },
+  {
+    "pregunta": "¿Cuál es una debilidad importante de los acuerdos internacionales sobre el clima?",
+    "opciones": ["No reconocen que el clima está cambiando", "Solo los firman los países pobres", "Prohíben las energías renovables", "No existe un mecanismo para obligar a los países a cumplir"],
+    "correcta": 3,
+    "explicacion": "Por la soberanía de los Estados, los acuerdos dependen de la voluntad de cada país; no hay forma de obligar a cumplir las metas."
+  },
+  {
+    "pregunta": "Un país establece que no se puede construir en las quebradas y llanuras de inundación. ¿Qué tipo de medida es?",
+    "opciones": ["Mitigación por reducción de GEI", "Adaptación no estructural (zonificación)", "Adaptación estructural", "Geoingeniería"],
+    "correcta": 1,
+    "explicacion": "La zonificación del uso del suelo es una norma, no una obra: es una adaptación no estructural."
+  },
+  {
+    "pregunta": "¿Qué significa que un país alcance la neutralidad de carbono?",
+    "opciones": ["Que ya no usa electricidad", "Que solo usa energía nuclear", "Que sus emisiones se equilibran con lo que absorben sus sumideros", "Que no tiene industria"],
+    "correcta": 2,
+    "explicacion": "Neutralidad de carbono, o cero emisiones netas, es que lo emitido se compense con lo absorbido por bosques, suelos o tecnologías de captura."
+  }
+]

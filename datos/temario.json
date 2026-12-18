@@ -1,0 +1,55 @@
+{
+  "temas": [
+    {"id": "T1", "num": 1, "titulo": "Fundamentos", "color": "#F97316", "tinta": "#C2410C", "claro": "#FFF1E6",
+     "icono": "planeta",
+     "subtemas": [
+       {"codigo": "1.1", "titulo": "Perspectivas"},
+       {"codigo": "1.2", "titulo": "Sistemas"},
+       {"codigo": "1.3", "titulo": "Sostenibilidad"}]},
+    {"id": "T2", "num": 2, "titulo": "Ecología", "color": "#22C55E", "tinta": "#15803D", "claro": "#E8FBEF",
+     "icono": "hoja",
+     "subtemas": [
+       {"codigo": "2.1", "titulo": "Individuos, poblaciones, comunidades y ecosistemas"},
+       {"codigo": "2.2", "titulo": "Energía y biomasa en los ecosistemas"},
+       {"codigo": "2.3", "titulo": "Ciclos biogeoquímicos"},
+       {"codigo": "2.4", "titulo": "Clima y biomas"},
+       {"codigo": "2.5", "titulo": "Zonación, sucesión y cambio en los ecosistemas"}]},
+    {"id": "T3", "num": 3, "titulo": "Biodiversidad y conservación", "color": "#8B5CF6", "tinta": "#6D28D9", "claro": "#F2ECFE",
+     "icono": "flor",
+     "subtemas": [
+       {"codigo": "3.1", "titulo": "Biodiversidad y evolución"},
+       {"codigo": "3.2", "titulo": "Impacto humano sobre la biodiversidad"},
+       {"codigo": "3.3", "titulo": "Conservación y regeneración"}]},
+    {"id": "T4", "num": 4, "titulo": "Agua", "color": "#3B82F6", "tinta": "#1D4ED8", "claro": "#EAF2FE",
+     "icono": "gota",
+     "subtemas": [
+       {"codigo": "4.1", "titulo": "Sistemas acuáticos"},
+       {"codigo": "4.2", "titulo": "Acceso al agua, uso del agua y seguridad hídrica"},
+       {"codigo": "4.3", "titulo": "Sistemas de producción de alimentos acuáticos"},
+       {"codigo": "4.4", "titulo": "Contaminación del agua"}]},
+    {"id": "T5", "num": 5, "titulo": "Suelo", "color": "#D97706", "tinta": "#B45309", "claro": "#FDF3E3",
+     "icono": "brote",
+     "subtemas": [
+       {"codigo": "5.1", "titulo": "Suelo"},
+       {"codigo": "5.2", "titulo": "Agricultura y alimentos"}]},
+    {"id": "T6", "num": 6, "titulo": "Atmósfera y cambio climático", "color": "#06B6D4", "tinta": "#0E7490", "claro": "#E3F8FC",
+     "icono": "nube",
+     "subtemas": [
+       {"codigo": "6.1", "titulo": "Introducción a la atmósfera"},
+       {"codigo": "6.2", "titulo": "Cambio climático: causas y efectos"},
+       {"codigo": "6.3", "titulo": "Cambio climático: mitigación y adaptación"},
+       {"codigo": "6.4", "titulo": "Ozono estratosférico"}]},
+    {"id": "T7", "num": 7, "titulo": "Recursos naturales", "color": "#FACC15", "tinta": "#A16207", "claro": "#FEF9DB",
+     "icono": "rayo",
+     "subtemas": [
+       {"codigo": "7.1", "titulo": "Recursos naturales: usos y gestión"},
+       {"codigo": "7.2", "titulo": "Fuentes de energía: usos y gestión"},
+       {"codigo": "7.3", "titulo": "Residuos sólidos"}]},
+    {"id": "T8", "num": 8, "titulo": "Poblaciones humanas y sistemas urbanos", "color": "#EC4899", "tinta": "#BE185D", "claro": "#FDEAF4",
+     "icono": "ciudad",
+     "subtemas": [
+       {"codigo": "8.1", "titulo": "Poblaciones humanas"},
+       {"codigo": "8.2", "titulo": "Sistemas urbanos y planificación urbanística"},
+       {"codigo": "8.3", "titulo": "Contaminación del aire urbano"}]}
+  ]
+}

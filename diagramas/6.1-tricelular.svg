@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390">
+<title>Modelo tricelular de circulación atmosférica</title>
+<desc>Un corte de la atmósfera desde el polo norte, a la izquierda, hasta el polo sur, a la derecha, con el ecuador en el centro. En cada hemisferio hay tres celdas de circulación: la celda de Hadley entre el ecuador y los 30 grados, la de Ferrel entre los 30 y 60 grados, y la Polar entre los 60 grados y el polo. El aire sube en el ecuador y a los 60 grados, donde hay baja presión, y baja a los 30 grados y en los polos, donde hay alta presión. Una flecha indica que el calor se lleva del ecuador hacia los polos.</desc>
+<defs>
+  <marker id="f61a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f61b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16A34A"/></marker>
+  <marker id="f61c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f61d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA580C"/></marker>
+</defs>
+
+<!-- tropopausa y superficie -->
+<path d="M40 86H640" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="636" y="78" text-anchor="end" font-size="12" font-weight="700" class="t-suave">tropopausa</text>
+<rect x="40" y="290" width="600" height="18" fill="#A16207" opacity=".85"/>
+
+<!-- CALOR -->
+<g class="surge" style="--d:.05s"><g data-titulo="Transporte de calor" data-info="El Sol calienta **más el ecuador** que los polos (**calentamiento diferencial**). Las celdas llevan el **exceso de calor** del ecuador hacia los polos: el ecuador queda **menos caliente** y las latitudes altas, **menos frías**.">
+  <path d="M300 40H80M380 40H600" stroke="transparent" stroke-width="24"/>
+  <path d="M310 40H86" stroke="#EA580C" stroke-width="4" marker-end="url(#f61d)"/>
+  <path d="M370 40H594" stroke="#EA580C" stroke-width="4" marker-end="url(#f61d)"/>
+  <circle cx="340" cy="40" r="14" fill="#FACC15" stroke="#EA580C" stroke-width="2"/>
+  <text x="340" y="68" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">calor del ecuador hacia los polos</text></g></g>
+
+<!-- HADLEY -->
+<g class="surge" style="--d:.2s"><g data-titulo="Celdas de Hadley (0–30°)" data-info="En el **ecuador** el aire caliente **sube** (baja presión, nubes y **lluvias**). Arriba viaja hacia los polos, se **enfría** y **baja** entre los **20 y 30°**, donde forma la **alta presión subtropical** con aire **seco**: allí están grandes desiertos. Por la superficie, parte del aire **vuelve al ecuador**.">
+  <ellipse class="marco" cx="290" cy="190" rx="42" ry="80" fill="#DC2626" fill-opacity=".1" stroke="#DC2626" stroke-width="4"/>
+  <ellipse class="marco" cx="390" cy="190" rx="42" ry="80" fill="#DC2626" fill-opacity=".1" stroke="#DC2626" stroke-width="4"/>
+  <g stroke="#DC2626" stroke-width="4" fill="none"><path d="M300 110H282" marker-end="url(#f61a)"/><path d="M280 270H298" marker-end="url(#f61a)"/><path d="M380 110H398" marker-end="url(#f61a)"/><path d="M400 270H382" marker-end="url(#f61a)"/></g>
+  <text x="290" y="186" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Hadley</text>
+  <text x="390" y="186" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Hadley</text></g></g>
+
+<!-- FERREL -->
+<g class="surge" style="--d:.35s"><g data-titulo="Celdas de Ferrel (30–60°)" data-info="Celdas **intermedias**, movidas por las celdas de Hadley y Polar, como un engranaje. Su aire **baja** a los 30° y **sube** a los 60°.">
+  <ellipse class="marco" cx="190" cy="190" rx="42" ry="80" fill="#16A34A" fill-opacity=".1" stroke="#16A34A" stroke-width="4"/>
+  <ellipse class="marco" cx="490" cy="190" rx="42" ry="80" fill="#16A34A" fill-opacity=".1" stroke="#16A34A" stroke-width="4"/>
+  <g stroke="#16A34A" stroke-width="4" fill="none"><path d="M180 110H198" marker-end="url(#f61b)"/><path d="M200 270H182" marker-end="url(#f61b)"/><path d="M500 110H482" marker-end="url(#f61b)"/><path d="M480 270H498" marker-end="url(#f61b)"/></g>
+  <text x="190" y="186" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Ferrel</text>
+  <text x="490" y="186" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Ferrel</text></g></g>
+
+<!-- POLAR -->
+<g class="surge" style="--d:.5s"><g data-titulo="Celdas Polares (60–90°)" data-info="En los **polos** el aire **frío y denso baja** (alta presión polar) y se mueve por la superficie hacia las latitudes medias. Hacia los **60°** se encuentra con aire más templado, **sube** y vuelve hacia el polo por arriba.">
+  <ellipse class="marco" cx="90" cy="190" rx="42" ry="80" fill="#2563EB" fill-opacity=".1" stroke="#2563EB" stroke-width="4"/>
+  <ellipse class="marco" cx="590" cy="190" rx="42" ry="80" fill="#2563EB" fill-opacity=".1" stroke="#2563EB" stroke-width="4"/>
+  <g stroke="#2563EB" stroke-width="4" fill="none"><path d="M100 110H82" marker-end="url(#f61c)"/><path d="M80 270H98" marker-end="url(#f61c)"/><path d="M580 110H598" marker-end="url(#f61c)"/><path d="M600 270H582" marker-end="url(#f61c)"/></g>
+  <text x="90" y="186" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Polar</text>
+  <text x="590" y="186" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Polar</text></g></g>
+
+<!-- PRESIONES -->
+<g class="surge" style="--d:.65s"><g data-titulo="Baja presión: el aire sube" data-info="En el **ecuador** y hacia los **60°** el aire **sube**: hay **baja presión** (B) en la superficie. Al subir se enfría y forma **nubes**: son zonas **lluviosas**.">
+  <rect class="marco" x="318" y="316" width="44" height="26" rx="8" fill="#0E7490"/>
+  <rect class="marco" x="118" y="316" width="44" height="26" rx="8" fill="#0E7490"/>
+  <rect class="marco" x="518" y="316" width="44" height="26" rx="8" fill="#0E7490"/>
+  <text x="340" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">B</text>
+  <text x="140" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">B</text>
+  <text x="540" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">B</text></g></g>
+
+<g class="surge" style="--d:.75s"><g data-titulo="Alta presión: el aire baja" data-info="A los **30°** y en los **polos** el aire **baja**: hay **alta presión** (A). El aire que desciende se calienta y se seca, así que hay **pocas nubes y poca lluvia**: desiertos subtropicales y desiertos polares.">
+  <rect class="marco" x="218" y="316" width="44" height="26" rx="8" fill="#B45309"/>
+  <rect class="marco" x="418" y="316" width="44" height="26" rx="8" fill="#B45309"/>
+  <rect class="marco" x="40" y="316" width="44" height="26" rx="8" fill="#B45309"/>
+  <rect class="marco" x="596" y="316" width="44" height="26" rx="8" fill="#B45309"/>
+  <text x="240" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">A</text>
+  <text x="440" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">A</text>
+  <text x="62" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">A</text>
+  <text x="618" y="335" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">A</text></g></g>
+
+<g font-size="12" font-weight="800" class="t-fuerte" text-anchor="middle">
+  <text x="62" y="362">90° N</text><text x="140" y="362">60°</text><text x="240" y="362">30°</text><text x="340" y="362">0° ecuador</text><text x="440" y="362">30°</text><text x="540" y="362">60°</text><text x="618" y="362">90° S</text>
+</g>
+<text x="340" y="384" text-anchor="middle" font-size="12" class="t-suave">A = alta presión (el aire baja) · B = baja presión (el aire sube)</text>
+</svg>

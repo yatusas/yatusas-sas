@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>Concentración de CO₂ en la atmósfera: del pasado a hoy</title>
+<desc>Gráfico de barras del CO₂ atmosférico en partes por millón. En los máximos glaciales había unas 180 ppm; antes de la Revolución Industrial, unas 280; en 1959, cuando empezaron las mediciones en Mauna Loa, unas 316; y en 2023, unas 421. Una línea discontinua marca las 350 ppm, el límite planetario propuesto en 2009, que ya se superó.</desc>
+
+<!-- ejes -->
+<path d="M70 330H640M70 330V50" stroke="#64748B" stroke-width="2" class="s-linea"/>
+<g font-size="12" class="t-suave" text-anchor="end"><text x="62" y="334">0</text><text x="62" y="214">200</text><text x="62" y="94">400</text></g>
+<g stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 5"><path d="M70 210H640M70 90H640"/></g>
+<text x="20" y="190" font-size="13" font-weight="800" class="t-fuerte" transform="rotate(-90 20 190)" text-anchor="middle">CO₂ (ppm)</text>
+
+<!-- GLACIAL -->
+<g class="surge" style="--d:.1s"><g data-titulo="Máximos glaciales: ≈ 180 ppm" data-info="Durante las **eras glaciales** de los últimos 800 000 años, el CO₂ bajaba a unas **180 ppm**. El océano frío disolvía más CO₂. Lo sabemos por las **burbujas de aire** de los **núcleos de hielo** de la Antártida.">
+  <rect class="marco" x="100" y="222" width="90" height="108" rx="6" fill="#2563EB"/>
+  <text x="145" y="212" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">≈ 180</text>
+  <text x="145" y="352" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">máximo glacial</text>
+  <text x="145" y="368" text-anchor="middle" font-size="12" class="t-suave">(núcleos de hielo)</text></g></g>
+
+<!-- PREINDUSTRIAL -->
+<g class="surge" style="--d:.25s"><g data-titulo="Antes de la Revolución Industrial: ≈ 280 ppm" data-info="En los períodos cálidos **interglaciales**, el CO₂ llegaba a unas **280–300 ppm**. Antes de la industria estaba en unas **280 ppm** y se mantuvo bastante estable durante miles de años.">
+  <rect class="marco" x="230" y="162" width="90" height="168" rx="6" fill="#0891B2"/>
+  <text x="275" y="152" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">≈ 280</text>
+  <text x="275" y="352" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">antes de 1750</text>
+  <text x="275" y="368" text-anchor="middle" font-size="12" class="t-suave">(núcleos de hielo)</text></g></g>
+
+<!-- 1959 -->
+<g class="surge" style="--d:.4s"><g data-titulo="1959: ≈ 316 ppm" data-info="En **1958** comenzaron las mediciones directas en el observatorio de **Mauna Loa** (Hawái). La media de **1959** fue de unas **316 ppm**: ya había subido por la quema de combustibles fósiles.">
+  <rect class="marco" x="360" y="140" width="90" height="190" rx="6" fill="#EA580C"/>
+  <text x="405" y="130" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">≈ 316</text>
+  <text x="405" y="352" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">1959</text>
+  <text x="405" y="368" text-anchor="middle" font-size="12" class="t-suave">(Mauna Loa)</text></g></g>
+
+<!-- 2023 -->
+<g class="surge" style="--d:.55s"><g data-titulo="2023: ≈ 421 ppm" data-info="En **2023** la media en Mauna Loa fue de unas **421 ppm**: **50 % más** que antes de la industria y **más que en cualquier momento de los últimos 800 000 años**. Las emisiones se aceleraron sobre todo **desde 1950**.">
+  <rect class="marco" x="490" y="77" width="90" height="253" rx="6" fill="#DC2626"/>
+  <text x="535" y="69" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">≈ 421</text>
+  <text x="535" y="352" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">2023</text>
+  <text x="535" y="368" text-anchor="middle" font-size="12" class="t-suave">(Mauna Loa)</text></g></g>
+
+<!-- LIMITE -->
+<g class="surge" style="--d:.7s"><g data-titulo="Límite planetario: 350 ppm" data-info="En **2009**, el modelo de **límites planetarios** propuso no superar las **350 ppm** de CO₂. Hoy estamos muy por encima: el límite del cambio climático **ya se cruzó**.">
+  <path d="M70 120H640" stroke="transparent" stroke-width="18"/>
+  <path d="M70 120H640" stroke="#16A34A" stroke-width="3" stroke-dasharray="10 6"/>
+  <rect x="596" y="108" width="80" height="24" rx="6" fill="#15803D"/>
+  <text x="636" y="125" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">límite 350</text></g></g>
+
+<text x="355" y="394" text-anchor="middle" font-size="12" class="t-suave">Valores aproximados · fuentes: núcleos de hielo y NOAA (Mauna Loa)</text>
+</svg>

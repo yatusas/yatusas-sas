@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Qué diagrama representa el modelo **fuerte** de sostenibilidad?",
+    "opciones": ["Tres círculos del mismo tamaño que se superponen", "La economía dentro de la sociedad, y ambas dentro del ambiente", "El ambiente dentro de la economía", "Un solo círculo con la palabra «economía»"],
+    "correcta": 1,
+    "explicacion": "El modelo fuerte usa círculos anidados: el ambiente pone los límites, y dentro de él está la sociedad y, dentro de ella, la economía. El modelo débil solo superpone los tres pilares."
+  },
+  {
+    "pregunta": "La huella ecológica de una región es de 3,5 hectáreas globales por persona y su biocapacidad es de 1,8. ¿Qué se concluye?",
+    "opciones": ["La región es sostenible porque su biocapacidad es positiva", "La región no es sostenible porque su huella supera su biocapacidad", "No se puede concluir nada sin conocer el PIB", "La región es sostenible porque la huella es menor que 5"],
+    "correcta": 1,
+    "explicacion": "Si la huella ecológica es mayor que la biocapacidad, la población consume más de lo que su territorio puede regenerar y absorber: no es sostenible."
+  },
+  {
+    "pregunta": "Un país tala la mitad de sus bosques y vende la madera. ¿Por qué el PIB es un mal indicador de esa decisión?",
+    "opciones": ["Porque el PIB baja cuando se vende madera", "Porque el PIB suma la venta de madera, pero no resta la pérdida de capital natural ni los daños ambientales", "Porque el PIB solo mide la población", "Porque el PIB ya incluye los costos ambientales"],
+    "correcta": 1,
+    "explicacion": "El PIB solo mide el valor monetario de lo producido. El PIB verde restaría costos como la pérdida de biodiversidad, suelo o carbono almacenado."
+  },
+  {
+    "pregunta": "En la economía rosquilla de Kate Raworth, el **anillo interior** representa:",
+    "opciones": ["Los límites planetarios", "La base social: necesidades mínimas como alimentación, agua y educación", "El PIB mínimo de cada país", "Las emisiones de carbono permitidas"],
+    "correcta": 1,
+    "explicacion": "El anillo interior es la base social (basada en los ODS); el exterior, el techo ecológico (los límites planetarios). Entre ambos está el espacio seguro y justo."
+  },
+  {
+    "pregunta": "¿Cuál es una **limitación** del modelo de los límites planetarios?",
+    "opciones": ["No se basa en datos científicos", "Solo trata del cambio climático", "Considera solo los sistemas ecológicos y no la dimensión humana ni la justicia ambiental", "Fue diseñado únicamente para escuelas"],
+    "correcta": 2,
+    "explicacion": "El modelo se basa en la ciencia y abarca nueve procesos, no solo el clima; pero deja fuera la dimensión social, cambia con datos nuevos y orienta poco la acción local."
+  }
+]

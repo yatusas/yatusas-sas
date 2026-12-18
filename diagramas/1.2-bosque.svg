@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
+<title>Un bosque como sistema</title>
+<desc>Diagrama de sistemas de un bosque. Tres almacenamientos (biomasa, hojarasca y nutrientes del suelo) dentro del límite del sistema, unidos por flechas. Las transformaciones, en naranja, son fotosíntesis, respiración, descomposición y la pérdida de calor; las transferencias, en azul, son lluvia, caída de hojas, absorción y lixiviación.</desc>
+<defs>
+  <marker id="f12a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EA580C"/></marker>
+  <marker id="f12b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+</defs>
+<rect x="110" y="100" width="460" height="290" rx="26" class="f-fondo s-linea" fill-opacity=".6" stroke-width="2" stroke-dasharray="8 8" stroke-opacity=".5"/>
+<text x="130" y="126" font-size="14" font-weight="800" class="t-suave">LÍMITE DEL SISTEMA</text>
+<g class="surge" style="--d:.05s"><circle cx="55" cy="52" r="24" fill="#FACC15"/><g stroke="#F59E0B" stroke-width="3" stroke-linecap="round"><path d="M55 16v-8M55 88v8M19 52h-8M91 52h8M30 27l-6-6M80 77l6 6M30 77l-6 6M80 27l6-6"/></g></g>
+
+<!-- almacenamientos -->
+<g class="surge" style="--d:.1s"><g data-titulo="Almacenamiento: biomasa" data-info="La materia orgánica de árboles y plantas (hojas, troncos, raíces). Es el **almacenamiento más grande** del bosque: guarda carbono y energía química.">
+  <rect class="marco f-caja" x="180" y="150" width="200" height="76" rx="12" stroke="#15803D" stroke-width="3"/>
+  <text x="280" y="185" text-anchor="middle" font-size="20" font-weight="800" class="t-fuerte">Biomasa</text>
+  <text x="280" y="208" text-anchor="middle" font-size="14" font-weight="700" class="t-suave">árboles y plantas</text></g></g>
+<g class="surge" style="--d:.15s"><g data-titulo="Almacenamiento: hojarasca" data-info="Hojas, ramas y restos muertos sobre el suelo. Es materia orgánica esperando ser descompuesta.">
+  <rect class="marco f-caja" x="425" y="226" width="125" height="56" rx="12" stroke="#A16207" stroke-width="3"/>
+  <text x="487" y="260" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Hojarasca</text></g></g>
+<g class="surge" style="--d:.2s"><g data-titulo="Almacenamiento: nutrientes del suelo" data-info="Minerales como nitratos y fosfatos disueltos en el suelo. En la selva tropical este almacenamiento es **pequeño**: casi todos los nutrientes están en la biomasa.">
+  <rect class="marco f-caja" x="180" y="300" width="200" height="60" rx="12" stroke="#7C3AED" stroke-width="3"/>
+  <text x="280" y="327" text-anchor="middle" font-size="18" font-weight="800" class="t-fuerte">Nutrientes</text>
+  <text x="280" y="348" text-anchor="middle" font-size="14" font-weight="700" class="t-suave">del suelo</text></g></g>
+
+<!-- flujos: transformaciones (naranja) -->
+<g class="surge" style="--d:.3s"><g data-titulo="Entrada: luz solar" data-info="La energía que entra al sistema. Las plantas la **transforman** en energía química durante la fotosíntesis.">
+  <path d="M82 70Q135 96 174 146" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.3s" d="M82 70Q135 96 174 146" fill="none" stroke="#EA580C" stroke-width="3.5" marker-end="url(#f12a)"/>
+  <text x="55" y="108" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Luz solar</text></g></g>
+<g class="surge" style="--d:.35s"><g data-titulo="Fotosíntesis (transformación)" data-info="El CO₂ y el agua, con la energía de la luz, se **transforman** en glucosa (biomasa) y O₂. Cambia la naturaleza química: es una transformación.">
+  <path d="M235 36V146" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.35s" d="M235 36V146" fill="none" stroke="#EA580C" stroke-width="3.5" marker-end="url(#f12a)"/>
+  <text x="227" y="58" text-anchor="end" font-size="15" font-weight="800" class="t-fuerte">Fotosíntesis</text>
+  <text x="227" y="76" text-anchor="end" font-size="13" font-weight="700" class="t-suave">entra CO₂ + agua</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="Respiración (transformación)" data-info="La biomasa (glucosa) se **transforma** en CO₂ y agua y libera energía. El CO₂ sale del sistema hacia la atmósfera.">
+  <path d="M330 146V36" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.4s" d="M330 146V36" fill="none" stroke="#EA580C" stroke-width="3.5" marker-end="url(#f12a)"/>
+  <text x="338" y="58" font-size="15" font-weight="800" class="t-fuerte">Respiración</text>
+  <text x="338" y="76" font-size="13" font-weight="700" class="t-suave">sale CO₂</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="Salida: calor" data-info="Toda la energía que entra como luz termina saliendo como **calor**, sobre todo por la respiración. La energía no se recicla: fluye a través del sistema.">
+  <path d="M384 162H650" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.45s" d="M384 162H650" fill="none" stroke="#EA580C" stroke-width="3.5" stroke-dasharray="2 0" marker-end="url(#f12a)"/>
+  <text x="600" y="152" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Calor</text></g></g>
+<g class="surge" style="--d:.5s"><g data-titulo="Descomposición (transformación)" data-info="Hongos y bacterias **transforman** la materia orgánica muerta en nutrientes inorgánicos que vuelven al suelo.">
+  <path d="M487 286C487 322 432 330 386 330" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.5s" d="M487 286C487 322 432 330 386 330" fill="none" stroke="#EA580C" stroke-width="3.5" marker-end="url(#f12a)"/>
+  <text x="440" y="362" font-size="15" font-weight="800" class="t-fuerte">Descomposición</text></g></g>
+
+<!-- flujos: transferencias (azul) -->
+<g class="surge" style="--d:.55s"><g data-titulo="Caída de hojas (transferencia)" data-info="Hojas y ramas pasan de la biomasa viva a la hojarasca. Solo **cambian de lugar**: es una transferencia.">
+  <path d="M384 196C425 196 452 200 452 222" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.55s" d="M384 196C425 196 452 200 452 222" fill="none" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f12b)"/>
+  <text x="392" y="186" font-size="14" font-weight="800" class="t-fuerte">Caída de hojas</text></g></g>
+<g class="surge" style="--d:.6s"><g data-titulo="Entrada: lluvia (transferencia)" data-info="El agua entra al sistema desde la atmósfera. Cambia de lugar, no de naturaleza: es una transferencia.">
+  <path d="M650 254H554" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.6s" d="M650 254H554" fill="none" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f12b)"/>
+  <text x="610" y="244" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Lluvia</text></g></g>
+<g class="surge" style="--d:.65s"><g data-titulo="Absorción por las raíces (transferencia)" data-info="Las raíces toman agua y nutrientes del suelo y los llevan a la planta (en parte por **difusión**). Es una transferencia.">
+  <path d="M230 298V230" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.65s" d="M230 298V230" fill="none" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f12b)"/>
+  <text x="222" y="270" text-anchor="end" font-size="15" font-weight="800" class="t-fuerte">Absorción</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="Salida: lixiviación (transferencia)" data-info="La lluvia arrastra nutrientes disueltos fuera del suelo, hacia ríos y aguas subterráneas. Salen del sistema.">
+  <path d="M300 362V420" fill="none" stroke="transparent" stroke-width="18"/>
+  <path class="marco trazo" style="--d:.7s" d="M300 362V420" fill="none" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f12b)"/>
+  <text x="310" y="412" font-size="15" font-weight="800" class="t-fuerte">Lixiviación</text></g></g>
+
+<g font-size="14" font-weight="800">
+  <path d="M20 400h34" stroke="#EA580C" stroke-width="4"/><text x="60" y="405" class="t-fuerte">Transformación</text>
+  <path d="M20 420h34" stroke="#2563EB" stroke-width="4"/><text x="60" y="425" class="t-fuerte">Transferencia</text>
+</g>
+</svg>

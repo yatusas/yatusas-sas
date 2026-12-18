@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+<title>Retroalimentación negativa y positiva</title>
+<desc>Dos bucles. A la izquierda, retroalimentación negativa en la temperatura del cuerpo: sube la temperatura, se activan el sudor y la vasodilatación, el sudor se evapora y enfría, y la temperatura vuelve a la normal. A la derecha, retroalimentación positiva del albedo: el calentamiento derrite el hielo, baja el albedo, se absorbe más energía y aumenta el calentamiento.</desc>
+<defs>
+  <marker id="f12c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f12d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<text x="170" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#2563EB">Negativa: estabiliza</text>
+<text x="510" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#DC2626">Positiva: amplifica</text>
+
+<g fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" marker-end="url(#f12c)">
+  <path class="trazo" style="--d:.2s" d="M210 94Q265 100 270 148"/>
+  <path class="trazo" style="--d:.35s" d="M270 202Q265 252 215 256"/>
+  <path class="trazo" style="--d:.5s" d="M130 256Q75 252 70 202"/>
+  <path class="trazo" style="--d:.65s" d="M70 148Q75 100 125 94"/>
+</g>
+<g fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" marker-end="url(#f12d)">
+  <path class="trazo" style="--d:.2s" d="M550 94Q605 100 610 148"/>
+  <path class="trazo" style="--d:.35s" d="M610 202Q605 252 555 256"/>
+  <path class="trazo" style="--d:.5s" d="M470 256Q415 252 410 202"/>
+  <path class="trazo" style="--d:.65s" d="M410 148Q415 100 465 94"/>
+</g>
+
+<!-- bucle negativo -->
+<g class="surge" style="--d:.1s"><g data-titulo="1. Sube la temperatura" data-info="El cambio inicial: por ejercicio o por calor, la temperatura corporal **se aleja** de su valor normal (unos 37 °C).">
+  <rect class="marco f-caja" x="105" y="46" width="130" height="48" rx="14" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="170" y="66" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Sube la</text>
+  <text x="170" y="84" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">temperatura</text></g></g>
+<g class="surge" style="--d:.25s"><g data-titulo="2. Sudor y vasodilatación" data-info="El cuerpo responde: produce más **sudor** y dilata los vasos sanguíneos de la piel para perder calor.">
+  <rect class="marco f-caja" x="205" y="151" width="130" height="48" rx="14" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="270" y="171" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Sudor y</text>
+  <text x="270" y="189" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">vasodilatación</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="3. El sudor se evapora" data-info="La evaporación del sudor **absorbe calor** de la piel y enfría el cuerpo.">
+  <rect class="marco f-caja" x="105" y="256" width="130" height="48" rx="14" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="170" y="276" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">El sudor se</text>
+  <text x="170" y="294" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">evapora</text></g></g>
+<g class="surge" style="--d:.55s"><g data-titulo="4. Vuelve a la normal" data-info="La temperatura **regresa** a su nivel de equilibrio. La salida del proceso contrarrestó el cambio inicial: eso es retroalimentación negativa.">
+  <rect class="marco f-caja" x="5" y="151" width="130" height="48" rx="14" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="70" y="171" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Vuelve a</text>
+  <text x="70" y="189" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">la normal</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="Retroalimentación negativa" data-info="La salida **reduce** el cambio inicial y mantiene el sistema en **equilibrio de estado estacionario**. Otros ejemplos: depredador y presa, cierre de un claro en la selva, DaisyWorld.">
+  <circle class="marco" cx="170" cy="175" r="32" fill="#2563EB" stroke="#2563EB" stroke-width="2"/>
+  <text x="170" y="190" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF">−</text></g></g>
+
+<!-- bucle positivo -->
+<g class="surge" style="--d:.1s"><g data-titulo="1. Calentamiento global" data-info="El cambio inicial: la temperatura media del planeta aumenta por los gases de efecto invernadero.">
+  <rect class="marco f-caja" x="445" y="46" width="130" height="48" rx="14" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="510" y="66" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Calentamiento</text>
+  <text x="510" y="84" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">global</text></g></g>
+<g class="surge" style="--d:.25s"><g data-titulo="2. Se derrite el hielo" data-info="Con más calor se derriten el hielo marino, los glaciares y las capas polares.">
+  <rect class="marco f-caja" x="545" y="151" width="130" height="48" rx="14" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="610" y="171" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Se derrite</text>
+  <text x="610" y="189" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">el hielo</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="3. Baja el albedo" data-info="El hielo blanco refleja mucha luz; el océano o la tierra oscura que quedan al descubierto reflejan menos. El **albedo** (reflexión) disminuye.">
+  <rect class="marco f-caja" x="445" y="256" width="130" height="48" rx="14" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="510" y="276" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Baja el</text>
+  <text x="510" y="294" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">albedo</text></g></g>
+<g class="surge" style="--d:.55s"><g data-titulo="4. Se absorbe más energía" data-info="La superficie oscura **absorbe** más radiación solar y se calienta más, lo que refuerza el calentamiento inicial.">
+  <rect class="marco f-caja" x="345" y="151" width="130" height="48" rx="14" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="410" y="171" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Se absorbe</text>
+  <text x="410" y="189" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">más energía</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="Retroalimentación positiva" data-info="La salida **amplifica** el cambio inicial y aleja al sistema de su equilibrio. Puede llevarlo a un **punto de inflexión** y a un nuevo estado estable.">
+  <circle class="marco" cx="510" cy="175" r="32" fill="#DC2626" stroke="#DC2626" stroke-width="2"/>
+  <text x="510" y="191" text-anchor="middle" font-size="44" font-weight="800" fill="#FFFFFF">+</text></g></g>
+</svg>

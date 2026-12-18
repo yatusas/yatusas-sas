@@ -1,0 +1,16 @@
+[
+  { "frente": "**Primera ley** de la termodinámica", "reverso": "La energía no se crea ni se destruye: solo se **transforma** (luz → química → calor)." },
+  { "frente": "**Segunda ley** de la termodinámica", "reverso": "Las transformaciones de energía son **ineficientes**: parte se degrada a **calor**, una forma menos útil." },
+  { "frente": "Ecuación en palabras de la **fotosíntesis**", "reverso": "dióxido de carbono + agua → glucosa + oxígeno (con luz y clorofila)." },
+  { "frente": "Ecuación en palabras de la **respiración celular**", "reverso": "glucosa + oxígeno → dióxido de carbono + agua (+ energía y calor)." },
+  { "frente": "¿Qué se recicla y qué fluye en un ecosistema?", "reverso": "La **materia** se recicla; la **energía** fluye en un solo sentido y sale como calor." },
+  { "frente": "Detritívoro vs. saprótrofo", "reverso": "**Detritívoro** (lombriz): come materia muerta y la digiere **dentro**. **Saprótrofo** (hongo): secreta enzimas y digiere **fuera**." },
+  { "frente": "¿Hacia dónde apuntan las flechas de una cadena trófica?", "reverso": "Del organismo **comido** al que **come**: la dirección del flujo de energía (hierba → conejo)." },
+  { "frente": "Cuatro razones por las que no pasa el 100 % al siguiente nivel", "reverso": "No todo se **cosecha**, no todo se **consume**, no todo se **absorbe** y lo absorbido en gran parte se pierde como **calor**." },
+  { "frente": "Fórmula de la **productividad neta**", "reverso": "**PN = PB − R** (productividad bruta menos respiración)." },
+  { "frente": "Fórmula de la eficiencia de transferencia", "reverso": "Energía del nivel siguiente ÷ energía del nivel anterior × 100. Suele ser **≈10 % o menos**." },
+  { "frente": "¿Cómo se mide la biomasa?", "reverso": "Se **secan** muestras hasta masa constante y se **extrapola** al nivel completo. La energía: por **combustión** en un calorímetro." },
+  { "frente": "Unidades de la pirámide de energía", "reverso": "**kJ m⁻² año⁻¹** (incluye el tiempo). La de biomasa: g m⁻²." },
+  { "frente": "Bioacumulación vs. biomagnificación", "reverso": "**Bioacumulación**: aumenta en **un organismo** con el tiempo. **Biomagnificación**: aumenta **a lo largo de la cadena**." },
+  { "frente": "¿Por qué los microplásticos empeoran la contaminación?", "reverso": "Sus superficies **adsorben** contaminantes no biodegradables y los introducen en la cadena trófica cuando los organismos los ingieren." }
+]

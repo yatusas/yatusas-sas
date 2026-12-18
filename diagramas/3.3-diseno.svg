@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>Reglas para diseñar áreas protegidas</title>
+<desc>Tres filas comparan un diseño mejor y uno peor. Tamaño: una reserva grande frente a cuatro pequeñas, que tienen proporcionalmente más borde. Forma: una reserva redonda frente a una alargada, que es casi todo borde. Conexión: dos reservas unidas por un corredor frente a dos reservas separadas por una carretera. En cada reserva, el interior es verde y el borde, naranja.</desc>
+
+<text x="320" y="30" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Mejor</text>
+<text x="550" y="30" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">Peor</text>
+
+<!-- tamaño -->
+<g class="surge" style="--d:.1s"><g data-titulo="Tamaño: grande mejor que pequeña" data-info="Una reserva **grande** tiene más hábitats, poblaciones más grandes y espacio para mamíferos grandes. Varias reservas **pequeñas** que suman la misma área tienen, en proporción, **mucho más borde** (naranja) y menos interior (verde). Es el debate **SLOSS**: si los hábitats están separados, a veces hacen falta varias.">
+  <rect class="marco" x="10" y="44" width="660" height="108" rx="16" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <text x="30" y="104" font-size="16" font-weight="800" class="t-fuerte">Tamaño</text>
+  <circle cx="320" cy="98" r="48" fill="#F59E0B"/><circle cx="320" cy="98" r="36" fill="#15803D"/>
+  <g fill="#F59E0B"><circle cx="520" cy="74" r="22"/><circle cx="580" cy="74" r="22"/><circle cx="520" cy="124" r="22"/><circle cx="580" cy="124" r="22"/></g>
+  <g fill="#15803D"><circle cx="520" cy="74" r="10"/><circle cx="580" cy="74" r="10"/><circle cx="520" cy="124" r="10"/><circle cx="580" cy="124" r="10"/></g></g></g>
+
+<!-- forma -->
+<g class="surge" style="--d:.25s"><g data-titulo="Forma: redonda mejor que alargada" data-info="El **círculo** tiene el menor borde para su área. En el **borde** hay más viento, calor y luz, menos humedad, llegan especies exóticas y es más fácil la caza furtiva. Una reserva larga y delgada es casi **todo borde**. En la práctica, la forma depende de dónde están los hábitats.">
+  <rect class="marco" x="10" y="158" width="660" height="108" rx="16" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <text x="30" y="218" font-size="16" font-weight="800" class="t-fuerte">Forma</text>
+  <circle cx="320" cy="212" r="46" fill="#F59E0B"/><circle cx="320" cy="212" r="34" fill="#15803D"/>
+  <rect x="452" y="194" width="196" height="36" rx="6" fill="#F59E0B"/><rect x="464" y="206" width="172" height="12" rx="3" fill="#15803D"/></g></g>
+
+<!-- conexión -->
+<g class="surge" style="--d:.4s"><g data-titulo="Conexión: con corredor mejor que aislada" data-info="Un **corredor** permite el **flujo de genes**, los movimientos estacionales y que los animales recolonicen una reserva tras un incendio o una enfermedad. Una carretera es una **barrera** y causa atropellos. Pero los corredores también pueden dejar pasar enfermedades, invasoras y cazadores furtivos.">
+  <rect class="marco" x="10" y="272" width="660" height="108" rx="16" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <text x="30" y="332" font-size="16" font-weight="800" class="t-fuerte">Conexión</text>
+  <rect x="268" y="316" width="104" height="20" fill="#15803D"/>
+  <circle cx="268" cy="326" r="34" fill="#F59E0B"/><circle cx="268" cy="326" r="24" fill="#15803D"/>
+  <circle cx="372" cy="326" r="34" fill="#F59E0B"/><circle cx="372" cy="326" r="24" fill="#15803D"/>
+  <rect x="290" y="318" width="60" height="16" fill="#15803D"/>
+  <text x="320" y="368" text-anchor="middle" font-size="13" class="t-suave">corredor</text>
+  <circle cx="494" cy="326" r="34" fill="#F59E0B"/><circle cx="494" cy="326" r="24" fill="#15803D"/>
+  <circle cx="606" cy="326" r="34" fill="#F59E0B"/><circle cx="606" cy="326" r="24" fill="#15803D"/>
+  <rect x="538" y="284" width="24" height="86" fill="#64748B"/>
+  <path d="M550 290v80" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 7"/>
+  <text x="550" y="392" text-anchor="middle" font-size="13" class="t-suave">carretera</text></g></g>
+
+<!-- leyenda -->
+<g font-size="13">
+  <rect x="30" y="18" width="14" height="14" rx="3" fill="#15803D"/><text x="50" y="30" class="t-suave">interior</text>
+  <rect x="112" y="18" width="14" height="14" rx="3" fill="#F59E0B"/><text x="132" y="30" class="t-suave">borde</text>
+</g>
+</svg>

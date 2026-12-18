@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Qué nutriente NO obtienen las plantas del suelo?",
+    "opciones": ["Nitrógeno", "Carbono", "Potasio", "Fósforo"],
+    "correcta": 1,
+    "explicacion": "Las plantas toman el carbono del CO₂ de la atmósfera durante la fotosíntesis; del suelo toman agua y casi todos los demás nutrientes, como N, P y K."
+  },
+  {
+    "pregunta": "En un perfil de suelo, ¿qué horizonte es la capa lavada por la lixiviación?",
+    "opciones": ["O", "A", "B", "E"],
+    "correcta": 3,
+    "explicacion": "El horizonte E (eluvial) pierde minerales y nutrientes por lixiviación; esos materiales se depositan más abajo, en el horizonte B."
+  },
+  {
+    "pregunta": "¿Cuál de estos procesos es una transformación (y no una transferencia) dentro del suelo?",
+    "opciones": ["La meteorización química del granito en arcilla", "La infiltración del agua de lluvia", "La mezcla del suelo por las lombrices", "La percolación del agua hacia la roca madre"],
+    "correcta": 0,
+    "explicacion": "En una transformación la materia cambia de forma o de sustancia: el granito se convierte en arcilla. La infiltración, la mezcla por lombrices y la percolación solo mueven materia sin cambiarla."
+  },
+  {
+    "pregunta": "Un agricultor de una zona seca riega en exceso y aparece una costra blanca en el suelo. ¿Qué proceso ocurre?",
+    "opciones": ["Lixiviación", "Erosión eólica", "Salinización", "Mineralización"],
+    "correcta": 2,
+    "explicacion": "El riego sube el agua subterránea; por capilaridad llega a la superficie y se evapora, pero las sales se quedan y forman una costra tóxica para las plantas."
+  },
+  {
+    "pregunta": "¿Por qué los suelos de la tundra guardan más carbono que los de las selvas tropicales?",
+    "opciones": ["Porque en la tundra entra más materia orgánica muerta", "Porque el frío y el encharcamiento frenan la descomposición", "Porque los suelos de la tundra tienen más arcilla", "Porque en la selva no hay descomponedores"],
+    "correcta": 1,
+    "explicacion": "En la tundra la materia orgánica se acumula más rápido de lo que se descompone, porque el frío y el encharcamiento frenan a los descomponedores. En la selva el calor y la humedad la descomponen muy rápido."
+  }
+]

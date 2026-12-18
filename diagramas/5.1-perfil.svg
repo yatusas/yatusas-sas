@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
+<title>Perfil del suelo y transferencias entre horizontes</title>
+<desc>Un corte vertical del suelo con cinco horizontes de arriba abajo: O, orgánico; A, mezcla de humus y minerales; E, capa lavada; B, capa donde se depositan los materiales; C, roca madre meteorizada. A la izquierda, flechas de transferencias: la lluvia se infiltra desde arriba, la lixiviación baja del A al B, las lombrices mezclan las capas superiores y la meteorización aporta minerales desde la roca.</desc>
+<defs>
+  <marker id="f51a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f51b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+</defs>
+
+<!-- O -->
+<g class="surge" style="--d:.1s"><g data-titulo="Horizonte O" data-info="Capa **orgánica** de la superficie: **hojarasca** fresca y, debajo, **humus**. Aquí empieza la descomposición. Es delgada en las selvas (todo se descompone rápido) y gruesa en suelos fríos y encharcados.">
+  <rect class="marco" x="180" y="40" width="240" height="40" fill="#3F2A14" stroke="#3F2A14" stroke-width="2"/>
+  <g fill="#65A30D"><path d="M196 48l14 6-14 4zM236 46l14 7-15 3zM300 50l14 5-14 4zM350 47l14 6-14 4zM392 49l12 6-12 4z"/></g>
+  <text x="200" y="74" font-size="18" font-weight="800" class="t-blanco">O</text>
+  <text x="436" y="66" font-size="14" font-weight="800" class="t-fuerte">O · hojarasca y humus</text></g></g>
+
+<!-- A -->
+<g class="surge" style="--d:.2s"><g data-titulo="Horizonte A" data-info="Mezcla de **humus y minerales**. Es **oscuro**, tiene muchas raíces y organismos, y es el horizonte **más fértil**. Las lombrices lo revuelven y lo airean.">
+  <rect class="marco" x="180" y="80" width="240" height="80" fill="#6B4423" stroke="#6B4423" stroke-width="2"/>
+  <path d="M260 118c8-8 16 8 24 0s16 8 24 0" stroke="#F9A8D4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g stroke="#D6C3A0" stroke-width="2" fill="none"><path d="M350 80v30l-10 14M350 104l12 12M230 80v22l8 10"/></g>
+  <text x="200" y="128" font-size="18" font-weight="800" class="t-blanco">A</text>
+  <text x="436" y="116" font-size="14" font-weight="800" class="t-fuerte">A · humus + minerales,</text>
+  <text x="436" y="134" font-size="14" font-weight="800" class="t-fuerte">el más fértil</text></g></g>
+
+<!-- E -->
+<g class="surge" style="--d:.3s"><g data-titulo="Horizonte E" data-info="Capa **lavada** (eluvial): el agua que baja se llevó sus minerales y nutrientes por **lixiviación**, por eso es **clara**. No todos los suelos la tienen.">
+  <rect class="marco" x="180" y="160" width="240" height="50" fill="#E7DCC4" stroke="#C9B48C" stroke-width="2"/>
+  <text x="200" y="192" font-size="18" font-weight="800" fill="#1E293B">E</text>
+  <text x="436" y="190" font-size="14" font-weight="800" class="t-fuerte">E · capa lavada (lixiviada)</text></g></g>
+
+<!-- B -->
+<g class="surge" style="--d:.4s"><g data-titulo="Horizonte B" data-info="Capa donde se **depositan** los materiales lavados desde arriba: arcilla, hierro, aluminio. Por eso suele tener tonos **rojizos**. Es el horizonte que la guía pide muestrear.">
+  <rect class="marco" x="180" y="210" width="240" height="90" fill="#9A4A1F" stroke="#9A4A1F" stroke-width="2"/>
+  <g fill="#C2410C"><circle cx="250" cy="240" r="4"/><circle cx="300" cy="265" r="4"/><circle cx="360" cy="235" r="4"/><circle cx="390" cy="280" r="4"/><circle cx="230" cy="285" r="4"/></g>
+  <text x="200" y="262" font-size="18" font-weight="800" class="t-blanco">B</text>
+  <text x="436" y="252" font-size="14" font-weight="800" class="t-fuerte">B · se depositan los</text>
+  <text x="436" y="270" font-size="14" font-weight="800" class="t-fuerte">materiales lavados</text></g></g>
+
+<!-- C -->
+<g class="surge" style="--d:.5s"><g data-titulo="Horizonte C" data-info="**Roca madre meteorizada**: fragmentos de roca que se van rompiendo. De aquí salen los **minerales** del suelo. Más abajo está la roca sin alterar.">
+  <rect class="marco" x="180" y="300" width="240" height="100" fill="#A8A29E" stroke="#78716C" stroke-width="2"/>
+  <g fill="#78716C"><path d="M220 320l26-6 10 18-24 8zM290 340l30-4 6 22-28 6zM360 318l26 2 4 20-26 4zM240 368l32 2-4 20-30-4zM330 376l36-6 8 20-38 4z"/></g>
+  <text x="200" y="352" font-size="18" font-weight="800" fill="#1E293B">C</text>
+  <text x="436" y="346" font-size="14" font-weight="800" class="t-fuerte">C · roca madre</text>
+  <text x="436" y="364" font-size="14" font-weight="800" class="t-fuerte">meteorizada</text></g></g>
+
+<!-- TRANSFERENCIAS -->
+<g class="surge" style="--d:.7s"><g data-titulo="Infiltración" data-info="La **lluvia** entra al suelo por su superficie. Es una **transferencia**: el agua se mueve sin cambiar. Luego sigue bajando por **percolación**.">
+  <path d="M300 4V36" stroke="transparent" stroke-width="26"/>
+  <path d="M300 6V34" stroke="#2563EB" stroke-width="5" marker-end="url(#f51a)"/>
+  <text x="312" y="22" font-size="13" font-weight="800" class="t-fuerte">lluvia: infiltración</text></g></g>
+
+<g class="surge" style="--d:.8s"><g data-titulo="Lixiviación" data-info="El agua que baja **disuelve nutrientes** (calcio, potasio, nitratos…) del horizonte A y los lleva hacia el **B** o fuera del suelo. Con mucha lluvia, el suelo se empobrece y se vuelve más **ácido**.">
+  <path d="M162 100V284" stroke="transparent" stroke-width="26"/>
+  <path d="M162 100V280" stroke="#2563EB" stroke-width="5" stroke-dasharray="10 6" marker-end="url(#f51a)"/>
+  <text x="150" y="246" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">lixiviación</text></g></g>
+
+<g class="surge" style="--d:.9s"><g data-titulo="Mezcla biológica" data-info="**Lombrices**, hormigas y otros animales **llevan suelo** de abajo hacia arriba y al revés. Es una **transferencia** que mezcla los horizontes y abre canales para el aire y el agua.">
+  <path d="M112 88V196" stroke="transparent" stroke-width="26"/>
+  <path d="M112 92V192" stroke="#B45309" stroke-width="5" marker-start="url(#f51b)" marker-end="url(#f51b)"/>
+  <text x="100" y="134" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">mezcla</text>
+  <text x="100" y="152" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">biológica</text></g></g>
+
+<g class="surge" style="--d:1s"><g data-titulo="Meteorización" data-info="La roca madre se rompe **en su lugar** por el agua, el hielo, el calor o reacciones químicas. Es una **transformación** que aporta los **minerales** (arena, limo, arcilla) al suelo.">
+  <path d="M112 396V310" stroke="transparent" stroke-width="26"/>
+  <path d="M112 394V314" stroke="#B45309" stroke-width="5" marker-end="url(#f51b)"/>
+  <text x="100" y="350" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">meteori-</text>
+  <text x="100" y="368" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">zación</text></g></g>
+
+<text x="300" y="422" text-anchor="middle" font-size="12" class="t-suave">Arriba: más materia orgánica · abajo: más minerales</text>
+</svg>

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 395">
+<title>Ciclo del carbono como diagrama de sistemas</title>
+<desc>Seis reservas: atmósfera arriba; productores, consumidores y océano en el centro; materia muerta y suelo, y combustibles fósiles abajo. Flechas: fotosíntesis de la atmósfera a los productores; respiración de productores y consumidores a la atmósfera; alimentación de productores a consumidores; muerte y defecación hacia el suelo; descomposición del suelo a la atmósfera; fosilización del suelo a los combustibles fósiles; combustión de los combustibles fósiles a la atmósfera; disolución entre la atmósfera y el océano.</desc>
+<defs>
+  <marker id="f23a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  <marker id="f23b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f23c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D97706"/></marker>
+  <marker id="f23d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f23e" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7C2D12"/></marker>
+  <marker id="f23f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+</defs>
+
+<!-- ===== flujos ===== -->
+<g class="surge" style="--d:.5s"><g data-titulo="Fotosíntesis" data-info="**Transformación**: los productores convierten el CO₂ **inorgánico** de la atmósfera en glucosa **orgánica**, usando la energía de la luz. Es la principal vía de entrada del carbono a los seres vivos.">
+  <path class="fluye marco" d="M60 76V156" stroke="#15803D" stroke-width="3.5" fill="none" marker-end="url(#f23a)"/>
+  <path d="M60 76V156" stroke="transparent" stroke-width="22" fill="none"/>
+  <text transform="translate(50 116) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">fotosíntesis</text></g></g>
+<g class="surge" style="--d:.55s"><g data-titulo="Respiración de los productores" data-info="**Transformación**: las plantas también respiran día y noche y devuelven parte del carbono a la atmósfera como CO₂.">
+  <path class="fluye marco" d="M115 158V78" stroke="#DC2626" stroke-width="3.5" fill="none" marker-end="url(#f23b)"/>
+  <path d="M115 158V78" stroke="transparent" stroke-width="22" fill="none"/>
+  <text transform="translate(135 116) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">respiración</text></g></g>
+<g class="surge" style="--d:.6s"><g data-titulo="Alimentación" data-info="**Transferencia**: el carbono de la biomasa vegetal pasa a los consumidores cuando estos comen. Solo cambia de lugar, sigue siendo carbono orgánico.">
+  <path class="fluye marco" d="M152 188H216" stroke="#D97706" stroke-width="3.5" fill="none" marker-end="url(#f23c)"/>
+  <path d="M152 188H216" stroke="transparent" stroke-width="22" fill="none"/>
+  <text x="185" y="150" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">alimentación</text></g></g>
+<g class="surge" style="--d:.65s"><g data-titulo="Respiración de los consumidores" data-info="**Transformación**: los animales oxidan la glucosa para obtener energía y liberan CO₂ a la atmósfera.">
+  <path class="fluye marco" d="M270 158V78" stroke="#DC2626" stroke-width="3.5" fill="none" marker-end="url(#f23b)"/>
+  <path d="M270 158V78" stroke="transparent" stroke-width="22" fill="none"/>
+  <text transform="translate(290 116) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">respiración</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="Muerte y defecación" data-info="**Transferencias**: hojas caídas, cadáveres y heces llevan carbono orgánico al suelo, donde lo aprovechan los descomponedores.">
+  <path class="fluye marco" d="M88 218L122 296" stroke="#D97706" stroke-width="3.5" fill="none" marker-end="url(#f23c)"/>
+  <path class="fluye" d="M292 218L262 296" stroke="#D97706" stroke-width="3.5" fill="none" marker-end="url(#f23c)"/>
+  <path d="M88 218L122 296M292 218L262 296" stroke="transparent" stroke-width="22" fill="none"/>
+  <text x="192" y="262" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">muerte y defecación</text></g></g>
+<g class="surge" style="--d:.75s"><g data-titulo="Descomposición" data-info="**Transformación**: los descomponedores (hongos y bacterias) **respiran** la materia muerta y devuelven el carbono a la atmósfera como CO₂.">
+  <path class="fluye marco" d="M385 298V78" stroke="#DC2626" stroke-width="3.5" fill="none" marker-end="url(#f23b)"/>
+  <path d="M385 298V78" stroke="transparent" stroke-width="22" fill="none"/>
+  <text transform="translate(405 230) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">descomposición</text></g></g>
+<g class="surge" style="--d:.8s"><g data-titulo="Disolución en el océano" data-info="**Transformación** física: el CO₂ se **disuelve** en el agua del mar y vuelve a la atmósfera cuando **sale de la solución**. El océano es un gran sumidero, pero al absorber más CO₂ se **acidifica**.">
+  <path class="fluye marco" d="M495 80V154" stroke="#2563EB" stroke-width="3.5" fill="none" marker-start="url(#f23d)" marker-end="url(#f23d)"/>
+  <path d="M495 80V154" stroke="transparent" stroke-width="22" fill="none"/>
+  <text transform="translate(515 116) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">disolución</text></g></g>
+<g class="surge" style="--d:.85s"><g data-titulo="Fosilización" data-info="**Transformación** muy lenta: la materia orgánica que se descompone de forma **incompleta** (sin oxígeno), con presión y calor durante millones de años, forma carbón, petróleo y gas.">
+  <path class="fluye marco" d="M402 328H436" stroke="#64748B" stroke-width="3.5" fill="none" marker-end="url(#f23f)"/>
+  <path d="M402 328H436" stroke="transparent" stroke-width="22" fill="none"/>
+  <text x="420" y="380" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">fosilización</text></g></g>
+<g class="surge" style="--d:.9s"><g data-titulo="Combustión" data-info="**Transformación**: al quemar combustibles fósiles (o biomasa), el carbono guardado durante millones de años vuelve a la atmósfera como CO₂ en muy poco tiempo. Las reservas se convierten en **fuentes**.">
+  <path class="fluye marco" d="M620 298V78" stroke="#7C2D12" stroke-width="3.5" fill="none" marker-end="url(#f23e)"/>
+  <path d="M620 298V78" stroke="transparent" stroke-width="22" fill="none"/>
+  <text transform="translate(640 230) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">combustión</text></g></g>
+
+<!-- ===== reservas ===== -->
+<g class="surge" style="--d:.1s"><g data-titulo="Atmósfera" data-info="Reserva **inorgánica** de carbono en forma de CO₂. Recibe carbono por respiración, descomposición y combustión, y lo pierde por fotosíntesis y disolución en el océano.">
+  <rect class="marco" x="20" y="20" width="640" height="54" rx="16" fill="#DBEAFE" stroke="#2563EB" stroke-width="2.5"/>
+  <text x="200" y="53" text-anchor="middle" font-size="17" font-weight="800" fill="#1E3A8A">Atmósfera (CO₂)</text></g></g>
+<g class="surge" style="--d:.2s"><g data-titulo="Productores" data-info="Reserva **orgánica**: plantas, algas y fitoplancton guardan carbono en su **biomasa** (glúcidos, grasas, proteínas). Los árboles son grandes reservas.">
+  <rect class="marco f-caja" x="20" y="160" width="130" height="56" rx="14" stroke="#22C55E" stroke-width="3"/>
+  <text x="85" y="194" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Productores</text></g></g>
+<g class="surge" style="--d:.25s"><g data-titulo="Consumidores" data-info="Reserva **orgánica**: los animales guardan en su biomasa el carbono que obtienen al alimentarse.">
+  <rect class="marco f-caja" x="218" y="160" width="140" height="56" rx="14" stroke="#F97316" stroke-width="3"/>
+  <text x="288" y="194" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Consumidores</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Océano" data-info="Reserva **inorgánica** enorme: CO₂ disuelto y carbonatos. El agua fría y densa que se hunde lleva CO₂ al océano profundo, donde puede quedarse **siglos**.">
+  <rect class="marco" x="430" y="160" width="130" height="56" rx="14" fill="#BFDBFE" stroke="#2563EB" stroke-width="3"/>
+  <text x="495" y="194" text-anchor="middle" font-size="15" font-weight="800" fill="#1E3A8A">Océano</text></g></g>
+<g class="surge" style="--d:.35s"><g data-titulo="Materia muerta y suelo" data-info="Hojarasca, restos y materia orgánica del suelo. En muchos ecosistemas el **suelo** es el mayor almacén de carbono, más que la vegetación.">
+  <rect class="marco" x="40" y="300" width="360" height="56" rx="14" fill="#FDE68A" stroke="#92400E" stroke-width="3"/>
+  <text x="220" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#78350F">Materia muerta y suelo</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="Combustibles fósiles" data-info="Carbón, petróleo y gas: reservas con **tiempos de residencia** de cientos de millones de años si no se extraen. Se formaron cuando ecosistemas antiguos eran **sumideros**.">
+  <rect class="marco" x="440" y="300" width="220" height="56" rx="14" fill="#334155" stroke="#0F172A" stroke-width="3"/>
+  <text x="540" y="334" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFFFF">Combustibles fósiles</text></g></g>
+</svg>

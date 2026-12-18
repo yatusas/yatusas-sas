@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "En un diagrama de sistemas de un estanque, el agua que entra por un arroyo y la evaporación del agua se representan como:",
+    "opciones": ["Una transferencia y una transformación, respectivamente", "Dos transformaciones", "Dos almacenamientos", "Una transformación y una transferencia, respectivamente"],
+    "correcta": 0,
+    "explicacion": "El agua del arroyo solo cambia de lugar (transferencia). En la evaporación el agua cambia de estado, de líquido a gas (transformación)."
+  },
+  {
+    "pregunta": "¿Por qué la Tierra se considera **casi** un sistema cerrado?",
+    "opciones": ["Porque no recibe energía del Sol", "Porque intercambia energía con el espacio, pero casi no intercambia materia", "Porque todos sus ecosistemas son cerrados", "Porque no tiene flujos internos"],
+    "correcta": 1,
+    "explicacion": "Entra radiación solar y sale energía térmica, pero la materia se recicla dentro del planeta; los meteoritos y las naves espaciales mueven cantidades mínimas."
+  },
+  {
+    "pregunta": "Al aumentar la población de lobos en un valle, baja la de ciervos y, con menos alimento, la población de lobos termina disminuyendo. Esto es un ejemplo de:",
+    "opciones": ["Retroalimentación positiva", "Punto de inflexión", "Retroalimentación negativa", "Sistema cerrado"],
+    "correcta": 2,
+    "explicacion": "El cambio inicial (más lobos) produce efectos que lo contrarrestan (menos lobos): la retroalimentación negativa estabiliza el sistema."
+  },
+  {
+    "pregunta": "¿Qué situación muestra **mejor** un punto de inflexión?",
+    "opciones": ["Un lago que vuelve a su estado normal tras una lluvia fuerte", "Un lago que, tras recibir fertilizantes durante años, pasa de repente a aguas turbias con algas y ya no se recupera", "Un lago cuya temperatura sube y baja ligeramente cada día", "Un lago al que entra y sale la misma cantidad de agua"],
+    "correcta": 1,
+    "explicacion": "Al superar un umbral de nutrientes, un cambio pequeño provoca un cambio grande y el lago pasa a un nuevo estado estable (eutrofizado). Las demás opciones describen equilibrio estable o estado estacionario."
+  },
+  {
+    "pregunta": "¿Por qué una pradera natural se recupera de un incendio mejor que un monocultivo de trigo?",
+    "opciones": ["Porque tiene menos especies", "Porque guarda muchos nutrientes en las raíces bajo tierra y tiene mayor diversidad", "Porque no tiene almacenamientos", "Porque es un sistema cerrado"],
+    "correcta": 1,
+    "explicacion": "La resiliencia aumenta con la diversidad y con el tamaño de los almacenamientos. La pradera guarda nutrientes bajo tierra; el monocultivo tiene una sola especie y suelos pobres."
+  }
+]

@@ -1,0 +1,14 @@
+[
+  {"frente": "¿Qué es un sistema?", "reverso": "Un conjunto de **componentes que interactúan** o son interdependientes y forman un todo funcional."},
+  {"frente": "Reduccionista vs. holístico", "reverso": "El reduccionista estudia las **partes por separado**; el holístico (sistémico) estudia el **conjunto y sus interacciones**."},
+  {"frente": "¿Cómo se dibujan almacenamientos y flujos?", "reverso": "Almacenamientos = **cajas**; flujos = **flechas** con dirección. El tamaño puede indicar la magnitud."},
+  {"frente": "Transferencia vs. transformación", "reverso": "Transferencia: cambia la **ubicación**. Transformación: cambia la **naturaleza química, el estado o el tipo de energía**."},
+  {"frente": "Sistema abierto vs. cerrado", "reverso": "Abierto: intercambia **materia y energía**. Cerrado: solo **energía**. Ejemplo de cerrado: ciclos geoquímicos globales, Biosfera 2."},
+  {"frente": "¿Qué propone la hipótesis Gaia?", "reverso": "Que la Tierra es un **sistema único que se autorregula** por retroalimentación (Lovelock y Margulis)."},
+  {"frente": "Retroalimentación negativa", "reverso": "La salida **reduce** el cambio y **estabiliza** el sistema. Ejemplo: sudar cuando sube la temperatura corporal."},
+  {"frente": "Retroalimentación positiva", "reverso": "La salida **amplifica** el cambio y **desestabiliza**. Ejemplo: deshielo → menor albedo → más calentamiento."},
+  {"frente": "¿Qué muestra DaisyWorld?", "reverso": "Que la **vida puede regular la temperatura** de un planeta: margaritas negras calientan y blancas enfrían."},
+  {"frente": "Punto de inflexión", "reverso": "Magnitud **mínima de cambio** que desestabiliza un sistema y lo lleva a un **nuevo estado estable**."},
+  {"frente": "Propiedad emergente (con ejemplo)", "reverso": "Característica del **conjunto** que las partes no tienen solas. Ej.: ciclos de lemmings y búhos nivales; cascadas tróficas."},
+  {"frente": "¿Qué aumenta la resiliencia?", "reverso": "Mayor **diversidad** y **almacenamientos más grandes** (un lago resiste más que un charco)."}
+]

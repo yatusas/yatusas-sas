@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 290">
+<title>Categorías de la Lista Roja de la UICN</title>
+<desc>Barra con siete categorías de menor a mayor riesgo: Preocupación menor, Casi amenazada, Vulnerable, En peligro, En peligro crítico, Extinta en estado silvestre y Extinta. Una llave marca Vulnerable, En peligro y En peligro crítico como categorías amenazadas. Debajo se señalan ejemplos: el colibrí cola de espátula en Casi amenazada, el lince ibérico en Vulnerable desde 2024, el mono choro de cola amarilla en En peligro crítico y el lobo de las Malvinas en Extinta.</desc>
+<defs>
+  <marker id="f32c" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6D28D9"/></marker>
+</defs>
+
+<path d="M30 26H690" stroke="#6D28D9" stroke-width="3.5" fill="none" marker-end="url(#f32c)"/>
+<text x="360" y="18" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">más riesgo de extinción</text>
+
+<!-- llave amenazadas -->
+<path d="M214 72V62H504V72" fill="none" class="s-linea" stroke-width="2.5"/>
+<text x="360" y="54" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">AMENAZADAS</text>
+
+<g font-weight="800" text-anchor="middle">
+<g class="surge" style="--d:.05s"><g data-titulo="Preocupación menor (LC)" data-info="Especies abundantes y extendidas, sin riesgo importante por ahora. No significa que no necesiten cuidado.">
+  <rect class="marco" x="18" y="80" width="96" height="104" rx="10" fill="#15803D" stroke="#15803D" stroke-width="2"/>
+  <text x="66" y="118" font-size="22" fill="#FFFFFF">LC</text>
+  <text x="66" y="146" font-size="11.5" fill="#FFFFFF">Preocupación</text><text x="66" y="160" font-size="11.5" fill="#FFFFFF">menor</text></g></g>
+<g class="surge" style="--d:.12s"><g data-titulo="Casi amenazada (NT)" data-info="Está cerca de los umbrales de las categorías amenazadas. Ejemplo: el **colibrí cola de espátula** (3.1), que en 2023 pasó de En peligro a Casi amenazado.">
+  <rect class="marco" x="116" y="80" width="96" height="104" rx="10" fill="#84CC16" stroke="#65A30D" stroke-width="2"/>
+  <text x="164" y="118" font-size="22" fill="#1F2937">NT</text>
+  <text x="164" y="146" font-size="11.5" fill="#1F2937">Casi</text><text x="164" y="160" font-size="11.5" fill="#1F2937">amenazada</text></g></g>
+<g class="surge" style="--d:.19s"><g data-titulo="Vulnerable (VU)" data-info="Riesgo **alto** de extinción en estado silvestre. Ejemplo: el **lince ibérico**, que en 2024 bajó de En peligro a Vulnerable gracias a la cría en cautiverio, la reintroducción y la protección.">
+  <rect class="marco" x="214" y="80" width="96" height="104" rx="10" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+  <text x="262" y="118" font-size="22" fill="#1F2937">VU</text>
+  <text x="262" y="146" font-size="11.5" fill="#1F2937">Vulnerable</text></g></g>
+<g class="surge" style="--d:.26s"><g data-titulo="En peligro (EN)" data-info="Riesgo **muy alto** de extinción en estado silvestre.">
+  <rect class="marco" x="312" y="80" width="96" height="104" rx="10" fill="#F97316" stroke="#EA580C" stroke-width="2"/>
+  <text x="360" y="118" font-size="22" fill="#1F2937">EN</text>
+  <text x="360" y="146" font-size="11.5" fill="#1F2937">En peligro</text></g></g>
+<g class="surge" style="--d:.33s"><g data-titulo="En peligro crítico (CR)" data-info="Riesgo **extremadamente alto** de extinción en estado silvestre. Ejemplo: el **mono choro de cola amarilla**, endémico del Perú, amenazado por la deforestación, la caza y el tráfico de crías.">
+  <rect class="marco" x="410" y="80" width="96" height="104" rx="10" fill="#DC2626" stroke="#B91C1C" stroke-width="2"/>
+  <text x="458" y="118" font-size="22" fill="#FFFFFF">CR</text>
+  <text x="458" y="146" font-size="11.5" fill="#FFFFFF">En peligro</text><text x="458" y="160" font-size="11.5" fill="#FFFFFF">crítico</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="Extinta en estado silvestre (EW)" data-info="Solo sobrevive en **cautiverio** (zoológicos, jardines botánicos) o en poblaciones introducidas fuera de su área original.">
+  <rect class="marco" x="508" y="80" width="96" height="104" rx="10" fill="#7E22CE" stroke="#6B21A8" stroke-width="2"/>
+  <text x="556" y="118" font-size="22" fill="#FFFFFF">EW</text>
+  <text x="556" y="146" font-size="11.5" fill="#FFFFFF">Extinta en</text><text x="556" y="160" font-size="11.5" fill="#FFFFFF">estado</text><text x="556" y="174" font-size="11.5" fill="#FFFFFF">silvestre</text></g></g>
+<g class="surge" style="--d:.47s"><g data-titulo="Extinta (EX)" data-info="No queda **ningún** individuo vivo. Ejemplo: el **lobo de las Malvinas**, exterminado con veneno y caza por los colonos, que lo veían como una amenaza para sus ovejas.">
+  <rect class="marco" x="606" y="80" width="96" height="104" rx="10" fill="#111827" stroke="#64748B" stroke-width="2"/>
+  <text x="654" y="118" font-size="22" fill="#FFFFFF">EX</text>
+  <text x="654" y="146" font-size="11.5" fill="#FFFFFF">Extinta</text></g></g>
+</g>
+
+<!-- ejemplos -->
+<g class="s-linea" stroke-width="2" fill="none"><path d="M164 186V206M262 186V206M458 186V206M654 186V206"/></g>
+<g font-size="13" text-anchor="middle" class="t-fuerte" font-weight="700">
+  <text x="164" y="224">Colibrí cola</text><text x="164" y="240">de espátula</text>
+  <text x="262" y="224">Lince ibérico</text><text x="262" y="240">(EN → VU, 2024)</text>
+  <text x="458" y="224">Mono choro de</text><text x="458" y="240">cola amarilla</text>
+  <text x="654" y="224">Lobo de las</text><text x="654" y="240">Malvinas</text>
+</g>
+<text x="360" y="276" text-anchor="middle" font-size="13" class="t-suave">También existe «Datos insuficientes» (DD) para especies poco estudiadas.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+<title>Esquema del climograma de Whittaker</title>
+<desc>Gráfico de temperatura media anual (eje horizontal, de menos 15 a 30 grados) frente a precipitación anual (eje vertical, de 0 a 4500 milímetros). Zonas: tundra con frío y poca lluvia; taiga con frío moderado; bosque templado y pradera templada en temperaturas medias, el bosque con más lluvia; y en temperaturas altas, desierto con poca lluvia, sabana con lluvia media y selva tropical con mucha lluvia.</desc>
+
+<!-- ejes -->
+<g class="s-linea" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M90 30V300H640"/></g>
+<g font-size="14" class="t-suave" text-anchor="middle">
+  <text x="150" y="320">−10</text><text x="270" y="320">0</text><text x="390" y="320">10</text><text x="510" y="320">20</text><text x="630" y="320">30</text>
+</g>
+<g font-size="14" class="t-suave" text-anchor="end">
+  <text x="82" y="305">0</text><text x="82" y="247">1000</text><text x="82" y="189">2000</text><text x="82" y="131">3000</text><text x="82" y="73">4000</text>
+</g>
+<text x="365" y="346" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Temperatura media anual (°C)</text>
+<text transform="translate(28 170) rotate(-90)" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Precipitación anual (mm)</text>
+
+<g class="surge" style="--d:.1s"><g data-titulo="Tundra" data-info="Muy fría (temperatura media bajo cero) y con poca precipitación. El **frío** es el principal factor limitante: frena la fotosíntesis y la descomposición. Productividad y biodiversidad **bajas**.">
+  <rect class="marco" x="90" y="242" width="120" height="58" fill="#BFDBFE" stroke="#2563EB" stroke-width="2"/>
+  <text x="150" y="276" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Tundra</text></g></g>
+<g class="surge" style="--d:.2s"><g data-titulo="Taiga (bosque boreal)" data-info="Inviernos largos y fríos, veranos cortos. Bosques de **coníferas** de hoja perenne con pocas especies. El frío y la estación de crecimiento corta limitan la productividad.">
+  <rect class="marco" x="210" y="173" width="120" height="104" fill="#A7F3D0" stroke="#059669" stroke-width="2"/>
+  <text x="270" y="230" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Taiga</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Bosque templado" data-info="Temperaturas medias con estaciones marcadas y lluvia suficiente (aprox. 500–1500 mm o más). **Segunda productividad más alta** entre los biomas terrestres. Árboles caducifolios o siempreverdes.">
+  <rect class="marco" x="330" y="127" width="180" height="127" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+  <text x="420" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Bosque</text>
+  <text x="420" y="204" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">templado</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="Pradera templada" data-info="Llueve demasiado poco para un bosque, pero lo suficiente para que no sea desierto. Dominan las **gramíneas**; el fuego y el pastoreo impiden que crezcan árboles.">
+  <rect class="marco" x="330" y="254" width="180" height="32" fill="#FDE68A" stroke="#CA8A04" stroke-width="2"/>
+  <text x="420" y="275" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">Pradera</text></g></g>
+<g class="surge" style="--d:.5s"><g data-titulo="Desierto" data-info="Precipitación muy baja (los desiertos cálidos, típicamente **menos de 250 mm** al año). El **agua** limita la fotosíntesis: productividad muy baja. Plantas **xerófitas** con espinas y tallos que guardan agua.">
+  <path class="marco" d="M510 271H630V300H330V286H510Z" fill="#FED7AA" stroke="#EA580C" stroke-width="2"/>
+  <text x="570" y="291" text-anchor="middle" font-size="14" font-weight="800" fill="#1E293B">Desierto</text></g></g>
+<g class="surge" style="--d:.6s"><g data-titulo="Sabana" data-info="Pradera **tropical**: cálida todo el año, con una estación seca y otra lluviosa. Pastos con árboles dispersos; grandes herbívoros como cebras y ñus.">
+  <rect class="marco" x="510" y="196" width="120" height="75" fill="#FEF08A" stroke="#CA8A04" stroke-width="2"/>
+  <text x="570" y="238" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Sabana</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="Selva tropical" data-info="Cálida (~26 °C) y muy lluviosa (**más de 2500 mm**) todo el año, con mucha luz: la **productividad y la biodiversidad más altas**. Su límite es la pobreza de nutrientes del suelo.">
+  <rect class="marco" x="510" y="40" width="120" height="156" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+  <text x="570" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">Selva</text>
+  <text x="570" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#1E293B">tropical</text></g></g>
+</svg>

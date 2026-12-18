@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "En un bosque se capturan y marcan 30 ranas. Una semana después se capturan 45 ranas y 9 tienen marca. ¿Cuál es el tamaño estimado de la población?",
+    "opciones": ["84 ranas", "150 ranas", "135 ranas", "270 ranas"],
+    "correcta": 1,
+    "explicacion": "Índice de Lincoln: (M × N) ÷ R = (30 × 45) ÷ 9 = 1350 ÷ 9 = 150 ranas."
+  },
+  {
+    "pregunta": "¿Cuál de estos factores **regula** una población alrededor de su capacidad de carga?",
+    "opciones": ["Una erupción volcánica", "Una helada muy fuerte", "Un incendio forestal", "La competencia por alimento, que aumenta cuando la población es más densa"],
+    "correcta": 3,
+    "explicacion": "La competencia es un factor dependiente de la densidad y actúa como retroalimentación negativa. Las erupciones, heladas e incendios son independientes de la densidad: pueden reducir la población, pero no la regulan alrededor de K."
+  },
+  {
+    "pregunta": "Dos especies de aves comen los mismos insectos, en los mismos árboles y a la misma hora. Según el principio de exclusión competitiva, lo más probable es que:",
+    "opciones": ["La competidora más débil desaparezca de ese lugar o cambie su nicho", "Ambas poblaciones crezcan sin problemas", "Formen una relación de mutualismo", "Se conviertan en una sola especie"],
+    "correcta": 0,
+    "explicacion": "Dos especies no pueden ocupar el mismo nicho en el mismo lugar al mismo tiempo. La más débil es eliminada o pasa a usar otros recursos u horarios."
+  },
+  {
+    "pregunta": "Un estudiante quiere estimar la abundancia de una hierba a lo largo de una ladera que va del río a la cima. ¿Qué método es el **más** adecuado?",
+    "opciones": ["Captura-marcado-liberación-recaptura", "Cuadrantes colocados al azar en toda la ladera", "Cuadrantes a distancias fijas a lo largo de un transecto, desde el río hasta la cima", "Contar todas las hierbas de la ladera"],
+    "correcta": 2,
+    "explicacion": "Hay un gradiente ambiental, así que conviene un muestreo sistemático a lo largo de un transecto. La captura-recaptura es para animales que se mueven."
+  },
+  {
+    "pregunta": "¿Por qué el agutí se considera una especie clave en la Amazonía?",
+    "opciones": ["Porque es el animal más abundante de la selva", "Porque es el depredador más grande", "Porque no interactúa con otras especies", "Porque es casi el único que abre y entierra las semillas del castaño, y sin él el árbol no se dispersa"],
+    "correcta": 3,
+    "explicacion": "Una especie clave tiene un efecto enorme en su comunidad en relación con su abundancia. Sin el agutí, el castaño no podría dispersarse y se perderían las especies que dependen de él, como el águila arpía."
+  }
+]

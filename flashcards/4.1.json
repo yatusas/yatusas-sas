@@ -1,0 +1,16 @@
+[
+  {"frente": "Motores del ciclo hidrológico", "reverso": "La radiación solar (evaporación) y la gravedad (precipitación, escorrentía, ríos)."},
+  {"frente": "¿Cómo se dibujan reservas y flujos?", "reverso": "Reservas en casillas; flujos en flechas con su nombre."},
+  {"frente": "Reservas de agua (de mayor a menor)", "reverso": "Océanos 96,5 % → glaciares 1,7 % ≈ acuíferos 1,7 % → ríos y lagos 0,02 % → atmósfera 0,001 % → organismos 0,0001 %."},
+  {"frente": "Sublimación", "reverso": "Paso directo del hielo a vapor de agua."},
+  {"frente": "Advección", "reverso": "Movimiento horizontal del vapor de agua o de las nubes impulsado por el viento."},
+  {"frente": "Infiltración vs. percolación", "reverso": "Infiltración: el agua entra en el suelo. Percolación: el agua atraviesa el suelo hacia las rocas."},
+  {"frente": "Evapotranspiración", "reverso": "Evaporación + transpiración de las plantas."},
+  {"frente": "¿Cuándo hay escorrentía superficial?", "reverso": "Cuando llueve más rápido de lo que el suelo absorbe o el suelo está saturado o es impermeable."},
+  {"frente": "Efectos de la deforestación en el ciclo", "reverso": "Menos intercepción, infiltración y evapotranspiración; más escorrentía, sedimentos e inundaciones."},
+  {"frente": "Efectos de la urbanización", "reverso": "Superficies impermeables y desagües: más escorrentía rápida e inundaciones repentinas."},
+  {"frente": "Estado estacionario de un lago", "reverso": "Entradas (lluvia, ríos, agua subterránea) = salidas (evaporación, ríos, extracción)."},
+  {"frente": "Extracción sostenible de un acuífero", "reverso": "No más que su recarga anual."},
+  {"frente": "Mar de Aral", "reverso": "Se desviaron sus ríos para regar algodón: entradas < evaporación; perdió cerca del 90 % de su superficie."},
+  {"frente": "Lima y el agua", "reverso": "Ciudad en el desierto: depende del Rímac, Chillón y Lurín, más un trasvase desde la vertiente oriental de los Andes."}
+]

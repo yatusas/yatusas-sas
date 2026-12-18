@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.4 Ozono estratosférico · YATUSAS SAS</title>
+<meta name="description" content="Apuntes, glosario, diagrama interactivo y práctica de SAS 6.4 Ozono estratosférico (Nivel Medio).">
+<meta name="theme-color" content="#0D3B57">
+<link rel="icon" type="image/png" href="assets/marca/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/marca/icono-192.png">
+<link rel="preload" href="assets/fonts/Nunito-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/estilos.css?v=mxsgz7sa">
+<script>try{var p=JSON.parse(localStorage.getItem("yts:prefs")||"{}");if(p.tema==="lectura")document.documentElement.classList.add("lectura");else if(p.tema==="oscuro"||(p.tema!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("oscuro");if(p.letra)document.documentElement.style.setProperty("--escala",p.letra)}catch(e){}</script>
+</head>
+<body class="pag-subtema" style="--tema:#06B6D4;--tema-tinta:#0E7490;--tema-claro:#E3F8FC">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-planeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></symbol><symbol id="i-hoja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></symbol><symbol id="i-flor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2.4"/><path d="M12 6.6c0-3 3.4-3 2.6-.2M14.3 9.6c2.8 1 1.6 4.2-.8 2.6M9.7 9.6c-2.8 1-1.6 4.2.8 2.6M12 6.6c0-3-3.4-3-2.6-.2"/><path d="M12 12v8M12 17c-2-2-4-2-5-1M12 18c2-2 4-2 5-1"/></symbol><symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15a2.6 2.6 0 0 0 2.5 2.4"/></symbol><symbol id="i-brote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-7"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.4-5-6-5 0 3 2.4 5 6 5z"/><path d="M5 20h14"/></symbol><symbol id="i-nube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9 21l1-2M13 21l1-2"/></symbol><symbol id="i-rayo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></symbol><symbol id="i-ciudad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l4-2v13M9 20V5h6v15M15 20v-9h4v9"/><path d="M11 8h2M11 11h2M11 14h2"/></symbol><symbol id="i-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-imprimir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3"/><path d="M7 14h10v7H7z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol><symbol id="i-libro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol><symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-apuntes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h5"/></symbol><symbol id="i-glosario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9h6M9 12h4"/></symbol><symbol id="i-diagrama" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><path d="M6.5 9v4.5a2 2 0 0 0 2 2H14"/><path d="M12 13.5l2 2-2 2"/></symbol><symbol id="i-caso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.2v.3"/></symbol><symbol id="i-practica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="12" height="14" rx="2"/><path d="M8.5 6V5a2 2 0 0 1 2-2H18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2.5"/></symbol><symbol id="i-enlace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-fuente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-3.5L6 20z"/></symbol><symbol id="i-idea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-atras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-progreso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-examen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8l1.5 1.5L13 7M9 14l1.5 1.5L13 13M15 8h0M15 14h0"/></symbol><symbol id="i-mano" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6.5 7-2.6 0-4-1.4-5.5-3.6L3.5 13a1.6 1.6 0 0 1 2.6-1.8L8 13.5"/></symbol><symbol id="i-girar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol><symbol id="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol></defs></svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html" aria-label="YATUSAS · SAS, ir al inicio">
+      <img src="assets/marca/simbolo-128.png" width="48" height="48" alt="Logo de YATUSAS">
+      <span class="marca-txt"><span class="marca-1">YATUSAS</span><span class="marca-2">Sistemas Ambientales y Sociedades · NM</span></span>
+    </a>
+    <form class="busca-barra" action="buscar.html" method="get" role="search">
+      <label class="sr-only" for="q-barra">Buscar en el sitio</label>
+      <svg class="ico " aria-hidden="true" focusable="false"><use href="#i-buscar"/></svg>
+      <input id="q-barra" name="q" type="search" placeholder="Buscar un concepto…" autocomplete="off" data-autocompletar>
+      <div class="sugerencias" role="listbox" aria-label="Sugerencias" hidden></div>
+    </form>
+    <div class="herramientas">
+      <button type="button" class="btn-ico" data-letra="-1" aria-label="Letra más pequeña"><span aria-hidden="true">A−</span></button>
+      <button type="button" class="btn-ico" data-letra="1" aria-label="Letra más grande"><span aria-hidden="true">A+</span></button>
+      <button type="button" class="btn-ico" data-tema-oscuro aria-label="Cambiar el fondo: día, noche o lectura" title="Fondo: día, noche o lectura"><svg class="ico solo-claro" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg><svg class="ico solo-oscuro" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><svg class="ico solo-lectura" aria-hidden="true" focusable="false"><use href="#i-sol"/></svg></button>
+      <button type="button" class="btn-ico btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav id="menu-principal" class="menu" aria-label="Principal">
+    <ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#temas" aria-current="page">Temas</a></li><li><a href="glosario.html">Glosario</a></li><li><a href="progreso.html">Mi progreso</a></li><li><a href="examenes.html">Exámenes y trabajos</a></li></ul>
+  </nav>
+</header>
+<main id="contenido" class="subtema" tabindex="-1">
+<div class="envoltura">
+  <nav class="migas" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="tema-6.html">Tema 6 · Atmósfera y cambio climático</a></li><li aria-current="page">6.4</li></ol></nav>
+  <header class="sub-cabecera aparece">
+    <div class="sub-cabecera-txt">
+      <p class="sub-etiquetas"><span class="sub-codigo">6.4</span><span class="insignia-nm" title="Nivel Medio">NM</span><span class="chip-concepto"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-idea"/></svg>Concepto clave: Equilibrio</span></p>
+      <h1>Ozono estratosférico</h1>
+      <p class="pregunta-guia"><span>Pregunta guía</span>¿Cómo se mantiene el equilibrio de la capa de ozono y cómo lo alteran las actividades humanas?</p>
+      <div class="sub-acciones">
+        <button type="button" class="btn btn-estudiado" data-estudiado="6.4" aria-pressed="false"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Marcar como estudiado</span></button>
+        <button type="button" class="btn btn-sec" data-imprimir><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-imprimir"/></svg><span>Imprimir apuntes</span></button>
+      </div>
+    </div>
+    <div class="sub-cabecera-ico" aria-hidden="true"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-nube"/></svg></div>
+  </header>
+  <div class="sub-rejilla">
+    <aside class="toc" aria-label="En esta página">
+      <p class="toc-t">En esta página</p>
+      <ol><li><a href="#en-1-minuto">En 1 minuto</a></li><li><a href="#apuntes">Apuntes</a><ol class="toc-sub"><li><a href="#6-4-1-la-radiacion-del-sol">La radiación del Sol</a></li><li><a href="#6-4-2-6-4-3-la-uv-y-el-escudo-de-ozono">La UV y el escudo de ozono</a></li><li><a href="#6-4-4-efectos-de-la-radiacion-uv">Efectos de la radiación UV</a></li><li><a href="#6-4-5-el-equilibrio-del-ozono">El equilibrio del ozono</a></li><li><a href="#6-4-6-sustancias-que-agotan-el-ozono">Sustancias que agotan el ozono</a></li><li><a href="#6-4-7-el-agujero-de-ozono">El agujero de ozono</a></li><li><a href="#6-4-8-el-protocolo-de-montreal">El Protocolo de Montreal</a></li><li><a href="#6-4-9-un-limite-planetario-que-no-se-cruzo">Un límite planetario que no se cruzó</a></li></ol></li><li><a href="#glosario">Glosario del subtema</a></li><li><a href="#diagrama">Diagrama interactivo</a></li><li><a href="#caso-de-estudio">Caso de estudio</a></li><li><a href="#video">Video</a></li><li><a href="#errores-frecuentes">Errores frecuentes y términos de instrucción</a></li><li><a href="#practica">¡Practica!</a></li><li><a href="#conexiones">Se relaciona con…</a></li><li><a href="#fuentes">Fuentes</a></li></ol>
+    </aside>
+    <div class="sub-cuerpo">
+<section id="en-1-minuto" class="bloque bloque-en-1-minuto aparece" aria-labelledby="h-en-1-minuto">
+  <h2 id="h-en-1-minuto"><span class="bloque-num">2</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-reloj"/></svg>En 1 minuto</h2>
+  <ul><li>El Sol emite radiación de muchas longitudes de onda. Las más <strong>cortas</strong>, como la <strong>ultravioleta (UV)</strong>, tienen <strong>más energía</strong> y son <strong>más peligrosas</strong> para la vida.</li><li>El <strong>ozono de la estratosfera</strong> absorbe <strong>toda la UVC</strong> y <strong>casi toda la UVB</strong>: es un <strong>escudo</strong> para los seres vivos.</li><li>La UV daña el <strong>ADN</strong> (mutaciones y cáncer), reduce la <strong>fotosíntesis</strong> del fitoplancton y causa <strong>quemaduras</strong>, <strong>envejecimiento</strong> de la piel y <strong>cataratas</strong>.</li><li>El ozono se <strong>forma y se destruye</strong> al mismo tiempo; por eso su concentración se mantuvo estable (<strong>equilibrio dinámico</strong>).</li><li>Las <strong>sustancias que agotan el ozono</strong> (como los <strong>CFC</strong>) aceleran su destrucción y causaron el <strong>agujero de ozono</strong> en la Antártida cada primavera.</li><li>El <strong>Protocolo de Montreal</strong> (1987) es el mayor éxito de la cooperación ambiental internacional y evitó que se cruzara el <strong>límite planetario</strong> del ozono.</li><li>La disminución del ozono <strong>no</strong> es una causa del calentamiento global.</li></ul>
+</section>
+<section id="apuntes" class="bloque bloque-apuntes aparece" aria-labelledby="h-apuntes">
+  <h2 id="h-apuntes"><span class="bloque-num">3</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-apuntes"/></svg>Apuntes</h2>
+  <h3 id="6-4-1-la-radiacion-del-sol">6.4.1 La radiación del Sol</h3>
+<p>El Sol emite <strong>radiación electromagnética</strong> de muchas longitudes de onda: desde las <strong>ondas de radio</strong> (onda larga, baja frecuencia) hasta los <strong>rayos gamma</strong> (onda muy corta, alta frecuencia). Cuanto <strong>más corta</strong> la onda, <strong>mayor</strong> su frecuencia y su <strong>energía</strong>.</p>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Radiación</th><th scope="col">Longitud de onda</th><th scope="col">Papel en la biosfera</th></tr></thead><tbody><tr><th scope="row"><strong>Infrarroja (IR)</strong></th><td>Más larga que la luz visible</td><td><strong>Calor</strong>; la emite la superficie y la retienen los GEI (6.1)</td></tr><tr><th scope="row"><strong>Luz visible</strong></th><td>≈ 400–700 nm</td><td>Permite la <strong>fotosíntesis</strong> y la visión</td></tr><tr><th scope="row"><strong>Ultravioleta (UV)</strong></th><td>Más corta que la visible (≈ 100–400 nm)</td><td>Mucha energía: <strong>dañina</strong> para los seres vivos</td></tr></tbody></table></div>
+<h3 id="6-4-2-6-4-3-la-uv-y-el-escudo-de-ozono">6.4.2–6.4.3 La UV y el escudo de ozono</h3>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Energía</th><th scope="col">¿Llega a la superficie?</th></tr></thead><tbody><tr><th scope="row"><strong>UVA</strong> (la más larga)</th><td>Menor</td><td><strong>Sí</strong>, casi toda</td></tr><tr><th scope="row"><strong>UVB</strong></th><td>Media</td><td>Solo una parte: el ozono absorbe <strong>la mayoría</strong></td></tr><tr><th scope="row"><strong>UVC</strong> (la más corta)</th><td><strong>Mayor</strong></td><td><strong>No</strong>: el ozono la absorbe <strong>toda</strong></td></tr></tbody></table></div>
+<p>Las tres pueden dañar a los organismos. El <strong>ozono</strong> de la <strong>estratosfera</strong> (sobre todo entre unos <strong>15 y 35 km</strong>) absorbe la UV, así que llega mucho menos a la superficie. Mira el <a href="#diagrama">diagrama interactivo</a>.</p>
+<h3 id="6-4-4-efectos-de-la-radiacion-uv">6.4.4 Efectos de la radiación UV</h3>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Sobre…</th><th scope="col">Efectos</th></tr></thead><tbody><tr><th scope="row"><strong>El ADN</strong> de todos los seres vivos</th><td><strong>Mutaciones</strong> y <strong>cáncer</strong></td></tr><tr><th scope="row"><strong>El fitoplancton</strong></th><td>Menos <strong>fotosíntesis</strong>: afecta a la base de las cadenas tróficas marinas (2.2)</td></tr><tr><th scope="row"><strong>Las plantas y los cultivos</strong></th><td>Menos crecimiento y rendimiento</td></tr><tr><th scope="row"><strong>Las personas</strong></th><td><strong>Quemaduras solares</strong>, <strong>envejecimiento prematuro</strong> de la piel, <strong>cáncer de piel</strong>, <strong>cataratas</strong> y menor respuesta del sistema inmunitario</td></tr></tbody></table></div>
+<p>Los niños y adolescentes son más vulnerables porque su piel y sus ojos son más sensibles.</p>
+<h3 id="6-4-5-el-equilibrio-del-ozono">6.4.5 El equilibrio del ozono</h3>
+<p>El ozono se <strong>forma</strong> cuando la radiación UV rompe moléculas de oxígeno y sus átomos se unen a otras moléculas de oxígeno. Al mismo tiempo, el ozono se <strong>destruye</strong> al absorber UV y en otras reacciones naturales. Como la <strong>formación</strong> y la <strong>destrucción</strong> ocurren a la vez y al mismo ritmo, la concentración de ozono se mantuvo <strong>constante</strong> durante mucho tiempo: es un <strong>equilibrio dinámico</strong> (1.2).</p>
+<aside class="recuadro recuadro-nota"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-apuntes"/></svg>En el nivel medio no hacen falta fórmulas</p><p>La guía NM no pide símbolos ni ecuaciones químicas del ozono: basta con explicar el <strong>equilibrio</strong> entre formación y destrucción.</p></aside>
+<h3 id="6-4-6-sustancias-que-agotan-el-ozono">6.4.6 Sustancias que agotan el ozono</h3>
+<p>Las <strong>sustancias que agotan el ozono (SAO)</strong> son sobre todo productos industriales:</p>
+<ul><li><strong>CFC</strong> (clorofluorocarbonos), usados en <strong>refrigeradoras</strong>, <strong>aire acondicionado</strong>, <strong>aerosoles</strong> y <strong>espumas plásticas</strong>.</li><li><strong>Halones</strong> (extintores), <strong>HCFC</strong> y <strong>bromuro de metilo</strong> (un pesticida).</li></ul>
+<p>Son muy <strong>estables</strong>: duran <strong>décadas</strong> y suben lentamente hasta la estratosfera. Allí, la UV los rompe y liberan <strong>cloro</strong> o <strong>bromo</strong>. Cada átomo de cloro funciona como un <strong>catalizador</strong>: destruye <strong>muchísimas</strong> moléculas de ozono, una tras otra, sin gastarse. La <strong>destrucción</strong> supera a la <strong>formación</strong> y el equilibrio se <strong>inclina</strong>: baja la cantidad de ozono.</p>
+<aside class="recuadro recuadro-ojo"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Ozono ≠ cambio climático</p><p>La disminución del ozono <strong>no causa</strong> el calentamiento global. Son problemas distintos, aunque los CFC también son <strong>gases de efecto invernadero</strong>.</p></aside>
+<h3 id="6-4-7-el-agujero-de-ozono">6.4.7 El agujero de ozono</h3>
+<p>Con menos ozono, llega <strong>más UVB</strong> a la superficie, con daños para los ecosistemas y la salud.</p>
+<ul><li>La disminución del ozono afectó a la estratosfera de <strong>todo el planeta</strong>.</li><li>Sobre los <strong>polos</strong>, sobre todo sobre la <strong>Antártida</strong>, aparece cada <strong>primavera</strong> (septiembre–octubre en la Antártida) un <strong>«agujero»</strong>: una zona con muy poco ozono. Se forma por las SAO y por las condiciones de esa estación: un frío extremo y vientos que aíslan el aire polar.</li><li>Los agujeros antárticos más grandes, de unos <strong>30 millones de km²</strong>, se registraron en <strong>2000</strong> y <strong>2006</strong>.</li></ul>
+<h3 id="6-4-8-el-protocolo-de-montreal">6.4.8 El Protocolo de Montreal</h3>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Año</th><th scope="col">Paso</th></tr></thead><tbody><tr><th scope="row"><strong>1985</strong></th><td><strong>Convenio de Viena</strong> para la protección de la capa de ozono</td></tr><tr><th scope="row"><strong>1987</strong></th><td><strong>Protocolo de Montreal</strong>, impulsado por el <strong>PNUMA</strong>: regula la <strong>producción</strong>, el <strong>comercio</strong> y el <strong>uso</strong> de los CFC y otras SAO</td></tr><tr><th scope="row"><strong>1990–1999</strong></th><td>Enmiendas de <strong>Londres</strong>, <strong>Copenhague</strong> y <strong>Pekín</strong>: más sustancias y plazos más cortos; un <strong>fondo</strong> para ayudar a los países en desarrollo</td></tr><tr><th scope="row"><strong>2009</strong></th><td>Primer tratado ambiental de la ONU con <strong>ratificación universal</strong> (hoy, 198 partes)</td></tr><tr><th scope="row"><strong>2016</strong></th><td>Enmienda de <strong>Kigali</strong>: reducir los <strong>HFC</strong>, que no dañan el ozono pero son potentes <strong>GEI</strong></td></tr></tbody></table></div>
+<aside class="recuadro recuadro-clave"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-idea"/></svg>¿Por qué tuvo éxito?</p><ul><li>La <strong>ciencia</strong> era clara y el peligro, directo para la <strong>salud</strong>.</li><li>Había <strong>sustitutos</strong> de los CFC y pocas industrias los producían.</li><li><strong>Plazos distintos</strong> y <strong>ayuda financiera</strong> para los países en desarrollo.</li><li>Participaron <strong>todos</strong> los países, y el tratado se fue <strong>actualizando</strong>.</li></ul>
+<p><strong>Lección para el clima:</strong> reducir los combustibles fósiles es mucho más difícil, porque toda la economía depende de ellos.</p></aside>
+<h3 id="6-4-9-un-limite-planetario-que-no-se-cruzo">6.4.9 Un límite planetario que no se cruzó</h3>
+<p>Gracias al Protocolo, se eliminó cerca del <strong>99 %</strong> de las SAO prohibidas. Según la evaluación científica de la OMM y el PNUMA (2022), si se mantienen las políticas actuales, el ozono volverá a los valores de <strong>1980</strong> hacia <strong>2040</strong> en la mayor parte del mundo, hacia <strong>2045</strong> en el Ártico y hacia <strong>2066</strong> en la Antártida. Por eso se considera que <strong>no</strong> se cruzó el <strong>límite planetario</strong> del ozono estratosférico (1.3). La recuperación es <strong>lenta</strong> porque las SAO duran décadas en la atmósfera.</p>
+</section>
+<section id="glosario" class="bloque bloque-glosario aparece" aria-labelledby="h-glosario">
+  <h2 id="h-glosario"><span class="bloque-num">4</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-glosario"/></svg>Glosario del subtema</h2>
+  <dl class="glosario-sub"><div class="termino"><dt><a href="glosario.html#radiacion-electromagnetica">Radiación electromagnética</a></dt><dd>energía que viaja en forma de ondas, desde las ondas de radio hasta los rayos gamma.</dd></div><div class="termino"><dt><a href="glosario.html#longitud-de-onda">Longitud de onda</a></dt><dd>distancia entre dos crestas de una onda; cuanto más corta, más energía.</dd></div><div class="termino"><dt><a href="glosario.html#radiacion-ultravioleta-uv">Radiación ultravioleta (UV)</a></dt><dd>radiación de onda más corta que la luz visible, con mucha energía.</dd></div><div class="termino"><dt><a href="glosario.html#uva-uvb-y-uvc">UVA, UVB y UVC</a></dt><dd>tipos de radiación ultravioleta, de menor a mayor energía.</dd></div><div class="termino"><dt><a href="glosario.html#ozono-estratosferico">Ozono estratosférico</a></dt><dd>ozono de la estratosfera que absorbe la radiación ultravioleta.</dd></div><div class="termino"><dt><a href="glosario.html#capa-de-ozono">Capa de ozono</a></dt><dd>zona de la estratosfera con mayor concentración de ozono.</dd></div><div class="termino"><dt><a href="glosario.html#equilibrio-dinamico-del-ozono">Equilibrio dinámico del ozono</a></dt><dd>estado en que el ozono se forma y se destruye al mismo ritmo.</dd></div><div class="termino"><dt><a href="glosario.html#sustancia-que-agota-el-ozono-sao">Sustancia que agota el ozono (SAO)</a></dt><dd>sustancia que acelera la destrucción del ozono estratosférico.</dd></div><div class="termino"><dt><a href="glosario.html#cfc">CFC</a></dt><dd>clorofluorocarbonos, compuestos sintéticos que liberan cloro en la estratosfera.</dd></div><div class="termino"><dt><a href="glosario.html#halon">Halón</a></dt><dd>compuesto con bromo usado en extintores, que agota el ozono.</dd></div><div class="termino"><dt><a href="glosario.html#agujero-de-ozono">Agujero de ozono</a></dt><dd>zona de la estratosfera polar con muy poco ozono, sobre todo en primavera.</dd></div><div class="termino"><dt><a href="glosario.html#catalizador">Catalizador</a></dt><dd>sustancia que acelera una reacción sin gastarse.</dd></div><div class="termino"><dt><a href="glosario.html#protocolo-de-montreal">Protocolo de Montreal</a></dt><dd>tratado de 1987 que regula las sustancias que agotan el ozono.</dd></div><div class="termino"><dt><a href="glosario.html#enmienda-de-kigali">Enmienda de Kigali</a></dt><dd>acuerdo de 2016 para reducir los HFC, potentes gases de efecto invernadero.</dd></div><div class="termino"><dt><a href="glosario.html#indice-uv">Índice UV</a></dt><dd>escala que indica la intensidad de la radiación ultravioleta y su riesgo para la salud.</dd></div></dl>
+</section>
+<section id="diagrama" class="bloque bloque-diagrama aparece" aria-labelledby="h-diagrama">
+  <h2 id="h-diagrama"><span class="bloque-num">5</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-diagrama"/></svg>Diagrama interactivo</h2>
+  <figure class="diagrama" data-diagrama="6.4-escudo">
+<div class="diagrama-lienzo"><svg role="group" aria-labelledby="dt-6.4-escudo" aria-describedby="dd-6.4-escudo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title id="dt-6.4-escudo">El escudo de ozono frente a la radiación ultravioleta</title>
+<desc id="dd-6.4-escudo">El Sol emite tres tipos de radiación ultravioleta. La UVC, la de onda más corta y más energía, es absorbida toda por la capa de ozono de la estratosfera. La UVB es absorbida en su mayoría y solo una parte llega a la superficie. La UVA, la de onda más larga, llega casi toda a la superficie, donde viven las personas, las plantas y el fitoplancton.</desc>
+<defs>
+  <marker id="f64a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker>
+  <marker id="f64b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C026D3"/></marker>
+</defs>
+
+<!-- CAPA DE OZONO -->
+<g class="surge" style="--d:.1s"><g data-titulo="La capa de ozono" data-info="El **ozono** se concentra en la **estratosfera**, sobre todo entre unos **15 y 35 km** de altura. Es poco, pero **absorbe** la radiación ultravioleta y protege a los seres vivos.">
+  <rect class="marco" x="10" y="140" width="660" height="60" rx="10" fill="#06B6D4" fill-opacity=".35" stroke="#0E7490" stroke-width="2"/>
+  <rect x="22" y="152" width="200" height="36" rx="18" fill="#0E7490"/>
+  <text x="122" y="176" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Capa de ozono</text>
+  <text x="122" y="222" text-anchor="middle" font-size="12" class="t-suave">estratosfera, ~15–35 km</text></g></g>
+
+<!-- SOL -->
+<circle cx="70" cy="62" r="34" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+<text x="70" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#713F12">Sol</text>
+
+<!-- UVC -->
+<g class="surge" style="--d:.3s"><g data-titulo="UVC: toda absorbida" data-info="La **UVC** tiene la onda **más corta** y la **mayor energía**. El ozono la absorbe **toda**: no llega a la superficie.">
+  <path d="M580 50V150" stroke="transparent" stroke-width="30"/>
+  <path d="M580 56V146" stroke="#DB2777" stroke-width="10" stroke-linecap="round"/>
+  <path d="M566 152l28 0M572 140l16 24M588 140l-16 24" stroke="#DB2777" stroke-width="4" stroke-linecap="round"/>
+  <rect x="545" y="14" width="70" height="30" rx="15" fill="#BE185D"/>
+  <text x="580" y="35" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">UVC</text>
+  <text x="580" y="236" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">no llega</text>
+  <text x="580" y="254" text-anchor="middle" font-size="12" class="t-suave">toda absorbida</text></g></g>
+
+<!-- UVB -->
+<g class="surge" style="--d:.5s"><g data-titulo="UVB: casi toda absorbida" data-info="El ozono absorbe **la mayor parte** de la **UVB**, pero una parte llega a la superficie. Si hay **menos ozono**, llega **más UVB**: más cáncer de piel, cataratas y daño al fitoplancton.">
+  <path d="M380 50V330" stroke="transparent" stroke-width="30"/>
+  <path d="M380 56V160" stroke="#C026D3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M380 172V318" stroke="#C026D3" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#f64b)"/>
+  <rect x="345" y="14" width="70" height="30" rx="15" fill="#A21CAF"/>
+  <text x="380" y="35" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">UVB</text>
+  <text x="394" y="236" font-size="13" font-weight="800" class="t-fuerte">llega una parte</text>
+  <text x="394" y="254" font-size="12" class="t-suave">casi toda absorbida</text></g></g>
+
+<!-- UVA -->
+<g class="surge" style="--d:.7s"><g data-titulo="UVA: llega casi toda" data-info="La **UVA** tiene la onda **más larga** de las tres y **menos energía**. Llega casi toda a la superficie. Ayuda a producir **vitamina D**, pero también causa **envejecimiento** de la piel y daño a los ojos.">
+  <path d="M230 50V330" stroke="transparent" stroke-width="30"/>
+  <path d="M230 56V316" stroke="#7C3AED" stroke-width="10" stroke-linecap="round" marker-end="url(#f64a)"/>
+  <rect x="195" y="14" width="70" height="30" rx="15" fill="#6D28D9"/>
+  <text x="230" y="35" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">UVA</text>
+  <text x="244" y="236" font-size="13" font-weight="800" class="t-fuerte">llega</text></g></g>
+
+<!-- ENERGÍA -->
+<text x="560" y="100" text-anchor="end" font-size="12" class="t-suave">más energía →</text>
+<text x="200" y="100" text-anchor="end" font-size="12" class="t-suave">← onda más larga</text>
+
+<!-- SUPERFICIE -->
+<g class="surge" style="--d:.9s"><g data-titulo="La superficie: seres vivos expuestos" data-info="La UV que llega daña el **ADN** (mutaciones y **cáncer**), reduce la **fotosíntesis** del **fitoplancton** y de los cultivos, y en las personas causa **quemaduras**, **envejecimiento** de la piel y **cataratas**.">
+  <rect class="marco" x="10" y="336" width="420" height="54" rx="8" fill="#16A34A" fill-opacity=".45" stroke="#15803D" stroke-width="2"/>
+  <rect x="430" y="336" width="240" height="54" rx="8" fill="#0EA5E9" fill-opacity=".45" stroke="#0369A1" stroke-width="2"/>
+  <circle cx="60" cy="350" r="7" fill="#B45309"/><path d="M60 357v18M52 366h16" stroke="#B45309" stroke-width="4"/>
+  <path d="M100 376l10-26 10 26z" fill="#15803D"/>
+  <circle cx="500" cy="362" r="4" fill="#15803D"/><circle cx="516" cy="370" r="4" fill="#15803D"/><circle cx="530" cy="358" r="4" fill="#15803D"/>
+  <text x="140" y="368" font-size="13" font-weight="800" class="t-fuerte">personas y cultivos</text>
+  <text x="546" y="368" font-size="13" font-weight="800" class="t-fuerte">fitoplancton</text></g></g>
+</svg>
+</div>
+<p class="diagrama-desliza" aria-hidden="true">↔ Desliza el diagrama hacia los lados para verlo completo.</p>
+<div class="diagrama-info" aria-live="polite"><p class="diagrama-ayuda"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-mano"/></svg> Toca una de las 5 zonas del diagrama (o usa Tab y Enter) para ver su explicación.</p></div>
+<figcaption><strong>El escudo de ozono frente a la radiación ultravioleta.</strong> La capa de ozono absorbe toda la UVC y casi toda la UVB; la UVA llega a la superficie. <span class="credito">Diagrama propio de YATUSAS.</span></figcaption>
+</figure>
+<figure class="diagrama" data-diagrama="6.4-equilibrio">
+<div class="diagrama-lienzo"><svg role="group" aria-labelledby="dt-6.4-equilibrio" aria-describedby="dd-6.4-equilibrio" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+<title id="dt-6.4-equilibrio">El equilibrio del ozono y el efecto de las sustancias que lo agotan</title>
+<desc id="dd-6.4-equilibrio">Dos balanzas. A la izquierda, el equilibrio natural: la formación y la destrucción del ozono pesan lo mismo y la balanza está nivelada, así que la cantidad de ozono se mantiene estable. A la derecha, con sustancias que agotan el ozono: el cloro y el bromo de los CFC y halones se suman al lado de la destrucción, la balanza se inclina y la cantidad de ozono baja.</desc>
+
+<rect x="10" y="10" width="320" height="300" rx="16" fill="#06B6D4" fill-opacity=".08" stroke="#0E7490" stroke-width="2"/>
+<rect x="350" y="10" width="320" height="300" rx="16" fill="#DC2626" fill-opacity=".08" stroke="#B91C1C" stroke-width="2"/>
+<rect x="70" y="22" width="200" height="30" rx="15" fill="#0E7490"/>
+<text x="170" y="43" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Equilibrio natural</text>
+<rect x="400" y="22" width="220" height="30" rx="15" fill="#B91C1C"/>
+<text x="510" y="43" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Con SAO (CFC, halones)</text>
+
+<!-- BALANZA 1 -->
+<path d="M170 150L140 230H200Z" fill="#64748B"/><path d="M120 230H220" stroke="#475569" stroke-width="4"/>
+<path d="M60 150H280" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+<path d="M80 150V166M260 150V166" stroke="#334155" stroke-width="2"/>
+
+<g class="surge" style="--d:.2s"><g data-titulo="Formación del ozono" data-info="La radiación **UV** rompe moléculas de **oxígeno**; sus átomos se unen a otras moléculas de oxígeno y forman **ozono**. Ocurre sobre todo sobre el **ecuador** y los trópicos, donde el sol es más intenso.">
+  <rect class="marco f-caja" x="28" y="166" width="104" height="48" rx="10" stroke="#15803D" stroke-width="3"/>
+  <text x="80" y="188" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Formación</text>
+  <text x="80" y="205" text-anchor="middle" font-size="11" class="t-suave">UV + oxígeno</text></g></g>
+
+<g class="surge" style="--d:.4s"><g data-titulo="Destrucción natural del ozono" data-info="El ozono también se **rompe** al absorber UV y en otras reacciones naturales. Como se forma y se destruye **al mismo ritmo**, su cantidad se mantuvo **constante** durante mucho tiempo: es un **equilibrio dinámico**.">
+  <rect class="marco f-caja" x="208" y="166" width="104" height="48" rx="10" stroke="#B91C1C" stroke-width="3"/>
+  <text x="260" y="188" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Destrucción</text>
+  <text x="260" y="205" text-anchor="middle" font-size="11" class="t-suave">natural</text></g></g>
+
+<text x="170" y="266" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Formación = destrucción</text>
+<text x="170" y="286" text-anchor="middle" font-size="12" class="t-suave">el ozono se mantiene estable</text>
+
+<!-- BALANZA 2 -->
+<path d="M510 150L480 230H540Z" fill="#64748B"/><path d="M460 230H560" stroke="#475569" stroke-width="4"/>
+<path d="M404 120L616 180" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+<path d="M420 125V140M600 175V190" stroke="#334155" stroke-width="2"/>
+
+<rect class="f-caja" x="368" y="140" width="104" height="48" rx="10" stroke="#15803D" stroke-width="3"/>
+<text x="420" y="162" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Formación</text>
+<text x="420" y="179" text-anchor="middle" font-size="11" class="t-suave">igual que antes</text>
+
+<g class="surge" style="--d:.6s"><g data-titulo="Las SAO aceleran la destrucción" data-info="En la estratosfera, la UV rompe los **CFC** y los **halones**, que liberan **cloro** y **bromo**. Cada átomo actúa como **catalizador**: destruye muchísimas moléculas de ozono sin gastarse. La destrucción **supera** a la formación.">
+  <rect class="marco f-caja" x="548" y="190" width="104" height="48" rx="10" stroke="#B91C1C" stroke-width="3"/>
+  <text x="600" y="212" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Destrucción</text>
+  <text x="600" y="229" text-anchor="middle" font-size="11" class="t-suave">acelerada</text>
+  <circle cx="566" cy="152" r="13" fill="#16A34A"/><text x="566" y="157" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">Cl</text>
+  <circle cx="594" cy="160" r="13" fill="#16A34A"/><text x="594" y="165" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">Cl</text>
+  <circle cx="580" cy="132" r="13" fill="#B45309"/><text x="580" y="137" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">Br</text>
+  <text x="660" y="88" text-anchor="end" font-size="12" font-weight="800" class="t-fuerte">cloro y bromo</text>
+  <text x="660" y="104" text-anchor="end" font-size="12" class="t-suave">de las SAO</text></g></g>
+
+<g class="surge" style="--d:.8s"><g data-titulo="Resultado: menos ozono" data-info="El equilibrio se **inclina** hacia la destrucción: baja la cantidad de ozono y llega **más UVB** a la superficie. Sobre la **Antártida**, cada **primavera**, se forma el **agujero de ozono**.">
+  <text x="490" y="266" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Destrucción &gt; formación</text>
+  <text x="490" y="286" text-anchor="middle" font-size="12" class="t-suave">el ozono baja (agujero de ozono)</text></g></g>
+</svg>
+</div>
+<p class="diagrama-desliza" aria-hidden="true">↔ Desliza el diagrama hacia los lados para verlo completo.</p>
+<div class="diagrama-info" aria-live="polite"><p class="diagrama-ayuda"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-mano"/></svg> Toca una de las 4 zonas del diagrama (o usa Tab y Enter) para ver su explicación.</p></div>
+<figcaption><strong>El equilibrio del ozono y el efecto de las sustancias que lo agotan.</strong> El ozono se forma y se destruye a la vez; las SAO inclinan la balanza hacia la destrucción. <span class="credito">Diagrama propio de YATUSAS.</span></figcaption>
+</figure>
+</section>
+<section id="caso-de-estudio" class="bloque bloque-caso-de-estudio aparece" aria-labelledby="h-caso-de-estudio">
+  <h2 id="h-caso-de-estudio"><span class="bloque-num">6</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-caso"/></svg>Caso de estudio</h2>
+  <h3 id="el-agujero-de-ozono-y-el-protocolo-de-montreal-caso-de-la-separata-y-del-guion">El agujero de ozono y el Protocolo de Montreal (caso de la separata y del guion)</h3>
+<ul><li>En <strong>1974</strong>, los químicos <strong>Mario Molina</strong> (mexicano) y <strong>Sherwood Rowland</strong> advirtieron que los <strong>CFC</strong> podían destruir el ozono. Recibieron el <strong>Premio Nobel de Química de 1995</strong>, junto con Paul Crutzen.</li><li>En <strong>1985</strong>, científicos británicos publicaron que el ozono sobre la <strong>Antártida</strong> caía enormemente cada primavera. El agujero llegó a extenderse hasta el sur de <strong>Chile</strong> y <strong>Argentina</strong>, donde está Punta Arenas.</li></ul>
+<ul><li>En <strong>1987</strong> se firmó el <strong>Protocolo de Montreal</strong>. En <strong>2009</strong> se convirtió en el primer tratado ambiental con <strong>ratificación universal</strong>.</li><li>Hoy se ha eliminado cerca del <strong>99 %</strong> de las sustancias prohibidas.</li><li>El agujero antártico <strong>todavía aparece</strong> cada primavera, pero se espera que el ozono se recupere hacia <strong>2066</strong> en la Antártida.</li><li><strong>Beneficio extra:</strong> al eliminar gases que también calientan el planeta, el Protocolo y la Enmienda de Kigali ayudan contra el cambio climático. Según la OMM, la Enmienda de Kigali puede <strong>evitar entre 0,3 y 0,5 °C</strong> de calentamiento hacia 2100.</li></ul>
+<aside class="recuadro recuadro-ejemplo"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-caso"/></svg>Radiación UV en el Perú</p><p>En la <strong>sierra</strong> peruana, el <strong>índice UV</strong> llega a valores <strong>extremos</strong>: el SENAMHI registró índices diarios de <strong>14 a 17</strong> en Arequipa (diciembre de 2019), y ciudades como Cusco y Puno han llegado a <strong>18–19</strong> (el nivel «extremadamente alto» empieza en 11). La causa <strong>no</strong> es el agujero de ozono, sino la <strong>altitud</strong> (hay menos atmósfera encima) y el <strong>sol tropical</strong>, casi vertical. <strong>Analízalo:</strong> ¿qué medidas de protección propondrías para un colegio de Puno?</p></aside>
+</section>
+<section id="video" class="bloque bloque-video aparece" aria-labelledby="h-video">
+  <h2 id="h-video"><span class="bloque-num">7</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-video"/></svg>Video</h2>
+  <div class="video-pronto"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-video"/></svg><div><p class="video-pronto-t">Tema 6.4 Ozono estratosférico</p><p>Próximamente. El enlace aparecerá aquí cuando el video esté publicado.</p></div></div>
+</section>
+<section id="errores-frecuentes" class="bloque bloque-errores-frecuentes aparece" aria-labelledby="h-errores-frecuentes">
+  <h2 id="h-errores-frecuentes"><span class="bloque-num">8</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Errores frecuentes y términos de instrucción</h2>
+  <ul><li><strong>Decir que el agujero de ozono causa el calentamiento global.</strong> Son problemas <strong>distintos</strong>: el ozono filtra la <strong>UV</strong>; los GEI retienen el <strong>infrarrojo</strong>.</li><li><strong>Confundir el ozono estratosférico con el troposférico.</strong> El de arriba nos <strong>protege</strong>; el de abajo, cerca del suelo, es un <strong>contaminante</strong> (8.3).</li><li><strong>Pensar que el agujero está sobre todo el planeta.</strong> La disminución es global, pero el <strong>«agujero»</strong> está sobre los <strong>polos</strong>, sobre todo la Antártida, y en <strong>primavera</strong>.</li><li><strong>Creer que el problema ya se resolvió.</strong> El ozono se está <strong>recuperando</strong>, pero tardará décadas porque los CFC duran mucho.</li><li><strong>Atribuir la UV alta de los Andes al agujero de ozono.</strong> Se debe a la <strong>altitud</strong> y al <strong>sol tropical</strong>.</li></ul><h3 id="terminos-de-instruccion">Términos de instrucción típicos</h3><ul><li><strong>Rotule</strong>: las radiaciones UVA, UVB y UVC en un diagrama del escudo de ozono.</li><li><strong>Describa</strong>: los efectos de la radiación UV en los seres vivos.</li><li><strong>Explique</strong>: cómo se mantiene el equilibrio del ozono y cómo lo alteran las SAO.</li><li><strong>Distinga</strong>: entre la disminución del ozono y el calentamiento global.</li><li><strong>Evalúe</strong>: el éxito del Protocolo de Montreal.</li><li><strong>Compare</strong>: el Protocolo de Montreal con los acuerdos sobre el cambio climático.</li></ul>
+</section>
+<section id="practica" class="bloque bloque-practica aparece" aria-labelledby="h-practica">
+  <h2 id="h-practica"><span class="bloque-num">9</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-practica"/></svg>¡Practica!</h2>
+  <div class="practica">
+  <div class="practica-col">
+    <h3 id="tarjetas">Tarjetas de memoria <span class="contador" data-contador-cartas></span></h3>
+    <p class="ayuda">Piensa la respuesta, gira la tarjeta y marca si ya la sabes. Las que marques como «Repasar» quedan pendientes en Mi progreso.</p>
+    <div class="cartas" data-cartas></div>
+  </div>
+  <div class="practica-col">
+    <h3 id="mini-quiz">Mini-quiz de 5 preguntas</h3>
+    <p class="ayuda">Elige una opción: verás al instante si es correcta y por qué.</p>
+    <div class="quiz" data-quiz></div>
+  </div>
+</div>
+<noscript><p class="pendiente">La práctica necesita JavaScript activado.</p></noscript>
+</section>
+<section id="conexiones" class="bloque bloque-conexiones aparece" aria-labelledby="h-conexiones">
+  <h2 id="h-conexiones"><span class="bloque-num">10</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-enlace"/></svg>Se relaciona con…</h2>
+  <ul class="conexiones"><li><a class="conex" href="subtema-1-2.html"><span class="conex-cod" style="--c:#F97316">1.2</span><span class="conex-txt"><strong>Sistemas</strong><span>Equilibrio dinámico y retroalimentación.</span></span></a></li><li><a class="conex" href="subtema-1-3.html"><span class="conex-cod" style="--c:#F97316">1.3</span><span class="conex-txt"><strong>Sostenibilidad</strong><span>Límites planetarios: el del ozono no se cruzó.</span></span></a></li><li><a class="conex" href="subtema-2-2.html"><span class="conex-cod" style="--c:#22C55E">2.2</span><span class="conex-txt"><strong>Energía y biomasa en los ecosistemas</strong><span>Productividad del fitoplancton.</span></span></a></li><li><a class="conex" href="subtema-6-1.html"><span class="conex-cod" style="--c:#06B6D4">6.1</span><span class="conex-txt"><strong>Introducción a la atmósfera</strong><span>Radiación infrarroja y efecto invernadero.</span></span></a></li><li><a class="conex" href="subtema-6-3.html"><span class="conex-cod" style="--c:#06B6D4">6.3</span><span class="conex-txt"><strong>Cambio climático: mitigación y adaptación</strong><span>Acuerdos internacionales sobre el clima.</span></span></a></li><li><span class="conex conex-pronto"><span class="conex-cod" style="--c:#EC4899">8.3</span><span class="conex-txt"><strong>Contaminación del aire urbano</strong><span>Ozono troposférico como contaminante urbano.</span></span><em>en preparación</em></span></li></ul>
+</section>
+<section id="fuentes" class="bloque bloque-fuentes aparece" aria-labelledby="h-fuentes">
+  <h2 id="h-fuentes"><span class="bloque-num">11</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-fuente"/></svg>Fuentes</h2>
+  <ul><li><strong>Separata 6.4 Ozono estratosférico</strong> del curso SAS (basada en Garrett-Nagle, A. D., 2024, <em>Environmental Systems and Societies for the IB Diploma Programme</em>, Pearson): radiación, UV, equilibrio del ozono, SAO, agujero y Protocolo de Montreal.</li><li><strong>Guion del video «Tema 6.4 completo»</strong> de YATUSAS.</li><li>Organización del Bachillerato Internacional (2024). <em>Guía de Sistemas Ambientales y Sociedades</em> (primera evaluación: 2026), subtema 6.4. Contenido explicado con palabras propias.</li><li>OMM y PNUMA (2023). <a href="https://wmo.int/news/media-centre/ozone-layer-recovery-track-helping-avoid-global-warming-05degc" target="_blank" rel="noopener">Ozone layer recovery is on track, helping avoid global warming by 0.5 °C<span class="sr-only"> (abre en otra pestaña)</span></a>.</li><li>NOAA (2022). <a href="https://csl.noaa.gov/assessments/ozone/2022/executivesummary/" target="_blank" rel="noopener">Scientific Assessment of Ozone Depletion 2022: resumen ejecutivo<span class="sr-only"> (abre en otra pestaña)</span></a>.</li><li>Secretaría del Ozono, PNUMA. <a href="https://ozone.unep.org/node/112" target="_blank" rel="noopener">Protocolo de Montreal: ratificación universal<span class="sr-only"> (abre en otra pestaña)</span></a>.</li><li>Gobierno de Australia. <a href="https://www.agriculture.gov.au/sites/default/files/documents/ozone-montreal-brochure.pdf" target="_blank" rel="noopener">Folleto sobre el Protocolo de Montreal<span class="sr-only"> (abre en otra pestaña)</span></a> (tamaño de los agujeros de 2000 y 2006).</li><li>SENAMHI (2019). <a href="https://www.senamhi.gob.pe/load/file/04002SENA-43.pdf" target="_blank" rel="noopener">Boletín de radiación UV de Arequipa<span class="sr-only"> (abre en otra pestaña)</span></a>; Andina. <a href="https://andina.pe/ingles/noticia-radiacion-uv-alcanza-niveles-extremos-10-ciudades-de-sierra-y-selva-698766.aspx" target="_blank" rel="noopener">Radiación UV alcanza niveles extremos en 10 ciudades de la sierra y selva<span class="sr-only"> (abre en otra pestaña)</span></a>.</li></ul>
+</section>
+      <nav class="anterior-siguiente" aria-label="Subtemas">
+        <a href="subtema-6-3.html"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-atras"/></svg><span><small>Anterior</small>6.3 Cambio climático: mitigación y adaptación</span></a>
+        <span></span>
+      </nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <img src="assets/marca/simbolo-128.png" width="64" height="64" alt="Logo de YATUSAS" loading="lazy">
+    <div>
+      <p class="pie-legal">© YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.</p>
+      <p class="pie-nota">Contenido de Nivel Medio basado en las separatas y guiones del curso. Diagramas propios. Fotos con licencia libre, con su crédito.</p>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="datos-pagina">{"codigo":"6.4","titulo":"Ozono estratosférico","url":"subtema-6-4.html","quiz":[{"pregunta":"¿Qué tipo de radiación ultravioleta es absorbida TOTALMENTE por la capa de ozono?","opciones":["UVA","UVB","UVC","Ninguna: todas llegan a la superficie"],"correcta":2,"explicacion":"La UVC, de onda más corta y mayor energía, es absorbida toda. La UVB se absorbe en su mayoría y la UVA llega casi toda."},{"pregunta":"¿Por qué la cantidad de ozono estratosférico se mantuvo constante durante largos períodos?","opciones":["Porque el ozono no reacciona con nada","Porque su formación y su destrucción ocurrían al mismo ritmo","Porque los volcanes lo reponen cada año","Porque la UV no llega a la estratosfera"],"correcta":1,"explicacion":"Es un equilibrio dinámico: el ozono se forma y se destruye a la vez y al mismo ritmo."},{"pregunta":"Un estudiante afirma: «El agujero de ozono es la principal causa del calentamiento global». ¿Qué es correcto?","opciones":["La disminución del ozono no es una causa del calentamiento global","Es correcto: deja entrar más calor infrarrojo","Es correcto: el ozono es el principal GEI","Solo es correcto en la Antártida"],"correcta":0,"explicacion":"Son problemas distintos: el ozono filtra la UV; el calentamiento se debe a los GEI que retienen la radiación infrarroja."},{"pregunta":"¿Por qué los CFC destruyen tanto ozono?","opciones":["Porque absorben toda la luz visible","Porque bajan la temperatura de la estratosfera","Porque reaccionan con el oxígeno del suelo","Porque liberan cloro, que destruye muchas moléculas de ozono sin gastarse"],"correcta":3,"explicacion":"La UV rompe los CFC en la estratosfera y libera cloro, que actúa como catalizador: destruye una molécula de ozono tras otra."},{"pregunta":"¿Qué factor ayudó MÁS al éxito del Protocolo de Montreal frente a los acuerdos climáticos?","opciones":["Que no tenía plazos","Que existían sustitutos de los CFC y pocas industrias los producían","Que solo lo firmaron los países ricos","Que prohibió los combustibles fósiles"],"correcta":1,"explicacion":"Había alternativas y pocos productores, además de ayuda financiera y participación universal. Dejar los combustibles fósiles es mucho más difícil."}],"cartas":[{"frente":"Longitud de onda y energía","reverso":"Cuanto más corta la onda, mayor la frecuencia y la energía: la UV es más peligrosa que la luz visible o el infrarrojo."},{"frente":"Papel de la luz visible y del infrarrojo","reverso":"Visible: fotosíntesis y visión. Infrarrojo: calor, retenido por los GEI."},{"frente":"UVA, UVB y UVC","reverso":"UVC: toda absorbida por el ozono. UVB: la mayoría absorbida. UVA: llega casi toda."},{"frente":"¿Dónde está la capa de ozono?","reverso":"En la estratosfera, sobre todo entre unos 15 y 35 km de altura."},{"frente":"Efectos de la UV en los seres vivos","reverso":"Daño al ADN (mutaciones, cáncer) y menos fotosíntesis en el fitoplancton y los cultivos."},{"frente":"Efectos de la UV en las personas","reverso":"Quemaduras solares, envejecimiento prematuro de la piel, cáncer de piel y cataratas."},{"frente":"Equilibrio del ozono","reverso":"El ozono se forma y se destruye a la vez y al mismo ritmo: equilibrio dinámico."},{"frente":"Sustancias que agotan el ozono (SAO)","reverso":"CFC, halones, HCFC y bromuro de metilo: liberan cloro o bromo en la estratosfera."},{"frente":"¿Por qué un átomo de cloro es tan dañino?","reverso":"Actúa como catalizador: destruye muchísimas moléculas de ozono sin gastarse."},{"frente":"Agujero de ozono","reverso":"Zona con muy poco ozono sobre los polos, sobre todo la Antártida en primavera (septiembre–octubre)."},{"frente":"¿El agujero de ozono causa el calentamiento global?","reverso":"No. El ozono filtra la UV; el calentamiento se debe a los GEI que retienen el infrarrojo."},{"frente":"Protocolo de Montreal","reverso":"1987, impulsado por el PNUMA: regula producción, comercio y uso de CFC y otras SAO; ratificación universal en 2009."},{"frente":"Enmienda de Kigali","reverso":"2016: reducir los HFC, que no dañan el ozono pero son potentes gases de efecto invernadero."},{"frente":"¿Por qué tuvo éxito Montreal?","reverso":"Ciencia clara, sustitutos disponibles, pocos productores, plazos distintos, fondo de ayuda y participación de todos."},{"frente":"Recuperación del ozono","reverso":"Valores de 1980 hacia 2040 (mayor parte del mundo), 2045 (Ártico) y 2066 (Antártida), según OMM/PNUMA 2022."}]}</script>
+<script src="assets/indice.js?v=mxsgz7sa" defer></script>
+<script src="assets/app.js?v=mxsgz7sa" defer></script>
+</body>
+</html>

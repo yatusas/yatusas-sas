@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estas es una amenaza **indirecta** a la biodiversidad?",
+    "opciones": ["La contaminación de un río por un relave minero", "La caza furtiva de tortugas marinas", "La captura de loros para venderlos como mascotas", "La pesca de una especie por encima de su tasa de renovación"],
+    "correcta": 0,
+    "explicacion": "La contaminación cambia el ambiente, y ese cambio afecta a las especies: es indirecta. La caza furtiva, el tráfico de mascotas y la sobreexplotación retiran individuos directamente."
+  },
+  {
+    "pregunta": "Un pez introducido en un lago crece de forma exponencial durante varios años. ¿Qué lo explica **mejor**?",
+    "opciones": ["Que es una especie en peligro crítico", "Que el lago tiene mucha diversidad genética", "Que en el lago no tiene depredadores, competidores ni enfermedades que lo controlen", "Que la UICN lo clasificó como Preocupación menor"],
+    "correcta": 2,
+    "explicacion": "Sin los factores limitantes de su lugar de origen, la población crece sin freno (curva J), hasta que se agoten los recursos."
+  },
+  {
+    "pregunta": "¿Cuál de estos rasgos hace a una especie **más** vulnerable a la extinción?",
+    "opciones": ["Vivir en muchos continentes", "Tener muchas crías cada año", "Tener una dieta muy variada", "Reproducirse muy lentamente, con una cría cada varios años"],
+    "correcta": 3,
+    "explicacion": "Un potencial reproductivo bajo hace que la población tarde mucho en recuperarse de cualquier pérdida, como ocurre con el orangután."
+  },
+  {
+    "pregunta": "¿Qué categorías de la Lista Roja de la UICN se consideran «amenazadas»?",
+    "opciones": ["Preocupación menor, Casi amenazada y Vulnerable", "Vulnerable, En peligro y En peligro crítico", "En peligro crítico, Extinta en estado silvestre y Extinta", "Solo En peligro crítico"],
+    "correcta": 1,
+    "explicacion": "Las categorías amenazadas son VU, EN y CR. EW y EX ya indican extinción (en la naturaleza o total)."
+  },
+  {
+    "pregunta": "Varias flotas de distintos países pescan sin límites en aguas internacionales hasta agotar una especie. Es un ejemplo de:",
+    "opciones": ["Especiación", "Sucesión secundaria", "La tragedia de los bienes comunes", "Biomagnificación"],
+    "correcta": 2,
+    "explicacion": "Cada usuario busca su beneficio a corto plazo en un recurso que nadie controla del todo; el resultado es la sobreexplotación, que perjudica a todos."
+  }
+]

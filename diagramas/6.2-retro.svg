@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>Dos bucles de retroalimentación positiva del cambio climático</title>
+<desc>A la izquierda, el bucle del hielo y el albedo: más calor derrite el hielo, queda una superficie más oscura con menos albedo, se absorbe más energía y hay aún más calor. A la derecha, el bucle del permafrost: más calor descongela el permafrost, se descompone materia orgánica y sale metano, aumenta el efecto invernadero y hay aún más calor. En el centro de cada bucle, un signo más indica retroalimentación positiva.</desc>
+<defs>
+  <marker id="f62a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+
+<text x="170" y="34" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Hielo y albedo</text>
+<text x="510" y="34" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Metano del permafrost</text>
+
+<!-- BUCLE ALBEDO -->
+<g class="surge" style="--d:.1s"><g data-titulo="Bucle hielo–albedo" data-info="**Más calor** → se **derrite** el hielo y la nieve → queda **tierra u océano oscuro** con **menos albedo** → se **absorbe más energía** solar → **más calor**. Cada vuelta refuerza la anterior: el cambio se **acelera**. Pasa en el Ártico y en los glaciares andinos.">
+  <g class="f-caja" stroke="#06B6D4" stroke-width="3">
+    <rect class="marco" x="110" y="88" width="120" height="44" rx="10"/><rect class="marco" x="210" y="188" width="120" height="44" rx="10"/>
+    <rect class="marco" x="110" y="288" width="120" height="44" rx="10"/><rect class="marco" x="10" y="188" width="120" height="44" rx="10"/></g>
+  <text x="170" y="115" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Más calor</text>
+  <text x="270" y="206" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Se derrite</text>
+  <text x="270" y="222" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">el hielo</text>
+  <text x="170" y="306" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Superficie oscura:</text>
+  <text x="170" y="322" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">menos albedo</text>
+  <text x="70" y="206" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Se absorbe</text>
+  <text x="70" y="222" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">más energía</text>
+  <g stroke="#DC2626" stroke-width="4" fill="none">
+    <path d="M232 112Q262 120 266 180" marker-end="url(#f62a)"/><path d="M268 236Q262 300 238 308" marker-end="url(#f62a)"/>
+    <path d="M108 308Q78 300 74 240" marker-end="url(#f62a)"/><path d="M72 184Q78 120 102 112" marker-end="url(#f62a)"/></g></g></g>
+
+<!-- BUCLE METANO -->
+<g class="surge" style="--d:.3s"><g data-titulo="Bucle del permafrost y el metano" data-info="**Más calor** → se **descongela el permafrost** de las zonas frías → la materia orgánica congelada se **descompone** y libera **metano** (y CO₂) → **más efecto invernadero** → **más calor**. Es uno de los **puntos de inflexión** que más preocupan.">
+  <g class="f-caja" stroke="#06B6D4" stroke-width="3">
+    <rect class="marco" x="450" y="88" width="120" height="44" rx="10"/><rect class="marco" x="550" y="188" width="120" height="44" rx="10"/>
+    <rect class="marco" x="450" y="288" width="120" height="44" rx="10"/><rect class="marco" x="350" y="188" width="120" height="44" rx="10"/></g>
+  <text x="510" y="115" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Más calor</text>
+  <text x="610" y="206" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Se descongela</text>
+  <text x="610" y="222" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">el permafrost</text>
+  <text x="510" y="306" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Sale metano</text>
+  <text x="510" y="322" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">(y CO₂)</text>
+  <text x="410" y="206" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Más efecto</text>
+  <text x="410" y="222" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">invernadero</text>
+  <g stroke="#DC2626" stroke-width="4" fill="none">
+    <path d="M572 112Q602 120 606 180" marker-end="url(#f62a)"/><path d="M608 236Q602 300 578 308" marker-end="url(#f62a)"/>
+    <path d="M448 308Q418 300 414 240" marker-end="url(#f62a)"/><path d="M412 184Q418 120 442 112" marker-end="url(#f62a)"/></g></g></g>
+
+<!-- SIGNOS -->
+<g class="surge" style="--d:.5s"><g data-titulo="Retroalimentación positiva (+)" data-info="La **retroalimentación positiva** aleja al sistema del equilibrio y **amplifica** el cambio inicial. La **negativa** lo devuelve al equilibrio: por ejemplo, más CO₂ puede aumentar la fotosíntesis, que absorbe más CO₂.">
+  <circle class="marco" cx="170" cy="210" r="26" fill="#DC2626"/>
+  <circle class="marco" cx="510" cy="210" r="26" fill="#DC2626"/>
+  <text x="170" y="220" text-anchor="middle" font-size="28" font-weight="800" class="t-blanco">+</text>
+  <text x="510" y="220" text-anchor="middle" font-size="28" font-weight="800" class="t-blanco">+</text></g></g>
+
+<text x="340" y="370" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Ambos bucles aceleran el calentamiento</text>
+<text x="340" y="390" text-anchor="middle" font-size="12" class="t-suave">+ = retroalimentación positiva</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>Técnicas de conservación del suelo</title>
+<desc>Un paisaje agrícola. A la izquierda, una ladera con terrazas escalonadas; en el centro, una colina con surcos de arado en contorno; a la derecha, una llanura con una hilera de árboles cortavientos que frena el viento y un campo con cultivo de cobertura. Abajo, un saco de compost y cal para la fertilidad. Cada técnica se puede tocar para ver qué problema resuelve.</desc>
+<defs>
+  <marker id="f52a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0369A1"/></marker>
+</defs>
+
+<rect x="0" y="0" width="680" height="400" class="f-fondo"/>
+
+<!-- TERRAZAS -->
+<g class="surge" style="--d:.1s"><g data-titulo="Terrazas (andenes)" data-info="Convierten una ladera en **escalones planos** con un muro en el borde. Frenan la **escorrentía**, aumentan la **infiltración** y reducen la **erosión hídrica**. Permiten cultivar en pendientes muy fuertes, como los **andenes** de los Andes. Costo: mucha mano de obra para construirlas y mantenerlas.">
+  <path class="marco" d="M20 330V130h40v40h40v40h40v40h40v40h40v40z" fill="#A16207" stroke="#713F12" stroke-width="2"/>
+  <g stroke="#57534E" stroke-width="4"><path d="M60 130v40M100 170v40M140 210v40M180 250v40M220 290v40"/></g>
+  <g fill="#16A34A"><circle cx="34" cy="122" r="6"/><circle cx="48" cy="122" r="6"/><circle cx="74" cy="162" r="6"/><circle cx="88" cy="162" r="6"/><circle cx="114" cy="202" r="6"/><circle cx="128" cy="202" r="6"/><circle cx="154" cy="242" r="6"/><circle cx="168" cy="242" r="6"/><circle cx="194" cy="282" r="6"/><circle cx="208" cy="282" r="6"/></g>
+  <text x="40" y="100" font-size="14" font-weight="800" class="t-fuerte">Terrazas</text></g></g>
+
+<!-- CONTORNO -->
+<g class="surge" style="--d:.25s"><g data-titulo="Arado en contorno" data-info="Se ara **siguiendo las curvas de nivel**, en ángulo recto con la pendiente. Cada surco funciona como una pequeña barrera que **frena el agua** y el suelo. Es barato, pero no basta en pendientes muy fuertes o con lluvias intensas: ahí se usan terrazas.">
+  <path class="marco" d="M250 330C280 200 360 170 420 170S520 230 540 330z" fill="#CA8A04" stroke="#854D0E" stroke-width="2"/>
+  <g stroke="#713F12" stroke-width="3" fill="none"><path d="M290 290c40-20 180-20 220 0"/><path d="M305 255c35-18 150-18 190 0"/><path d="M325 222c30-14 120-14 150 0"/><path d="M350 192c25-10 75-10 100 0"/></g>
+  <text x="395" y="156" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Arado en contorno</text></g></g>
+
+<!-- CORTAVIENTOS -->
+<g class="surge" style="--d:.4s"><g data-titulo="Cortavientos" data-info="Hileras de **árboles o setos** que reducen la **velocidad del viento**. Así el viento no levanta las partículas finas del suelo: se reduce la **erosión eólica**. También dan sombra, madera y hábitat.">
+  <g class="marco" fill="#15803D" stroke="#14532D" stroke-width="2"><circle cx="580" cy="230" r="18"/><circle cx="580" cy="200" r="15"/><circle cx="612" cy="230" r="18"/><circle cx="612" cy="200" r="15"/></g>
+  <g stroke="#713F12" stroke-width="5"><path d="M580 248v24M612 248v24"/></g>
+  <path d="M556 210H520M556 236H526" stroke="transparent" stroke-width="22"/>
+  <text x="596" y="172" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Cortavientos</text></g></g>
+
+<g class="surge" style="--d:.5s"><g data-titulo="El viento" data-info="El viento sopla con fuerza sobre la llanura. **Antes** del cortavientos va rápido (flechas largas); **después**, va lento (flechas cortas).">
+  <path d="M640 90H560" stroke="transparent" stroke-width="22"/>
+  <g stroke="#0369A1" stroke-width="4"><path d="M676 110H640" marker-end="url(#f52a)"/><path d="M676 128H646" marker-end="url(#f52a)"/></g>
+  <text x="664" y="98" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">viento</text></g></g>
+
+<!-- COBERTURA -->
+<g class="surge" style="--d:.6s"><g data-titulo="Cultivo de cobertura" data-info="Mantiene el suelo **siempre cubierto** de plantas. Protege de las gotas de lluvia y del viento, y sus raíces sujetan el suelo. Si son **leguminosas**, añaden nitrógeno; al enterrarlas sirven de **abono verde**.">
+  <rect class="marco" x="550" y="290" width="120" height="40" fill="#4D7C0F" stroke="#365314" stroke-width="2"/>
+  <g fill="#84CC16"><path d="M560 290l6-14 6 14zM580 290l6-14 6 14zM600 290l6-14 6 14zM620 290l6-14 6 14zM640 290l6-14 6 14zM656 290l6-14 6 14z"/></g>
+  <text x="610" y="350" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Cultivo de cobertura</text></g></g>
+
+<!-- FERTILIDAD -->
+<g class="surge" style="--d:.75s"><g data-titulo="Compost, abonos verdes y cal" data-info="Conservan la **fertilidad**. El **compost** y los **abonos verdes** devuelven materia orgánica y nutrientes, y mejoran la retención de agua. La **cal** reduce la acidez de los suelos ácidos.">
+  <rect class="marco f-caja" x="280" y="344" width="150" height="44" rx="10" stroke="#B45309" stroke-width="2"/>
+  <text x="355" y="364" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">compost · abono verde</text>
+  <text x="355" y="381" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">cal</text></g></g>
+
+<g class="surge" style="--d:.9s"><g data-titulo="Técnicas de cultivo" data-info="Evitar el **sobrepastoreo** y el **sobrecultivo**, no cultivar **tierras marginales**, **rotar** cultivos, sembrar **cultivos mixtos** o **en franjas**, el **laboreo reducido** y usar menos **maquinaria pesada** en suelos húmedos.">
+  <rect class="marco f-caja" x="20" y="344" width="230" height="44" rx="10" stroke="#B45309" stroke-width="2"/>
+  <text x="135" y="364" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">rotación · cultivos mixtos</text>
+  <text x="135" y="381" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">laboreo reducido</text></g></g>
+
+<text x="340" y="30" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Agua: terrazas y contorno · viento: cortavientos · ambos: cobertura</text>
+</svg>

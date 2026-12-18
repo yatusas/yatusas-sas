@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1 Suelo · YATUSAS SAS</title>
+<meta name="description" content="Apuntes, glosario, diagrama interactivo y práctica de SAS 5.1 Suelo (Nivel Medio).">
+<meta name="theme-color" content="#0D3B57">
+<link rel="icon" type="image/png" href="assets/marca/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/marca/icono-192.png">
+<link rel="preload" href="assets/fonts/Nunito-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="assets/estilos.css?v=mxsgz7sa">
+<script>try{var p=JSON.parse(localStorage.getItem("yts:prefs")||"{}");if(p.tema==="lectura")document.documentElement.classList.add("lectura");else if(p.tema==="oscuro"||(p.tema!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("oscuro");if(p.letra)document.documentElement.style.setProperty("--escala",p.letra)}catch(e){}</script>
+</head>
+<body class="pag-subtema" style="--tema:#D97706;--tema-tinta:#B45309;--tema-claro:#FDF3E3">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-planeta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></symbol><symbol id="i-hoja" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l8-8"/></symbol><symbol id="i-flor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="2.4"/><path d="M12 6.6c0-3 3.4-3 2.6-.2M14.3 9.6c2.8 1 1.6 4.2-.8 2.6M9.7 9.6c-2.8 1-1.6 4.2.8 2.6M12 6.6c0-3-3.4-3-2.6-.2"/><path d="M12 12v8M12 17c-2-2-4-2-5-1M12 18c2-2 4-2 5-1"/></symbol><symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.8 6 11a6 6 0 0 1-12 0c0-4.2 6-11 6-11z"/><path d="M9.5 15a2.6 2.6 0 0 0 2.5 2.4"/></symbol><symbol id="i-brote" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-7"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2.4-5-6-5 0 3 2.4 5 6 5z"/><path d="M5 20h14"/></symbol><symbol id="i-nube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .6-8A5.5 5.5 0 0 0 7 9.5 4.3 4.3 0 0 0 7 18z"/><path d="M9 21l1-2M13 21l1-2"/></symbol><symbol id="i-rayo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3L5 13h6l-1 8 8-10h-6l1-8z"/></symbol><symbol id="i-ciudad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l4-2v13M9 20V5h6v15M15 20v-9h4v9"/><path d="M11 8h2M11 11h2M11 14h2"/></symbol><symbol id="i-buscar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol><symbol id="i-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol><symbol id="i-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-imprimir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v7h-3"/><path d="M7 14h10v7H7z"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></symbol><symbol id="i-libro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/></symbol><symbol id="i-reloj" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-apuntes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h5"/></symbol><symbol id="i-glosario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M9 9h6M9 12h4"/></symbol><symbol id="i-diagrama" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="7" height="5" rx="1"/><rect x="14" y="15" width="7" height="5" rx="1"/><path d="M6.5 9v4.5a2 2 0 0 0 2 2H14"/><path d="M12 13.5l2 2-2 2"/></symbol><symbol id="i-caso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></symbol><symbol id="i-alerta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4M12 17.2v.3"/></symbol><symbol id="i-practica" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="12" height="14" rx="2"/><path d="M8.5 6V5a2 2 0 0 1 2-2H18a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-2.5"/></symbol><symbol id="i-enlace" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-fuente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-3.5L6 20z"/></symbol><symbol id="i-idea" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.3 1 2.2h5.2c0-.9.4-1.7 1-2.2A6 6 0 0 0 12 3z"/></symbol><symbol id="i-flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-atras" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-progreso" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol><symbol id="i-examen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z"/><path d="M9 8l1.5 1.5L13 7M9 14l1.5 1.5L13 13M15 8h0M15 14h0"/></symbol><symbol id="i-mano" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4.5a1.5 1.5 0 0 1 3 0V11M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6.5 7-2.6 0-4-1.4-5.5-3.6L3.5 13a1.6 1.6 0 0 1 2.6-1.8L8 13.5"/></symbol><symbol id="i-girar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol><symbol id="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></symbol></defs></svg>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="index.html" aria-label="YATUSAS · SAS, ir al inicio">
+      <img src="assets/marca/simbolo-128.png" width="48" height="48" alt="Logo de YATUSAS">
+      <span class="marca-txt"><span class="marca-1">YATUSAS</span><span class="marca-2">Sistemas Ambientales y Sociedades · NM</span></span>
+    </a>
+    <form class="busca-barra" action="buscar.html" method="get" role="search">
+      <label class="sr-only" for="q-barra">Buscar en el sitio</label>
+      <svg class="ico " aria-hidden="true" focusable="false"><use href="#i-buscar"/></svg>
+      <input id="q-barra" name="q" type="search" placeholder="Buscar un concepto…" autocomplete="off" data-autocompletar>
+      <div class="sugerencias" role="listbox" aria-label="Sugerencias" hidden></div>
+    </form>
+    <div class="herramientas">
+      <button type="button" class="btn-ico" data-letra="-1" aria-label="Letra más pequeña"><span aria-hidden="true">A−</span></button>
+      <button type="button" class="btn-ico" data-letra="1" aria-label="Letra más grande"><span aria-hidden="true">A+</span></button>
+      <button type="button" class="btn-ico" data-tema-oscuro aria-label="Cambiar el fondo: día, noche o lectura" title="Fondo: día, noche o lectura"><svg class="ico solo-claro" aria-hidden="true" focusable="false"><use href="#i-luna"/></svg><svg class="ico solo-oscuro" aria-hidden="true" focusable="false"><use href="#i-libro"/></svg><svg class="ico solo-lectura" aria-hidden="true" focusable="false"><use href="#i-sol"/></svg></button>
+      <button type="button" class="btn-ico btn-menu" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <nav id="menu-principal" class="menu" aria-label="Principal">
+    <ul><li><a href="index.html">Inicio</a></li><li><a href="index.html#temas" aria-current="page">Temas</a></li><li><a href="glosario.html">Glosario</a></li><li><a href="progreso.html">Mi progreso</a></li><li><a href="examenes.html">Exámenes y trabajos</a></li></ul>
+  </nav>
+</header>
+<main id="contenido" class="subtema" tabindex="-1">
+<div class="envoltura">
+  <nav class="migas" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="tema-5.html">Tema 5 · Suelo</a></li><li aria-current="page">5.1</li></ol></nav>
+  <header class="sub-cabecera aparece">
+    <div class="sub-cabecera-txt">
+      <p class="sub-etiquetas"><span class="sub-codigo">5.1</span><span class="insignia-nm" title="Nivel Medio">NM</span><span class="chip-concepto"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-idea"/></svg>Concepto clave: Sistemas</span></p>
+      <h1>Suelo</h1>
+      <p class="pregunta-guia"><span>Pregunta guía</span>¿Cómo afectan las actividades humanas a la estabilidad de los sistemas edáficos?</p>
+      <div class="sub-acciones">
+        <button type="button" class="btn btn-estudiado" data-estudiado="5.1" aria-pressed="false"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>Marcar como estudiado</span></button>
+        <button type="button" class="btn btn-sec" data-imprimir><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-imprimir"/></svg><span>Imprimir apuntes</span></button>
+      </div>
+    </div>
+    <div class="sub-cabecera-ico" aria-hidden="true"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-brote"/></svg></div>
+  </header>
+  <div class="sub-rejilla">
+    <aside class="toc" aria-label="En esta página">
+      <p class="toc-t">En esta página</p>
+      <ol><li><a href="#en-1-minuto">En 1 minuto</a></li><li><a href="#apuntes">Apuntes</a><ol class="toc-sub"><li><a href="#5-1-1-el-suelo-como-sistema">El suelo como sistema</a></li><li><a href="#5-1-2-de-que-esta-hecho-el-suelo">¿De qué está hecho el suelo?</a></li><li><a href="#5-1-3-el-perfil-del-suelo">El perfil del suelo</a></li><li><a href="#5-1-4-entradas-del-suelo">Entradas del suelo</a></li><li><a href="#5-1-5-salidas-del-suelo">Salidas del suelo</a></li><li><a href="#5-1-6-5-1-7-transferencias-y-transformaciones">Transferencias y transformaciones</a></li><li><a href="#5-1-8-diagrama-de-flujo-del-sistema-edafico">Diagrama de flujo del sistema edáfico</a></li><li><a href="#5-1-9-el-suelo-sostiene-las-plantas">El suelo sostiene las plantas</a></li><li><a href="#5-1-10-el-suelo-y-la-biodiversidad">El suelo y la biodiversidad</a></li><li><a href="#5-1-11-el-suelo-recicla-los-elementos">El suelo recicla los elementos</a></li><li><a href="#5-1-12-5-1-13-textura-y-productividad">Textura y productividad</a></li><li><a href="#5-1-14-sumidero-almacen-o-fuente-de-carbono">Sumidero, almacén o fuente de carbono</a></li></ol></li><li><a href="#glosario">Glosario del subtema</a></li><li><a href="#diagrama">Diagrama interactivo</a></li><li><a href="#caso-de-estudio">Caso de estudio</a></li><li><a href="#video">Video</a></li><li><a href="#errores-frecuentes">Errores frecuentes y términos de instrucción</a></li><li><a href="#practica">¡Practica!</a></li><li><a href="#conexiones">Se relaciona con…</a></li><li><a href="#fuentes">Fuentes</a></li></ol>
+    </aside>
+    <div class="sub-cuerpo">
+<section id="en-1-minuto" class="bloque bloque-en-1-minuto aparece" aria-labelledby="h-en-1-minuto">
+  <h2 id="h-en-1-minuto"><span class="bloque-num">2</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-reloj"/></svg>En 1 minuto</h2>
+  <ul><li>El suelo es un <strong>sistema abierto</strong> y dinámico: tiene <strong>entradas</strong>, <strong>salidas</strong>, <strong>reservas</strong> y <strong>flujos</strong>.</li><li>Tiene cuatro componentes: <strong>minerales</strong> (de la roca meteorizada), <strong>materia orgánica</strong>, <strong>agua</strong> y <strong>aire</strong>.</li><li>Se ordena en capas llamadas <strong>horizontes</strong> (O, A, E, B, C), que forman el <strong>perfil del suelo</strong>.</li><li>Entradas: materia orgánica muerta, meteorización, lluvia, energía solar… y entradas humanas (compost, fertilizantes, riego). Salidas: descomposición, <strong>erosión</strong>, <strong>lixiviación</strong>, absorción por las raíces, gases y calor.</li><li>El suelo es la <strong>base de los ecosistemas terrestres</strong>: sostiene las plantas, guarda agua y nutrientes (N, P, K) y alberga una enorme <strong>biodiversidad</strong>.</li><li>La <strong>textura</strong> (arena, limo, arcilla y humus) afecta la productividad: el suelo <strong>franco</strong> es el más productivo.</li><li>Un suelo puede ser <strong>sumidero</strong>, <strong>almacén</strong> o <strong>fuente</strong> de carbono.</li></ul>
+</section>
+<section id="apuntes" class="bloque bloque-apuntes aparece" aria-labelledby="h-apuntes">
+  <h2 id="h-apuntes"><span class="bloque-num">3</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-apuntes"/></svg>Apuntes</h2>
+  <h3 id="5-1-1-el-suelo-como-sistema">5.1.1 El suelo como sistema</h3>
+<p>El <strong>suelo</strong> es la capa más externa de la superficie terrestre. Es un buen ejemplo de <strong>sistema abierto</strong> (1.2): intercambia <strong>materia y energía</strong> con la atmósfera, las rocas, el agua y los seres vivos. Si cambia una entrada (por ejemplo, el clima), cambian también las características del suelo.</p>
+<p>El suelo fértil tarda <strong>miles de años</strong> en formarse, mucho más que una vida humana: en la práctica es un <strong>recurso no renovable</strong>.</p>
+<h3 id="5-1-2-de-que-esta-hecho-el-suelo">5.1.2 ¿De qué está hecho el suelo?</h3>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Componente</th><th scope="col">Qué incluye</th></tr></thead><tbody><tr><th scope="row"><strong>Minerales</strong> (inorgánicos)</th><td>Fragmentos de roca, <strong>arena</strong>, <strong>limo</strong> y <strong>arcilla</strong>, que vienen de la <strong>meteorización</strong> de la roca madre</td></tr><tr><th scope="row"><strong>Materia orgánica</strong></th><td><strong>Hojarasca</strong> (restos en descomposición), <strong>humus</strong> (materia oscura y resistente) y <strong>organismos vivos</strong> (lombrices, bacterias, hongos, raíces)</td></tr><tr><th scope="row"><strong>Agua</strong></th><td>La <strong>solución edáfica</strong>: agua con minerales disueltos, de donde las plantas toman sus nutrientes</td></tr><tr><th scope="row"><strong>Aire</strong></th><td>Ocupa los poros que no tienen agua: <strong>más agua = menos aire</strong></td></tr></tbody></table></div>
+<p>Según la separata, la materia orgánica suele ser apenas el <strong>2–6 %</strong> del suelo, pero es clave: alimenta a los organismos, <strong>une las partículas</strong> (menos erosión), <strong>retiene agua</strong>, mejora la <strong>aireación</strong> y aporta <strong>nutrientes</strong>.</p>
+<h3 id="5-1-3-el-perfil-del-suelo">5.1.3 El perfil del suelo</h3>
+<p>Con el tiempo, el suelo se organiza en capas horizontales llamadas <strong>horizontes</strong>. El conjunto es el <strong>perfil del suelo</strong>, que pasa de <strong>más orgánico arriba</strong> a <strong>más mineral abajo</strong> (mira el <a href="#diagrama">diagrama interactivo</a>):</p>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Horizonte</th><th scope="col">Qué es</th></tr></thead><tbody><tr><th scope="row"><strong>O</strong></th><td>Capa <strong>orgánica</strong>: hojarasca y humus</td></tr><tr><th scope="row"><strong>A</strong></th><td>Mezcla de humus y minerales; <strong>oscuro y fértil</strong></td></tr><tr><th scope="row"><strong>E</strong></th><td>Capa <strong>lavada</strong> por la lixiviación (no siempre existe)</td></tr><tr><th scope="row"><strong>B</strong></th><td>Donde se <strong>depositan</strong> los materiales lavados desde arriba</td></tr><tr><th scope="row"><strong>C</strong></th><td><strong>Roca madre</strong> meteorizada</td></tr></tbody></table></div>
+<aside class="recuadro recuadro-examen"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-examen"/></svg>Aplicación de habilidades</p><ul><li>Toma muestras del <strong>horizonte B</strong> de dos suelos: uno de un jardín o chacra y otro de un ecosistema natural.</li><li>Compara su <strong>textura</strong>, <strong>materia orgánica</strong>, <strong>NPK</strong> (nitrógeno, fósforo y potasio), <strong>aireación</strong>, <strong>drenaje</strong> y <strong>retención de agua</strong>.</li><li>Calcula el <strong>carbono</strong> de una muestra seca: pésala, <strong>quema</strong> la materia orgánica en un crisol y vuelve a pesar. <strong>% de materia orgánica = (masa inicial − masa final) ÷ masa inicial × 100.</strong></li></ul></aside>
+<h3 id="5-1-4-entradas-del-suelo">5.1.4 Entradas del suelo</h3>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Ejemplos</th></tr></thead><tbody><tr><th scope="row"><strong>Materia orgánica muerta</strong></th><td>Restos vegetales, animales muertos, estiércol</td></tr><tr><th scope="row"><strong>Minerales e inorgánicos</strong></th><td><strong>Meteorización</strong> de la roca, materiales que traen el <strong>viento</strong> y los <strong>ríos</strong>, <strong>lluvia</strong> con minerales disueltos, gases del aire</td></tr><tr><th scope="row"><strong>Energía</strong></th><td><strong>Radiación solar</strong> que calienta el suelo</td></tr><tr><th scope="row"><strong>Entradas humanas</strong></th><td><strong>Compost</strong>, <strong>fertilizantes</strong>, <strong>agroquímicos</strong> (pesticidas, herbicidas), <strong>riego</strong></td></tr></tbody></table></div>
+<p>Algunas entradas vienen <strong>de otros ecosistemas</strong>: las aves marinas depositan <strong>guano</strong> en islas de la costa peruana, una transferencia de nutrientes <strong>del océano a la tierra</strong>.</p>
+<aside class="recuadro recuadro-ojo"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Entradas humanas con costo</p><ul><li><strong>Fertilizantes sintéticos:</strong> lo que las plantas no absorben se pierde por <strong>lixiviación</strong> o <strong>escorrentía</strong> (eutrofización, 4.4); pueden cambiar el pH y matar microorganismos útiles.</li><li><strong>Agroquímicos:</strong> pueden dañar a organismos <strong>no objetivo</strong> y reducir la biodiversidad del suelo; algunos, como el <strong>DDT</strong>, se acumulan.</li><li><strong>Riego en zonas secas:</strong> puede causar <strong>salinización</strong> (ver 5.1.7).</li></ul></aside>
+<h3 id="5-1-5-salidas-del-suelo">5.1.5 Salidas del suelo</h3>
+<ul><li><strong>Descomposición:</strong> la materia orgánica muerta se degrada a <strong>CO₂</strong>, agua y minerales.</li><li><strong>Erosión</strong> <strong>hídrica</strong> (gotas de lluvia, escorrentía) o <strong>eólica</strong> (viento sobre suelo seco y desnudo): se lleva la capa más fértil.</li><li><strong>Absorción</strong> de agua y minerales por las <strong>raíces</strong>.</li><li><strong>Lixiviación:</strong> el agua que baja arrastra <strong>nutrientes disueltos</strong> hacia abajo y fuera del suelo.</li><li><strong>Difusión de gases</strong> (sale CO₂, entra O₂), <strong>evaporación</strong> de agua y <strong>pérdida de calor</strong>.</li></ul>
+<p>Estas salidas <strong>modifican</strong> el suelo y pueden <strong>degradarlo</strong>, aunque no son lo mismo que perderlo entero por erosión.</p>
+<h3 id="5-1-6-5-1-7-transferencias-y-transformaciones">5.1.6–5.1.7 Transferencias y transformaciones</h3>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Transferencias (se mueve sin cambiar)</th><th scope="col">Transformaciones (cambia de forma o de sustancia)</th></tr></thead><tbody><tr><th scope="row"><strong>Infiltración</strong>: el agua entra al suelo</th><td><strong>Descomposición</strong>: materia orgánica → humus y minerales</td></tr><tr><th scope="row"><strong>Percolación</strong>: el agua baja hacia la roca</th><td><strong>Meteorización</strong>: la roca se rompe (mecánica) o se convierte en otro material (química, como granito → arcilla)</td></tr><tr><th scope="row"><strong>Flujo de agua subterránea</strong></th><td><strong>Ciclo de nutrientes</strong>: nutrientes del suelo → planta → animal → suelo</td></tr><tr><th scope="row"><strong>Mezcla biológica</strong>: lombrices y otros animales revuelven las capas</th><td><strong>Salinización</strong>: acumulación de sales en la superficie</td></tr><tr><th scope="row"><strong>Aireación</strong>: entra y sale aire</th><td></td></tr><tr><th scope="row"><strong>Erosión</strong> y <strong>lixiviación</strong> dentro del perfil</th><td></td></tr></tbody></table></div>
+<aside class="recuadro recuadro-clave"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-idea"/></svg>Salinización</p><p>En zonas cálidas y secas, el <strong>riego</strong> sube el nivel del agua subterránea. Por <strong>capilaridad</strong>, el agua llega a la superficie y se <strong>evapora</strong>, pero las <strong>sales se quedan</strong> y forman una <strong>costra</strong> tóxica para las plantas.</p></aside>
+<h3 id="5-1-8-diagrama-de-flujo-del-sistema-edafico">5.1.8 Diagrama de flujo del sistema edáfico</h3>
+<p>En un diagrama de sistemas del suelo, las <strong>reservas</strong> van en <strong>casillas</strong> (minerales, materia orgánica, agua, aire) y los <strong>flujos</strong> en <strong>flechas</strong> (entradas, salidas, transferencias y transformaciones). Los suelos son esenciales para los ciclos del <strong>agua</strong>, del <strong>carbono</strong> y del <strong>nitrógeno</strong>. Practica con el <a href="#diagrama">diagrama interactivo</a>.</p>
+<h3 id="5-1-9-el-suelo-sostiene-las-plantas">5.1.9 El suelo sostiene las plantas</h3>
+<p>El suelo da a las plantas <strong>anclaje</strong>, <strong>agua</strong>, <strong>aire</strong> (oxígeno para las raíces) y casi todos los <strong>nutrientes</strong>, sobre todo <strong>nitrógeno, fósforo y potasio</strong>. La gran <strong>excepción</strong> es el <strong>carbono</strong>: las plantas lo toman del <strong>CO₂ de la atmósfera</strong>. El suelo es además un <strong>banco de semillas</strong> que esperan las condiciones adecuadas para germinar. Por eso es la <strong>base de los ecosistemas terrestres</strong>.</p>
+<h3 id="5-1-10-el-suelo-y-la-biodiversidad">5.1.10 El suelo y la biodiversidad</h3>
+<p>El suelo es <strong>hábitat</strong> y <strong>nicho</strong> de una comunidad enorme y en gran parte <strong>desconocida</strong>: <strong>bacterias</strong>, <strong>hongos</strong>, <strong>algas</strong>, <strong>protozoos</strong> y animales como <strong>lombrices</strong>, insectos y ácaros. Algunos hongos forman <strong>micorrizas</strong> con las raíces y les ayudan a absorber nutrientes. Las lombrices abren <strong>canales</strong> por los que bajan el aire y el agua.</p>
+<h3 id="5-1-11-el-suelo-recicla-los-elementos">5.1.11 El suelo recicla los elementos</h3>
+<p>La principal entrada es la <strong>materia orgánica muerta</strong> de las plantas. Se descompone <strong>paso a paso</strong>:</p>
+<ol><li>Los <strong>detritívoros</strong> (como las <strong>lombrices</strong>) <strong>fragmentan</strong> la hojarasca y la mezclan con el suelo.</li><li>Los <strong>saprótrofos</strong> (<strong>hongos</strong> y <strong>bacterias</strong>) la descomponen en sustancias simples.</li><li>Se liberan <strong>nutrientes</strong> que las plantas vuelven a absorber.</li></ol>
+<h3 id="5-1-12-5-1-13-textura-y-productividad">5.1.12–5.1.13 Textura y productividad</h3>
+<p>La <strong>textura</strong> es la proporción de <strong>arena</strong>, <strong>limo</strong> y <strong>arcilla</strong> (y <strong>humus</strong>) en el suelo. Se determina con una <strong>clave</strong>, una <strong>prueba de tacto</strong> o <strong>sedimentando</strong> el suelo en agua para separar las capas. Se representa en un <strong>triángulo de texturas</strong>.</p>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Suelo</th><th scope="col">Retención de agua</th><th scope="col">Drenaje y aire</th><th scope="col">Nutrientes</th><th scope="col">Productividad primaria</th></tr></thead><tbody><tr><th scope="row"><strong>Arenoso</strong></th><td>Baja (poros grandes)</td><td>Muy buenos</td><td>Pocos (se lixivian)</td><td><strong>Baja</strong></td></tr><tr><th scope="row"><strong>Arcilloso</strong></th><td>Alta (poros pequeños)</td><td>Malos: se encharca y compacta</td><td>Retiene muchos</td><td><strong>Bastante baja</strong></td></tr><tr><th scope="row"><strong>Franco</strong></th><td>Media</td><td>Buenos</td><td>Buenos</td><td><strong>Alta</strong></td></tr></tbody></table></div>
+<p>El <strong>humus</strong> mejora cualquier textura: <strong>retiene nutrientes</strong> frente a la lixiviación, <strong>retiene agua</strong> frente al drenaje y mejora la <strong>aireación</strong> frente a la compactación o el encharcamiento.</p>
+<h3 id="5-1-14-sumidero-almacen-o-fuente-de-carbono">5.1.14 Sumidero, almacén o fuente de carbono</h3>
+<p>Todo depende de dos ritmos: la <strong>entrada</strong> de materia orgánica muerta y su <strong>descomposición</strong>.</p>
+<div class="tabla-envoltura" tabindex="0" role="region" aria-label="Tabla"><table><thead><tr><th scope="col">Si…</th><th scope="col">El suelo es…</th></tr></thead><tbody><tr><th scope="row">Entra <strong>más</strong> de la que se descompone</th><td><strong>Sumidero</strong>: su carbono aumenta</td></tr><tr><th scope="row">Entrada y descomposición se <strong>equilibran</strong></th><td><strong>Almacén</strong>: su carbono se mantiene</td></tr><tr><th scope="row">Se descompone <strong>más</strong> de la que entra</th><td><strong>Fuente</strong>: libera CO₂ (o metano)</td></tr></tbody></table></div>
+<ul><li><strong>Selvas tropicales:</strong> entra mucha hojarasca, pero el <strong>calor y la humedad</strong> la descomponen muy rápido: el suelo guarda <strong>poco</strong> carbono.</li><li><strong>Tundra, humedales y praderas templadas:</strong> el <strong>frío</strong> y el <strong>encharcamiento</strong> frenan la descomposición: se acumulan <strong>turba</strong> y humus, y el suelo guarda <strong>mucho</strong> carbono.</li></ul>
+</section>
+<section id="glosario" class="bloque bloque-glosario aparece" aria-labelledby="h-glosario">
+  <h2 id="h-glosario"><span class="bloque-num">4</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-glosario"/></svg>Glosario del subtema</h2>
+  <dl class="glosario-sub"><div class="termino"><dt><a href="glosario.html#suelo">Suelo</a></dt><dd>capa externa de la superficie terrestre formada por minerales, materia orgánica, agua y aire.</dd></div><div class="termino"><dt><a href="glosario.html#sistema-edafico">Sistema edáfico</a></dt><dd>el suelo visto como sistema con entradas, salidas, reservas y flujos.</dd></div><div class="termino"><dt><a href="glosario.html#roca-madre">Roca madre</a></dt><dd>roca de la que se forman los minerales del suelo.</dd></div><div class="termino"><dt><a href="glosario.html#meteorizacion">Meteorización</a></dt><dd>ruptura de la roca en su lugar, por procesos físicos o químicos.</dd></div><div class="termino"><dt><a href="glosario.html#hojarasca">Hojarasca</a></dt><dd>restos de hojas y otros materiales vegetales en descomposición sobre el suelo.</dd></div><div class="termino"><dt><a href="glosario.html#humus">Humus</a></dt><dd>materia orgánica oscura y desmenuzable, resistente a seguir descomponiéndose.</dd></div><div class="termino"><dt><a href="glosario.html#solucion-edafica">Solución edáfica</a></dt><dd>agua del suelo con sustancias disueltas.</dd></div><div class="termino"><dt><a href="glosario.html#horizonte">Horizonte</a></dt><dd>capa del suelo con características propias.</dd></div><div class="termino"><dt><a href="glosario.html#perfil-del-suelo">Perfil del suelo</a></dt><dd>corte vertical que muestra todos los horizontes de un suelo.</dd></div><div class="termino"><dt><a href="glosario.html#erosion-del-suelo">Erosión del suelo</a></dt><dd>pérdida de la capa superficial del suelo por el agua o el viento.</dd></div><div class="termino"><dt><a href="glosario.html#mezcla-biologica">Mezcla biológica</a></dt><dd>movimiento del suelo entre horizontes causado por organismos como las lombrices.</dd></div><div class="termino"><dt><a href="glosario.html#salinizacion">Salinización</a></dt><dd>acumulación de sales en la superficie del suelo por evaporación del agua.</dd></div><div class="termino"><dt><a href="glosario.html#compost">Compost</a></dt><dd>materia orgánica descompuesta que se añade al suelo para mejorarlo.</dd></div><div class="termino"><dt><a href="glosario.html#npk">NPK</a></dt><dd>nitrógeno, fósforo y potasio, los nutrientes principales de las plantas.</dd></div><div class="termino"><dt><a href="glosario.html#guano">Guano</a></dt><dd>excremento acumulado de aves marinas, muy rico en nutrientes.</dd></div><div class="termino"><dt><a href="glosario.html#micorriza">Micorriza</a></dt><dd>asociación entre un hongo y las raíces de una planta.</dd></div><div class="termino"><dt><a href="glosario.html#textura-del-suelo">Textura del suelo</a></dt><dd>proporción de arena, limo y arcilla de un suelo.</dd></div><div class="termino"><dt><a href="glosario.html#suelo-franco">Suelo franco</a></dt><dd>suelo con una mezcla equilibrada de arena, limo y arcilla.</dd></div><div class="termino"><dt><a href="glosario.html#triangulo-de-texturas">Triángulo de texturas</a></dt><dd>gráfico triangular para clasificar suelos según su arena, limo y arcilla.</dd></div><div class="termino"><dt><a href="glosario.html#turba">Turba</a></dt><dd>acumulación de materia vegetal poco descompuesta en suelos encharcados.</dd></div></dl>
+</section>
+<section id="diagrama" class="bloque bloque-diagrama aparece" aria-labelledby="h-diagrama">
+  <h2 id="h-diagrama"><span class="bloque-num">5</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-diagrama"/></svg>Diagrama interactivo</h2>
+  <figure class="diagrama" data-diagrama="5.1-perfil">
+<div class="diagrama-lienzo"><svg role="group" aria-labelledby="dt-5.1-perfil" aria-describedby="dd-5.1-perfil" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430">
+<title id="dt-5.1-perfil">Perfil del suelo y transferencias entre horizontes</title>
+<desc id="dd-5.1-perfil">Un corte vertical del suelo con cinco horizontes de arriba abajo: O, orgánico; A, mezcla de humus y minerales; E, capa lavada; B, capa donde se depositan los materiales; C, roca madre meteorizada. A la izquierda, flechas de transferencias: la lluvia se infiltra desde arriba, la lixiviación baja del A al B, las lombrices mezclan las capas superiores y la meteorización aporta minerales desde la roca.</desc>
+<defs>
+  <marker id="f51a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f51b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+</defs>
+
+<!-- O -->
+<g class="surge" style="--d:.1s"><g data-titulo="Horizonte O" data-info="Capa **orgánica** de la superficie: **hojarasca** fresca y, debajo, **humus**. Aquí empieza la descomposición. Es delgada en las selvas (todo se descompone rápido) y gruesa en suelos fríos y encharcados.">
+  <rect class="marco" x="180" y="40" width="240" height="40" fill="#3F2A14" stroke="#3F2A14" stroke-width="2"/>
+  <g fill="#65A30D"><path d="M196 48l14 6-14 4zM236 46l14 7-15 3zM300 50l14 5-14 4zM350 47l14 6-14 4zM392 49l12 6-12 4z"/></g>
+  <text x="200" y="74" font-size="18" font-weight="800" class="t-blanco">O</text>
+  <text x="436" y="66" font-size="14" font-weight="800" class="t-fuerte">O · hojarasca y humus</text></g></g>
+
+<!-- A -->
+<g class="surge" style="--d:.2s"><g data-titulo="Horizonte A" data-info="Mezcla de **humus y minerales**. Es **oscuro**, tiene muchas raíces y organismos, y es el horizonte **más fértil**. Las lombrices lo revuelven y lo airean.">
+  <rect class="marco" x="180" y="80" width="240" height="80" fill="#6B4423" stroke="#6B4423" stroke-width="2"/>
+  <path d="M260 118c8-8 16 8 24 0s16 8 24 0" stroke="#F9A8D4" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <g stroke="#D6C3A0" stroke-width="2" fill="none"><path d="M350 80v30l-10 14M350 104l12 12M230 80v22l8 10"/></g>
+  <text x="200" y="128" font-size="18" font-weight="800" class="t-blanco">A</text>
+  <text x="436" y="116" font-size="14" font-weight="800" class="t-fuerte">A · humus + minerales,</text>
+  <text x="436" y="134" font-size="14" font-weight="800" class="t-fuerte">el más fértil</text></g></g>
+
+<!-- E -->
+<g class="surge" style="--d:.3s"><g data-titulo="Horizonte E" data-info="Capa **lavada** (eluvial): el agua que baja se llevó sus minerales y nutrientes por **lixiviación**, por eso es **clara**. No todos los suelos la tienen.">
+  <rect class="marco" x="180" y="160" width="240" height="50" fill="#E7DCC4" stroke="#C9B48C" stroke-width="2"/>
+  <text x="200" y="192" font-size="18" font-weight="800" fill="#1E293B">E</text>
+  <text x="436" y="190" font-size="14" font-weight="800" class="t-fuerte">E · capa lavada (lixiviada)</text></g></g>
+
+<!-- B -->
+<g class="surge" style="--d:.4s"><g data-titulo="Horizonte B" data-info="Capa donde se **depositan** los materiales lavados desde arriba: arcilla, hierro, aluminio. Por eso suele tener tonos **rojizos**. Es el horizonte que la guía pide muestrear.">
+  <rect class="marco" x="180" y="210" width="240" height="90" fill="#9A4A1F" stroke="#9A4A1F" stroke-width="2"/>
+  <g fill="#C2410C"><circle cx="250" cy="240" r="4"/><circle cx="300" cy="265" r="4"/><circle cx="360" cy="235" r="4"/><circle cx="390" cy="280" r="4"/><circle cx="230" cy="285" r="4"/></g>
+  <text x="200" y="262" font-size="18" font-weight="800" class="t-blanco">B</text>
+  <text x="436" y="252" font-size="14" font-weight="800" class="t-fuerte">B · se depositan los</text>
+  <text x="436" y="270" font-size="14" font-weight="800" class="t-fuerte">materiales lavados</text></g></g>
+
+<!-- C -->
+<g class="surge" style="--d:.5s"><g data-titulo="Horizonte C" data-info="**Roca madre meteorizada**: fragmentos de roca que se van rompiendo. De aquí salen los **minerales** del suelo. Más abajo está la roca sin alterar.">
+  <rect class="marco" x="180" y="300" width="240" height="100" fill="#A8A29E" stroke="#78716C" stroke-width="2"/>
+  <g fill="#78716C"><path d="M220 320l26-6 10 18-24 8zM290 340l30-4 6 22-28 6zM360 318l26 2 4 20-26 4zM240 368l32 2-4 20-30-4zM330 376l36-6 8 20-38 4z"/></g>
+  <text x="200" y="352" font-size="18" font-weight="800" fill="#1E293B">C</text>
+  <text x="436" y="346" font-size="14" font-weight="800" class="t-fuerte">C · roca madre</text>
+  <text x="436" y="364" font-size="14" font-weight="800" class="t-fuerte">meteorizada</text></g></g>
+
+<!-- TRANSFERENCIAS -->
+<g class="surge" style="--d:.7s"><g data-titulo="Infiltración" data-info="La **lluvia** entra al suelo por su superficie. Es una **transferencia**: el agua se mueve sin cambiar. Luego sigue bajando por **percolación**.">
+  <path d="M300 4V36" stroke="transparent" stroke-width="26"/>
+  <path d="M300 6V34" stroke="#2563EB" stroke-width="5" marker-end="url(#f51a)"/>
+  <text x="312" y="22" font-size="13" font-weight="800" class="t-fuerte">lluvia: infiltración</text></g></g>
+
+<g class="surge" style="--d:.8s"><g data-titulo="Lixiviación" data-info="El agua que baja **disuelve nutrientes** (calcio, potasio, nitratos…) del horizonte A y los lleva hacia el **B** o fuera del suelo. Con mucha lluvia, el suelo se empobrece y se vuelve más **ácido**.">
+  <path d="M162 100V284" stroke="transparent" stroke-width="26"/>
+  <path d="M162 100V280" stroke="#2563EB" stroke-width="5" stroke-dasharray="10 6" marker-end="url(#f51a)"/>
+  <text x="150" y="246" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">lixiviación</text></g></g>
+
+<g class="surge" style="--d:.9s"><g data-titulo="Mezcla biológica" data-info="**Lombrices**, hormigas y otros animales **llevan suelo** de abajo hacia arriba y al revés. Es una **transferencia** que mezcla los horizontes y abre canales para el aire y el agua.">
+  <path d="M112 88V196" stroke="transparent" stroke-width="26"/>
+  <path d="M112 92V192" stroke="#B45309" stroke-width="5" marker-start="url(#f51b)" marker-end="url(#f51b)"/>
+  <text x="100" y="134" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">mezcla</text>
+  <text x="100" y="152" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">biológica</text></g></g>
+
+<g class="surge" style="--d:1s"><g data-titulo="Meteorización" data-info="La roca madre se rompe **en su lugar** por el agua, el hielo, el calor o reacciones químicas. Es una **transformación** que aporta los **minerales** (arena, limo, arcilla) al suelo.">
+  <path d="M112 396V310" stroke="transparent" stroke-width="26"/>
+  <path d="M112 394V314" stroke="#B45309" stroke-width="5" marker-end="url(#f51b)"/>
+  <text x="100" y="350" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">meteori-</text>
+  <text x="100" y="368" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">zación</text></g></g>
+
+<text x="300" y="422" text-anchor="middle" font-size="12" class="t-suave">Arriba: más materia orgánica · abajo: más minerales</text>
+</svg>
+</div>
+<p class="diagrama-desliza" aria-hidden="true">↔ Desliza el diagrama hacia los lados para verlo completo.</p>
+<div class="diagrama-info" aria-live="polite"><p class="diagrama-ayuda"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-mano"/></svg> Toca una de las 9 zonas del diagrama (o usa Tab y Enter) para ver su explicación.</p></div>
+<figcaption><strong>Perfil del suelo y transferencias entre horizontes.</strong> De arriba abajo, el suelo pasa de orgánico a mineral; las flechas son transferencias entre horizontes. <span class="credito">Diagrama propio de YATUSAS.</span></figcaption>
+</figure>
+<figure class="diagrama" data-diagrama="5.1-sistema">
+<div class="diagrama-lienzo"><svg role="group" aria-labelledby="dt-5.1-sistema" aria-describedby="dd-5.1-sistema" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+<title id="dt-5.1-sistema">El suelo como sistema abierto</title>
+<desc id="dd-5.1-sistema">Una caja grande representa el suelo con cuatro reservas: materia orgánica, minerales, agua y aire. Una flecha interna indica la descomposición de la materia orgánica en minerales. A la izquierda entran materia orgánica muerta, lluvia, energía solar y entradas humanas como compost, fertilizantes y riego. Desde abajo entra la meteorización de la roca madre. A la derecha salen erosión, lixiviación, absorción por las raíces, y gases y calor.</desc>
+<defs>
+  <marker id="f51c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16A34A"/></marker>
+  <marker id="f51d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f51e" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+</defs>
+
+<!-- RESERVAS -->
+<g class="surge" style="--d:.1s"><g data-titulo="Reservas del suelo" data-info="Dentro del suelo se **almacenan** cuatro cosas: **materia orgánica**, **minerales**, **agua** y **aire**. En un diagrama de sistemas, las reservas van en **casillas**.">
+  <rect class="marco" x="200" y="96" width="280" height="232" rx="18" fill="#D97706" fill-opacity=".14" stroke="#D97706" stroke-width="3"/>
+  <text x="340" y="88" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">SUELO</text>
+  <g class="f-caja" stroke="#B45309" stroke-width="2"><rect x="214" y="132" width="106" height="62" rx="10"/><rect x="360" y="132" width="106" height="62" rx="10"/><rect x="214" y="236" width="106" height="62" rx="10"/><rect x="360" y="236" width="106" height="62" rx="10"/></g>
+  <text x="267" y="160" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Materia</text>
+  <text x="267" y="178" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">orgánica</text>
+  <text x="413" y="168" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Minerales</text>
+  <text x="267" y="272" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Agua</text>
+  <text x="413" y="272" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Aire</text></g></g>
+
+<!-- TRANSFORMACIÓN -->
+<g class="surge" style="--d:.3s"><g data-titulo="Descomposición (transformación)" data-info="Los **detritívoros** y los **saprótrofos** convierten la materia orgánica en **humus** y en **nutrientes minerales** que las plantas vuelven a usar. Es una **transformación** dentro del sistema.">
+  <path d="M322 163H356" stroke="transparent" stroke-width="24"/>
+  <path d="M322 163H352" stroke="#B45309" stroke-width="4" marker-end="url(#f51e)"/>
+  <text x="340" y="124" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">descomposición</text></g></g>
+
+<!-- ENTRADAS NATURALES -->
+<g class="surge" style="--d:.45s"><g data-titulo="Entradas naturales" data-info="**Materia orgánica muerta** (hojas, raíces, animales, estiércol), **lluvia** con minerales disueltos y **energía solar** que calienta el suelo. También llegan materiales que traen el viento y los ríos, y el **guano** de las aves marinas.">
+  <path d="M164 140H198M164 200H198M164 260H198" stroke="transparent" stroke-width="26"/>
+  <g stroke="#16A34A" stroke-width="5"><path d="M164 140H194" marker-end="url(#f51c)"/><path d="M164 200H194" marker-end="url(#f51c)"/><path d="M164 260H194" marker-end="url(#f51c)"/></g>
+  <text x="158" y="136" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">materia orgánica</text>
+  <text x="158" y="152" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">muerta</text>
+  <text x="158" y="205" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">lluvia</text>
+  <text x="158" y="265" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">energía solar</text></g></g>
+
+<!-- ENTRADAS HUMANAS -->
+<g class="surge" style="--d:.6s"><g data-titulo="Entradas humanas" data-info="En suelos manejados por las personas entran **compost**, **fertilizantes**, **agroquímicos** y **agua de riego**. Pueden aumentar la productividad, pero también causar **lixiviación**, pérdida de organismos del suelo y **salinización**.">
+  <path d="M164 312H198" stroke="transparent" stroke-width="26"/>
+  <path d="M164 312H194" stroke="#16A34A" stroke-width="5" stroke-dasharray="8 5" marker-end="url(#f51c)"/>
+  <text x="158" y="308" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">compost, fertilizantes,</text>
+  <text x="158" y="324" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">agroquímicos, riego</text></g></g>
+
+<!-- METEORIZACIÓN -->
+<g class="surge" style="--d:.75s"><g data-titulo="Meteorización de la roca madre" data-info="Desde abajo, la **roca madre** se rompe y aporta **minerales** al suelo. Es la fuente de la arena, el limo y la arcilla.">
+  <rect x="330" y="372" width="170" height="34" rx="8" fill="#A8A29E" stroke="#78716C" stroke-width="2"/>
+  <text x="415" y="394" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">roca madre</text>
+  <path d="M413 370V332" stroke="transparent" stroke-width="26"/>
+  <path d="M413 370V336" stroke="#16A34A" stroke-width="5" marker-end="url(#f51c)"/>
+  <text x="404" y="356" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">meteorización</text></g></g>
+
+<!-- SALIDAS -->
+<g class="surge" style="--d:.9s"><g data-titulo="Salidas" data-info="El suelo pierde materia y energía por **erosión** (agua y viento), **lixiviación** de nutrientes, **absorción** de agua y minerales por las raíces, y **difusión de gases** (CO₂), **evaporación** y **calor**. Si las salidas superan a las entradas, el suelo se **degrada**.">
+  <path d="M482 140H516M482 200H516M482 260H516M482 312H516" stroke="transparent" stroke-width="26"/>
+  <g stroke="#DC2626" stroke-width="5"><path d="M482 140H512" marker-end="url(#f51d)"/><path d="M482 200H512" marker-end="url(#f51d)"/><path d="M482 260H512" marker-end="url(#f51d)"/><path d="M482 312H512" marker-end="url(#f51d)"/></g>
+  <text x="524" y="145" font-size="13" font-weight="800" class="t-fuerte">erosión</text>
+  <text x="524" y="205" font-size="13" font-weight="800" class="t-fuerte">lixiviación</text>
+  <text x="524" y="257" font-size="13" font-weight="800" class="t-fuerte">absorción por</text>
+  <text x="524" y="273" font-size="13" font-weight="800" class="t-fuerte">las raíces</text>
+  <text x="524" y="309" font-size="13" font-weight="800" class="t-fuerte">gases (CO₂),</text>
+  <text x="524" y="325" font-size="13" font-weight="800" class="t-fuerte">agua y calor</text></g></g>
+
+<rect x="40" y="20" width="120" height="30" rx="15" fill="#15803D"/><text x="100" y="41" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">ENTRADAS</text>
+<rect x="525" y="20" width="110" height="30" rx="15" fill="#B91C1C"/><text x="580" y="41" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">SALIDAS</text>
+</svg>
+</div>
+<p class="diagrama-desliza" aria-hidden="true">↔ Desliza el diagrama hacia los lados para verlo completo.</p>
+<div class="diagrama-info" aria-live="polite"><p class="diagrama-ayuda"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-mano"/></svg> Toca una de las 6 zonas del diagrama (o usa Tab y Enter) para ver su explicación.</p></div>
+<figcaption><strong>El suelo como sistema abierto.</strong> Casillas = reservas del suelo; flechas = entradas, salidas y transformaciones. <span class="credito">Diagrama propio de YATUSAS.</span></figcaption>
+</figure>
+</section>
+<section id="caso-de-estudio" class="bloque bloque-caso-de-estudio aparece" aria-labelledby="h-caso-de-estudio">
+  <h2 id="h-caso-de-estudio"><span class="bloque-num">6</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-caso"/></svg>Caso de estudio</h2>
+  <h3 id="el-guano-del-peru-nutrientes-del-mar-para-la-tierra-caso-del-guion">El guano del Perú: nutrientes del mar para la tierra (caso del guion)</h3>
+<p>Frente a la costa peruana, el <strong>afloramiento</strong> de agua fría y rica en nutrientes alimenta a la <strong>anchoveta</strong>, y la anchoveta a millones de <strong>aves guaneras</strong>: el <strong>guanay</strong>, el <strong>piquero</strong> y el <strong>pelícano peruano</strong>. Sus excrementos se acumulan en las islas y forman el <strong>guano</strong>, un fertilizante muy rico en <strong>nitrógeno y fósforo</strong>.</p>
+<ul><li><strong>Una entrada desde otro ecosistema:</strong> el guano lleva nutrientes <strong>del océano a los suelos</strong> de las islas y, cuando se usa como abono, a las chacras.</li><li><strong>La era del guano:</strong> entre los años <strong>1840 y 1870</strong>, aproximadamente, el guano fue la <strong>principal exportación</strong> del Perú: se enviaron millones de toneladas a Europa y Norteamérica para fertilizar sus suelos.</li><li><strong>Hoy:</strong> desde <strong>2009</strong>, la <strong>Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras</strong> (SERNANP) protege 22 islas e islotes y 11 puntas de la costa, y el guano se extrae de forma controlada para la agricultura.</li></ul>
+<aside class="recuadro recuadro-ejemplo"><p class="recuadro-titulo"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-caso"/></svg>Analízalo</p><ul><li><strong>Identifica</strong> si el guano es una entrada natural o humana del sistema edáfico, y de dónde viene.</li><li><strong>Explica</strong> qué pasaría con las aves guaneras (y con el guano) en un año de <strong>El Niño</strong>, cuando escasea la anchoveta.</li><li><strong>Compara</strong> el guano con un fertilizante sintético: ventajas y desventajas para el suelo.</li></ul></aside>
+<h3 id="los-andenes-andinos-contra-la-erosion-caso-del-guion">Los andenes andinos contra la erosión (caso del guion)</h3>
+<p>En las laderas empinadas de los Andes, los pueblos andinos construyeron <strong>andenes</strong>: <strong>terrazas</strong> escalonadas con muros de piedra. Al cortar la pendiente en escalones, <strong>reducen la escorrentía</strong> y la <strong>erosión hídrica</strong>, retienen el agua y el suelo, y permiten cultivar donde antes sería imposible.</p>
+</section>
+<section id="video" class="bloque bloque-video aparece" aria-labelledby="h-video">
+  <h2 id="h-video"><span class="bloque-num">7</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-video"/></svg>Video</h2>
+  <div class="video-pronto"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-video"/></svg><div><p class="video-pronto-t">Tema 5.1 Suelo</p><p>Próximamente. El enlace aparecerá aquí cuando el video esté publicado.</p></div></div>
+</section>
+<section id="errores-frecuentes" class="bloque bloque-errores-frecuentes aparece" aria-labelledby="h-errores-frecuentes">
+  <h2 id="h-errores-frecuentes"><span class="bloque-num">8</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-alerta"/></svg>Errores frecuentes y términos de instrucción</h2>
+  <ul><li><strong>Decir que las plantas toman el carbono del suelo.</strong> Lo toman del <strong>CO₂ del aire</strong>; del suelo toman agua y casi todos los demás nutrientes.</li><li><strong>Confundir infiltración con lixiviación.</strong> La infiltración es el <strong>agua</strong> que entra; la lixiviación es el agua que <strong>arrastra nutrientes</strong> hacia abajo.</li><li><strong>Pensar que el suelo arcilloso es el mejor porque retiene agua.</strong> Retiene tanta que <strong>se encharca</strong> y le falta aire: el mejor es el <strong>franco</strong>.</li><li><strong>Creer que la selva tiene suelos ricos en carbono.</strong> El carbono está en la <strong>vegetación</strong>; el suelo guarda <strong>poco</strong> porque la descomposición es muy rápida.</li><li><strong>Llamar «renovable» al suelo fértil.</strong> Tarda miles de años en formarse: en escala humana es <strong>no renovable</strong>.</li></ul><h3 id="terminos-de-instruccion">Términos de instrucción típicos</h3><ul><li><strong>Enumere</strong>: los cuatro componentes del suelo.</li><li><strong>Rotule</strong>: los horizontes O, A, E, B y C de un perfil de suelo.</li><li><strong>Construya</strong>: un diagrama de flujo del sistema edáfico con entradas, reservas y salidas.</li><li><strong>Distinga</strong>: entre transferencias y transformaciones en el suelo.</li><li><strong>Compare</strong>: los suelos arenoso, arcilloso y franco según su productividad primaria.</li><li><strong>Explique</strong>: por qué los suelos de la tundra guardan más carbono que los de las selvas tropicales.</li></ul>
+</section>
+<section id="practica" class="bloque bloque-practica aparece" aria-labelledby="h-practica">
+  <h2 id="h-practica"><span class="bloque-num">9</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-practica"/></svg>¡Practica!</h2>
+  <div class="practica">
+  <div class="practica-col">
+    <h3 id="tarjetas">Tarjetas de memoria <span class="contador" data-contador-cartas></span></h3>
+    <p class="ayuda">Piensa la respuesta, gira la tarjeta y marca si ya la sabes. Las que marques como «Repasar» quedan pendientes en Mi progreso.</p>
+    <div class="cartas" data-cartas></div>
+  </div>
+  <div class="practica-col">
+    <h3 id="mini-quiz">Mini-quiz de 5 preguntas</h3>
+    <p class="ayuda">Elige una opción: verás al instante si es correcta y por qué.</p>
+    <div class="quiz" data-quiz></div>
+  </div>
+</div>
+<noscript><p class="pendiente">La práctica necesita JavaScript activado.</p></noscript>
+</section>
+<section id="conexiones" class="bloque bloque-conexiones aparece" aria-labelledby="h-conexiones">
+  <h2 id="h-conexiones"><span class="bloque-num">10</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-enlace"/></svg>Se relaciona con…</h2>
+  <ul class="conexiones"><li><a class="conex" href="subtema-1-2.html"><span class="conex-cod" style="--c:#F97316">1.2</span><span class="conex-txt"><strong>Sistemas</strong><span>Sistemas abiertos, reservas, flujos, transferencias y transformaciones.</span></span></a></li><li><a class="conex" href="subtema-2-3.html"><span class="conex-cod" style="--c:#22C55E">2.3</span><span class="conex-txt"><strong>Ciclos biogeoquímicos</strong><span>Ciclos del carbono y del nitrógeno; descomposición.</span></span></a></li><li><a class="conex" href="subtema-2-5.html"><span class="conex-cod" style="--c:#22C55E">2.5</span><span class="conex-txt"><strong>Zonación, sucesión y cambio en los ecosistemas</strong><span>Sucesión y formación del suelo.</span></span></a></li><li><a class="conex" href="subtema-4-1.html"><span class="conex-cod" style="--c:#3B82F6">4.1</span><span class="conex-txt"><strong>Sistemas acuáticos</strong><span>Infiltración, percolación y escorrentía.</span></span></a></li><li><a class="conex" href="subtema-5-2.html"><span class="conex-cod" style="--c:#D97706">5.2</span><span class="conex-txt"><strong>Agricultura y alimentos</strong><span>Degradación y conservación del suelo en la agricultura.</span></span></a></li></ul>
+</section>
+<section id="fuentes" class="bloque bloque-fuentes aparece" aria-labelledby="h-fuentes">
+  <h2 id="h-fuentes"><span class="bloque-num">11</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-fuente"/></svg>Fuentes</h2>
+  <ul><li><strong>Separata 5.1 Suelo</strong> del curso SAS (basada en Garrett-Nagle, A. D., 2024, <em>Environmental Systems and Societies for the IB Diploma Programme</em>, Pearson): componentes, perfil, entradas y salidas, transferencias y transformaciones, textura, productividad y carbono del suelo.</li><li><strong>Guion del video «Tema 5.1 completo»</strong> de YATUSAS: guano del Perú y andenes andinos.</li><li>Organización del Bachillerato Internacional (2024). <em>Guía de Sistemas Ambientales y Sociedades</em> (primera evaluación: 2026), subtema 5.1. Contenido explicado con palabras propias.</li><li>SERNANP. <a href="https://www.gob.pe/institucion/sernanp/informes-publicaciones/1793027-reserva-nacional-sistema-de-islas-islotes-y-puntas-guaneras" target="_blank" rel="noopener">Reserva Nacional Sistema de Islas, Islotes y Puntas Guaneras<span class="sr-only"> (abre en otra pestaña)</span></a>.</li><li>History Today. <a href="https://www.historytoday.com/archive/guano-age-peru" target="_blank" rel="noopener">The Guano Age in Peru<span class="sr-only"> (abre en otra pestaña)</span></a>.</li></ul>
+</section>
+      <nav class="anterior-siguiente" aria-label="Subtemas">
+        <a href="subtema-4-4.html"><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-atras"/></svg><span><small>Anterior</small>4.4 Contaminación del agua</span></a>
+        <a href="subtema-5-2.html" class="sig"><span><small>Siguiente</small>5.2 Agricultura y alimentos</span><svg class="ico " aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+      </nav>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="pie">
+  <div class="pie-in">
+    <img src="assets/marca/simbolo-128.png" width="64" height="64" alt="Logo de YATUSAS" loading="lazy">
+    <div>
+      <p class="pie-legal">© YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.</p>
+      <p class="pie-nota">Contenido de Nivel Medio basado en las separatas y guiones del curso. Diagramas propios. Fotos con licencia libre, con su crédito.</p>
+    </div>
+  </div>
+</footer>
+<script type="application/json" id="datos-pagina">{"codigo":"5.1","titulo":"Suelo","url":"subtema-5-1.html","quiz":[{"pregunta":"¿Qué nutriente NO obtienen las plantas del suelo?","opciones":["Nitrógeno","Carbono","Potasio","Fósforo"],"correcta":1,"explicacion":"Las plantas toman el carbono del CO₂ de la atmósfera durante la fotosíntesis; del suelo toman agua y casi todos los demás nutrientes, como N, P y K."},{"pregunta":"En un perfil de suelo, ¿qué horizonte es la capa lavada por la lixiviación?","opciones":["O","A","B","E"],"correcta":3,"explicacion":"El horizonte E (eluvial) pierde minerales y nutrientes por lixiviación; esos materiales se depositan más abajo, en el horizonte B."},{"pregunta":"¿Cuál de estos procesos es una transformación (y no una transferencia) dentro del suelo?","opciones":["La meteorización química del granito en arcilla","La infiltración del agua de lluvia","La mezcla del suelo por las lombrices","La percolación del agua hacia la roca madre"],"correcta":0,"explicacion":"En una transformación la materia cambia de forma o de sustancia: el granito se convierte en arcilla. La infiltración, la mezcla por lombrices y la percolación solo mueven materia sin cambiarla."},{"pregunta":"Un agricultor de una zona seca riega en exceso y aparece una costra blanca en el suelo. ¿Qué proceso ocurre?","opciones":["Lixiviación","Erosión eólica","Salinización","Mineralización"],"correcta":2,"explicacion":"El riego sube el agua subterránea; por capilaridad llega a la superficie y se evapora, pero las sales se quedan y forman una costra tóxica para las plantas."},{"pregunta":"¿Por qué los suelos de la tundra guardan más carbono que los de las selvas tropicales?","opciones":["Porque en la tundra entra más materia orgánica muerta","Porque el frío y el encharcamiento frenan la descomposición","Porque los suelos de la tundra tienen más arcilla","Porque en la selva no hay descomponedores"],"correcta":1,"explicacion":"En la tundra la materia orgánica se acumula más rápido de lo que se descompone, porque el frío y el encharcamiento frenan a los descomponedores. En la selva el calor y la humedad la descomponen muy rápido."}],"cartas":[{"frente":"¿Por qué el suelo es un sistema abierto?","reverso":"Porque intercambia materia y energía con su entorno: tiene entradas, salidas, reservas y flujos."},{"frente":"Los cuatro componentes del suelo","reverso":"Minerales (roca meteorizada), materia orgánica, agua y aire."},{"frente":"Horizontes del perfil, de arriba abajo","reverso":"O (orgánico), A (humus + minerales), E (lavado), B (depósito), C (roca madre meteorizada)."},{"frente":"Horizonte A","reverso":"Mezcla oscura de humus y minerales; el horizonte más fértil."},{"frente":"Tres entradas naturales del suelo","reverso":"Materia orgánica muerta, meteorización de la roca y lluvia (también energía solar, depósitos del viento y los ríos, guano)."},{"frente":"Cuatro entradas humanas al suelo","reverso":"Compost, fertilizantes, agroquímicos y riego."},{"frente":"Salidas del suelo","reverso":"Descomposición, erosión, absorción por las raíces, lixiviación, difusión de gases, evaporación y pérdida de calor."},{"frente":"Infiltración vs. percolación","reverso":"Infiltración: el agua entra al suelo por la superficie. Percolación: el agua baja a través del suelo hacia la roca."},{"frente":"Lixiviación","reverso":"Arrastre de nutrientes disueltos hacia abajo por el agua que atraviesa el suelo."},{"frente":"Salinización","reverso":"El agua sube por capilaridad, se evapora y deja las sales en la superficie; ocurre con riego en zonas cálidas y secas."},{"frente":"Pasos de la descomposición","reverso":"1) Detritívoros (lombrices) fragmentan. 2) Saprótrofos (hongos y bacterias) descomponen. 3) Se liberan nutrientes para las plantas."},{"frente":"El guano peruano como entrada","reverso":"Las aves guaneras llevan nutrientes del océano a los suelos de las islas: transferencia entre ecosistemas."},{"frente":"Suelo más productivo y por qué","reverso":"El franco: equilibra retención de agua, drenaje, aireación y nutrientes."},{"frente":"¿Qué aporta el humus?","reverso":"Retiene nutrientes y agua, y mejora la aireación: aumenta la productividad primaria."},{"frente":"Sumidero, almacén o fuente de carbono","reverso":"Sumidero: entra más materia orgánica de la que se descompone. Almacén: se equilibran. Fuente: se descompone más de la que entra."}]}</script>
+<script src="assets/indice.js?v=mxsgz7sa" defer></script>
+<script src="assets/app.js?v=mxsgz7sa" defer></script>
+</body>
+</html>

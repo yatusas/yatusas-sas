@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un país produce alimentos suficientes para toda su población, pero muchas familias no pueden comprarlos. ¿Qué le falta para tener seguridad alimentaria?",
+    "opciones": ["Más tierra cultivable", "Variedades de alto rendimiento", "Acceso económico a los alimentos", "Más exportaciones"],
+    "correcta": 2,
+    "explicacion": "La seguridad alimentaria exige disponibilidad física y también económica. Si las familias no pueden pagar los alimentos, no acceden a una dieta equilibrada."
+  },
+  {
+    "pregunta": "Una granja de 600 ha en las praderas de Canadá usa grandes máquinas, pero muy pocas entradas por hectárea. ¿Cómo se clasifica?",
+    "opciones": ["Extensiva y comercial", "Intensiva y de subsistencia", "Intensiva y comercial", "Extensiva y de subsistencia"],
+    "correcta": 0,
+    "explicacion": "Intensivo y extensivo se miden por hectárea: con pocas entradas por hectárea es extensiva, aunque el costo total sea alto. Y vende su trigo: es comercial."
+  },
+  {
+    "pregunta": "¿Por qué la Revolución Verde hizo la agricultura más dependiente de los combustibles fósiles?",
+    "opciones": ["Porque las variedades de alto rendimiento necesitan menos agua", "Porque los fertilizantes nitrogenados sintéticos se fabrican con mucha energía", "Porque redujo la mecanización del campo", "Porque reemplazó el riego por la lluvia"],
+    "correcta": 1,
+    "explicacion": "La fijación industrial del nitrógeno para los fertilizantes consume mucha energía fósil; además, la mecanización y el bombeo para el riego usan combustible."
+  },
+  {
+    "pregunta": "¿Qué técnica reduce sobre todo la erosión eólica en una llanura seca?",
+    "opciones": ["Terrazas", "Arado en contorno", "Cal agrícola", "Cortavientos de árboles o setos"],
+    "correcta": 3,
+    "explicacion": "Los cortavientos reducen la velocidad del viento, que así no levanta las partículas finas del suelo. Las terrazas y el arado en contorno actúan sobre el agua en las laderas."
+  },
+  {
+    "pregunta": "¿Por qué una dieta basada en plantas puede alimentar a más personas con la misma tierra?",
+    "opciones": ["Porque las plantas tienen más proteínas que la carne", "Porque los cultivos no necesitan fertilizantes", "Porque en cada nivel trófico se pierde cerca del 90 % de la energía", "Porque el ganado solo vive en tierras fértiles"],
+    "correcta": 2,
+    "explicacion": "Al comer plantas, las personas son consumidores primarios y reciben más energía de la misma superficie. Pasar por el ganado añade un nivel trófico y pierde cerca del 90 % de la energía."
+  }
+]

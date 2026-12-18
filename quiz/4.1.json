@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Qué dos factores impulsan el movimiento del agua en el ciclo hidrológico?",
+    "opciones": ["El viento y las mareas", "La radiación solar y la gravedad", "La fotosíntesis y la respiración", "La rotación de la Tierra y la salinidad"],
+    "correcta": 1,
+    "explicacion": "El calor del Sol evapora el agua y la gravedad la hace caer como precipitación y drenar por el suelo y los ríos hasta el mar."
+  },
+  {
+    "pregunta": "¿Cuál es la mayor reserva de **agua dulce** de la Tierra?",
+    "opciones": ["Los ríos y lagos", "La atmósfera", "Los organismos", "Los glaciares y casquetes polares"],
+    "correcta": 3,
+    "explicacion": "Los glaciares y casquetes guardan alrededor del 1,7 % del agua total, la mayor parte del agua dulce. Ríos y lagos son apenas ≈ 0,02 %."
+  },
+  {
+    "pregunta": "El agua de lluvia penetra en el suelo y luego desciende a través de él hasta una roca permeable. Estos dos flujos son, en orden:",
+    "opciones": ["Infiltración y percolación", "Percolación e infiltración", "Escorrentía e infiltración", "Advección y percolación"],
+    "correcta": 0,
+    "explicacion": "La infiltración es la entrada del agua en el suelo; la percolación es su movimiento a través del suelo hacia las rocas, donde recarga los acuíferos."
+  },
+  {
+    "pregunta": "Una ladera boscosa se convierte en una urbanización. ¿Qué cambio es **más** probable en su hidrología?",
+    "opciones": ["Más infiltración y menos escorrentía", "Más evapotranspiración", "Menos infiltración, más escorrentía y mayor riesgo de inundaciones repentinas", "Ningún cambio, porque llueve lo mismo"],
+    "correcta": 2,
+    "explicacion": "Las superficies impermeables y los desagües impiden que el agua se infiltre y la llevan rápido a los ríos; además se pierde la evapotranspiración de los árboles."
+  },
+  {
+    "pregunta": "Un acuífero recibe una recarga de 8 millones de m³ al año. Para que su uso sea sostenible, la extracción anual debe ser:",
+    "opciones": ["Mayor de 8 millones de m³", "Exactamente el doble de la recarga", "Igual a toda el agua almacenada en el acuífero", "Como máximo igual a la recarga, 8 millones de m³"],
+    "correcta": 3,
+    "explicacion": "Si se extrae más de lo que se recarga, las salidas superan a las entradas y el nivel del acuífero baja, como en partes del acuífero Ogallala."
+  }
+]

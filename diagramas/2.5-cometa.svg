@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 315">
+<title>Diagrama de cometa de un transecto en una costa rocosa</title>
+<desc>Datos de ejemplo. Eje horizontal: distancia desde la parte alta de la costa, de 0 a 40 metros. Tres cometas: las litorinas son abundantes en los primeros 10 metros y desaparecen hacia los 25; los percebes son máximos hacia los 15 a 20 metros; las algas pardas aparecen desde los 20 metros y son máximas en la parte baja, entre 35 y 40 metros.</desc>
+
+<!-- bandas de zona -->
+<rect x="140" y="40" width="150" height="225" fill="#FDE68A" opacity=".25"/>
+<rect x="290" y="40" width="190" height="225" fill="#A7F3D0" opacity=".25"/>
+<rect x="480" y="40" width="160" height="225" fill="#BFDBFE" opacity=".3"/>
+<text x="215" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-suave">zona alta</text>
+<text x="385" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-suave">zona media</text>
+<text x="560" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-suave">zona baja</text>
+
+<!-- ejes -->
+<g class="s-linea" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M140 40V265H640"/></g>
+<g font-size="14" class="t-suave" text-anchor="middle">
+  <text x="140" y="284">0</text><text x="265" y="284">10</text><text x="390" y="284">20</text><text x="515" y="284">30</text><text x="640" y="284">40</text>
+</g>
+<text x="390" y="306" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Distancia desde la parte alta de la costa (m)</text>
+
+<g class="surge" style="--d:.15s"><g data-titulo="Litorinas (caracoles)" data-info="Más abundantes en la **zona alta**: resisten la **desecación** cerrando su concha cuando la marea baja. Desaparecen hacia los 25 m, donde otras especies compiten mejor.">
+  <path class="marco" d="M140 64L202.5 57.6L265 62.4L327.5 72L390 77.6L452.5 80H640L452.5 80L390 82.4L327.5 88L265 97.6L202.5 102.4L140 96Z" fill="#D97706" stroke="#D97706" stroke-width="1.5"/>
+  <text x="130" y="85" text-anchor="end" font-size="14" font-weight="800" class="t-fuerte">Litorinas</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Percebes" data-info="Máximos en la **zona media** (hacia 15–20 m): quedan cubiertos y descubiertos por la marea cada día. Viven fijos a la roca y filtran alimento cuando están bajo el agua.">
+  <path class="marco" d="M140 150L202.5 146.8L265 138.8L327.5 129.2L390 127.6L452.5 134L515 143.6L577.5 148.4L640 150L577.5 151.6L515 156.4L452.5 166L390 172.4L327.5 170.8L265 161.2L202.5 153.2Z" fill="#475569" stroke="#334155" stroke-width="1.5"/>
+  <text x="130" y="155" text-anchor="end" font-size="14" font-weight="800" class="t-fuerte">Percebes</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="Algas pardas" data-info="Dominan la **zona baja**, casi siempre sumergida: se secarían si quedaran mucho tiempo al aire, pero soportan el **oleaje** fuerte.">
+  <path class="marco" d="M140 220H327.5L390 216.8L452.5 210.4L515 202.4L577.5 197.6L640 199.2V240.8L577.5 242.4L515 237.6L452.5 229.6L390 223.2L327.5 220Z" fill="#15803D" stroke="#15803D" stroke-width="1.5"/>
+  <text x="130" y="225" text-anchor="end" font-size="14" font-weight="800" class="t-fuerte">Algas pardas</text></g></g>
+
+<g class="surge" style="--d:.6s"><g data-titulo="Cómo leer un diagrama de cometa" data-info="El **ancho** de cada cometa en un punto es proporcional a la **abundancia** (aquí, % de cobertura) de la especie en ese punto del transecto. La barra de escala indica cuánto representa un ancho dado. Estos datos son **de ejemplo**.">
+  <path class="marco" d="M40 232V264" stroke="#0EA5E9" stroke-width="6" stroke-linecap="butt"/>
+  <text x="52" y="246" font-size="14" font-weight="800" class="t-fuerte">20 %</text>
+  <text x="52" y="263" font-size="14" class="t-suave">cobertura</text></g></g>
+</svg>

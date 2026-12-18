@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+<title>Modelo de sistemas de la eutrofización</title>
+<desc>Seis pasos en dos filas. Arriba: entran nitratos y fosfatos, floración de algas, las algas tapan la luz y mueren las plantas sumergidas. Abajo, de derecha a izquierda: las algas mueren y se descomponen, las bacterias gastan el oxígeno y sube la DBO, hipoxia o anoxia y mueren los peces. Una flecha roja discontinua vuelve de la descomposición a los nutrientes: es la retroalimentación positiva. Otra flecha roja muestra que más organismos muertos dan más descomposición.</desc>
+<defs>
+  <marker id="f44a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+  <marker id="f44b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+
+<!-- flechas de la secuencia -->
+<g stroke="#2563EB" stroke-width="4" fill="none"><path d="M212 86H248" marker-end="url(#f44a)"/><path d="M427 86H463" marker-end="url(#f44a)"/><path d="M555 124V272" marker-end="url(#f44a)"/><path d="M468 316H432" marker-end="url(#f44a)"/><path d="M253 316H217" marker-end="url(#f44a)"/></g>
+
+<g class="surge" style="--d:.1s"><g data-titulo="1. Entran nutrientes" data-info="Llegan **nitratos y fosfatos** desde fertilizantes, aguas residuales y detergentes. Antes, la falta de estos nutrientes **limitaba** el crecimiento del fitoplancton.">
+  <rect class="marco f-caja" x="40" y="50" width="170" height="72" rx="14" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="125" y="80" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Entran nitratos</text>
+  <text x="125" y="100" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">y fosfatos</text></g></g>
+
+<g class="surge" style="--d:.25s"><g data-titulo="2. Floración de algas" data-info="Con nutrientes de sobra, el fitoplancton y las cianobacterias crecen de forma **explosiva** y forman una capa verde en la superficie: una **floración**.">
+  <rect class="marco f-caja" x="255" y="50" width="170" height="72" rx="14" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="340" y="80" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Floración</text>
+  <text x="340" y="100" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">de algas</text></g></g>
+
+<g class="surge" style="--d:.4s"><g data-titulo="3. Menos luz" data-info="La capa de algas **tapa la luz**. Las **plantas sumergidas** (macrófitos) ya no pueden hacer fotosíntesis y mueren.">
+  <rect class="marco f-caja" x="470" y="50" width="170" height="72" rx="14" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="555" y="80" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Tapan la luz: mueren</text>
+  <text x="555" y="100" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">plantas sumergidas</text></g></g>
+
+<g class="surge" style="--d:.55s"><g data-titulo="4. Muerte y descomposición" data-info="Las algas viven poco: al **morir** se hunden y las **bacterias** las **descomponen**. Hay muchísima materia orgánica muerta.">
+  <rect class="marco f-caja" x="470" y="280" width="170" height="72" rx="14" stroke="#D97706" stroke-width="2.5"/>
+  <text x="555" y="310" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Algas mueren y</text>
+  <text x="555" y="330" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">se descomponen</text></g></g>
+
+<g class="surge" style="--d:.7s"><g data-titulo="5. Se gasta el oxígeno" data-info="Las bacterias descomponedoras **respiran** y consumen el **oxígeno disuelto**: la **DBO sube** mucho.">
+  <rect class="marco f-caja" x="255" y="280" width="170" height="72" rx="14" stroke="#D97706" stroke-width="2.5"/>
+  <text x="340" y="310" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Bacterias gastan</text>
+  <text x="340" y="330" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">el O₂ (DBO ↑)</text></g></g>
+
+<g class="surge" style="--d:.85s"><g data-titulo="6. Hipoxia y anoxia" data-info="Con **poco** (hipoxia) o **ningún** (anoxia) oxígeno, **mueren peces** e invertebrados. Solo sobreviven especies tolerantes: baja la **biodiversidad**.">
+  <rect class="marco f-caja" x="40" y="280" width="170" height="72" rx="14" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="125" y="310" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Hipoxia o anoxia:</text>
+  <text x="125" y="330" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">mueren peces</text></g></g>
+
+<!-- RETROALIMENTACIÓN POSITIVA -->
+<g class="surge" style="--d:1.05s"><g data-titulo="Retroalimentación positiva" data-info="La descomposición **libera más nutrientes**, que alimentan **más algas**; y **más organismos muertos** dan **más descomposición**: más nutrientes → más muerte → más descomposición → más nutrientes. El sistema se aleja cada vez más de su equilibrio.">
+  <path d="M488 276C430 200 290 200 206 128M125 356C125 404 555 404 555 358" stroke="transparent" stroke-width="26" fill="none"/>
+  <path d="M488 276C430 200 290 200 210 132" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 6" fill="none" marker-end="url(#f44b)"/>
+  <path d="M125 356C125 404 555 404 555 362" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 6" fill="none" marker-end="url(#f44b)"/>
+  <rect x="236" y="180" width="214" height="44" rx="10" class="f-caja" stroke="#DC2626" stroke-width="2"/>
+  <text x="343" y="198" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">retroalimentación positiva:</text>
+  <text x="343" y="216" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">se liberan más nutrientes</text>
+  <text x="340" y="414" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">más organismos muertos → más descomposición</text></g></g>
+</svg>

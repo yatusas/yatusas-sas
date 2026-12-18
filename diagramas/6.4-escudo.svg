@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>El escudo de ozono frente a la radiación ultravioleta</title>
+<desc>El Sol emite tres tipos de radiación ultravioleta. La UVC, la de onda más corta y más energía, es absorbida toda por la capa de ozono de la estratosfera. La UVB es absorbida en su mayoría y solo una parte llega a la superficie. La UVA, la de onda más larga, llega casi toda a la superficie, donde viven las personas, las plantas y el fitoplancton.</desc>
+<defs>
+  <marker id="f64a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker>
+  <marker id="f64b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C026D3"/></marker>
+</defs>
+
+<!-- CAPA DE OZONO -->
+<g class="surge" style="--d:.1s"><g data-titulo="La capa de ozono" data-info="El **ozono** se concentra en la **estratosfera**, sobre todo entre unos **15 y 35 km** de altura. Es poco, pero **absorbe** la radiación ultravioleta y protege a los seres vivos.">
+  <rect class="marco" x="10" y="140" width="660" height="60" rx="10" fill="#06B6D4" fill-opacity=".35" stroke="#0E7490" stroke-width="2"/>
+  <rect x="22" y="152" width="200" height="36" rx="18" fill="#0E7490"/>
+  <text x="122" y="176" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Capa de ozono</text>
+  <text x="122" y="222" text-anchor="middle" font-size="12" class="t-suave">estratosfera, ~15–35 km</text></g></g>
+
+<!-- SOL -->
+<circle cx="70" cy="62" r="34" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+<text x="70" y="67" text-anchor="middle" font-size="14" font-weight="800" fill="#713F12">Sol</text>
+
+<!-- UVC -->
+<g class="surge" style="--d:.3s"><g data-titulo="UVC: toda absorbida" data-info="La **UVC** tiene la onda **más corta** y la **mayor energía**. El ozono la absorbe **toda**: no llega a la superficie.">
+  <path d="M580 50V150" stroke="transparent" stroke-width="30"/>
+  <path d="M580 56V146" stroke="#DB2777" stroke-width="10" stroke-linecap="round"/>
+  <path d="M566 152l28 0M572 140l16 24M588 140l-16 24" stroke="#DB2777" stroke-width="4" stroke-linecap="round"/>
+  <rect x="545" y="14" width="70" height="30" rx="15" fill="#BE185D"/>
+  <text x="580" y="35" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">UVC</text>
+  <text x="580" y="236" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">no llega</text>
+  <text x="580" y="254" text-anchor="middle" font-size="12" class="t-suave">toda absorbida</text></g></g>
+
+<!-- UVB -->
+<g class="surge" style="--d:.5s"><g data-titulo="UVB: casi toda absorbida" data-info="El ozono absorbe **la mayor parte** de la **UVB**, pero una parte llega a la superficie. Si hay **menos ozono**, llega **más UVB**: más cáncer de piel, cataratas y daño al fitoplancton.">
+  <path d="M380 50V330" stroke="transparent" stroke-width="30"/>
+  <path d="M380 56V160" stroke="#C026D3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M380 172V318" stroke="#C026D3" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#f64b)"/>
+  <rect x="345" y="14" width="70" height="30" rx="15" fill="#A21CAF"/>
+  <text x="380" y="35" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">UVB</text>
+  <text x="394" y="236" font-size="13" font-weight="800" class="t-fuerte">llega una parte</text>
+  <text x="394" y="254" font-size="12" class="t-suave">casi toda absorbida</text></g></g>
+
+<!-- UVA -->
+<g class="surge" style="--d:.7s"><g data-titulo="UVA: llega casi toda" data-info="La **UVA** tiene la onda **más larga** de las tres y **menos energía**. Llega casi toda a la superficie. Ayuda a producir **vitamina D**, pero también causa **envejecimiento** de la piel y daño a los ojos.">
+  <path d="M230 50V330" stroke="transparent" stroke-width="30"/>
+  <path d="M230 56V316" stroke="#7C3AED" stroke-width="10" stroke-linecap="round" marker-end="url(#f64a)"/>
+  <rect x="195" y="14" width="70" height="30" rx="15" fill="#6D28D9"/>
+  <text x="230" y="35" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">UVA</text>
+  <text x="244" y="236" font-size="13" font-weight="800" class="t-fuerte">llega</text></g></g>
+
+<!-- ENERGÍA -->
+<text x="560" y="100" text-anchor="end" font-size="12" class="t-suave">más energía →</text>
+<text x="200" y="100" text-anchor="end" font-size="12" class="t-suave">← onda más larga</text>
+
+<!-- SUPERFICIE -->
+<g class="surge" style="--d:.9s"><g data-titulo="La superficie: seres vivos expuestos" data-info="La UV que llega daña el **ADN** (mutaciones y **cáncer**), reduce la **fotosíntesis** del **fitoplancton** y de los cultivos, y en las personas causa **quemaduras**, **envejecimiento** de la piel y **cataratas**.">
+  <rect class="marco" x="10" y="336" width="420" height="54" rx="8" fill="#16A34A" fill-opacity=".45" stroke="#15803D" stroke-width="2"/>
+  <rect x="430" y="336" width="240" height="54" rx="8" fill="#0EA5E9" fill-opacity=".45" stroke="#0369A1" stroke-width="2"/>
+  <circle cx="60" cy="350" r="7" fill="#B45309"/><path d="M60 357v18M52 366h16" stroke="#B45309" stroke-width="4"/>
+  <path d="M100 376l10-26 10 26z" fill="#15803D"/>
+  <circle cx="500" cy="362" r="4" fill="#15803D"/><circle cx="516" cy="370" r="4" fill="#15803D"/><circle cx="530" cy="358" r="4" fill="#15803D"/>
+  <text x="140" y="368" font-size="13" font-weight="800" class="t-fuerte">personas y cultivos</text>
+  <text x="546" y="368" font-size="13" font-weight="800" class="t-fuerte">fitoplancton</text></g></g>
+</svg>

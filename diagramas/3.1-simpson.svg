@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+<title>Dos comunidades con la misma riqueza y distinta uniformidad</title>
+<desc>Cada comunidad tiene 20 individuos de tres especies: A (círculos), B (cuadrados) y C (triángulos). La comunidad 1 tiene 10, 6 y 4 individuos, más uniforme, con índice recíproco de Simpson de 2,88. La comunidad 2 tiene 17, 2 y 1, dominada por la especie A, con un índice de 1,39. Datos de ejemplo.</desc>
+<g class="surge" style="--d:0.1s"><g data-titulo="Comunidad 1" data-info="Tres especies con abundancias **parecidas** (10, 6 y 4): **alta uniformidad**. Σn(n − 1) = 90 + 30 + 12 = 132, así que D = 380 ÷ 132 ≈ **2,88**. Sugiere un ecosistema más complejo, con más nichos.">
+  <rect class="marco f-caja" x="20" y="20" width="310" height="270" rx="18" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="175" y="50" text-anchor="middle" font-size="17" font-weight="800" class="t-fuerte">Comunidad 1</text>
+  <circle cx="87" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="131" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="175" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="219" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="263" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="87" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="131" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="175" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="219" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="263" cy="125" r="13" fill="#7C3AED"/>
+  <rect x="75" y="153" width="24" height="24" rx="3" fill="#DB2777"/>
+  <rect x="119" y="153" width="24" height="24" rx="3" fill="#DB2777"/>
+  <rect x="163" y="153" width="24" height="24" rx="3" fill="#DB2777"/>
+  <rect x="207" y="153" width="24" height="24" rx="3" fill="#DB2777"/>
+  <rect x="251" y="153" width="24" height="24" rx="3" fill="#DB2777"/>
+  <rect x="75" y="193" width="24" height="24" rx="3" fill="#DB2777"/>
+  <path d="M131 191L145 216H117Z" fill="#0284C7"/>
+  <path d="M175 191L189 216H161Z" fill="#0284C7"/>
+  <path d="M219 191L233 216H205Z" fill="#0284C7"/>
+  <path d="M263 191L277 216H249Z" fill="#0284C7"/>
+  <text x="175" y="252" text-anchor="middle" font-size="15" class="t-suave">A 10 · B 6 · C 4 (N = 20)</text>
+  <text x="175" y="280" text-anchor="middle" font-size="19" font-weight="800" class="t-fuerte">D ≈ 2,88</text>
+</g></g>
+<g class="surge" style="--d:0.3s"><g data-titulo="Comunidad 2" data-info="Las mismas tres especies, pero **una domina** (17, 2 y 1): **baja uniformidad**. Σn(n − 1) = 272 + 2 + 0 = 274, así que D = 380 ÷ 274 ≈ **1,39**. Entre comunidades parecidas, puede indicar perturbación o contaminación.">
+  <rect class="marco f-caja" x="350" y="20" width="310" height="270" rx="18" stroke="#8B5CF6" stroke-width="2.5"/>
+  <text x="505" y="50" text-anchor="middle" font-size="17" font-weight="800" class="t-fuerte">Comunidad 2</text>
+  <circle cx="417" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="461" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="505" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="549" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="593" cy="85" r="13" fill="#7C3AED"/>
+  <circle cx="417" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="461" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="505" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="549" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="593" cy="125" r="13" fill="#7C3AED"/>
+  <circle cx="417" cy="165" r="13" fill="#7C3AED"/>
+  <circle cx="461" cy="165" r="13" fill="#7C3AED"/>
+  <circle cx="505" cy="165" r="13" fill="#7C3AED"/>
+  <circle cx="549" cy="165" r="13" fill="#7C3AED"/>
+  <circle cx="593" cy="165" r="13" fill="#7C3AED"/>
+  <circle cx="417" cy="205" r="13" fill="#7C3AED"/>
+  <circle cx="461" cy="205" r="13" fill="#7C3AED"/>
+  <rect x="493" y="193" width="24" height="24" rx="3" fill="#DB2777"/>
+  <rect x="537" y="193" width="24" height="24" rx="3" fill="#DB2777"/>
+  <path d="M593 191L607 216H579Z" fill="#0284C7"/>
+  <text x="505" y="252" text-anchor="middle" font-size="15" class="t-suave">A 17 · B 2 · C 1 (N = 20)</text>
+  <text x="505" y="280" text-anchor="middle" font-size="19" font-weight="800" class="t-fuerte">D ≈ 1,39</text>
+</g></g>
+<g class="surge" style="--d:.5s"><g data-titulo="La fórmula" data-info="**D = N(N − 1) ÷ Σn(n − 1)**. N = total de individuos; n = individuos de cada especie. Aquí N(N − 1) = 20 × 19 = 380 en las dos comunidades: solo cambia el denominador. El mínimo es **1**; D sube con más riqueza y más uniformidad.">
+  <rect class="marco" x="140" y="310" width="400" height="52" rx="26" fill="#6D28D9" stroke="#6D28D9" stroke-width="2"/>
+  <text x="340" y="343" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">D = N(N − 1) ÷ Σn(n − 1)</text></g></g>
+</svg>

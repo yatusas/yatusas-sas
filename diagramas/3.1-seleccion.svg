@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400">
+<title>El ciclo de la selección natural</title>
+<desc>Seis pasos en círculo alrededor del rótulo «Selección natural»: variación, sobreproducción, competencia, supervivencia de los mejor adaptados, herencia y cambio en la población. Flechas unen cada paso con el siguiente, y el último vuelve al primero en la generación siguiente.</desc>
+<defs>
+  <marker id="f31a" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker>
+</defs>
+
+<!-- flechas -->
+<g fill="none" stroke="#7C3AED" stroke-width="3.5" stroke-linecap="round" marker-end="url(#f31a)">
+  <path class="fluye" d="M420 62Q478 66 500 96"/>
+  <path class="fluye" d="M539 164V232"/>
+  <path class="fluye" d="M500 304Q478 334 420 338"/>
+  <path class="fluye" d="M260 338Q202 334 180 304"/>
+  <path class="fluye" d="M141 236V168"/>
+  <path class="fluye" d="M180 96Q202 66 260 62"/>
+</g>
+
+<!-- centro -->
+<g class="surge" style="--d:1s"><g data-titulo="Selección natural" data-info="Es el **mecanismo** de la evolución: la naturaleza «elige» a los individuos mejor adaptados. El ciclo se repite en **cada generación** durante miles o millones de años, y así cambia el acervo genético de la población y surge la biodiversidad.">
+  <circle class="marco" cx="340" cy="200" r="78" fill="#6D28D9" stroke="#6D28D9" stroke-width="2"/>
+  <text x="340" y="194" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">Selección</text>
+  <text x="340" y="217" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFFFF">natural</text>
+  <text x="340" y="240" text-anchor="middle" font-size="13" fill="#EDE9FE">en cada generación</text></g></g>
+
+<!-- pasos -->
+<g class="surge" style="--d:.1s"><g data-titulo="1. Variación" data-info="Los individuos de una población **no son iguales**. La variación viene de la **reproducción sexual** y de las **mutaciones** al azar, que pueden ser beneficiosas, dañinas o neutras. Sin variación, no hay nada que seleccionar.">
+  <rect class="marco f-caja" x="262" y="32" width="156" height="58" rx="14" stroke="#8B5CF6" stroke-width="3"/>
+  <text x="340" y="57" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">1. Variación</text>
+  <text x="340" y="78" text-anchor="middle" font-size="13" class="t-suave">genes distintos</text></g></g>
+<g class="surge" style="--d:.25s"><g data-titulo="2. Sobreproducción" data-info="Las especies producen **más descendientes** de los que el ambiente puede mantener. No todos llegarán a adultos.">
+  <rect class="marco f-caja" x="461" y="102" width="156" height="58" rx="14" stroke="#A855F7" stroke-width="3"/>
+  <text x="539" y="127" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">2. Sobreproducción</text>
+  <text x="539" y="148" text-anchor="middle" font-size="13" class="t-suave">nacen muchas crías</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="3. Competencia" data-info="Como los **recursos son limitados** (alimento, espacio, pareja), los individuos compiten: es la «lucha por la existencia» de Darwin.">
+  <rect class="marco f-caja" x="461" y="240" width="156" height="58" rx="14" stroke="#C026D3" stroke-width="3"/>
+  <text x="539" y="265" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">3. Competencia</text>
+  <text x="539" y="286" text-anchor="middle" font-size="13" class="t-suave">recursos limitados</text></g></g>
+<g class="surge" style="--d:.55s"><g data-titulo="4. Supervivencia diferencial" data-info="Los individuos con variaciones **ventajosas en ese ambiente** tienen más probabilidad de sobrevivir y **reproducirse**. Ejemplo: en islas con vegetación alta, las tortugas de Galápagos con caparazón en «silla de montar» alcanzan mejor las plantas.">
+  <rect class="marco f-caja" x="262" y="312" width="156" height="58" rx="14" stroke="#DB2777" stroke-width="3"/>
+  <text x="340" y="337" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">4. Supervivencia</text>
+  <text x="340" y="358" text-anchor="middle" font-size="13" class="t-suave">de los mejor adaptados</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="5. Herencia" data-info="La variación es **hereditaria**: los supervivientes transmiten los genes ventajosos a su **descendencia**.">
+  <rect class="marco f-caja" x="63" y="240" width="156" height="58" rx="14" stroke="#7C3AED" stroke-width="3"/>
+  <text x="141" y="265" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">5. Herencia</text>
+  <text x="141" y="286" text-anchor="middle" font-size="13" class="t-suave">pasan sus genes</text></g></g>
+<g class="surge" style="--d:.85s"><g data-titulo="6. Cambio en la población" data-info="Generación tras generación **aumenta la frecuencia** de los genes ventajosos. Cambia la **población**, no el individuo. Si dos poblaciones están **aisladas** en ambientes distintos, este cambio puede llevar a la **especiación**.">
+  <rect class="marco f-caja" x="63" y="102" width="156" height="58" rx="14" stroke="#6366F1" stroke-width="3"/>
+  <text x="141" y="127" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">6. Cambio</text>
+  <text x="141" y="148" text-anchor="middle" font-size="13" class="t-suave">más genes ventajosos</text></g></g>
+</svg>

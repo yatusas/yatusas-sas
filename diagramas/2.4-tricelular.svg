@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 335">
+<title>Modelo tricelular de circulación atmosférica</title>
+<desc>Corte del hemisferio norte del ecuador al polo. Tres bucles de aire: la célula de Hadley entre 0 y 30 grados, la célula de Ferrel entre 30 y 60 grados y la célula polar entre 60 y 90 grados. En el ecuador y a 60 grados el aire sube: baja presión, nubes y lluvia; ahí hay selva tropical y bosque templado. A 30 grados y en el polo el aire baja: alta presión y sequedad; ahí hay desierto y tundra.</desc>
+<defs>
+  <marker id="f24a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f24b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C3AED"/></marker>
+  <marker id="f24c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
+</defs>
+
+<path d="M60 250H640" class="s-linea" stroke-width="3" stroke-linecap="round"/>
+
+<!-- Hadley -->
+<g class="surge" style="--d:.15s"><g data-titulo="Célula de Hadley (0–30°)" data-info="El aire del ecuador, muy calentado, **asciende**, se enfría y deja caer la lluvia. En altura viaja hacia los 30°, donde **desciende** ya seco, y vuelve al ecuador a ras de suelo (vientos alisios).">
+  <path class="marco fluye" d="M90 235V105Q90 90 105 90H225Q240 90 240 105V220Q240 235 225 235Z" fill="none" stroke="#DC2626" stroke-width="3.5"/>
+  <path d="M90 235V105Q90 90 105 90H225Q240 90 240 105V220Q240 235 225 235Z" fill="none" stroke="transparent" stroke-width="20"/>
+  <g fill="none" stroke="#DC2626" stroke-width="3.5" marker-end="url(#f24a)"><path d="M90 175V160"/><path d="M158 90H172"/><path d="M240 150V165"/><path d="M172 235H158"/></g>
+  <text x="165" y="158" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Célula de</text>
+  <text x="165" y="178" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Hadley</text></g></g>
+
+<!-- Ferrel -->
+<g class="surge" style="--d:.3s"><g data-titulo="Célula de Ferrel (30–60°)" data-info="Entre los 30° y los 60°. En superficie el aire va hacia los 60°, donde se encuentra con el aire polar frío y **asciende**: baja presión, nubes y lluvia. Es una célula más débil, movida por las otras dos.">
+  <path class="marco fluye" d="M260 120V220Q260 235 275 235H405Q420 235 420 220V135Q420 120 405 120H275Q260 120 260 135Z" fill="none" stroke="#7C3AED" stroke-width="3.5"/>
+  <path d="M260 120V220Q260 235 275 235H405Q420 235 420 220V135Q420 120 405 120H275Q260 120 260 135Z" fill="none" stroke="transparent" stroke-width="20"/>
+  <g fill="none" stroke="#7C3AED" stroke-width="3.5" marker-end="url(#f24b)"><path d="M260 170V185"/><path d="M333 235H347"/><path d="M420 190V175"/><path d="M347 120H333"/></g>
+  <text x="340" y="172" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Célula de</text>
+  <text x="340" y="192" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Ferrel</text></g></g>
+
+<!-- Polar -->
+<g class="surge" style="--d:.45s"><g data-titulo="Célula polar (60–90°)" data-info="El aire muy frío y denso **desciende** sobre el polo (alta presión, muy seco) y se mueve a ras de suelo hacia los 60°, donde se calienta un poco y asciende.">
+  <path class="marco fluye" d="M440 235V160Q440 145 455 145H585Q600 145 600 160V220Q600 235 585 235Z" fill="none" stroke="#2563EB" stroke-width="3.5"/>
+  <path d="M440 235V160Q440 145 455 145H585Q600 145 600 160V220Q600 235 585 235Z" fill="none" stroke="transparent" stroke-width="20"/>
+  <g fill="none" stroke="#2563EB" stroke-width="3.5" marker-end="url(#f24c)"><path d="M440 200V185"/><path d="M513 145H527"/><path d="M600 180V195"/><path d="M527 235H513"/></g>
+  <text x="520" y="192" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Célula</text>
+  <text x="520" y="212" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">polar</text></g></g>
+
+<!-- latitudes -->
+<g class="surge" style="--d:.6s"><g data-titulo="Ecuador (0°): baja presión" data-info="Máxima insolación. El aire sube, se enfría y se condensa en grandes nubes de tormenta: es la zona **más lluviosa** del planeta. Bioma: **selva tropical**, con la productividad más alta.">
+  <g fill="#94A3B8"><circle cx="78" cy="62" r="13"/><circle cx="94" cy="56" r="16"/><circle cx="110" cy="64" r="12"/><rect x="66" y="62" width="56" height="14" rx="7"/></g>
+  <path d="M80 80l-4 8M94 80l-4 8M108 80l-4 8" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="90" y="272" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">0°</text>
+  <text x="90" y="292" text-anchor="middle" font-size="14" class="t-suave">baja presión</text>
+  <text x="90" y="314" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Selva tropical</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="30°: alta presión" data-info="El aire que bajó de la célula de Hadley es **seco** y se calienta al descender: cielos despejados y casi sin lluvia. Bioma: **desierto cálido** (por ejemplo, el Sahara).">
+  <circle cx="250" cy="58" r="16" fill="#FACC15"/>
+  <g stroke="#FACC15" stroke-width="3" stroke-linecap="round"><path d="M250 32v-6M250 90v-6M224 58h-6M282 58h-6M232 40l-4-4M268 40l4-4M232 76l-4 4M268 76l4 4"/></g>
+  <text x="250" y="272" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">30°</text>
+  <text x="250" y="292" text-anchor="middle" font-size="14" class="t-suave">alta presión</text>
+  <text x="250" y="314" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Desierto</text></g></g>
+<g class="surge" style="--d:.8s"><g data-titulo="60°: baja presión" data-info="Aquí se encuentran el aire templado de la célula de Ferrel y el aire polar frío; el aire sube y llueve. Biomas: **bosque templado** y, más al norte, **taiga**.">
+  <g fill="#94A3B8"><circle cx="418" cy="86" r="11"/><circle cx="432" cy="80" r="14"/><circle cx="446" cy="88" r="10"/><rect x="408" y="86" width="48" height="12" rx="6"/></g>
+  <path d="M420 102l-4 8M434 102l-4 8M448 102l-4 8" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"/>
+  <text x="430" y="272" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">60°</text>
+  <text x="430" y="292" text-anchor="middle" font-size="14" class="t-suave">baja presión</text>
+  <text x="430" y="314" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Bosque templado</text></g></g>
+<g class="surge" style="--d:.9s"><g data-titulo="Polo (90°): alta presión" data-info="El aire frío desciende: alta presión, muy poca precipitación y temperaturas bajísimas. Biomas: **tundra** y hielo. La Antártida es un **desierto frío**.">
+  <path d="M600 110l0-26M588 104l24-14M588 90l24 14" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <text x="600" y="272" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">90°</text>
+  <text x="600" y="292" text-anchor="middle" font-size="14" class="t-suave">alta presión</text>
+  <text x="600" y="314" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Tundra</text></g></g>
+</svg>

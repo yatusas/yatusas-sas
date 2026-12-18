@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estos gases NO es un gas de efecto invernadero?",
+    "opciones": ["Metano", "Vapor de agua", "Óxido nitroso", "Nitrógeno (N₂)"],
+    "correcta": 3,
+    "explicacion": "El N₂ y el O₂ forman casi todo el aire, pero no absorben la radiación infrarroja. El metano, el vapor de agua y el óxido nitroso sí."
+  },
+  {
+    "pregunta": "En el modelo tricelular, ¿qué ocurre hacia los 30° de latitud?",
+    "opciones": ["El aire caliente sube y forma baja presión con lluvias", "El aire baja y forma alta presión con poca lluvia", "Se forma la celda Polar", "El aire no se mueve"],
+    "correcta": 1,
+    "explicacion": "A los 30° desciende el aire de la celda de Hadley: alta presión subtropical, aire seco y pocas lluvias. Por eso allí hay grandes desiertos."
+  },
+  {
+    "pregunta": "¿Qué radiación absorben y reemiten los gases de efecto invernadero?",
+    "opciones": ["La radiación infrarroja (onda larga) que emite la superficie", "La luz visible que llega del Sol", "La radiación ultravioleta", "Las ondas de radio"],
+    "correcta": 0,
+    "explicacion": "La luz solar de onda corta los atraviesa; la superficie calentada emite infrarrojo de onda larga, que los GEI absorben y reemiten, también hacia la superficie."
+  },
+  {
+    "pregunta": "¿Por qué el vapor de agua suele excluirse de los modelos climáticos como causa del calentamiento?",
+    "opciones": ["Porque no es un gas de efecto invernadero", "Porque está solo en la estratosfera", "Porque su cantidad cambia como respuesta a la temperatura y no se puede mitigar", "Porque es menos abundante que el metano"],
+    "correcta": 2,
+    "explicacion": "El vapor de agua es el GEI más abundante, pero su cantidad depende de la temperatura: es una respuesta (retroalimentación) al calentamiento, no una emisión que se pueda controlar."
+  },
+  {
+    "pregunta": "Los invernaderos blancos de Almería enfriaron la zona. ¿Qué cambió?",
+    "opciones": ["Bajó la concentración de CO₂ en la zona", "Aumentó el albedo: se refleja más radiación solar", "Aumentó el carbono negro sobre el suelo", "Se debilitó la celda de Hadley"],
+    "correcta": 1,
+    "explicacion": "El plástico blanco refleja más luz solar que el terreno que reemplazó: más albedo, forzamiento radiativo negativo y enfriamiento local."
+  }
+]

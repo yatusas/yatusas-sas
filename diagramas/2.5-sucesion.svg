@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 335">
+<title>Etapas de una sucesión primaria sobre roca desnuda</title>
+<desc>Perfil de terreno de izquierda a derecha en el tiempo. Sobre la roca gris crece una capa de suelo marrón cada vez más gruesa. Etapas: pioneras (líquenes y musgos sobre la roca), gramíneas, herbáceas, arbustos y comunidad clímax de bosque. Una flecha superior indica que aumentan el suelo, la biomasa y la diversidad.</desc>
+<defs>
+  <marker id="f25a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+</defs>
+
+<g class="surge" style="--d:.05s"><g data-titulo="Lo que aumenta con el tiempo" data-info="A lo largo de la sucesión aumentan la **profundidad del suelo**, la **biomasa**, la **diversidad** de especies y de nichos, y la **complejidad** de las redes tróficas. La productividad **neta** baja hacia cero en el clímax.">
+  <path class="marco fluye" d="M40 44H630" stroke="#15803D" stroke-width="3.5" fill="none" marker-end="url(#f25a)"/>
+  <path d="M40 44H630" stroke="transparent" stroke-width="22" fill="none"/>
+  <text x="335" y="30" text-anchor="middle" font-size="15" font-weight="800" class="t-fuerte">Tiempo: aumentan suelo, biomasa y diversidad</text></g></g>
+
+<!-- roca y suelo -->
+<rect x="20" y="250" width="640" height="34" fill="#94A3B8"/>
+<g class="surge" style="--d:.15s"><g data-titulo="Suelo" data-info="Se forma por la **meteorización** de la roca y la acumulación de **materia orgánica** de los organismos muertos. Un suelo más profundo retiene más agua y nutrientes y permite que se anclen plantas más grandes.">
+  <path class="marco" d="M20 250L140 246L270 238L400 228L530 218L660 210V250Z" fill="#92400E" stroke="#92400E" stroke-width="2"/></g></g>
+
+<!-- etapas -->
+<g class="surge" style="--d:.25s"><g data-titulo="1. Comunidad pionera" data-info="**Líquenes y musgos** colonizan la roca desnuda: no necesitan suelo, resisten la sequía y atrapan polvo. Desgastan la roca y, al morir, forman el primer suelo delgado.">
+  <rect class="marco" x="25" y="90" width="120" height="235" rx="10" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <g fill="#F59E0B"><ellipse cx="50" cy="248" rx="8" ry="3"/><ellipse cx="90" cy="247" rx="7" ry="3"/></g>
+  <g fill="#65A30D"><ellipse cx="70" cy="246" rx="9" ry="4"/><ellipse cx="112" cy="245" rx="10" ry="4"/></g>
+  <text x="85" y="305" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Pioneras</text>
+  <text x="85" y="323" text-anchor="middle" font-size="14" class="t-suave">líquenes, musgos</text></g></g>
+<g class="surge" style="--d:.35s"><g data-titulo="2. Gramíneas y helechos" data-info="Crecen en el suelo delgado, son más altas que los musgos y les **quitan la luz**: los reemplazan por competencia. Sus raíces sujetan el suelo y reducen la erosión.">
+  <rect class="marco" x="150" y="90" width="120" height="235" rx="10" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <g stroke="#22C55E" stroke-width="3" stroke-linecap="round" fill="none"><path d="M175 243l-3-16M180 243l3-18M200 242l-4-16M205 242l2-18M230 240l-3-16M236 240l3-17M252 239l1-16"/></g>
+  <text x="210" y="305" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Gramíneas</text>
+  <text x="210" y="323" text-anchor="middle" font-size="14" class="t-suave">suelo delgado</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="3. Herbáceas" data-info="Plantas herbáceas de crecimiento rápido y semillas que lleva el viento. Necesitan más suelo y superan en competencia a las gramíneas.">
+  <rect class="marco" x="280" y="90" width="120" height="235" rx="10" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <g stroke="#16A34A" stroke-width="3" stroke-linecap="round"><path d="M300 236V204M325 234V196M350 233V200M375 231V198"/></g>
+  <g fill="#FACC15"><circle cx="300" cy="200" r="6"/><circle cx="350" cy="196" r="6"/></g>
+  <g fill="#EC4899"><circle cx="325" cy="192" r="6"/><circle cx="375" cy="194" r="6"/></g>
+  <text x="340" y="305" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Herbáceas</text>
+  <text x="340" y="323" text-anchor="middle" font-size="14" class="t-suave">más suelo</text></g></g>
+<g class="surge" style="--d:.55s"><g data-titulo="4. Arbustos" data-info="Plantas leñosas más grandes que crecen en suelos más fértiles; dan **sombra** y desplazan a las herbáceas. Llegan más animales, atraídos por el alimento y el refugio.">
+  <rect class="marco" x="410" y="90" width="120" height="235" rx="10" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <g fill="#15803D"><circle cx="440" cy="206" r="18"/><circle cx="478" cy="200" r="22"/><circle cx="512" cy="204" r="16"/></g>
+  <text x="470" y="305" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Arbustos</text>
+  <text x="470" y="323" text-anchor="middle" font-size="14" class="t-suave">más sombra</text></g></g>
+<g class="surge" style="--d:.65s"><g data-titulo="5. Comunidad clímax" data-info="Bosque **estable** en equilibrio de estado estacionario: la mayor biomasa y diversidad, suelo profundo, ciclo de nutrientes cerrado. La PB es alta, pero la PN es casi cero.">
+  <rect class="marco" x="540" y="70" width="125" height="255" rx="10" fill="transparent" stroke="transparent" stroke-width="2"/>
+  <g fill="#92400E"><rect x="568" y="150" width="9" height="66"/><rect x="622" y="140" width="10" height="74"/></g>
+  <g fill="#166534"><ellipse cx="572" cy="130" rx="26" ry="38"/><ellipse cx="627" cy="118" rx="28" ry="42"/></g>
+  <text x="600" y="305" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Clímax</text>
+  <text x="600" y="323" text-anchor="middle" font-size="14" class="t-suave">bosque estable</text></g></g>
+</svg>

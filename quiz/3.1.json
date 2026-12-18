@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "En una charca se cuentan 6 libélulas de la especie A, 3 de la B y 1 de la C. ¿Cuál es el índice recíproco de Simpson (D)?",
+    "opciones": ["1,00", "3,00", "10,00", "2,50"],
+    "correcta": 3,
+    "explicacion": "N = 10 → N(N − 1) = 90. Σn(n − 1) = 30 + 6 + 0 = 36. D = 90 ÷ 36 = 2,5."
+  },
+  {
+    "pregunta": "Dos bosques tienen las mismas 8 especies de árboles, pero en el bosque X una especie forma el 90 % de los árboles. Comparado con el bosque Y, donde las abundancias son parecidas, el bosque X tiene:",
+    "opciones": ["Mayor riqueza y mayor diversidad", "La misma riqueza y menor diversidad", "Menor riqueza y la misma diversidad", "La misma riqueza y la misma diversidad"],
+    "correcta": 1,
+    "explicacion": "La riqueza (8 especies) es igual. Como una especie domina, la uniformidad es baja y, por tanto, la diversidad de especies también."
+  },
+  {
+    "pregunta": "¿Qué se necesita, además de la selección natural, para que una población forme una especie nueva?",
+    "opciones": ["Que la población sea muy grande", "Que no haya mutaciones", "Aislamiento reproductivo de otras poblaciones de la especie", "Que el ambiente no cambie"],
+    "correcta": 2,
+    "explicacion": "Sin aislamiento, los genes se siguen mezclando entre poblaciones. Separadas y en ambientes distintos, cada población evoluciona por su lado hasta que ya no pueden reproducirse entre sí."
+  },
+  {
+    "pregunta": "¿Por qué una población con alta diversidad genética es más resiliente?",
+    "opciones": ["Porque es más probable que algunos individuos tengan alelos que les permitan sobrevivir a un cambio, como una enfermedad", "Porque sus individuos viven más años", "Porque no compite con otras especies", "Porque todos sus individuos son idénticos y fuertes"],
+    "correcta": 0,
+    "explicacion": "Con muchos alelos distintos, ante una enfermedad o una sequía es probable que algunos individuos resistan, sobrevivan y mantengan la población."
+  },
+  {
+    "pregunta": "Un estudiante quiere comparar la diversidad de escarabajos de dos bosques con el índice de Simpson. ¿Qué condición es **más** importante para que la comparación sea válida?",
+    "opciones": ["Que un bosque sea selva y el otro tundra", "Contar solo las especies más grandes", "Usar el mismo método de muestreo y el mismo esfuerzo en hábitats parecidos", "Muestrear un bosque de día y el otro de noche"],
+    "correcta": 2,
+    "explicacion": "D es una medida relativa: solo sirve para comparar comunidades parecidas muestreadas con el mismo método y esfuerzo."
+  }
+]

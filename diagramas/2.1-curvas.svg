@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+<title>Curvas de crecimiento de la población en J y en S</title>
+<desc>Dos gráficos de número de individuos frente al tiempo. A la izquierda, la curva en J: crecimiento exponencial sin factores limitantes que sobrepasa la capacidad de carga y termina en un colapso. A la derecha, la curva en S con sus cuatro fases: latencia, crecimiento exponencial, transición y fase estacionaria alrededor de la capacidad de carga K.</desc>
+<defs>
+  <marker id="f21c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+</defs>
+<text x="185" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#DC2626">Curva en J</text>
+<text x="512" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#15803D">Curva en S</text>
+
+<!-- ejes -->
+<g class="s-linea" stroke-width="2.5" fill="none" stroke-linecap="round">
+  <path d="M50 40V280H320"/>
+  <path d="M385 40V280H645"/>
+</g>
+<text x="185" y="300" text-anchor="middle" font-size="14" class="t-suave">Tiempo</text>
+<text x="512" y="300" text-anchor="middle" font-size="14" class="t-suave">Tiempo</text>
+<text transform="translate(38 160) rotate(-90)" text-anchor="middle" font-size="14" class="t-suave">N.º de individuos</text>
+<text transform="translate(373 160) rotate(-90)" text-anchor="middle" font-size="14" class="t-suave">N.º de individuos</text>
+
+<!-- K de referencia en el gráfico J -->
+<path d="M50 130H318" class="s-linea" stroke-width="2" stroke-dasharray="7 6" fill="none"/>
+<text x="304" y="122" font-size="15" font-weight="800" class="t-suave">K</text>
+
+<!-- curva J -->
+<g class="surge" style="--d:.2s"><g data-titulo="Curva en J (crecimiento exponencial)" data-info="Sin factores limitantes (alimento abundante, clima favorable, sin depredadores ni enfermedades), la población crece **cada vez más rápido**. Es típica de especies que tienen muchas crías y poco cuidado parental, como las **langostas**.">
+  <path class="trazo marco" d="M55.0 280.0 L69.3 279.5 L83.6 278.7 L97.9 277.6 L112.1 276.0 L126.4 273.6 L140.7 270.2 L155.0 265.1 L169.3 257.9 L183.6 247.3 L197.8 231.8 L212.1 209.4 L226.4 176.7 L240.7 129.2 L255.0 60.1" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 280L170 258L230 170L255 60" fill="none" stroke="transparent" stroke-width="22"/>
+  <text x="118" y="240" text-anchor="middle" font-size="14" font-weight="800" fill="#DC2626">auge</text></g></g>
+<g class="surge" style="--d:.5s"><g data-titulo="Colapso" data-info="La población **sobrepasa la capacidad de carga** y agota su recurso (por ejemplo, el alimento). Entonces muere una gran parte de la población: es el patrón de **auge y caída** de los renos de la isla Saint Matthew.">
+  <path class="trazo marco" style="--d:.6s" d="M255 60C266 52 276 130 298 258" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 7" marker-end="url(#f21c)"/>
+  <path d="M255 60C266 52 276 130 298 258" fill="none" stroke="transparent" stroke-width="22"/>
+  <text x="274" y="234" font-size="14" font-weight="800" fill="#DC2626" text-anchor="end">colapso</text></g></g>
+
+<!-- capacidad de carga -->
+<g class="surge" style="--d:.3s"><g data-titulo="Capacidad de carga (K)" data-info="El **tamaño máximo** de población que el ambiente puede sostener con sus recursos limitados. La población **fluctúa** a su alrededor por retroalimentación negativa: si sube, faltan recursos y aumentan las muertes; si baja, sobran recursos y aumentan los nacimientos.">
+  <path class="marco" d="M385 100H640" stroke="#15803D" stroke-width="2.5" stroke-dasharray="7 6" fill="none"/>
+  <path d="M385 100H640" stroke="transparent" stroke-width="18" fill="none"/>
+  <text x="408" y="90" font-size="15" font-weight="800" fill="#15803D">K = capacidad de carga</text></g></g>
+
+<!-- curva S -->
+<path class="trazo" style="--d:.2s" d="M390.0 279.3 L402.0 278.7 L414.0 277.8 L426.0 276.2 L438.0 273.6 L450.0 269.2 L462.0 262.0 L474.0 251.0 L486.0 235.0 L498.0 214.1 L510.0 190.0 L522.0 165.9 L534.0 145.0 L546.0 129.0 L558.0 118.0 L570.0 110.8 L582.0 106.4 L594.0 103.8 L606.0 102.2 L618.0 101.3 L630.0 100.7" fill="none" stroke="#15803D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+<g class="surge" style="--d:.4s"><g data-titulo="1. Fase de latencia" data-info="Pocos individuos colonizan un lugar nuevo. Como son pocos, también hay **pocos nacimientos** y la población crece despacio.">
+  <circle class="marco f-caja" cx="426" cy="248" r="14" stroke="#15803D" stroke-width="2.5"/>
+  <text x="426" y="254" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">1</text></g></g>
+<g class="surge" style="--d:.55s"><g data-titulo="2. Crecimiento exponencial" data-info="Los factores limitantes **todavía no actúan**: hay recursos de sobra y la población crece cada vez más rápido.">
+  <circle class="marco f-caja" cx="462" cy="216" r="14" stroke="#15803D" stroke-width="2.5"/>
+  <text x="462" y="222" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">2</text></g></g>
+<g class="surge" style="--d:.7s"><g data-titulo="3. Fase de transición" data-info="Empiezan a actuar los **factores dependientes de la densidad**: más competencia, más depredadores y enfermedades. La población sigue creciendo, pero **más despacio**.">
+  <circle class="marco f-caja" cx="506" cy="140" r="14" stroke="#15803D" stroke-width="2.5"/>
+  <text x="506" y="146" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">3</text></g></g>
+<g class="surge" style="--d:.85s"><g data-titulo="4. Fase estacionaria" data-info="La curva se aplana: nacimientos y muertes se equilibran y la población **fluctúa alrededor de K**. Los factores limitantes la mantienen ahí.">
+  <circle class="marco f-caja" cx="606" cy="130" r="14" stroke="#15803D" stroke-width="2.5"/>
+  <text x="606" y="136" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">4</text></g></g>
+
+<text x="185" y="322" text-anchor="middle" font-size="14" class="t-suave">Sin factores limitantes:</text>
+<text x="185" y="340" text-anchor="middle" font-size="14" class="t-suave">auge y caída</text>
+<text x="512" y="322" text-anchor="middle" font-size="14" class="t-suave">1 latencia · 2 exponencial</text>
+<text x="512" y="340" text-anchor="middle" font-size="14" class="t-suave">3 transición · 4 estacionaria</text>
+</svg>

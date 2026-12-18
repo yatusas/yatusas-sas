@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+<title>Tres niveles de gestión de la contaminación</title>
+<desc>Una cadena de tres cajas: actividad humana, liberación del contaminante e impacto en el ambiente. Debajo de cada una, un nivel de gestión con ejemplos para la eutrofización: nivel 1, cambiar la actividad (detergentes sin fosfatos, menos fertilizante); nivel 2, reducir la liberación (tratar aguas residuales, franjas de vegetación); nivel 3, limpiar y restaurar (dragar lodo, reintroducir plantas y peces). Una flecha inferior va de verde a rojo: cuanto antes se actúa, más barato y eficaz.</desc>
+<defs>
+  <marker id="f44c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker>
+  <marker id="f44d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <linearGradient id="g44" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="628" y2="0"><stop offset="0" stop-color="#16A34A"/><stop offset=".5" stop-color="#F59E0B"/><stop offset="1" stop-color="#DC2626"/></linearGradient>
+</defs>
+
+<g stroke="#475569" stroke-width="4" fill="none"><path d="M212 74H244" marker-end="url(#f44c)"/><path d="M432 74H464" marker-end="url(#f44c)"/></g>
+
+<g class="surge" style="--d:.1s"><g data-titulo="Nivel 1: cambiar la actividad humana" data-info="Se actúa **antes** de que exista el contaminante: detergentes **sin fosfatos**, usar **menos fertilizante** y no aplicarlo antes de lluvias fuertes, agricultura orgánica. Es la opción más **eficaz y barata**, pero exige cambiar hábitos y a veces leyes.">
+  <rect class="marco f-caja" x="30" y="40" width="182" height="68" rx="14" stroke="#16A34A" stroke-width="2.5"/>
+  <text x="121" y="70" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Actividad humana</text>
+  <text x="121" y="90" text-anchor="middle" font-size="12" class="t-suave">fertilizantes, detergentes</text>
+  <circle cx="121" cy="148" r="20" fill="#16A34A"/><text x="121" y="155" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">1</text>
+  <text x="121" y="194" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Cambiar la actividad</text>
+  <text x="121" y="216" text-anchor="middle" font-size="12" class="t-fuerte">detergentes sin fosfatos</text>
+  <text x="121" y="234" text-anchor="middle" font-size="12" class="t-fuerte">menos fertilizante</text></g></g>
+
+<g class="surge" style="--d:.3s"><g data-titulo="Nivel 2: reducir la liberación" data-info="El contaminante existe, pero se evita que **llegue** al agua: **plantas de tratamiento** que quitan nitratos y fosfatos de las aguas residuales, **franjas de vegetación** junto a los ríos que retienen la escorrentía.">
+  <rect class="marco f-caja" x="250" y="40" width="182" height="68" rx="14" stroke="#D97706" stroke-width="2.5"/>
+  <text x="341" y="70" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Liberación</text>
+  <text x="341" y="90" text-anchor="middle" font-size="12" class="t-suave">desagües, escorrentía</text>
+  <circle cx="341" cy="148" r="20" fill="#D97706"/><text x="341" y="155" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">2</text>
+  <text x="341" y="194" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Reducir la liberación</text>
+  <text x="341" y="216" text-anchor="middle" font-size="12" class="t-fuerte">tratar aguas residuales</text>
+  <text x="341" y="234" text-anchor="middle" font-size="12" class="t-fuerte">franjas de vegetación</text></g></g>
+
+<g class="surge" style="--d:.5s"><g data-titulo="Nivel 3: limpiar y restaurar" data-info="El daño ya ocurrió: hay que **retirar** el contaminante y **recuperar** el ecosistema, por ejemplo **dragando el lodo** rico en nutrientes, retirando la lenteja de agua o **reintroduciendo plantas y peces**. Suele ser lo más **caro y lento**.">
+  <rect class="marco f-caja" x="470" y="40" width="182" height="68" rx="14" stroke="#DC2626" stroke-width="2.5"/>
+  <text x="561" y="70" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Impacto en el agua</text>
+  <text x="561" y="90" text-anchor="middle" font-size="12" class="t-suave">lago eutrofizado</text>
+  <circle cx="561" cy="148" r="20" fill="#DC2626"/><text x="561" y="155" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">3</text>
+  <text x="561" y="194" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Limpiar y restaurar</text>
+  <text x="561" y="216" text-anchor="middle" font-size="12" class="t-fuerte">dragar el lodo</text>
+  <text x="561" y="234" text-anchor="middle" font-size="12" class="t-fuerte">reintroducir plantas y peces</text></g></g>
+
+<path d="M40 280H628" stroke="url(#g44)" stroke-width="10" fill="none"/>
+<path d="M626 280H636" stroke="#DC2626" stroke-width="10" marker-end="url(#f44d)"/>
+<text x="40" y="312" font-size="13" font-weight="800" class="t-fuerte">antes: más barato y eficaz</text>
+<text x="640" y="312" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">después: más caro y difícil</text>
+</svg>

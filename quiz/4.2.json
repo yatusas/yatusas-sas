@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un país tiene ríos caudalosos, pero gran parte de su población rural no recibe agua potable porque no hay tuberías ni plantas de tratamiento. ¿Qué tipo de escasez sufre?",
+    "opciones": ["Escasez física", "Escasez económica", "Escasez climática", "No sufre escasez"],
+    "correcta": 1,
+    "explicacion": "Hay agua, pero faltan infraestructura y dinero para llevarla a la gente: es escasez económica, común en muchos países del África subsahariana."
+  },
+  {
+    "pregunta": "¿Qué actividad usa la mayor parte del agua dulce que se extrae en el mundo?",
+    "opciones": ["La agricultura", "La industria", "El uso doméstico", "La generación de hidroelectricidad"],
+    "correcta": 0,
+    "explicacion": "La agricultura usa cerca del 70 % del agua extraída, por eso el riego por goteo y los cultivos resistentes a la sequía ahorran tanto."
+  },
+  {
+    "pregunta": "En la desalinización por ósmosis inversa, ¿qué hace la membrana semipermeable?",
+    "opciones": ["Calienta el agua hasta evaporarla", "Añade sustancias que precipitan la sal", "Deja pasar el agua pero retiene la sal", "Deja pasar la sal pero retiene el agua"],
+    "correcta": 2,
+    "explicacion": "El agua de mar se empuja a presión contra la membrana: pasan las moléculas de agua y la sal queda en la salmuera."
+  },
+  {
+    "pregunta": "¿Cuál de estas es una desventaja de la desalinización?",
+    "opciones": ["Depende de que llueva", "Produce salmuera que daña los ecosistemas marinos y consume mucha energía", "Solo funciona con agua de ríos", "Aumenta la infiltración del suelo"],
+    "correcta": 1,
+    "explicacion": "La desalinización no depende de la lluvia, pero es cara, requiere mucha energía y genera salmuera concentrada."
+  },
+  {
+    "pregunta": "Una familia usa el agua de su ducha y su lavadora para regar el jardín. ¿Qué técnica de conservación aplica?",
+    "opciones": ["Racionamiento", "Captación de agua de lluvia", "Riego por goteo", "Reciclaje de aguas grises"],
+    "correcta": 3,
+    "explicacion": "Las aguas grises vienen de duchas, lavaderos y lavadoras, no contienen heces y pueden reutilizarse para regar o para el inodoro."
+  }
+]

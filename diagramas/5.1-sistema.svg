@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 420">
+<title>El suelo como sistema abierto</title>
+<desc>Una caja grande representa el suelo con cuatro reservas: materia orgánica, minerales, agua y aire. Una flecha interna indica la descomposición de la materia orgánica en minerales. A la izquierda entran materia orgánica muerta, lluvia, energía solar y entradas humanas como compost, fertilizantes y riego. Desde abajo entra la meteorización de la roca madre. A la derecha salen erosión, lixiviación, absorción por las raíces, y gases y calor.</desc>
+<defs>
+  <marker id="f51c" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16A34A"/></marker>
+  <marker id="f51d" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
+  <marker id="f51e" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B45309"/></marker>
+</defs>
+
+<!-- RESERVAS -->
+<g class="surge" style="--d:.1s"><g data-titulo="Reservas del suelo" data-info="Dentro del suelo se **almacenan** cuatro cosas: **materia orgánica**, **minerales**, **agua** y **aire**. En un diagrama de sistemas, las reservas van en **casillas**.">
+  <rect class="marco" x="200" y="96" width="280" height="232" rx="18" fill="#D97706" fill-opacity=".14" stroke="#D97706" stroke-width="3"/>
+  <text x="340" y="88" text-anchor="middle" font-size="16" font-weight="800" class="t-fuerte">SUELO</text>
+  <g class="f-caja" stroke="#B45309" stroke-width="2"><rect x="214" y="132" width="106" height="62" rx="10"/><rect x="360" y="132" width="106" height="62" rx="10"/><rect x="214" y="236" width="106" height="62" rx="10"/><rect x="360" y="236" width="106" height="62" rx="10"/></g>
+  <text x="267" y="160" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Materia</text>
+  <text x="267" y="178" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">orgánica</text>
+  <text x="413" y="168" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Minerales</text>
+  <text x="267" y="272" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Agua</text>
+  <text x="413" y="272" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Aire</text></g></g>
+
+<!-- TRANSFORMACIÓN -->
+<g class="surge" style="--d:.3s"><g data-titulo="Descomposición (transformación)" data-info="Los **detritívoros** y los **saprótrofos** convierten la materia orgánica en **humus** y en **nutrientes minerales** que las plantas vuelven a usar. Es una **transformación** dentro del sistema.">
+  <path d="M322 163H356" stroke="transparent" stroke-width="24"/>
+  <path d="M322 163H352" stroke="#B45309" stroke-width="4" marker-end="url(#f51e)"/>
+  <text x="340" y="124" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">descomposición</text></g></g>
+
+<!-- ENTRADAS NATURALES -->
+<g class="surge" style="--d:.45s"><g data-titulo="Entradas naturales" data-info="**Materia orgánica muerta** (hojas, raíces, animales, estiércol), **lluvia** con minerales disueltos y **energía solar** que calienta el suelo. También llegan materiales que traen el viento y los ríos, y el **guano** de las aves marinas.">
+  <path d="M164 140H198M164 200H198M164 260H198" stroke="transparent" stroke-width="26"/>
+  <g stroke="#16A34A" stroke-width="5"><path d="M164 140H194" marker-end="url(#f51c)"/><path d="M164 200H194" marker-end="url(#f51c)"/><path d="M164 260H194" marker-end="url(#f51c)"/></g>
+  <text x="158" y="136" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">materia orgánica</text>
+  <text x="158" y="152" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">muerta</text>
+  <text x="158" y="205" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">lluvia</text>
+  <text x="158" y="265" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">energía solar</text></g></g>
+
+<!-- ENTRADAS HUMANAS -->
+<g class="surge" style="--d:.6s"><g data-titulo="Entradas humanas" data-info="En suelos manejados por las personas entran **compost**, **fertilizantes**, **agroquímicos** y **agua de riego**. Pueden aumentar la productividad, pero también causar **lixiviación**, pérdida de organismos del suelo y **salinización**.">
+  <path d="M164 312H198" stroke="transparent" stroke-width="26"/>
+  <path d="M164 312H194" stroke="#16A34A" stroke-width="5" stroke-dasharray="8 5" marker-end="url(#f51c)"/>
+  <text x="158" y="308" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">compost, fertilizantes,</text>
+  <text x="158" y="324" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">agroquímicos, riego</text></g></g>
+
+<!-- METEORIZACIÓN -->
+<g class="surge" style="--d:.75s"><g data-titulo="Meteorización de la roca madre" data-info="Desde abajo, la **roca madre** se rompe y aporta **minerales** al suelo. Es la fuente de la arena, el limo y la arcilla.">
+  <rect x="330" y="372" width="170" height="34" rx="8" fill="#A8A29E" stroke="#78716C" stroke-width="2"/>
+  <text x="415" y="394" text-anchor="middle" font-size="13" font-weight="800" fill="#1E293B">roca madre</text>
+  <path d="M413 370V332" stroke="transparent" stroke-width="26"/>
+  <path d="M413 370V336" stroke="#16A34A" stroke-width="5" marker-end="url(#f51c)"/>
+  <text x="404" y="356" text-anchor="end" font-size="13" font-weight="800" class="t-fuerte">meteorización</text></g></g>
+
+<!-- SALIDAS -->
+<g class="surge" style="--d:.9s"><g data-titulo="Salidas" data-info="El suelo pierde materia y energía por **erosión** (agua y viento), **lixiviación** de nutrientes, **absorción** de agua y minerales por las raíces, y **difusión de gases** (CO₂), **evaporación** y **calor**. Si las salidas superan a las entradas, el suelo se **degrada**.">
+  <path d="M482 140H516M482 200H516M482 260H516M482 312H516" stroke="transparent" stroke-width="26"/>
+  <g stroke="#DC2626" stroke-width="5"><path d="M482 140H512" marker-end="url(#f51d)"/><path d="M482 200H512" marker-end="url(#f51d)"/><path d="M482 260H512" marker-end="url(#f51d)"/><path d="M482 312H512" marker-end="url(#f51d)"/></g>
+  <text x="524" y="145" font-size="13" font-weight="800" class="t-fuerte">erosión</text>
+  <text x="524" y="205" font-size="13" font-weight="800" class="t-fuerte">lixiviación</text>
+  <text x="524" y="257" font-size="13" font-weight="800" class="t-fuerte">absorción por</text>
+  <text x="524" y="273" font-size="13" font-weight="800" class="t-fuerte">las raíces</text>
+  <text x="524" y="309" font-size="13" font-weight="800" class="t-fuerte">gases (CO₂),</text>
+  <text x="524" y="325" font-size="13" font-weight="800" class="t-fuerte">agua y calor</text></g></g>
+
+<rect x="40" y="20" width="120" height="30" rx="15" fill="#15803D"/><text x="100" y="41" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">ENTRADAS</text>
+<rect x="525" y="20" width="110" height="30" rx="15" fill="#B91C1C"/><text x="580" y="41" text-anchor="middle" font-size="15" font-weight="800" class="t-blanco">SALIDAS</text>
+</svg>

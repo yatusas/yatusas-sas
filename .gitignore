@@ -1,0 +1,7 @@
+﻿# Fuentes de terceros y material privado: quedan solo en el disco local
+guia/
+separatas/
+guiones/
+reels/
+node_modules/
+*.bak

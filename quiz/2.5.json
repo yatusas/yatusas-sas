@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Al subir del valle a la cumbre de un nevado, la vegetación cambia de bosque a pajonal y luego a musgos. Este patrón es un ejemplo de:",
+    "opciones": ["Sucesión primaria", "Sucesión secundaria", "Zonación a lo largo de un gradiente de altitud", "Biomagnificación"],
+    "correcta": 2,
+    "explicacion": "Es un cambio en el espacio, a lo largo de un gradiente ambiental (la altitud): zonación. La sucesión es un cambio en el tiempo en un mismo lugar."
+  },
+  {
+    "pregunta": "¿Qué situación da lugar a una sucesión **primaria**?",
+    "opciones": ["Una morrena que deja al descubierto un glaciar al retroceder", "Un bosque después de un incendio", "Un campo de maíz abandonado", "Un pastizal después de una sequía"],
+    "correcta": 0,
+    "explicacion": "La morrena es un sustrato nuevo, sin suelo ni comunidad previa. En los otros casos ya hay suelo y, a menudo, un banco de semillas: sucesión secundaria."
+  },
+  {
+    "pregunta": "¿Por qué la sucesión secundaria suele ser más rápida que la primaria?",
+    "opciones": ["Porque llueve más", "Porque solo crecen líquenes", "Porque no hay competencia", "Porque ya hay suelo y un banco de semillas"],
+    "correcta": 3,
+    "explicacion": "No hace falta formar suelo desde la roca: el suelo y las semillas que quedaron permiten que la vegetación se recupere mucho antes."
+  },
+  {
+    "pregunta": "En una comunidad clímax, la productividad neta de la comunidad se acerca a cero porque:",
+    "opciones": ["No hay fotosíntesis", "La respiración de toda la comunidad iguala a la productividad bruta", "No quedan productores", "Los nutrientes se pierden del sistema"],
+    "correcta": 1,
+    "explicacion": "La productividad bruta es alta, pero la respiración de plantas, consumidores y descomponedores la iguala; la biomasa ya no se acumula."
+  },
+  {
+    "pregunta": "En un diagrama de cometa de un transecto, ¿qué indica que una cometa sea muy ancha en un punto?",
+    "opciones": ["Que la especie es muy abundante en ese punto", "Que la especie es muy alta en ese punto", "Que el factor abiótico es muy intenso", "Que allí terminó el transecto"],
+    "correcta": 0,
+    "explicacion": "El ancho de la cometa es proporcional a la abundancia (o a la cobertura) de la especie en ese punto del transecto."
+  }
+]

@@ -1,0 +1,17 @@
+[
+  { "frente": "¿Qué es una **especie** según el concepto biológico?", "reverso": "Un grupo de organismos que pueden cruzarse y producir descendencia **fértil**." },
+  { "frente": "¿Cómo se escribe un nombre binomial?", "reverso": "**Género** con mayúscula + **especie** con minúscula, ambos en cursiva (o subrayados a mano). Ej.: *Homo sapiens*." },
+  { "frente": "Tres herramientas para **identificar** una especie", "reverso": "Claves dicotómicas, comparación con colecciones de referencia y análisis de **ADN**." },
+  { "frente": "¿Qué es una **población**?", "reverso": "Organismos de la **misma especie**, en la **misma área**, al **mismo tiempo**, que pueden cruzarse." },
+  { "frente": "Hábitat vs. nicho", "reverso": "**Hábitat** = dónde vive (su «dirección»). **Nicho** = cómo vive: su papel, alimento, horarios e interacciones (su «profesión»)." },
+  { "frente": "¿Qué dice el principio de **exclusión competitiva**?", "reverso": "Dos especies con el mismo nicho no pueden coexistir en el mismo lugar: la competidora más débil desaparece." },
+  { "frente": "Mutualismo: un ejemplo", "reverso": "Coral y **zooxantelas**: el alga da glucosa por fotosíntesis; el coral le da protección y CO₂." },
+  { "frente": "¿Qué es la **capacidad de carga (K)**?", "reverso": "El tamaño máximo de población que un ambiente puede sostener, por la competencia por recursos limitados." },
+  { "frente": "Dependiente vs. independiente de la densidad", "reverso": "**Dependientes** (competencia, depredación, enfermedad): regulan alrededor de K por retroalimentación negativa. **Independientes** (sequía, incendio): suelen ser abióticos y no regulan." },
+  { "frente": "Las 4 fases de la curva en S", "reverso": "1 Latencia → 2 Crecimiento exponencial → 3 Transición → 4 Fase estacionaria (alrededor de K)." },
+  { "frente": "Fórmula del **índice de Lincoln**", "reverso": "**(M × N) ÷ R**. M = marcados en la 1.ª captura; N = total de la 2.ª captura; R = marcados recapturados." },
+  { "frente": "Supuestos del índice de Lincoln", "reverso": "Sin migración, nacimientos ni muertes entre capturas; la marca no daña ni delata al animal; los marcados se mezclan con la población." },
+  { "frente": "Cobertura vs. frecuencia porcentual", "reverso": "**Cobertura** = % del área del cuadrante cubierta. **Frecuencia** = presencias ÷ posibles presencias × 100." },
+  { "frente": "¿Qué es una **especie clave**?", "reverso": "Una especie con un efecto enorme en su comunidad; si desaparece, el ecosistema puede colapsar. Ej.: estrella de mar ocre, elefante, agutí." },
+  { "frente": "¿Por qué es difícil calcular la capacidad de carga humana?", "reverso": "Usamos muchos recursos, podemos sustituirlos e importarlos, y la tecnología y el estilo de vida cambian lo que necesitamos." }
+]
