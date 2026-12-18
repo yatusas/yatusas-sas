@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 80 680 290">
+<title>Cinco ideas de la planificación urbana ecológica</title>
+<desc>Una calle con cinco elementos. Un edificio con huerto y colmenas en la azotea: agricultura urbana. Un edificio con muro verde: diseño biofílico. Un edificio con paneles solares y tanque de lluvia: arquitectura regenerativa. Un parque con árboles y estanque: ecología urbana. Una casa sobre pilotes junto al agua: planificación de la resiliencia.</desc>
+
+<!-- SUELO Y AGUA -->
+<rect x="0" y="300" width="540" height="22" fill="#A3A3A3" fill-opacity=".45"/>
+<rect x="540" y="284" width="140" height="38" fill="#38BDF8" fill-opacity=".55"/>
+
+<!-- AGRICULTURA URBANA -->
+<g class="surge" style="--d:.1s"><g data-titulo="Agricultura urbana" data-info="Huertos en **azoteas**, colmenas (**apicultura**), peces en estanques o contenedores (**acuicultura**). Produce alimentos cerca de quien los come (menos **kilómetros alimentarios**), da empleo y mejora el bienestar. Riesgo: suelo o aire **contaminados**.">
+  <rect x="22" y="132" width="106" height="168" fill="#94A3B8"/>
+  <g fill="#F1F5F9"><rect x="36" y="150" width="16" height="14"/><rect x="66" y="150" width="16" height="14"/><rect x="96" y="150" width="16" height="14"/><rect x="36" y="190" width="16" height="14"/><rect x="66" y="190" width="16" height="14"/><rect x="96" y="190" width="16" height="14"/><rect x="36" y="230" width="16" height="14"/><rect x="96" y="230" width="16" height="14"/></g>
+  <rect x="62" y="262" width="24" height="38" fill="#475569"/>
+  <rect x="26" y="120" width="70" height="12" rx="3" fill="#92400E"/>
+  <g fill="#16A34A"><circle cx="34" cy="114" r="7"/><circle cx="50" cy="112" r="8"/><circle cx="66" cy="114" r="7"/><circle cx="82" cy="112" r="8"/></g>
+  <circle cx="62" cy="108" r="3" fill="#DC2626"/><circle cx="83" cy="106" r="3" fill="#DC2626"/>
+  <rect x="104" y="112" width="18" height="20" rx="3" fill="#FACC15" stroke="#A16207" stroke-width="2"/>
+  <path d="M104 119H122M104 125H122" stroke="#A16207" stroke-width="2"/>
+  <rect x="17" y="336" width="116" height="24" rx="12" fill="#15803D"/>
+  <text x="75" y="352" text-anchor="middle" font-size="11" font-weight="800" class="t-blanco">agricultura urbana</text></g></g>
+
+<!-- DISEÑO BIOFÍLICO -->
+<g class="surge" style="--d:.3s"><g data-titulo="Diseño biofílico" data-info="Conecta a las personas con la naturaleza: **muros y techos verdes**, fuentes de agua y **luz natural**. El muro verde aísla el edificio, lo refresca en verano, frena el agua de lluvia, reduce el ruido y da hábitat a insectos. Inconveniente: necesita **riego** y mantenimiento.">
+  <rect x="166" y="92" width="90" height="208" fill="#CBD5E1"/>
+  <rect x="166" y="92" width="40" height="208" fill="#15803D" fill-opacity=".85"/>
+  <g fill="#22C55E"><circle cx="176" cy="104" r="9"/><circle cx="196" cy="122" r="10"/><circle cx="178" cy="146" r="10"/><circle cx="198" cy="170" r="9"/><circle cx="176" cy="196" r="10"/><circle cx="198" cy="222" r="10"/><circle cx="178" cy="248" r="9"/><circle cx="196" cy="276" r="10"/></g>
+  <g fill="#94A3B8"><rect x="218" y="110" width="26" height="22"/><rect x="218" y="150" width="26" height="22"/><rect x="218" y="190" width="26" height="22"/><rect x="218" y="230" width="26" height="22"/></g>
+  <rect x="152" y="336" width="116" height="24" rx="12" fill="#15803D"/>
+  <text x="210" y="352" text-anchor="middle" font-size="11" font-weight="800" class="t-blanco">diseño biofílico</text></g></g>
+
+<!-- ARQUITECTURA REGENERATIVA -->
+<g class="surge" style="--d:.5s"><g data-titulo="Arquitectura regenerativa" data-info="Edificios que **reponen** recursos en vez de solo gastar menos: **paneles solares** y turbinas que exportan energía, **tanques** que captan la lluvia y recargan acuíferos, **biodigestores**, y fachadas con **dióxido de titanio** que, con la luz, descomponen los NOx del aire.">
+  <rect x="292" y="122" width="96" height="178" fill="#94A3B8"/>
+  <g fill="#F1F5F9"><rect x="306" y="140" width="18" height="16"/><rect x="340" y="140" width="18" height="16"/><rect x="306" y="180" width="18" height="16"/><rect x="340" y="180" width="18" height="16"/><rect x="306" y="220" width="18" height="16"/><rect x="340" y="220" width="18" height="16"/></g>
+  <path d="M298 122L310 100H340L328 122Z" fill="#1E3A8A"/><path d="M336 122L348 100H378L366 122Z" fill="#1E3A8A"/>
+  <path d="M314 100L306 122M326 100L318 122M352 100L344 122M364 100L356 122" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="368" y="250" width="30" height="50" rx="6" fill="#0EA5E9"/>
+  <path d="M383 250V236H388" stroke="#0369A1" stroke-width="3" fill="none"/>
+  <rect x="282" y="336" width="116" height="24" rx="12" fill="#15803D"/>
+  <text x="340" y="352" text-anchor="middle" font-size="11" font-weight="800" class="t-blanco">arq. regenerativa</text></g></g>
+
+<!-- ECOLOGÍA URBANA -->
+<g class="surge" style="--d:.7s"><g data-titulo="Ecología urbana" data-info="**Parques**, estanques, canales y **hábitats** para la fauna dentro de la ciudad. Refrescan el aire (menos **isla de calor**), guardan carbono, frenan las inundaciones, sostienen la **biodiversidad** y mejoran la salud física y mental.">
+  <rect x="436" y="250" width="10" height="50" fill="#92400E"/><circle cx="441" cy="236" r="26" fill="#16A34A"/>
+  <rect x="484" y="262" width="8" height="38" fill="#92400E"/><circle cx="488" cy="250" r="20" fill="#22C55E"/>
+  <ellipse cx="466" cy="310" rx="40" ry="8" fill="#38BDF8"/>
+  <path d="M500 214l6-5 6 5M514 204l5-4 5 4" stroke="#334155" stroke-width="2" fill="none"/>
+  <rect x="407" y="336" width="116" height="24" rx="12" fill="#15803D"/>
+  <text x="465" y="352" text-anchor="middle" font-size="11" font-weight="800" class="t-blanco">ecología urbana</text></g></g>
+
+<!-- RESILIENCIA -->
+<g class="surge" style="--d:.9s"><g data-titulo="Planificación de la resiliencia" data-info="Prepara a la ciudad para crisis: casas **sobre pilotes** en zonas inundables (como el pueblo de **Nzulezo**, en Ghana, o casas elevables en los **Países Bajos**), **agricultura vertical** y redes **seguras ante el fallo**, que fallan sin causar grandes daños.">
+  <path d="M574 238V320M598 238V320M622 238V320M646 238V320" stroke="#78350F" stroke-width="6"/>
+  <rect x="566" y="196" width="88" height="44" fill="#F59E0B"/>
+  <path d="M558 198L610 160L662 198Z" fill="#B45309"/>
+  <rect x="602" y="212" width="16" height="28" fill="#78350F"/>
+  <path d="M548 298q10-6 20 0t20 0t20 0t20 0t20 0t20 0" stroke="#0369A1" stroke-width="2.5" fill="none"/>
+  <rect x="547" y="336" width="116" height="24" rx="12" fill="#15803D"/>
+  <text x="605" y="352" text-anchor="middle" font-size="11" font-weight="800" class="t-blanco">resiliencia</text></g></g>
+</svg>

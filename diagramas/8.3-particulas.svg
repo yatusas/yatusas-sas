@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 330">
+<title>Tamaño de las partículas y hasta dónde llegan en el cuerpo</title>
+<desc>A la izquierda, a escala: el corte de un cabello de unos 70 micrómetros, una partícula PM10 de 10 micrómetros y una PM2,5 de 2,5 micrómetros. A la derecha, el sistema respiratorio en tres niveles: nariz y garganta, donde quedan atrapadas muchas partículas gruesas; tráquea y bronquios, a donde llegan las PM10; y alvéolos, a donde llegan las PM2,5, que pueden pasar a la sangre.</desc>
+<defs>
+  <marker id="f83b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748B"/></marker>
+</defs>
+
+<text x="170" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Tamaños a escala</text>
+<text x="510" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">¿Hasta dónde llegan?</text>
+
+<!-- CABELLO -->
+<g class="surge" style="--d:.1s"><g data-titulo="Cabello humano: unos 70 µm" data-info="Un cabello mide unos **70 micrómetros** (µm) de diámetro. Un micrómetro es la **milésima** parte de un milímetro. Las PM2,5 son unas **30 veces** más delgadas que un cabello.">
+  <circle cx="100" cy="160" r="70" fill="#A16207" fill-opacity=".85"/>
+  <text x="100" y="256" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">cabello</text>
+  <text x="100" y="272" text-anchor="middle" font-size="12" class="t-suave">≈ 70 µm</text></g></g>
+
+<!-- PM10 -->
+<g class="surge" style="--d:.3s"><g data-titulo="PM10: partículas gruesas" data-info="Diámetro de **10 µm o menos**. Vienen del **polvo** de obras y pistas, del humo y del desgaste de frenos y neumáticos. Llegan a la **garganta** y los **bronquios** y causan tos y asma.">
+  <circle cx="214" cy="160" r="10" fill="#EA580C"/>
+  <circle cx="214" cy="160" r="22" fill="transparent"/>
+  <text x="214" y="256" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">PM10</text>
+  <text x="214" y="272" text-anchor="middle" font-size="12" class="t-suave">≤ 10 µm</text></g></g>
+
+<!-- PM2,5 -->
+<g class="surge" style="--d:.5s"><g data-titulo="PM2,5: partículas finas" data-info="Diámetro de **2,5 µm o menos**. Vienen sobre todo de la **combustión**: escapes **diésel**, industria, quema de leña. Son las **más peligrosas**: llegan a los **alvéolos** y pueden pasar a la **sangre**. La OMS recomienda un promedio anual de no más de **5 µg/m³**.">
+  <circle cx="284" cy="160" r="2.5" fill="#BE185D"/>
+  <circle cx="284" cy="160" r="20" fill="transparent"/>
+  <path d="M284 150V122" stroke="#BE185D" stroke-width="2"/>
+  <text x="284" y="114" text-anchor="middle" font-size="11" font-weight="800" class="t-fuerte">aquí</text>
+  <text x="284" y="256" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">PM2,5</text>
+  <text x="284" y="272" text-anchor="middle" font-size="12" class="t-suave">≤ 2,5 µm</text></g></g>
+
+<!-- NARIZ Y GARGANTA -->
+<g class="surge" style="--d:.7s"><g data-titulo="Nariz y garganta" data-info="Los **pelos** y el **moco** de la nariz y la garganta atrapan muchas partículas **gruesas** (las de más de 10 µm y parte de las PM10). Por eso las partículas grandes son menos dañinas.">
+  <rect x="370" y="52" width="280" height="56" rx="14" fill="#FDE68A"/>
+  <text x="510" y="78" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F">nariz y garganta</text>
+  <text x="510" y="96" text-anchor="middle" font-size="11" fill="#78350F">atrapan partículas gruesas</text>
+  <circle cx="396" cy="80" r="9" fill="#EA580C"/></g></g>
+
+<!-- BRONQUIOS -->
+<g class="surge" style="--d:.9s"><g data-titulo="Tráquea y bronquios" data-info="Las **PM10** llegan hasta aquí: irritan las vías respiratorias, causan **tos** y empeoran el **asma** y la **bronquitis**.">
+  <path d="M510 108V134" stroke="#64748B" stroke-width="4" marker-end="url(#f83b)"/>
+  <rect x="370" y="140" width="280" height="56" rx="14" fill="#FDBA74"/>
+  <text x="510" y="166" text-anchor="middle" font-size="13" font-weight="800" fill="#7C2D12">tráquea y bronquios</text>
+  <text x="510" y="184" text-anchor="middle" font-size="11" fill="#7C2D12">llegan las PM10</text>
+  <circle cx="396" cy="168" r="9" fill="#EA580C"/></g></g>
+
+<!-- ALVÉOLOS -->
+<g class="surge" style="--d:1.1s"><g data-titulo="Alvéolos y sangre" data-info="Las **PM2,5** llegan a los **alvéolos**, donde se intercambian los gases, y algunas pasan a la **sangre**. Se relacionan con enfermedades **cardíacas**, **pulmonares** y muertes prematuras. No hay un nivel totalmente seguro.">
+  <path d="M510 196V222" stroke="#64748B" stroke-width="4" marker-end="url(#f83b)"/>
+  <rect x="370" y="228" width="280" height="56" rx="14" fill="#F9A8D4"/>
+  <text x="510" y="254" text-anchor="middle" font-size="13" font-weight="800" fill="#831843">alvéolos → sangre</text>
+  <text x="510" y="272" text-anchor="middle" font-size="11" fill="#831843">llegan las PM2,5</text>
+  <g fill="#BE185D"><circle cx="390" cy="250" r="3"/><circle cx="400" cy="262" r="3"/><circle cx="410" cy="248" r="3"/></g></g></g>
+
+<text x="170" y="306" text-anchor="middle" font-size="11" class="t-suave">1 µm = 0,001 mm</text>
+</svg>

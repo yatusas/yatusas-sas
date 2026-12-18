@@ -1,0 +1,17 @@
+[
+  {"frente": "Cuatro contaminantes principales del aire urbano", "reverso": "Óxidos de nitrógeno (NOx), dióxido de azufre (SO₂), monóxido de carbono (CO) y partículas en suspensión (PM10 y PM2,5)."},
+  {"frente": "¿Cómo se forman los NOx?", "reverso": "El nitrógeno y el oxígeno del aire reaccionan a la alta temperatura de motores y calderas."},
+  {"frente": "¿Por qué es tóxico el monóxido de carbono?", "reverso": "Se une a la hemoglobina y reduce el oxígeno que llega al cuerpo. Se forma por combustión incompleta."},
+  {"frente": "PM10 vs. PM2,5", "reverso": "PM10: ≤ 10 µm, llegan a garganta y bronquios. PM2,5: ≤ 2,5 µm, llegan a los alvéolos y a la sangre."},
+  {"frente": "Guía de la OMS (2021) para PM2,5", "reverso": "Promedio anual de no más de 5 µg/m³ (antes 10). Para PM10: 15 µg/m³."},
+  {"frente": "Contaminante primario vs. secundario", "reverso": "Primario: dañino desde que se emite (CO, SO₂, PM). Secundario: se forma en el aire (ozono troposférico)."},
+  {"frente": "Fuentes naturales y humanas de contaminantes primarios", "reverso": "Naturales: incendios, polvo, volcanes. Humanas: quema de vegetación, combustibles fósiles y biomasa, polvo de obras."},
+  {"frente": "Líquenes como especie indicadora", "reverso": "Fruticosos: solo aire limpio. Foliosos: poca contaminación. Crustáceos: toleran más SO₂."},
+  {"frente": "¿Qué hace un convertidor catalítico?", "reverso": "Transforma CO, hidrocarburos y NOx en CO₂, N₂ y vapor de agua. Necesita calentarse para funcionar bien."},
+  {"frente": "Formación del ácido nítrico", "reverso": "2NO + O₂ → 2NO₂; 4NO₂ + O₂ + 2H₂O → 4HNO₃."},
+  {"frente": "Formación del ácido sulfúrico", "reverso": "SO₂ + H₂O → H₂SO₃; 2H₂SO₃ + O₂ → 2H₂SO₄."},
+  {"frente": "pH de la lluvia normal y de la lluvia ácida", "reverso": "Normal: ≈ 5,6 (por el CO₂ disuelto). Ácida: por lo general entre 4 y 5."},
+  {"frente": "Deposición seca vs. húmeda", "reverso": "Seca: partículas y gases ácidos sin lluvia, cerca de la fuente. Húmeda: ácidos en lluvia o nieve, lejos (transfronteriza)."},
+  {"frente": "Impactos de la lluvia ácida", "reverso": "Bosques: pierden nutrientes y agujas. Lagos: aluminio tóxico para peces. Edificios: corroe mármol y caliza. Salud: inflama los pulmones."},
+  {"frente": "Tres niveles de gestión del SO₂ y los NOx", "reverso": "Cambiar la actividad (energías alternativas), controlar la emisión (depuradores, catalizadores) y restaurar (encalado)."}
+]

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370">
+<title>Dos pirámides de población: un país joven y un país envejecido</title>
+<desc>Esquema, no datos exactos. A la izquierda, la pirámide de un país en la etapa 2, como Níger: base muy ancha y lados cóncavos. A la derecha, la de un país en la etapa 5, como Japón: base estrecha, protuberancias por los baby booms y una cima ancha con muchos ancianos. Hombres a la izquierda y mujeres a la derecha de cada pirámide; grupos de edad de 10 años en el centro.</desc>
+
+<!-- TÍTULOS -->
+<text x="170" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Níger · etapa 2</text>
+<text x="510" y="34" text-anchor="middle" font-size="14" font-weight="800" class="t-fuerte">Japón · etapa 5</text>
+<text x="340" y="34" text-anchor="middle" font-size="11" class="t-suave">esquema</text>
+
+<!-- EDADES -->
+<g font-size="11" class="t-suave" text-anchor="middle">
+  <text x="340" y="310">0–9</text><text x="340" y="278">10–19</text><text x="340" y="246">20–29</text><text x="340" y="214">30–39</text>
+  <text x="340" y="182">40–49</text><text x="340" y="150">50–59</text><text x="340" y="118">60–69</text><text x="340" y="86">70+</text>
+</g>
+
+<!-- NÍGER: BASE -->
+<g class="surge" style="--d:.1s"><g data-titulo="Base ancha" data-info="Hay muchísimos **niños**: la **natalidad es alta** (en Níger, más de seis hijos por mujer). La población crecerá rápido, y el país necesita **escuelas** y, pronto, **empleo**.">
+  <rect x="50" y="292" width="120" height="28" fill="#3B82F6"/><rect x="170" y="292" width="120" height="28" fill="#EC4899"/>
+  <rect x="75" y="260" width="95" height="28" fill="#3B82F6"/><rect x="170" y="260" width="95" height="28" fill="#EC4899"/></g></g>
+
+<!-- NÍGER: LADOS -->
+<g class="surge" style="--d:.3s"><g data-titulo="Lados cóncavos" data-info="Cada grupo de edad es **mucho más pequeño** que el anterior: muchas personas mueren jóvenes. Indica **mortalidad alta** y una **esperanza de vida** más corta.">
+  <rect x="98" y="228" width="72" height="28" fill="#3B82F6"/><rect x="170" y="228" width="72" height="28" fill="#EC4899"/>
+  <rect x="118" y="196" width="52" height="28" fill="#3B82F6"/><rect x="170" y="196" width="52" height="28" fill="#EC4899"/>
+  <rect x="134" y="164" width="36" height="28" fill="#3B82F6"/><rect x="170" y="164" width="36" height="28" fill="#EC4899"/>
+  <rect x="146" y="132" width="24" height="28" fill="#3B82F6"/><rect x="170" y="132" width="24" height="28" fill="#EC4899"/>
+  <rect x="156" y="100" width="14" height="28" fill="#3B82F6"/><rect x="170" y="100" width="14" height="28" fill="#EC4899"/>
+  <rect x="163" y="68" width="7" height="28" fill="#3B82F6"/><rect x="170" y="68" width="7" height="28" fill="#EC4899"/>
+  <text x="40" y="150" font-size="12" font-weight="800" class="t-fuerte">lados</text>
+  <text x="40" y="165" font-size="12" font-weight="800" class="t-fuerte">cóncavos</text></g></g>
+
+<!-- JAPÓN: BASE -->
+<g class="surge" style="--d:.5s"><g data-titulo="Base estrecha" data-info="Hay **pocos niños**, menos que jóvenes: la **natalidad es baja** y sigue bajando (1,20 hijos por mujer en 2023). En el futuro habrá **menos trabajadores**.">
+  <rect x="470" y="292" width="40" height="28" fill="#3B82F6"/><rect x="510" y="292" width="40" height="28" fill="#EC4899"/>
+  <rect x="464" y="260" width="46" height="28" fill="#3B82F6"/><rect x="510" y="260" width="46" height="28" fill="#EC4899"/>
+  <rect x="460" y="228" width="50" height="28" fill="#3B82F6"/><rect x="510" y="228" width="50" height="28" fill="#EC4899"/>
+  <text x="592" y="300" font-size="12" font-weight="800" class="t-fuerte">base</text>
+  <text x="592" y="315" font-size="12" font-weight="800" class="t-fuerte">estrecha</text></g></g>
+
+<!-- JAPÓN: PROTUBERANCIA -->
+<g class="surge" style="--d:.7s"><g data-titulo="Protuberancias: baby booms" data-info="Los grupos **más anchos** que sus vecinos son generaciones que nacieron en un **baby boom**. Japón tuvo dos: **1947–1949** y **1971–1974**. Otros países tienen protuberancias por la llegada de **inmigrantes**.">
+  <rect x="456" y="196" width="54" height="28" fill="#3B82F6"/><rect x="510" y="196" width="54" height="28" fill="#EC4899"/>
+  <rect x="444" y="164" width="66" height="28" fill="#3B82F6"/><rect x="510" y="164" width="66" height="28" fill="#EC4899"/>
+  <rect x="446" y="132" width="64" height="28" fill="#3B82F6"/><rect x="510" y="132" width="64" height="28" fill="#EC4899"/>
+  <text x="592" y="172" font-size="12" font-weight="800" class="t-fuerte">baby</text>
+  <text x="592" y="187" font-size="12" font-weight="800" class="t-fuerte">boom</text></g></g>
+
+<!-- JAPÓN: CIMA -->
+<g class="surge" style="--d:.9s"><g data-titulo="Cima ancha: muchos ancianos" data-info="Muchas personas llegan a **mayores**: la **mortalidad es baja** y la **esperanza de vida** es de las más altas del mundo. Hay más **mujeres** que hombres arriba porque viven más. El país necesita **pensiones**, salud y cuidadores.">
+  <rect x="452" y="100" width="58" height="28" fill="#3B82F6"/><rect x="510" y="100" width="58" height="28" fill="#EC4899"/>
+  <rect x="446" y="68" width="64" height="28" fill="#3B82F6"/><rect x="510" y="68" width="84" height="28" fill="#EC4899"/>
+  <text x="604" y="88" font-size="12" font-weight="800" class="t-fuerte">cima</text>
+  <text x="604" y="103" font-size="12" font-weight="800" class="t-fuerte">ancha</text></g></g>
+
+<!-- LEYENDA -->
+<g font-size="12" font-weight="800">
+  <rect x="236" y="340" width="14" height="14" fill="#3B82F6"/><text x="256" y="352" class="t-fuerte">hombres</text>
+  <rect x="380" y="340" width="14" height="14" fill="#EC4899"/><text x="400" y="352" class="t-fuerte">mujeres</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Qué describe mejor la urbanización?",
+    "opciones": ["El crecimiento del número de edificios de una ciudad", "El aumento del porcentaje de la población que vive en zonas urbanas", "El traslado de personas del centro a los suburbios", "El traslado de personas de la ciudad al campo"],
+    "correcta": 1,
+    "explicacion": "La urbanización es un aumento de la proporción urbana. El traslado al suburbio es suburbanización y el traslado al campo, contraurbanización."
+  },
+  {
+    "pregunta": "En el diagrama de flujo de un sistema urbano, ¿cuál de estas es una SALIDA?",
+    "opciones": ["Aguas residuales", "Alimentos", "Energía eléctrica", "Materiales de construcción"],
+    "correcta": 0,
+    "explicacion": "Alimentos, energía y materiales entran a la ciudad; las aguas residuales, la basura, la contaminación y el calor salen de ella."
+  },
+  {
+    "pregunta": "¿Por qué la expansión urbana aumenta el riesgo de inundaciones?",
+    "opciones": ["Porque las ciudades atraen más lluvia", "Porque los árboles urbanos consumen el agua de los ríos", "Porque las superficies impermeables hacen que el agua de lluvia llegue más rápido a los ríos", "Porque las ciudades se construyen siempre en montañas"],
+    "correcta": 2,
+    "explicacion": "Asfalto y cemento impiden la infiltración: el agua escurre rápido hacia los ríos y las crecidas son más altas y bruscas."
+  },
+  {
+    "pregunta": "Un cauce con parques y ciclovías que se inunda a propósito durante las lluvias fuertes, con daños pequeños y fáciles de reparar, es un ejemplo de…",
+    "opciones": ["Expansión urbana dispersa", "Una obra a prueba de fallos", "Contraurbanización", "Una infraestructura segura ante el fallo"],
+    "correcta": 3,
+    "explicacion": "Es el caso del Indian Bend Wash: falla de forma controlada. El río Los Ángeles encauzado en hormigón, en cambio, se diseñó para no fallar."
+  },
+  {
+    "pregunta": "¿Cuál es un inconveniente importante de la agricultura vertical?",
+    "opciones": ["Necesita mucha tierra", "Consume mucha energía, a menudo de combustibles fósiles", "Solo puede hacerse en el campo", "Aumenta los kilómetros alimentarios"],
+    "correcta": 1,
+    "explicacion": "Usa poca tierra y está cerca del consumidor, pero necesita iluminación LED, bombeo y climatización: gasta mucha energía."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un país tiene una tasa bruta de natalidad de 24 ‰ y una de mortalidad de 10 ‰. ¿Cuál es su tiempo de duplicación aproximado?",
+    "opciones": ["5 años", "7 años", "35 años", "50 años"],
+    "correcta": 3,
+    "explicacion": "Crecimiento natural = (24 − 10) ÷ 10 = 1,4 %. Regla del 70: 70 ÷ 1,4 = 50 años."
+  },
+  {
+    "pregunta": "¿Por qué un país envejecido puede tener una tasa bruta de mortalidad más alta que un país joven, aunque su gente viva más años?",
+    "opciones": ["Porque su sistema de salud es peor", "Porque la TBM no tiene en cuenta la estructura por edades", "Porque incluye a los emigrantes", "Porque se calcula por mujer y no por habitante"],
+    "correcta": 1,
+    "explicacion": "Es una tasa «bruta»: con muchos ancianos mueren más personas por cada mil, aunque la salud sea buena. Por eso se usan tasas por edad, como la mortalidad infantil."
+  },
+  {
+    "pregunta": "¿En qué etapa del modelo de transición demográfica la mortalidad cae rápido mientras la natalidad sigue alta?",
+    "opciones": ["Etapa 2", "Etapa 1", "Etapa 4", "Etapa 5"],
+    "correcta": 0,
+    "explicacion": "En la etapa 2, el agua limpia, la higiene y las vacunas bajan la mortalidad, pero la natalidad aún no baja: la población crece muy rápido."
+  },
+  {
+    "pregunta": "Una pirámide tiene la base estrecha, lados rectos y una cima ancha. ¿Qué describe mejor a esa población?",
+    "opciones": ["Natalidad alta y mortalidad alta", "Muchos inmigrantes jóvenes", "Natalidad baja y esperanza de vida larga", "Una guerra reciente"],
+    "correcta": 2,
+    "explicacion": "Pocos niños indican natalidad baja; lados rectos y muchos ancianos indican mortalidad baja y vida larga, como en Japón."
+  },
+  {
+    "pregunta": "¿Cuál de estas es una política INDIRECTA para reducir el crecimiento de la población?",
+    "opciones": ["Pagar un subsidio por cada nacimiento", "Limitar por ley el número de hijos por familia", "Dar visados de trabajo a inmigrantes", "Asegurar que las niñas terminen la escuela"],
+    "correcta": 3,
+    "explicacion": "La educación de las niñas no busca directamente cambiar la natalidad, pero la reduce: se casan más tarde, trabajan y conocen la planificación familiar."
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estos es un contaminante SECUNDARIO?",
+    "opciones": ["Monóxido de carbono", "Dióxido de azufre", "Ozono troposférico", "PM10"],
+    "correcta": 2,
+    "explicacion": "El ozono troposférico no se emite: se forma en el aire cuando la luz solar actúa sobre el NO₂ y otros contaminantes primarios."
+  },
+  {
+    "pregunta": "¿Por qué las PM2,5 son más peligrosas que las PM10?",
+    "opciones": ["Porque son más pesadas y caen más rápido", "Porque son tan finas que llegan a los alvéolos y pueden pasar a la sangre", "Porque solo se producen en los volcanes", "Porque contienen más azufre"],
+    "correcta": 1,
+    "explicacion": "Las partículas finas (≤ 2,5 µm) evitan las defensas de la nariz y la garganta y llegan a lo más profundo del pulmón."
+  },
+  {
+    "pregunta": "¿Qué ecuación completa la formación del ácido sulfúrico de la lluvia ácida?",
+    "opciones": ["2NO + O₂ → 2NO₂", "SO₂ + O₂ → SO₄", "4NO₂ + O₂ + 2H₂O → 4HNO₃", "2H₂SO₃ + O₂ → 2H₂SO₄"],
+    "correcta": 3,
+    "explicacion": "Primero SO₂ + H₂O → H₂SO₃; luego el ácido sulfuroso se oxida: 2H₂SO₃ + O₂ → 2H₂SO₄. Las otras ecuaciones son del ácido nítrico o están mal."
+  },
+  {
+    "pregunta": "¿Cómo daña la lluvia ácida a los peces de un lago?",
+    "opciones": ["Disuelve aluminio del suelo, que daña sus branquias", "Aumenta la temperatura del agua", "Produce exceso de oxígeno", "Hace que el agua se vuelva turbia y sin luz"],
+    "correcta": 0,
+    "explicacion": "Con pH bajo, el aluminio se vuelve soluble y tóxico: afecta las branquias y la respiración. Los lagos ácidos, de hecho, suelen quedar muy transparentes."
+  },
+  {
+    "pregunta": "Añadir caliza a un lago acidificado es una estrategia de…",
+    "opciones": ["Cambiar la actividad humana", "Controlar la emisión en la fuente", "Restaurar el sistema dañado", "Prevenir la formación de NOx"],
+    "correcta": 2,
+    "explicacion": "El encalado neutraliza el ácido después del daño: es restauración. Es caro, hay que repetirlo y no ataca la causa."
+  }
+]

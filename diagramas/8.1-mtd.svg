@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 370">
+<title>Modelo de transición demográfica en cinco etapas</title>
+<desc>Gráfico con cinco columnas, las etapas 1 a 5. La natalidad empieza alta y baja en la etapa 3. La mortalidad empieza alta y variable y baja en la etapa 2. Entre las dos curvas queda el crecimiento natural, grande en las etapas 2 y 3. La población total sube rápido en las etapas 2 y 3, se estabiliza en la 4 y baja en la 5, cuando la mortalidad supera a la natalidad.</desc>
+
+<!-- ETAPAS (zonas tocables) -->
+<g class="surge" style="--d:.05s"><g data-titulo="Etapa 1: ambas altas" data-info="Natalidad y mortalidad **altas**; la mortalidad sube y baja con hambrunas y epidemias. La población **casi no crece**. Ningún país está hoy en esta etapa; solo algunos pueblos indígenas aislados.">
+  <rect x="70" y="40" width="100" height="260" fill="#EC4899" fill-opacity=".07"/>
+  <rect x="88" y="310" width="64" height="24" rx="12" fill="#BE185D"/><text x="120" y="327" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">etapa 1</text></g></g>
+<g class="surge" style="--d:.15s"><g data-titulo="Etapa 2: baja la mortalidad" data-info="Con **agua limpia**, mejores alimentos y **vacunas**, la mortalidad **cae rápido**, pero la natalidad sigue **alta**. El crecimiento natural es enorme: la población **se dispara**. Pirámide de **base muy ancha**. Ejemplos: **Níger**, **Afganistán**.">
+  <rect x="170" y="40" width="120" height="260" fill="#EC4899" fill-opacity="0"/>
+  <rect x="198" y="310" width="64" height="24" rx="12" fill="#BE185D"/><text x="230" y="327" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">etapa 2</text></g></g>
+<g class="surge" style="--d:.25s"><g data-titulo="Etapa 3: baja la natalidad" data-info="Ahora **baja la natalidad**: criar hijos es más caro, las mujeres estudian y trabajan, hay **planificación familiar** y mueren menos niños. La población **sigue creciendo**, pero cada vez más lento. Pirámide con la **base que se estrecha**.">
+  <rect x="290" y="40" width="120" height="260" fill="#EC4899" fill-opacity=".07"/>
+  <rect x="318" y="310" width="64" height="24" rx="12" fill="#BE185D"/><text x="350" y="327" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">etapa 3</text></g></g>
+<g class="surge" style="--d:.35s"><g data-titulo="Etapa 4: ambas bajas" data-info="Natalidad y mortalidad **bajas**; la natalidad varía un poco con la economía. La población se **estabiliza**. Pirámide de **lados rectos**. Ejemplos: **Estados Unidos**, **Australia**.">
+  <rect x="410" y="40" width="120" height="260" fill="#EC4899" fill-opacity="0"/>
+  <rect x="438" y="310" width="64" height="24" rx="12" fill="#BE185D"/><text x="470" y="327" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">etapa 4</text></g></g>
+<g class="surge" style="--d:.45s"><g data-titulo="Etapa 5: la población disminuye" data-info="La población está **envejecida**: la **mortalidad supera a la natalidad** y el crecimiento natural es **negativo**. La población **baja**. Pirámide con forma de **jarrón**. Ejemplo: **Japón**.">
+  <rect x="530" y="40" width="120" height="260" fill="#EC4899" fill-opacity=".07"/>
+  <rect x="558" y="310" width="64" height="24" rx="12" fill="#BE185D"/><text x="590" y="327" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">etapa 5</text></g></g>
+
+<!-- EJES -->
+<path d="M70 300H650M70 300V40" class="s-linea" stroke-width="3"/>
+<text x="62" y="50" text-anchor="end" font-size="12" class="t-suave">tasa</text>
+<text x="62" y="64" text-anchor="end" font-size="12" class="t-suave">(‰)</text>
+<text x="360" y="356" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">tiempo y desarrollo →</text>
+
+<!-- CRECIMIENTO NATURAL -->
+<g class="surge" style="--d:.6s"><g data-titulo="Crecimiento natural" data-info="Es la **distancia** entre la natalidad y la mortalidad. Es **máximo** en las etapas **2 y 3**, cuando la mortalidad ya bajó y la natalidad todavía no. En la etapa 5 es **negativo**.">
+  <path d="M170 84L290 90C330 110 380 200 410 225L410 232L290 215C260 200 210 150 170 82Z" fill="#F472B6" fill-opacity=".45"/>
+  <rect x="234" y="112" width="92" height="38" rx="12" fill="#9D174D"/>
+  <text x="280" y="128" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">crecimiento</text>
+  <text x="280" y="143" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">natural</text></g></g>
+
+<!-- POBLACIÓN TOTAL -->
+<g class="surge" style="--d:.8s"><g data-titulo="Población total" data-info="Casi plana en la etapa 1, **sube muy rápido** en las etapas 2 y 3, se **estabiliza** en la 4 y **baja** en la 5. Tiene su propia escala: no se mide en ‰.">
+  <path d="M70 290L170 286C230 270 300 190 410 120C460 95 510 88 530 88L600 92C620 95 640 100 650 104" fill="none" stroke="#7C3AED" stroke-width="5" stroke-dasharray="11 6"/>
+  <path d="M70 290L170 286C230 270 300 190 410 120C460 95 510 88 530 88L600 92C620 95 640 100 650 104" fill="none" stroke="transparent" stroke-width="18"/>
+  <text x="540" y="76" font-size="13" font-weight="800" class="t-fuerte">población total</text></g></g>
+
+<!-- NATALIDAD -->
+<g class="surge" style="--d:1s"><g data-titulo="Tasa de natalidad" data-info="Se mantiene **alta** en las etapas 1 y 2 (hijos como mano de obra, mortalidad infantil alta) y **baja** desde la etapa 3, cuando criar hijos es caro y hay planificación familiar.">
+  <path d="M70 82L170 84L290 90C330 110 380 200 410 225L530 240L650 252" fill="none" stroke="#DB2777" stroke-width="6"/>
+  <path d="M70 82L170 84L290 90C330 110 380 200 410 225L530 240L650 252" fill="none" stroke="transparent" stroke-width="18"/>
+  <rect x="190" y="52" width="80" height="24" rx="12" fill="#DB2777"/>
+  <text x="230" y="69" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">natalidad</text></g></g>
+
+<!-- MORTALIDAD -->
+<g class="surge" style="--d:1.2s"><g data-titulo="Tasa de mortalidad" data-info="**Alta y variable** en la etapa 1; **cae** en la etapa 2 con agua limpia, higiene, alimentos y vacunas. En la etapa 5 **sube un poco** porque hay muchos ancianos.">
+  <path d="M70 80L90 70L110 92L130 74L150 88L170 82C210 150 260 200 290 215L410 232L530 240C580 236 620 228 650 224" fill="none" stroke="#0F766E" stroke-width="6"/>
+  <path d="M70 80L90 70L110 92L130 74L150 88L170 82C210 150 260 200 290 215L410 232L530 240C580 236 620 228 650 224" fill="none" stroke="transparent" stroke-width="18"/>
+  <rect x="150" y="196" width="86" height="24" rx="12" fill="#0F766E"/>
+  <text x="193" y="213" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">mortalidad</text></g></g>
+</svg>

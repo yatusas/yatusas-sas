@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+<title>La ciudad como sistema: entradas y salidas</title>
+<desc>Diagrama de flujo. En el centro, la ciudad, con almacenes de personas, edificios y vehículos. Por la izquierda entran alimentos, agua, energía, materiales y personas. Por la derecha salen residuos sólidos, aguas residuales, contaminación del aire, gases de efecto invernadero y calor. Abajo, los cuatro aspectos para analizar el sistema: residuos, eficiencia, sostenibilidad y resiliencia.</desc>
+<defs>
+  <marker id="f82a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#0284C7"/></marker>
+  <marker id="f82b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#BE185D"/></marker>
+</defs>
+
+<!-- CIUDAD -->
+<g class="surge" style="--d:.05s"><g data-titulo="La ciudad: almacenes y procesos" data-info="Dentro del sistema hay **almacenes** (personas, edificios, vehículos, infraestructura) y **procesos**: vivienda, transporte, industria, comercio y consumo. Transforman las entradas en bienes, servicios y también en **residuos**.">
+  <rect x="232" y="62" width="216" height="232" rx="18" class="marco f-caja"/>
+  <rect x="290" y="74" width="100" height="26" rx="13" fill="#9D174D"/>
+  <text x="340" y="92" text-anchor="middle" font-size="13" font-weight="800" class="t-blanco">CIUDAD</text>
+  <rect x="256" y="170" width="36" height="96" fill="#64748B"/><rect x="298" y="128" width="44" height="138" fill="#475569"/>
+  <rect x="348" y="150" width="38" height="116" fill="#64748B"/><rect x="392" y="190" width="34" height="76" fill="#94A3B8"/>
+  <g fill="#FDE68A"><rect x="264" y="182" width="8" height="8"/><rect x="276" y="200" width="8" height="8"/><rect x="306" y="140" width="8" height="8"/><rect x="326" y="160" width="8" height="8"/><rect x="306" y="190" width="8" height="8"/><rect x="356" y="164" width="8" height="8"/><rect x="370" y="196" width="8" height="8"/><rect x="400" y="202" width="8" height="8"/></g>
+  <path d="M244 266H436" stroke="#16A34A" stroke-width="5"/>
+  <text x="340" y="284" text-anchor="middle" font-size="11" class="t-suave">personas · edificios · vehículos</text></g></g>
+
+<!-- ENTRADAS -->
+<g class="surge" style="--d:.2s"><g data-titulo="Entrada: alimentos" data-info="Casi todos los alimentos de una ciudad se producen **fuera** de ella, a veces en otros países: llegan por carretera, barco o avión (**kilómetros alimentarios**).">
+  <path d="M30 100H224" stroke="#0284C7" stroke-width="7" marker-end="url(#f82a)"/><path d="M30 100H224" stroke="transparent" stroke-width="24"/>
+  <rect x="36" y="87" width="120" height="26" rx="13" fill="#0369A1"/><text x="96" y="105" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">alimentos</text></g></g>
+<g class="surge" style="--d:.3s"><g data-titulo="Entrada: agua" data-info="Llega de ríos, lagos, acuíferos o plantas desalinizadoras. Por la alta densidad de población, el **consumo** urbano es alto.">
+  <path d="M30 145H224" stroke="#0284C7" stroke-width="7" marker-end="url(#f82a)"/><path d="M30 145H224" stroke="transparent" stroke-width="24"/>
+  <rect x="36" y="132" width="120" height="26" rx="13" fill="#0369A1"/><text x="96" y="150" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">agua</text></g></g>
+<g class="surge" style="--d:.4s"><g data-titulo="Entrada: energía" data-info="Electricidad y combustibles para hogares, servicios, industria y **transporte**. Las ciudades usan entre el **60 y el 80 %** de la energía del mundo (ONU).">
+  <path d="M30 190H224" stroke="#0284C7" stroke-width="7" marker-end="url(#f82a)"/><path d="M30 190H224" stroke="transparent" stroke-width="24"/>
+  <rect x="36" y="177" width="120" height="26" rx="13" fill="#0369A1"/><text x="96" y="195" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">energía</text></g></g>
+<g class="surge" style="--d:.5s"><g data-titulo="Entrada: materiales y bienes" data-info="Cemento, acero, madera y todo lo que se compra: ropa, aparatos, envases. Cada producto trae **energía incorporada** de donde se fabricó.">
+  <path d="M30 235H224" stroke="#0284C7" stroke-width="7" marker-end="url(#f82a)"/><path d="M30 235H224" stroke="transparent" stroke-width="24"/>
+  <rect x="36" y="222" width="120" height="26" rx="13" fill="#0369A1"/><text x="96" y="240" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">materiales</text></g></g>
+<g class="surge" style="--d:.6s"><g data-titulo="Entrada: personas" data-info="Llegan **migrantes** del campo y de otros países, además de los **nacimientos**. Si la población crece más rápido que la infraestructura, aparecen atascos y servicios insuficientes.">
+  <path d="M30 280H224" stroke="#0284C7" stroke-width="7" marker-end="url(#f82a)"/><path d="M30 280H224" stroke="transparent" stroke-width="24"/>
+  <rect x="36" y="267" width="120" height="26" rx="13" fill="#0369A1"/><text x="96" y="285" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">personas</text></g></g>
+
+<!-- SALIDAS -->
+<g class="surge" style="--d:.7s"><g data-titulo="Salida: residuos sólidos" data-info="Basura de hogares, comercios y construcción. Va a **rellenos sanitarios**, se recicla o termina en botaderos (subtema 7.3).">
+  <path d="M456 100H650" stroke="#BE185D" stroke-width="7" marker-end="url(#f82b)"/><path d="M456 100H650" stroke="transparent" stroke-width="24"/>
+  <rect x="510" y="87" width="130" height="26" rx="13" fill="#9D174D"/><text x="575" y="105" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">residuos sólidos</text></g></g>
+<g class="surge" style="--d:.8s"><g data-titulo="Salida: aguas residuales" data-info="Desagües de casas e industrias, más la **escorrentía** de pistas con aceites, metales y microplásticos. Si no se tratan, contaminan ríos y mares (subtema 4.4).">
+  <path d="M456 145H650" stroke="#BE185D" stroke-width="7" marker-end="url(#f82b)"/><path d="M456 145H650" stroke="transparent" stroke-width="24"/>
+  <rect x="510" y="132" width="130" height="26" rx="13" fill="#9D174D"/><text x="575" y="150" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">aguas residuales</text></g></g>
+<g class="surge" style="--d:.9s"><g data-titulo="Salida: contaminación del aire" data-info="Gases y **partículas** del tráfico, la industria y la quema de combustibles: NOx, SO₂, CO, PM2,5 y PM10 (subtema 8.3).">
+  <path d="M456 190H650" stroke="#BE185D" stroke-width="7" marker-end="url(#f82b)"/><path d="M456 190H650" stroke="transparent" stroke-width="24"/>
+  <rect x="510" y="177" width="130" height="26" rx="13" fill="#9D174D"/><text x="575" y="195" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">aire contaminado</text></g></g>
+<g class="surge" style="--d:1s"><g data-titulo="Salida: gases de efecto invernadero" data-info="CO₂ del transporte, los edificios y la industria, y metano de los rellenos. Las ciudades emiten alrededor del **75 %** del carbono (ONU).">
+  <path d="M456 235H650" stroke="#BE185D" stroke-width="7" marker-end="url(#f82b)"/><path d="M456 235H650" stroke="transparent" stroke-width="24"/>
+  <rect x="510" y="222" width="130" height="26" rx="13" fill="#9D174D"/><text x="575" y="240" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">GEI</text></g></g>
+<g class="surge" style="--d:1.1s"><g data-titulo="Salida: calor" data-info="El asfalto y el cemento absorben el sol, y los autos y aires acondicionados liberan calor: la ciudad es más cálida que el campo (**isla de calor urbana**).">
+  <path d="M456 280H650" stroke="#BE185D" stroke-width="7" marker-end="url(#f82b)"/><path d="M456 280H650" stroke="transparent" stroke-width="24"/>
+  <rect x="510" y="267" width="130" height="26" rx="13" fill="#9D174D"/><text x="575" y="285" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">calor</text></g></g>
+
+<!-- TÍTULOS DE COLUMNA -->
+<text x="96" y="62" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">ENTRADAS</text>
+<text x="575" y="62" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">SALIDAS</text>
+
+<!-- ASPECTOS -->
+<g class="surge" style="--d:1.3s"><g data-titulo="Cuatro aspectos para analizar" data-info="Según la guía, al estudiar un sistema urbano considera: sus **residuos o contaminación**, su **eficiencia** (cuánto aprovecha las entradas), su **sostenibilidad** (si puede durar sin agotar recursos) y su **resiliencia** (si resiste crisis como sequías o inundaciones).">
+  <text x="340" y="322" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">Analiza: residuos · eficiencia · sostenibilidad · resiliencia</text></g></g>
+</svg>

@@ -1,0 +1,17 @@
+[
+  {"frente": "¿Cuáles son las entradas y las salidas de una población humana?", "reverso": "Entradas: nacimientos e inmigración. Salidas: muertes y emigración."},
+  {"frente": "Tasa bruta de natalidad (TBN)", "reverso": "Nacidos vivos por cada 1000 habitantes en un año: nacimientos ÷ población × 1000."},
+  {"frente": "¿Por qué se llama «bruta» la tasa de natalidad o de mortalidad?", "reverso": "Porque no tiene en cuenta la estructura por edades de la población."},
+  {"frente": "Tasa de fecundidad total", "reverso": "Promedio de hijos por mujer en edad reproductiva (15–49 años). El nivel de reemplazo es unos 2,1."},
+  {"frente": "¿Cómo se pasa el crecimiento natural de ‰ a %?", "reverso": "(TBN − TBM) ÷ 10. Ejemplo: (30 − 10) ÷ 10 = 2 %."},
+  {"frente": "Regla del 70", "reverso": "Tiempo de duplicación = 70 ÷ crecimiento en %. Con 2 % al año, la población se duplica en 35 años."},
+  {"frente": "¿Cuándo llegó el mundo a 8000 millones de habitantes?", "reverso": "En noviembre de 2022, según la ONU. Hacia 1804 eran unos 1000 millones."},
+  {"frente": "¿Qué proyecta la ONU (escenario medio, 2024)?", "reverso": "Un máximo de unos 10 300 millones a mediados de la década de 2080; cuanto más lejos, más incertidumbre."},
+  {"frente": "Política pronatalista vs. antinatalista", "reverso": "Pronatalista: busca más nacimientos (Japón, Francia). Antinatalista: busca menos (planificación familiar, hijo único en China)."},
+  {"frente": "¿Cuándo funcionan mejor las políticas de natalidad?", "reverso": "Con planificación familiar amplia, recursos suficientes y consulta con la población; impuestas por decreto suelen fallar o violar derechos."},
+  {"frente": "Dos políticas indirectas que bajan la fecundidad", "reverso": "Igualdad de género (Kerala, India) y educación de las niñas. También la salud pública y la urbanización."},
+  {"frente": "Pirámide: base ancha y lados cóncavos", "reverso": "Natalidad alta y mortalidad alta: un país joven, en la etapa 2 (por ejemplo, Níger)."},
+  {"frente": "Pirámide: protuberancias y cortes", "reverso": "Protuberancia: baby boom o inmigración. Corte: emigración, guerra o epidemia."},
+  {"frente": "Las 5 etapas del modelo de transición demográfica", "reverso": "1 ambas altas · 2 baja la mortalidad · 3 baja la natalidad · 4 ambas bajas · 5 mortalidad > natalidad."},
+  {"frente": "Japón en 2023", "reverso": "727 277 nacimientos y 1 575 936 muertes: decrecimiento natural récord. Fecundidad 1,20. Etapa 5 del MTD."}
+]
