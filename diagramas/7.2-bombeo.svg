@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340">
+<title>Almacenamiento hidroeléctrico por bombeo</title>
+<desc>Una montaña con un embalse arriba y otro abajo, unidos por una tubería con una central. Cuando sobra electricidad, por ejemplo al mediodía con la solar, la central bombea agua hacia el embalse alto. Cuando falta electricidad, por ejemplo de noche, el agua baja por la tubería, mueve las turbinas y genera electricidad.</desc>
+<defs>
+  <marker id="f72a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  <marker id="f72b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1D4ED8"/></marker>
+</defs>
+
+<!-- MONTAÑA -->
+<path d="M20 320L200 90H320L470 260H660V320Z" fill="#78716C" fill-opacity=".55" stroke="#57534E" stroke-width="2"/>
+
+<!-- EMBALSE ALTO -->
+<g class="surge" style="--d:.1s"><g data-titulo="Embalse alto: la energía guardada" data-info="El agua en lo alto guarda **energía potencial**. Cuanto mayor es el **desnivel** entre los dos embalses, más energía se puede guardar. Por eso se necesita un **valle profundo** y roca **impermeable**.">
+  <path class="marco" d="M200 90H320L306 116H214Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="2"/>
+  <text x="260" y="76" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">embalse alto</text></g></g>
+
+<!-- EMBALSE BAJO -->
+<g class="surge" style="--d:.2s"><g data-titulo="Embalse bajo" data-info="El agua que bajó a generar electricidad se queda aquí, lista para volver a subir cuando sobre energía.">
+  <path class="marco" d="M490 260H650V300H520Z" fill="#0EA5E9" stroke="#0369A1" stroke-width="2"/>
+  <text x="570" y="250" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">embalse bajo</text></g></g>
+
+<!-- TUBERÍA Y CENTRAL -->
+<path d="M306 112L470 280" stroke="#334155" stroke-width="10" stroke-linecap="round"/>
+<rect x="440" y="262" width="54" height="36" rx="6" fill="#475569"/>
+<text x="467" y="285" text-anchor="middle" font-size="11" font-weight="800" class="t-blanco">central</text>
+
+<!-- BOMBEO -->
+<g class="surge" style="--d:.4s"><g data-titulo="Sobra electricidad: se bombea" data-info="Cuando **sobra** electricidad (al mediodía con mucha solar, o de madrugada con mucho viento y poca demanda), la central funciona como **bomba** y sube el agua al embalse alto. Gasta electricidad, pero la **guarda**.">
+  <path d="M396 170L330 102" stroke="transparent" stroke-width="30"/>
+  <path d="M404 168L338 100" stroke="#15803D" stroke-width="5" marker-end="url(#f72a)"/>
+  <rect class="marco" x="400" y="96" width="200" height="54" rx="12" fill="#15803D"/>
+  <text x="500" y="119" text-anchor="middle" font-size="13" font-weight="800" class="t-blanco">sobra electricidad:</text>
+  <text x="500" y="138" text-anchor="middle" font-size="12" class="t-blanco">se bombea agua hacia arriba</text></g></g>
+
+<!-- GENERACIÓN -->
+<g class="surge" style="--d:.6s"><g data-titulo="Falta electricidad: se genera" data-info="Cuando **falta** electricidad (de noche, sin sol, o sin viento), se abre el paso: el agua **baja** por la tubería, mueve las **turbinas** y genera electricidad en minutos. Es la forma **dominante** de almacenamiento a gran escala.">
+  <path d="M300 160L366 228" stroke="transparent" stroke-width="30"/>
+  <path d="M292 162L358 230" stroke="#1D4ED8" stroke-width="5" marker-end="url(#f72b)"/>
+  <rect class="marco" x="40" y="196" width="230" height="54" rx="12" fill="#1D4ED8"/>
+  <text x="155" y="219" text-anchor="middle" font-size="13" font-weight="800" class="t-blanco">falta electricidad:</text>
+  <text x="155" y="238" text-anchor="middle" font-size="12" class="t-blanco">el agua baja y mueve turbinas</text></g></g>
+</svg>

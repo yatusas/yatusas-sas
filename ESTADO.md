@@ -13,7 +13,7 @@
 - Decisiones por defecto aplicadas: títulos de la guía; bloque «Video» con el título del guion y el aviso «Próximamente» (no hay videos.csv).
 - Fuse.js no está en el disco: el buscador usa un índice propio sin internet (sin descargas).
 - [x] **APROBADO PILOTO** (17-12-2026).
-- [ ] FASE 2: temas 2–8 (solo NM), de a un tema por vez. Temas 2, 3, 4 y 5 terminados y aprobados; Tema 6 terminado (2026-12-17). Siguiente: Tema 7 (espera aprobación del Tema 6).
+- [ ] FASE 2: temas 2–8 (solo NM), de a un tema por vez. Temas 2, 3, 4 y 5 terminados y aprobados; Tema 6 terminado y aprobado («Aprobado, sigue al 7»). Tema 7 en curso: 7.1 y 7.2 listos; falta 7.3.
 - [ ] FASE 3: control (enlaces, capturas a 390 y 1440 px, Lighthouse ≥ 90, quizzes, glosario, [PENDIENTE]).
 
 ## Datos clave del inventario

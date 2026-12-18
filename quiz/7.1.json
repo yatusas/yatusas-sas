@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "Un bosque produce 100 m³ de madera nueva al año. ¿Qué cosecha anual es sostenible?",
+    "opciones": ["150 m³, porque el bosque es renovable", "Todo el bosque de una vez", "Hasta 100 m³, para no reducir el capital natural", "Ninguna: la madera es un recurso no renovable"],
+    "correcta": 2,
+    "explicacion": "Para vivir del ingreso natural sin gastar el capital, no se debe cosechar más de lo que crece cada año."
+  },
+  {
+    "pregunta": "¿Cuál de estos es un servicio ecosistémico de REGULACIÓN?",
+    "opciones": ["La protección frente a inundaciones que da un humedal", "La venta de castañas", "El turismo en una reserva", "La formación del suelo"],
+    "correcta": 0,
+    "explicacion": "Regular inundaciones es un servicio de regulación. Las castañas son aprovisionamiento, el turismo es cultural y la formación del suelo es soporte."
+  },
+  {
+    "pregunta": "¿Por qué la sobrepesca convierte a los peces en un recurso no renovable en la práctica?",
+    "opciones": ["Porque los peces no se reproducen", "Porque se capturan más rápido de lo que se regeneran", "Porque el agua de mar se acaba", "Porque los peces son abióticos"],
+    "correcta": 1,
+    "explicacion": "Un recurso renovable usado por encima de su tasa de regeneración se agota, como si fuera no renovable."
+  },
+  {
+    "pregunta": "El litio casi no se usaba hace unas décadas y hoy es muy valioso. ¿Qué idea ilustra?",
+    "opciones": ["Que el litio es renovable", "Que el valor intrínseco es fijo", "Que la seguridad alimentaria depende del litio", "Que el valor del capital natural es dinámico y cambia con la tecnología"],
+    "correcta": 3,
+    "explicacion": "Las baterías de celulares y autos eléctricos aumentaron la demanda de litio: el valor de un recurso cambia con el tiempo."
+  },
+  {
+    "pregunta": "Una persona afirma que un bosque merece protegerse aunque no dé ningún beneficio a los humanos. ¿Qué valor le asigna?",
+    "opciones": ["Económico", "Tecnológico", "Intrínseco", "Estético"],
+    "correcta": 2,
+    "explicacion": "El valor intrínseco es el que algo tiene por sí mismo, independientemente de su utilidad para las personas."
+  }
+]

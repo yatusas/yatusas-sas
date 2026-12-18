@@ -1,0 +1,32 @@
+[
+  {
+    "pregunta": "¿Cuál de estas fuentes de energía es NO renovable?",
+    "opciones": ["Geotérmica", "Mareomotriz", "Dendroenergía", "Nuclear"],
+    "correcta": 3,
+    "explicacion": "La nuclear usa uranio, un recurso finito. Tiene bajas emisiones de carbono, pero es no renovable."
+  },
+  {
+    "pregunta": "¿Por qué la energía solar necesita sistemas de almacenamiento?",
+    "opciones": ["Porque emite mucho CO₂", "Porque es intermitente: no produce de noche, cuando sigue habiendo demanda", "Porque solo funciona en países fríos", "Porque los paneles duran un solo día"],
+    "correcta": 1,
+    "explicacion": "La producción solar no coincide con la demanda; el excedente del mediodía se guarda para la noche."
+  },
+  {
+    "pregunta": "Un colegio cambia sus focos por luces LED con sensores de movimiento. ¿Qué tipo de medida es?",
+    "opciones": ["Eficiencia energética", "Conservación de energía", "Microgeneración", "Almacenamiento térmico"],
+    "correcta": 0,
+    "explicacion": "Usa una mejor tecnología para dar el mismo servicio con menos energía. La conservación sería cambiar hábitos, como apagar luces."
+  },
+  {
+    "pregunta": "¿Cuál es un costo ambiental de la energía eólica?",
+    "opciones": ["Emite grandes cantidades de SO₂ al funcionar", "Produce residuos radiactivos", "Sus palas son difíciles de reciclar y pueden afectar a aves y murciélagos", "Agota las reservas de viento"],
+    "correcta": 2,
+    "explicacion": "Las renovables también tienen costos: construcción, transporte, reciclaje y efectos sobre la fauna."
+  },
+  {
+    "pregunta": "En la tormenta de Texas de 2021, ¿qué lección dejó el apagón sobre la seguridad energética?",
+    "opciones": ["Que conviene depender de una sola fuente", "Que un sistema seguro necesita varias fuentes, almacenamiento y equipos preparados para el clima extremo", "Que la energía eólica fue la única que falló", "Que las térmicas nunca fallan con el frío"],
+    "correcta": 1,
+    "explicacion": "Fallaron sobre todo las centrales térmicas de gas, congeladas. Diversificar fuentes, almacenar y adaptar equipos da resiliencia."
+  }
+]

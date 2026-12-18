@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+<title>Capital natural e ingresos naturales: uso sostenible e insostenible</title>
+<desc>Dos paneles. En el uso sostenible, el bosque (capital natural) crece cada año y se cosecha solo lo que crece: madera, castañas y servicios son el ingreso natural y el bosque se mantiene. En el uso insostenible, se cosecha más de lo que crece: el ingreso parece mayor al principio, pero el bosque se agota.</desc>
+<defs>
+  <marker id="f71a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.5" markerHeight="3.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803D"/></marker>
+  <marker id="f71b" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B91C1C"/></marker>
+</defs>
+
+<rect x="10" y="10" width="320" height="340" rx="16" fill="#16A34A" fill-opacity=".08" stroke="#15803D" stroke-width="2"/>
+<rect x="350" y="10" width="320" height="340" rx="16" fill="#DC2626" fill-opacity=".08" stroke="#B91C1C" stroke-width="2"/>
+<rect x="95" y="22" width="150" height="30" rx="15" fill="#15803D"/>
+<text x="170" y="43" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Uso sostenible</text>
+<rect x="430" y="22" width="160" height="30" rx="15" fill="#B91C1C"/>
+<text x="510" y="43" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Uso insostenible</text>
+
+<!-- SOSTENIBLE -->
+<g class="surge" style="--d:.1s"><g data-titulo="El capital natural: el stock" data-info="El **capital natural** es el **stock** de recursos: aquí, el **bosque**. Crece cada año, como un depósito que genera **intereses**.">
+  <path d="M170 64V110" stroke="#15803D" stroke-width="6" marker-end="url(#f71a)"/>
+  <text x="184" y="92" font-size="12" font-weight="800" class="t-fuerte">lo que crece</text>
+  <rect class="marco f-caja" x="40" y="118" width="260" height="104" rx="12" stroke="#15803D" stroke-width="3"/>
+  <text x="170" y="140" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Capital natural: el bosque</text>
+  <g fill="#15803D"><path d="M70 210l18-52 18 52z"/><path d="M110 210l18-52 18 52z"/><path d="M150 210l18-52 18 52z"/><path d="M190 210l18-52 18 52z"/><path d="M230 210l18-52 18 52z"/></g></g></g>
+
+<g class="surge" style="--d:.3s"><g data-titulo="El ingreso natural: vivir de los intereses" data-info="Se cosecha **solo lo que crece**: madera, **castañas** y también **servicios** (agua limpia, clima). El bosque queda **igual** y puede dar ingresos **para siempre**.">
+  <path d="M170 224V268" stroke="#15803D" stroke-width="6" marker-end="url(#f71a)"/>
+  <text x="184" y="250" font-size="12" font-weight="800" class="t-fuerte">cosecha = crecimiento</text>
+  <rect class="marco" x="60" y="276" width="220" height="60" rx="12" fill="#A16207"/>
+  <text x="170" y="301" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Ingreso natural</text>
+  <text x="170" y="321" text-anchor="middle" font-size="12" class="t-blanco">madera, castañas, servicios</text></g></g>
+
+<!-- INSOSTENIBLE -->
+<g class="surge" style="--d:.5s"><g data-titulo="Se gasta el capital" data-info="Si se **cosecha más de lo que crece**, se gasta el **capital**: el bosque se achica cada año. Un recurso renovable usado así se vuelve, en la práctica, **no renovable**.">
+  <path d="M510 64V110" stroke="#15803D" stroke-width="2" marker-end="url(#f71a)"/>
+  <text x="522" y="92" font-size="12" class="t-suave">lo que crece</text>
+  <rect class="marco f-caja" x="380" y="118" width="260" height="104" rx="12" stroke="#B91C1C" stroke-width="3"/>
+  <text x="510" y="140" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">El bosque se agota</text>
+  <g fill="#15803D"><path d="M410 210l18-52 18 52z"/><path d="M450 210l18-52 18 52z"/></g>
+  <g fill="#92400E"><rect x="500" y="198" width="16" height="12" rx="2"/><rect x="540" y="198" width="16" height="12" rx="2"/><rect x="580" y="198" width="16" height="12" rx="2"/></g></g></g>
+
+<g class="surge" style="--d:.7s"><g data-titulo="Ingreso a corto plazo" data-info="Al principio se gana **más**, pero como el capital se reduce, los ingresos futuros **caen**. Es lo que pasa con la **sobrepesca** o con la tala que supera el crecimiento del bosque.">
+  <path d="M510 224V266" stroke="#B91C1C" stroke-width="14" marker-end="url(#f71b)"/>
+  <text x="530" y="250" font-size="12" font-weight="800" class="t-fuerte">cosecha &gt; crecimiento</text>
+  <rect class="marco" x="400" y="276" width="220" height="60" rx="12" fill="#B91C1C"/>
+  <text x="510" y="301" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Más hoy, nada mañana</text>
+  <text x="510" y="321" text-anchor="middle" font-size="12" class="t-blanco">el capital se acaba</text></g></g>
+</svg>

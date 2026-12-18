@@ -1,0 +1,17 @@
+[
+  {"frente": "Fuentes renovables (guía)", "reverso": "Solar, eólica, mareomotriz, dendroenergía (madera), geotérmica e hidroeléctrica."},
+  {"frente": "Fuentes no renovables", "reverso": "Combustibles fósiles (carbón, petróleo, gas natural) y nuclear (uranio)."},
+  {"frente": "¿Por qué aumenta el consumo mundial de energía?", "reverso": "Crece la población y crece la demanda per cápita."},
+  {"frente": "¿Por qué seguiremos usando fósiles un tiempo?", "reverso": "El acero, el cemento y los fertilizantes sintéticos dependen de ellos."},
+  {"frente": "Costos de los combustibles fósiles", "reverso": "Extracción, refinado, licuefacción del gas, derrames; emisiones de CO₂ y SO₂."},
+  {"frente": "Costos de las tierras raras", "reverso": "Mucha minería y relaves, algunos radiactivos; producción concentrada en China."},
+  {"frente": "Ventajas y desventajas de la nuclear", "reverso": "Constante, bajas emisiones, mucha energía por kilo. Pero: minería de uranio, residuos radiactivos, accidentes, costo alto."},
+  {"frente": "Costos de la solar", "reverso": "Minería de cuarzo, aluminio, cobre y plata; fabricación con mucha energía; paneles de ~25 años difíciles de reciclar."},
+  {"frente": "6 factores en la elección energética", "reverso": "Disponibilidad, sostenibilidad, contaminación, eficiencia, costo y seguridad energética."},
+  {"frente": "Electricidad del Perú (2024)", "reverso": "51,8 % hidroeléctrica, 40,1 % térmica (gas de Camisea), 5,9 % eólica, 2,2 % solar."},
+  {"frente": "Energía intermitente", "reverso": "No se produce de forma continua: solar (solo de día) y eólica (solo con viento)."},
+  {"frente": "4 sistemas de almacenamiento", "reverso": "Baterías, bombeo hidroeléctrico, pilas de combustible y almacenamiento térmico."},
+  {"frente": "Almacenamiento por bombeo", "reverso": "Sobra electricidad → se sube agua al embalse alto. Falta → el agua baja y mueve turbinas."},
+  {"frente": "Conservación vs. eficiencia", "reverso": "Conservación: cambiar hábitos (apagar luces). Eficiencia: mejor tecnología (LED, aislamiento)."},
+  {"frente": "Caso Texas 2021", "reverso": "Tormenta invernal: fallaron sobre todo las térmicas de gas congeladas; más de 4 millones de clientes sin luz."}
+]

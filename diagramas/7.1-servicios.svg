@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 350">
+<title>Los cuatro tipos de servicios ecosistémicos de un bosque amazónico</title>
+<desc>En el centro, un bosque amazónico. A la izquierda, servicios de aprovisionamiento: castañas, pescado, madera y plantas medicinales. A la derecha, servicios de regulación: guarda carbono, recarga el agua, evita inundaciones y erosión. Arriba, servicios culturales: turismo, saberes y valor espiritual. Abajo, como base de todos, los servicios de soporte: formación del suelo, ciclo de nutrientes y productividad primaria.</desc>
+
+<path d="M250 170H222M430 170H458M340 100V82M340 238V266" class="s-linea" stroke-width="3" stroke-dasharray="5 4"/>
+
+<!-- BOSQUE -->
+<g class="surge" style="--d:.05s"><g data-titulo="El bosque: capital natural" data-info="Un bosque amazónico, como los de **Madre de Dios**, es capital natural que da los **cuatro tipos** de servicios ecosistémicos.">
+  <ellipse class="marco" cx="340" cy="170" rx="90" ry="68" fill="#15803D" fill-opacity=".25" stroke="#15803D" stroke-width="3"/>
+  <g fill="#15803D"><circle cx="300" cy="160" r="20"/><circle cx="340" cy="148" r="24"/><circle cx="380" cy="160" r="20"/></g>
+  <g fill="#92400E"><rect x="296" y="176" width="8" height="22"/><rect x="336" y="168" width="8" height="30"/><rect x="376" y="176" width="8" height="22"/></g>
+  <text x="340" y="228" text-anchor="middle" font-size="13" font-weight="800" class="t-fuerte">Bosque amazónico</text></g></g>
+
+<!-- APROVISIONAMIENTO -->
+<g class="surge" style="--d:.25s"><g data-titulo="Servicios de aprovisionamiento" data-info="Dan **bienes**: **castañas**, **pescado**, madera, fibras, combustible y **plantas medicinales**. Son los más fáciles de vender.">
+  <rect class="marco f-caja" x="16" y="104" width="206" height="132" rx="14" stroke="#A16207" stroke-width="3"/>
+  <rect x="30" y="116" width="178" height="28" rx="14" fill="#A16207"/>
+  <text x="119" y="135" text-anchor="middle" font-size="13" font-weight="800" class="t-blanco">Aprovisionamiento</text>
+  <text x="30" y="168" font-size="12" class="t-fuerte">• castañas y pescado</text>
+  <text x="30" y="190" font-size="12" class="t-fuerte">• madera y fibras</text>
+  <text x="30" y="212" font-size="12" class="t-fuerte">• plantas medicinales</text></g></g>
+
+<!-- REGULACIÓN -->
+<g class="surge" style="--d:.45s"><g data-titulo="Servicios de regulación" data-info="Controlan procesos naturales: **secuestro de carbono** (regula el clima), **recarga de agua**, protección frente a **inundaciones** y **erosión**, y **mitigación de la contaminación**.">
+  <rect class="marco f-caja" x="458" y="104" width="206" height="132" rx="14" stroke="#0369A1" stroke-width="3"/>
+  <rect x="472" y="116" width="178" height="28" rx="14" fill="#0369A1"/>
+  <text x="561" y="135" text-anchor="middle" font-size="13" font-weight="800" class="t-blanco">Regulación</text>
+  <text x="472" y="168" font-size="12" class="t-fuerte">• guarda carbono</text>
+  <text x="472" y="190" font-size="12" class="t-fuerte">• recarga el agua</text>
+  <text x="472" y="212" font-size="12" class="t-fuerte">• evita inundaciones y erosión</text></g></g>
+
+<!-- CULTURALES -->
+<g class="surge" style="--d:.65s"><g data-titulo="Servicios culturales" data-info="Beneficios **no materiales**: **turismo** y recreación, **educación**, saberes de los pueblos indígenas y **bienestar espiritual**.">
+  <rect class="marco f-caja" x="200" y="10" width="280" height="72" rx="14" stroke="#7C3AED" stroke-width="3"/>
+  <rect x="270" y="18" width="140" height="26" rx="13" fill="#6D28D9"/>
+  <text x="340" y="36" text-anchor="middle" font-size="13" font-weight="800" class="t-blanco">Culturales</text>
+  <text x="340" y="66" text-anchor="middle" font-size="12" class="t-fuerte">turismo, saberes, valor espiritual</text></g></g>
+
+<!-- SOPORTE -->
+<g class="surge" style="--d:.85s"><g data-titulo="Servicios de soporte: la base" data-info="Son la **base** de todos los demás: **formación del suelo**, **ciclo de nutrientes** y **productividad primaria** (la fotosíntesis). No dan un beneficio directo a las personas, pero sin ellos no habría ningún otro servicio.">
+  <rect class="marco" x="16" y="266" width="648" height="72" rx="14" fill="#78350F" fill-opacity=".85"/>
+  <text x="340" y="294" text-anchor="middle" font-size="14" font-weight="800" class="t-blanco">Soporte: la base de todos</text>
+  <text x="340" y="320" text-anchor="middle" font-size="12" class="t-blanco">formación del suelo · ciclo de nutrientes · productividad primaria</text></g></g>
+</svg>

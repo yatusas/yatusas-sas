@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 360">
+<title>Energía solar intermitente y almacenamiento a lo largo de un día</title>
+<desc>Gráfico de un día, de las 0 a las 24 horas. La curva de producción solar es cero de noche y tiene forma de campana con máximo al mediodía. La curva de demanda es más pareja y sube al anochecer. Al mediodía la producción supera a la demanda: el excedente se guarda en baterías o con bombeo. De noche la demanda supera a la producción: se usa la energía guardada.</desc>
+
+<!-- EJES -->
+<path d="M70 300H650M70 300V40" class="s-linea" stroke-width="3"/>
+<text x="64" y="44" text-anchor="end" font-size="12" class="t-suave">energía</text>
+<g font-size="12" class="t-suave" text-anchor="middle">
+  <text x="70" y="320">0 h</text><text x="215" y="320">6 h</text><text x="360" y="320">12 h</text><text x="505" y="320">18 h</text><text x="650" y="320">24 h</text>
+</g>
+<text x="360" y="344" text-anchor="middle" font-size="12" font-weight="800" class="t-fuerte">hora del día</text>
+
+<!-- EXCEDENTE -->
+<g class="surge" style="--d:.5s"><g data-titulo="Excedente: se guarda" data-info="Al **mediodía** los paneles producen **más** de lo que se consume. Ese **excedente** se guarda en **baterías** o subiendo agua con **bombeo**, en vez de desperdiciarse.">
+  <path class="marco" d="M262 191C300 120 330 74 360 74C390 74 420 120 458 191C420 198 390 200 360 200C330 200 300 198 262 191Z" fill="#16A34A" fill-opacity=".45"/>
+  <rect x="300" y="118" width="120" height="26" rx="13" fill="#15803D"/>
+  <text x="360" y="136" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">sobra: se guarda</text></g></g>
+
+<!-- DÉFICIT -->
+<g class="surge" style="--d:.7s"><g data-titulo="Déficit: se usa lo guardado" data-info="Al **anochecer** y de **noche** el sol no produce, pero la gente usa luz, cocina y ve televisión: la **demanda** es alta. Se usa la energía **almacenada** o se recurre a otras fuentes (hidroeléctrica, gas).">
+  <path class="marco" d="M505 300V160C540 150 580 158 650 190V300Z" fill="#DC2626" fill-opacity=".3"/>
+  <rect x="520" y="226" width="120" height="26" rx="13" fill="#B91C1C"/>
+  <text x="580" y="244" text-anchor="middle" font-size="12" font-weight="800" class="t-blanco">falta: se usa</text></g></g>
+
+<!-- SOLAR -->
+<g class="surge" style="--d:.1s"><g data-titulo="Producción solar" data-info="Los paneles solares producen solo de **día**, con un máximo al **mediodía**. De noche producen **cero**: es una fuente **intermitente**, como la eólica, que depende del viento.">
+  <path d="M70 300H200C250 300 300 74 360 74C420 74 470 300 520 300H650" fill="none" stroke="#CA8A04" stroke-width="6"/>
+  <circle cx="360" cy="40" r="16" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+  <text x="384" y="46" font-size="13" font-weight="800" class="t-fuerte">producción solar</text></g></g>
+
+<!-- DEMANDA -->
+<g class="surge" style="--d:.3s"><g data-titulo="Demanda de electricidad" data-info="La gente usa electricidad **todo el día**, con un **pico** al anochecer. La demanda casi nunca coincide con la producción solar: por eso se necesita **almacenamiento** para **atenuar los picos**.">
+  <path d="M70 230C130 236 180 220 230 200C300 190 420 192 480 175C520 160 560 150 600 168C620 178 640 200 650 210" fill="none" stroke="#1D4ED8" stroke-width="5" stroke-dasharray="10 6"/>
+  <text x="80" y="218" font-size="13" font-weight="800" class="t-fuerte">demanda</text></g></g>
+</svg>
