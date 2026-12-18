@@ -5,8 +5,8 @@
   <marker id="f12c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2563EB"/></marker>
   <marker id="f12d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#DC2626"/></marker>
 </defs>
-<text x="170" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#2563EB">Negativa: estabiliza</text>
-<text x="510" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="#DC2626">Positiva: amplifica</text>
+<text x="170" y="24" text-anchor="middle" font-size="17" font-weight="800" class="t-azul">Negativa: estabiliza</text>
+<text x="510" y="24" text-anchor="middle" font-size="17" font-weight="800" class="t-rojo">Positiva: amplifica</text>
 
 <g fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round" marker-end="url(#f12c)">
   <path class="trazo" style="--d:.2s" d="M210 94Q265 100 270 148"/>

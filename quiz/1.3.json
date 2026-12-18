@@ -7,14 +7,14 @@
   },
   {
     "pregunta": "La huella ecológica de una región es de 3,5 hectáreas globales por persona y su biocapacidad es de 1,8. ¿Qué se concluye?",
-    "opciones": ["La región es sostenible porque su biocapacidad es positiva", "La región no es sostenible porque su huella supera su biocapacidad", "No se puede concluir nada sin conocer el PIB", "La región es sostenible porque la huella es menor que 5"],
-    "correcta": 1,
+    "opciones": ["La región es sostenible porque su biocapacidad es positiva", "La región es sostenible porque la huella es menor que 5", "No se puede concluir nada sin conocer el PIB", "La región no es sostenible porque su huella supera su biocapacidad"],
+    "correcta": 3,
     "explicacion": "Si la huella ecológica es mayor que la biocapacidad, la población consume más de lo que su territorio puede regenerar y absorber: no es sostenible."
   },
   {
     "pregunta": "Un país tala la mitad de sus bosques y vende la madera. ¿Por qué el PIB es un mal indicador de esa decisión?",
-    "opciones": ["Porque el PIB baja cuando se vende madera", "Porque el PIB suma la venta de madera, pero no resta la pérdida de capital natural ni los daños ambientales", "Porque el PIB solo mide la población", "Porque el PIB ya incluye los costos ambientales"],
-    "correcta": 1,
+    "opciones": ["Porque el PIB suma la venta de madera, pero no resta la pérdida de capital natural ni los daños ambientales", "Porque el PIB baja cuando se vende madera", "Porque el PIB solo mide la población", "Porque el PIB ya incluye los costos ambientales"],
+    "correcta": 0,
     "explicacion": "El PIB solo mide el valor monetario de lo producido. El PIB verde restaría costos como la pérdida de biodiversidad, suelo o carbono almacenado."
   },
   {

@@ -19,14 +19,14 @@
   },
   {
     "pregunta": "¿Qué situación muestra **mejor** un punto de inflexión?",
-    "opciones": ["Un lago que vuelve a su estado normal tras una lluvia fuerte", "Un lago que, tras recibir fertilizantes durante años, pasa de repente a aguas turbias con algas y ya no se recupera", "Un lago cuya temperatura sube y baja ligeramente cada día", "Un lago al que entra y sale la misma cantidad de agua"],
-    "correcta": 1,
+    "opciones": ["Un lago que vuelve a su estado normal tras una lluvia fuerte", "Un lago cuya temperatura sube y baja ligeramente cada día", "Un lago al que entra y sale la misma cantidad de agua", "Un lago que, tras recibir fertilizantes durante años, pasa de repente a aguas turbias con algas y ya no se recupera"],
+    "correcta": 3,
     "explicacion": "Al superar un umbral de nutrientes, un cambio pequeño provoca un cambio grande y el lago pasa a un nuevo estado estable (eutrofizado). Las demás opciones describen equilibrio estable o estado estacionario."
   },
   {
     "pregunta": "¿Por qué una pradera natural se recupera de un incendio mejor que un monocultivo de trigo?",
-    "opciones": ["Porque tiene menos especies", "Porque guarda muchos nutrientes en las raíces bajo tierra y tiene mayor diversidad", "Porque no tiene almacenamientos", "Porque es un sistema cerrado"],
-    "correcta": 1,
+    "opciones": ["Porque guarda muchos nutrientes en las raíces bajo tierra y tiene mayor diversidad", "Porque tiene menos especies", "Porque no tiene almacenamientos", "Porque es un sistema cerrado"],
+    "correcta": 0,
     "explicacion": "La resiliencia aumenta con la diversidad y con el tamaño de los almacenamientos. La pradera guarda nutrientes bajo tierra; el monocultivo tiene una sola especie y suelos pobres."
   }
 ]

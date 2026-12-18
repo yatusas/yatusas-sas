@@ -311,6 +311,9 @@ html.oscuro .chip[aria-pressed="true"] { background: var(--c, #CFE7F7); border-c
 .diagrama svg .f-caja { fill: #fff; } .diagrama svg .f-fondo { fill: #EAF4FA; } .diagrama svg .s-linea { stroke: #0D3B57; }
 html.oscuro .diagrama svg .t-fuerte { fill: #E6EEF6; } html.oscuro .diagrama svg .t-suave { fill: #A9BACB; }
 html.oscuro .diagrama svg .f-caja { fill: #12233A; } html.oscuro .diagrama svg .f-fondo { fill: #172C47; } html.oscuro .diagrama svg .s-linea { stroke: #CFE7F7; }
+.diagrama svg .t-rojo { fill: #DC2626; } .diagrama svg .t-verde { fill: #15803D; } .diagrama svg .t-azul { fill: #2563EB; }
+html.oscuro .diagrama svg .t-rojo { fill: #F87171; } html.oscuro .diagrama svg .t-verde { fill: #4ADE80; } html.oscuro .diagrama svg .t-azul { fill: #60A5FA; }
+html.lectura .diagrama svg .t-rojo { fill: #B91C1C; } html.lectura .diagrama svg .t-verde { fill: #166534; } html.lectura .diagrama svg .t-azul { fill: #1D4ED8; }
 html.lectura .diagrama svg .t-fuerte { fill: #3A2C1C; } html.lectura .diagrama svg .t-suave { fill: #67543D; }
 html.lectura .diagrama svg .f-caja { fill: #FBF4E4; } html.lectura .diagrama svg .f-fondo { fill: #EFE2C6; } html.lectura .diagrama svg .s-linea { stroke: #5A3E1B; }
 html.js .diagrama svg .trazo { stroke-dasharray: var(--len, 1000); stroke-dashoffset: var(--len, 1000); }
