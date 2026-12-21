@@ -226,7 +226,7 @@ function diagrama(id, pie, ctx) {
   svg = svg.replace("<svg", `<svg role="group" aria-labelledby="dt-${id}" aria-describedby="dd-${id}"`).replace("<title>", `<title id="dt-${id}">`).replace("<desc>", `<desc id="dd-${id}">`);
   const zonas = [...svg.matchAll(/data-titulo="([^"]+)"/g)].length;
   if (ctx.diagramas) ctx.diagramas.push(id);
-  return `<figure class="diagrama" data-diagrama="${esc(id)}">
+  return `<figure class="diagrama" id="dg-${slug(id)}" data-diagrama="${esc(id)}">
 <div class="diagrama-lienzo">${svg}</div>
 <p class="diagrama-desliza" aria-hidden="true">↔ Desliza el diagrama hacia los lados para verlo completo.</p>
 <div class="diagrama-info" aria-live="polite"><p class="diagrama-ayuda">${ico("mano")} Toca una de las ${zonas} zonas del diagrama (o usa Tab y Enter) para ver su explicación.</p></div>
@@ -241,6 +241,23 @@ function secciones(cuerpo) {
   for (let k = 1; k < partes.length; k += 2) mapa[slug(partes[k])] = { titulo: partes[k].trim(), texto: partes[k + 1] ?? "" };
   return mapa;
 }
+// parte un texto Markdown en trozos que empiezan en las líneas de corte (fuera de los recuadros :::).
+// El texto anterior al primer corte se une al primer trozo.
+function partirPor(texto, esCorte) {
+  const trozos = [{ lineas: [], corte: false }];
+  let dentro = false;
+  for (const l of texto.replace(/\r/g, "").split("\n")) {
+    const t = l.trim();
+    if (!dentro && /^:::\w/.test(t)) dentro = true;
+    else if (dentro && t === ":::") dentro = false;
+    else if (!dentro && esCorte(t)) {
+      const ult = trozos[trozos.length - 1];
+      if (ult.corte) trozos.push({ lineas: [], corte: true }); else ult.corte = true;
+    }
+    trozos[trozos.length - 1].lineas.push(l);
+  }
+  return trozos.map((x) => x.lineas.join("\n")).filter((x) => x.trim());
+}
 function glosarioDe(texto) {
   const lista = [];
   for (const l of texto.split(/\r?\n/)) {
@@ -252,7 +269,7 @@ function glosarioDe(texto) {
 
 // ---------------------------------------------------------------- plantilla común
 const PIE = "© YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.";
-function pagina({ titulo, descripcion, cuerpo, activo = "", estilo = "", clase = "", datos = "" }) {
+function pagina({ titulo, descripcion, cuerpo, activo = "", estilo = "", clase = "", datos = "", libro = false }) {
   const nav = [
     ["index.html", "Inicio", "inicio"],
     ["index.html#temas", "Temas", "temas"],
@@ -272,7 +289,7 @@ function pagina({ titulo, descripcion, cuerpo, activo = "", estilo = "", clase =
 <link rel="apple-touch-icon" href="assets/marca/icono-192.png">
 <link rel="preload" href="assets/fonts/Nunito-400.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="assets/estilos.css?v=${VERSION}">
-<script>try{var p=JSON.parse(localStorage.getItem("yts:prefs")||"{}");if(p.tema==="lectura")document.documentElement.classList.add("lectura");else if(p.tema==="oscuro"||(p.tema!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("oscuro");if(p.letra)document.documentElement.style.setProperty("--escala",p.letra)}catch(e){}</script>
+<script>try{var p=JSON.parse(localStorage.getItem("yts:prefs")||"{}");if(p.tema==="lectura")document.documentElement.classList.add("lectura");else if(p.tema==="oscuro"||(p.tema!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("oscuro");if(p.letra)document.documentElement.style.setProperty("--escala",p.letra)}catch(e){}${libro ? 'document.documentElement.classList.add("libro");' : ""}</script>
 </head>
 <body class="${clase}"${estilo ? ` style="${estilo}"` : ""}>
 ${SPRITE}
@@ -372,7 +389,12 @@ for (const codigo of ordenSub) {
 
   html["en-1-minuto"] = md(sec["en-1-minuto"]?.texto ?? "", ctx);
   const ctxAp = { toc: [], diagramas: [] };
-  html["apuntes"] = md(sec["apuntes"]?.texto ?? "", ctxAp);
+  // los apuntes se parten en páginas: una por cada apartado ### (modo libro)
+  const trozosAp = partirPor(sec["apuntes"]?.texto ?? "", (t) => /^###\s+/.test(t)).map((tx) => {
+    const h = tx.match(/^###\s+(.+)$/m);
+    return { html: md(tx, ctxAp), titulo: h ? quitarHtml(enLinea(h[1])) : "Apuntes", ancla: h ? slug(h[1]) : "apuntes" };
+  });
+  html["apuntes"] = trozosAp.map((x) => x.html).join("\n");
   // glosario del subtema
   const glos = glosarioDe(sec["glosario"]?.texto ?? "");
   S.glosario = glos;
@@ -386,7 +408,14 @@ for (const codigo of ordenSub) {
   html["glosario"] = glos.length
     ? `<dl class="glosario-sub">${glos.map((g) => `<div class="termino"><dt><a href="glosario.html#${slug(g.termino)}">${esc(g.termino)}</a></dt><dd>${enLinea(g.def)}</dd></div>`).join("")}</dl>`
     : `<p class="pendiente">[PENDIENTE] Glosario</p>`;
-  html["diagrama"] = md(sec["diagrama"]?.texto ?? "", ctx);
+  // una página por diagrama
+  const trozosDg = partirPor(sec["diagrama"]?.texto ?? "", (t) => /^::diagrama\s/.test(t)).map((tx) => {
+    const d = tx.match(/^\s*::diagrama\s+([\w.-]+)/m);
+    const h = md(tx, ctx);
+    const t = (h.match(/<figcaption><strong>([\s\S]*?)\.<\/strong>/) ?? [])[1];
+    return { html: h, titulo: t ? quitarHtml(t) : "Diagrama interactivo", ancla: d ? `dg-${slug(d[1])}` : "diagrama" };
+  });
+  html["diagrama"] = trozosDg.map((x) => x.html).join("\n");
   html["caso-de-estudio"] = md(sec["caso-de-estudio"]?.texto ?? "", ctx);
   // video
   const vids = VIDEOS[codigo] ?? [];
@@ -402,19 +431,18 @@ for (const codigo of ordenSub) {
   html["errores-frecuentes"] = md((sec["errores-frecuentes"]?.texto ?? "") + "\n", ctx) +
     (sec["terminos-de-instruccion"] ? `<h3 id="terminos-de-instruccion">Términos de instrucción típicos</h3>${md(sec["terminos-de-instruccion"].texto, ctx)}` : "");
   // práctica
-  html["practica"] = `<div class="practica">
-  <div class="practica-col">
+  const practicaCartas = `<div class="practica-col">
     <h3 id="tarjetas">Tarjetas de memoria <span class="contador" data-contador-cartas></span></h3>
     <p class="ayuda">Piensa la respuesta, gira la tarjeta y marca si ya la sabes. Las que marques como «Repasar» quedan pendientes en Mi progreso.</p>
     <div class="cartas" data-cartas></div>
   </div>
-  <div class="practica-col">
+<noscript><p class="pendiente">La práctica necesita JavaScript activado.</p></noscript>`;
+  const practicaQuiz = `<div class="practica-col">
     <h3 id="mini-quiz">Mini-quiz de 5 preguntas</h3>
     <p class="ayuda">Elige una opción: verás al instante si es correcta y por qué.</p>
     <div class="quiz" data-quiz></div>
-  </div>
-</div>
-<noscript><p class="pendiente">La práctica necesita JavaScript activado.</p></noscript>`;
+  </div>`;
+  html["practica"] = `<div class="practica">${practicaCartas}${practicaQuiz}</div>`;
   // conexiones
   const conex = (sec["conexiones"]?.texto ?? "").split(/\r?\n/).map((l) => l.trim().match(/^-\s+\[(\d\.\d)\]\s*(.*)$/)).filter(Boolean);
   html["conexiones"] = `<ul class="conexiones">${conex.map(([, c, txt]) => {
@@ -438,11 +466,19 @@ for (const codigo of ordenSub) {
   const pos = ordenSub.indexOf(codigo);
   const ant = ordenSub[pos - 1], sig = ordenSub[pos + 1];
 
-  const tocApuntes = ctxAp.toc;
-  const cuerpoPag = `<main id="contenido" class="subtema" tabindex="-1">
-<div class="envoltura">
-  <nav class="migas" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="${pagTema(tema.num)}">Tema ${tema.num} · ${esc(tema.titulo)}</a></li><li aria-current="page">${codigo}</li></ol></nav>
-  <header class="sub-cabecera aparece">
+  // ---- modo libro: el subtema se lee por páginas que se pasan hacia los lados
+  const B = Object.fromEntries(BLOQUES.map(([id, t, ic], k) => [id, { t, ic, n: k + 2 }]));
+  const seccion = (id, contenido, { primera = true, parte = 1, partes = 1 } = {}) => {
+    const b = B[id];
+    const parteTxt = partes > 1 ? `<p class="hoja-parte">${esc(b.t)} · parte ${parte} de ${partes}</p>` : "";
+    return primera
+      ? `<section id="${id}" class="bloque bloque-${id}" aria-labelledby="h-${id}">${parteTxt}<h2 id="h-${id}"><span class="bloque-num">${b.n}</span>${ico(b.ic)}${b.t}</h2>\n${contenido}\n</section>`
+      : `<section class="bloque bloque-${id} bloque-sigue" aria-label="${esc(b.t)}, parte ${parte} de ${partes}">${parteTxt}\n${contenido}\n</section>`;
+  };
+  const sinCodigo = (s) => s.replace(/^\d\.\d\.\d+(–\d\.\d\.\d+)?\s*/, "");
+  const hojas = [];
+  const hoja = (titulo, ancla, cont, grupo = "") => hojas.push({ titulo, ancla, cont, grupo });
+  const cabecera = `<header class="sub-cabecera" id="portada">
     <div class="sub-cabecera-txt">
       <p class="sub-etiquetas"><span class="sub-codigo">${codigo}</span><span class="insignia-nm" title="Nivel Medio">NM</span><span class="chip-concepto">${ico("idea")}Concepto clave: ${esc(datos.concepto)}</span></p>
       <h1>${esc(titulo)}</h1>
@@ -453,22 +489,72 @@ for (const codigo of ordenSub) {
       </div>
     </div>
     <div class="sub-cabecera-ico" aria-hidden="true">${ico(tema.icono)}</div>
-  </header>
+  </header>`;
+  hoja("Portada y resumen", "portada", cabecera + seccion("en-1-minuto", html["en-1-minuto"]));
+  trozosAp.forEach((x, k) => hoja(sinCodigo(x.titulo), x.ancla, seccion("apuntes", x.html, { primera: k === 0, parte: k + 1, partes: trozosAp.length }), "Apuntes"));
+  hoja("Glosario del subtema", "glosario", seccion("glosario", html["glosario"]));
+  trozosDg.forEach((x, k) => hoja(x.titulo, x.ancla, seccion("diagrama", x.html, { primera: k === 0, parte: k + 1, partes: trozosDg.length }), "Diagramas"));
+  const tituloCaso = (sec["caso-de-estudio"]?.texto ?? "").match(/^###\s+(.+)$/m);
+  hoja(tituloCaso ? `Caso: ${quitarHtml(enLinea(tituloCaso[1]))}` : "Caso de estudio", "caso-de-estudio", seccion("caso-de-estudio", html["caso-de-estudio"]));
+  hoja("Video", "video", seccion("video", html["video"]));
+  hoja("Errores frecuentes y términos de instrucción", "errores-frecuentes", seccion("errores-frecuentes", html["errores-frecuentes"]));
+  hoja("Tarjetas de memoria", "practica", seccion("practica", `<div class="practica">${practicaCartas}</div>`, { parte: 1, partes: 2 }), "¡Practica!");
+  hoja("Mini-quiz", "mini-quiz", seccion("practica", `<div class="practica">${practicaQuiz}</div>`, { primera: false, parte: 2, partes: 2 }), "¡Practica!");
+  hoja("Conexiones, fuentes y cierre", "conexiones", seccion("conexiones", html["conexiones"]) + seccion("fuentes", html["fuentes"]) +
+    `<section class="bloque fin-subtema" aria-labelledby="h-fin"><h2 id="h-fin">${ico("check")}Fin de ${codigo}</h2>
+  <p>¿Ya dominas este subtema? Márcalo como estudiado para ver tu avance en <a href="progreso.html">Mi progreso</a>.</p>
+  <div class="sub-acciones"><button type="button" class="btn btn-estudiado" data-estudiado="${codigo}" aria-pressed="false">${ico("check")}<span>Marcar como estudiado</span></button></div>
+</section>
+<nav class="anterior-siguiente" aria-label="Subtemas">
+  ${ant ? `<a href="${pagSub(ant)}">${ico("atras")}<span><small>Subtema anterior</small>${ant} ${esc(tituloDe(ant))}</span></a>` : "<span></span>"}
+  ${sig ? `<a href="${pagSub(sig)}" class="sig"><span><small>Subtema siguiente</small>${sig} ${esc(tituloDe(sig))}</span>${ico("flecha")}</a>` : "<span></span>"}
+</nav>`);
+  const N = hojas.length;
+  const tituloHoja = (h) => (h.grupo && h.grupo !== "Diagramas" ? `${h.grupo} · ${h.titulo}` : h.titulo);
+  // índice de páginas
+  let tocHtml = "", grupoAbierto = "";
+  hojas.forEach((h, i) => {
+    if (h.grupo !== grupoAbierto) {
+      if (grupoAbierto) tocHtml += "</ol></li>";
+      if (h.grupo) tocHtml += `<li><span class="toc-grupo">${esc(h.grupo)}</span><ol class="toc-sub">`;
+      grupoAbierto = h.grupo;
+    }
+    tocHtml += `<li><a href="#${h.ancla}" data-hoja="${i}"${i === 0 ? ' class="activo" aria-current="page"' : ""}><span class="toc-n">${i + 1}</span><span>${esc(h.titulo)}</span></a></li>`;
+  });
+  if (grupoAbierto) tocHtml += "</ol></li>";
+  const txtAnt = ant ? `Subtema ${ant} ${tituloDe(ant)}` : "", txtSig = sig ? `Subtema ${sig} ${tituloDe(sig)}` : "";
+  const cuerpoPag = `<main id="contenido" class="subtema" tabindex="-1">
+<div class="envoltura">
+  <nav class="migas" aria-label="Ruta"><ol><li><a href="index.html">Inicio</a></li><li><a href="${pagTema(tema.num)}">Tema ${tema.num} · ${esc(tema.titulo)}</a></li><li aria-current="page">${codigo}</li></ol></nav>
+  <div class="libro" data-libro data-ant="${ant ? pagSub(ant) : ""}" data-sig="${sig ? pagSub(sig) : ""}" data-ant-t="${esc(txtAnt)}" data-sig-t="${esc(txtSig)}">
+  <div class="libro-barra">
+    <button type="button" class="libro-btn" data-pag="ant" aria-label="Página anterior">${ico("atras")}</button>
+    <button type="button" class="libro-estado" data-indice aria-expanded="false" aria-controls="indice-libro" aria-label="Abrir el índice de páginas">
+      <span class="libro-num"><span data-pag-actual>1</span> / ${N}</span><span class="libro-tit" data-pag-titulo>${esc(tituloHoja(hojas[0]))}</span>${ico("menu", "libro-ico-indice")}
+    </button>
+    <button type="button" class="libro-btn" data-pag="sig" aria-label="Página siguiente">${ico("flecha")}</button>
+    <span class="libro-progreso" aria-hidden="true"><span style="width:${(100 / N).toFixed(2)}%"></span></span>
+  </div>
   <div class="sub-rejilla">
-    <aside class="toc" aria-label="En esta página">
-      <p class="toc-t">En esta página</p>
-      <ol>${BLOQUES.map(([id, t]) => `<li><a href="#${id}">${t}</a>${id === "apuntes" && tocApuntes.length ? `<ol class="toc-sub">${tocApuntes.map((x) => `<li><a href="#${x.id}">${esc(x.txt.replace(/^\d\.\d\.\d+(–\d\.\d\.\d+)?\s*/, ""))}</a></li>`).join("")}</ol>` : ""}</li>`).join("")}</ol>
-    </aside>
+    <nav class="toc" id="indice-libro" aria-label="Índice de páginas de ${codigo}">
+      <div class="toc-cab"><p class="toc-t">Páginas de ${codigo}</p><button type="button" class="btn-ico toc-cerrar" data-indice-cerrar aria-label="Cerrar el índice">${ico("cerrar")}</button></div>
+      <ol>${tocHtml}</ol>
+    </nav>
     <div class="sub-cuerpo">
-${BLOQUES.map(([id, t, ic], k) => `<section id="${id}" class="bloque bloque-${id} aparece" aria-labelledby="h-${id}">
-  <h2 id="h-${id}"><span class="bloque-num">${k + 2}</span>${ico(ic)}${t}</h2>
-  ${html[id]}
-</section>`).join("\n")}
-      <nav class="anterior-siguiente" aria-label="Subtemas">
-        ${ant ? `<a href="${pagSub(ant)}">${ico("atras")}<span><small>Anterior</small>${ant} ${esc(tituloDe(ant))}</span></a>` : "<span></span>"}
-        ${sig ? `<a href="${pagSub(sig)}" class="sig"><span><small>Siguiente</small>${sig} ${esc(tituloDe(sig))}</span>${ico("flecha")}</a>` : "<span></span>"}
+      <div class="hojas">
+${hojas.map((h, i) => `<article class="hoja${i === 0 ? " activa" : ""}" id="hoja-${i + 1}" data-ancla="${h.ancla}" data-titulo="${esc(tituloHoja(h))}" aria-label="Página ${i + 1} de ${N}: ${esc(tituloHoja(h))}">
+${h.cont}
+</article>`).join("\n")}
+      </div>
+      <script>(function(){try{var h=location.hash.slice(1);if(!h)return;var hs=document.querySelectorAll(".hoja"),t=h==="fin"?hs[hs.length-1]:document.getElementById(decodeURIComponent(h));t=t&&t.closest?t.closest(".hoja"):null;if(t&&!t.classList.contains("activa")){hs[0].classList.remove("activa");t.classList.add("activa")}}catch(e){}})()</script>
+      <nav class="libro-pie" aria-label="Pasar de página">
+        <button type="button" class="libro-paso" data-pag="ant">${ico("atras")}<span><small data-paso-ant-t>${ant ? "Subtema anterior" : "Página anterior"}</small><b data-tit-ant>${esc(txtAnt)}</b></span></button>
+        <button type="button" class="libro-paso sig" data-pag="sig"><span><small data-paso-sig-t>Página siguiente</small><b data-tit-sig>${esc(tituloHoja(hojas[1]))}</b></span>${ico("flecha")}</button>
       </nav>
     </div>
+  </div>
+  <div class="libro-velo" data-indice-cerrar hidden></div>
+  <p class="sr-only" aria-live="polite" data-libro-voz></p>
   </div>
 </div>
 </main>`;
@@ -476,7 +562,7 @@ ${BLOQUES.map(([id, t, ic], k) => `<section id="${id}" class="bloque bloque-${id
   escribir(url, pagina({
     titulo: `${codigo} ${titulo} · YATUSAS SAS`,
     descripcion: `Apuntes, glosario, diagrama interactivo y práctica de SAS ${codigo} ${titulo} (Nivel Medio).`,
-    cuerpo: cuerpoPag, activo: "temas", clase: "pag-subtema",
+    cuerpo: cuerpoPag, activo: "temas", clase: "pag-subtema", libro: true,
     estilo: `--tema:${tema.color};--tema-tinta:${tema.tinta};--tema-claro:${tema.claro}`,
     datos: datosPag,
   }));

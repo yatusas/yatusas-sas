@@ -74,6 +74,135 @@
     elems.forEach(function (e) { io.observe(e); });
   }
 
+  // ------------------------------------------------------------ modo libro (páginas de subtema)
+  function iniciarLibro(libro) {
+    var hojas = $$(".hoja", libro), N = hojas.length, actual = 0;
+    if (!N) return;
+    hojas.forEach(function (h, i) { if (h.classList.contains("activa")) actual = i; });
+    var barraSitio = $(".barra"), toc = $("#indice-libro"), btnIndice = $("[data-indice]", libro);
+    var velo = $(".libro-velo", libro), voz = $("[data-libro-voz]", libro), cont = $(".hojas", libro);
+    var enlaces = $$("a[data-hoja]", toc);
+    var urlAnt = libro.getAttribute("data-ant"), urlSig = libro.getAttribute("data-sig");
+    var tAnt = libro.getAttribute("data-ant-t"), tSig = libro.getAttribute("data-sig-t");
+    var escritorio = window.matchMedia("(min-width: 1024px)");
+
+    function altoBarra() { return barraSitio ? barraSitio.offsetHeight : 0; }
+    function ajustarAlto() { H.style.setProperty("--alto-barra", altoBarra() + "px"); }
+    ajustarAlto(); window.addEventListener("resize", ajustarAlto);
+
+    function titulo(i) { return hojas[i] ? hojas[i].getAttribute("data-titulo") : ""; }
+    function pintar() {
+      $("[data-pag-actual]", libro).textContent = actual + 1;
+      $("[data-pag-titulo]", libro).textContent = titulo(actual);
+      $(".libro-progreso span", libro).style.width = ((actual + 1) / N * 100) + "%";
+      enlaces.forEach(function (a) {
+        var on = +a.getAttribute("data-hoja") === actual;
+        a.classList.toggle("activo", on);
+        if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      var hayAnt = actual > 0 || !!urlAnt, haySig = actual < N - 1 || !!urlSig;
+      $$("[data-pag=ant]", libro).forEach(function (b) { b.disabled = !hayAnt; });
+      $$("[data-pag=sig]", libro).forEach(function (b) { b.disabled = !haySig; });
+      $("[data-paso-ant-t]", libro).textContent = actual > 0 ? "Página anterior" : (urlAnt ? "Subtema anterior" : "Página anterior");
+      $("[data-tit-ant]", libro).textContent = actual > 0 ? titulo(actual - 1) : (tAnt || "");
+      $("[data-paso-sig-t]", libro).textContent = actual < N - 1 ? "Página siguiente" : (urlSig ? "Subtema siguiente" : "Fin del curso");
+      $("[data-tit-sig]", libro).textContent = actual < N - 1 ? titulo(actual + 1) : (tSig || "");
+      $("[data-pag=ant]", libro).setAttribute("aria-label", actual > 0 ? "Página anterior: " + titulo(actual - 1) : (tAnt ? "Ir al " + tAnt : "Página anterior"));
+      $("[data-pag=sig]", libro).setAttribute("aria-label", actual < N - 1 ? "Página siguiente: " + titulo(actual + 1) : (tSig ? "Ir al " + tSig : "Página siguiente"));
+    }
+    function subirAlLibro() {
+      var y = libro.getBoundingClientRect().top + window.pageYOffset - altoBarra() - 8;
+      if (window.pageYOffset > y) window.scrollTo(0, Math.max(0, y));
+    }
+    function ir(i, op) {
+      op = op || {};
+      if (i < 0) { if (urlAnt) location.href = urlAnt + "#fin"; return; }
+      if (i >= N) { if (urlSig) location.href = urlSig; return; }
+      if (i !== actual) {
+        var dir = i > actual ? "adelante" : "atras";
+        hojas[actual].classList.remove("activa", "entra-adelante", "entra-atras");
+        actual = i;
+        var h = hojas[i];
+        h.classList.remove("entra-adelante", "entra-atras");
+        void h.offsetWidth; // reinicia la animación
+        h.classList.add("activa");
+        if (!reducir) h.classList.add("entra-" + dir);
+        pintar();
+        var ancla = h.getAttribute("data-ancla");
+        try { history.replaceState(null, "", i === 0 ? location.pathname + location.search : "#" + ancla); } catch (e) {}
+        var p = progreso(); if (p.ultimo && p.ultimo.codigo === PAG.codigo) { p.ultimo.seccion = i === 0 ? "" : ancla; guardarProgreso(p); }
+        if (voz) voz.textContent = "Página " + (i + 1) + " de " + N + ": " + titulo(i);
+      }
+      if (!op.sinSubir) subirAlLibro();
+      if (op.foco) { var t = $("h2, h3", hojas[i]) || hojas[i]; t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true }); }
+    }
+    // índice desplegable (en celular y tableta)
+    function abrirIndice() {
+      if (escritorio.matches) { var a0 = $("a.activo", toc); if (a0) a0.focus(); return; }
+      toc.classList.add("abierto"); velo.hidden = false; btnIndice.setAttribute("aria-expanded", "true");
+      var a = $("a.activo", toc) || $("a", toc); if (a) { a.focus(); a.scrollIntoView({ block: "nearest" }); }
+    }
+    function cerrarIndice(devolverFoco) {
+      if (!toc.classList.contains("abierto")) return;
+      toc.classList.remove("abierto"); velo.hidden = true; btnIndice.setAttribute("aria-expanded", "false");
+      if (devolverFoco) btnIndice.focus();
+    }
+    btnIndice.addEventListener("click", function () { if (toc.classList.contains("abierto")) cerrarIndice(true); else abrirIndice(); });
+    $$("[data-indice-cerrar]", libro).forEach(function (b) { b.addEventListener("click", function () { cerrarIndice(true); }); });
+    $$("[data-pag]", libro).forEach(function (b) {
+      b.addEventListener("click", function () { ir(actual + (b.getAttribute("data-pag") === "sig" ? 1 : -1), { foco: b.classList.contains("libro-paso") }); });
+    });
+    // enlaces internos (#ancla): abren la página donde está el destino
+    D.addEventListener("click", function (ev) {
+      var a = ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = decodeURIComponent(a.getAttribute("href").slice(1));
+      var el = id && D.getElementById(id), h = el && el.closest ? el.closest(".hoja") : null;
+      if (!h) return;
+      ev.preventDefault();
+      var dato = a.getAttribute("data-hoja");
+      cerrarIndice(false);
+      ir(hojas.indexOf(h), { foco: true });
+      if (dato === null && el.id !== h.getAttribute("data-ancla")) el.scrollIntoView({ block: "start" });
+    });
+    // teclado: flechas izquierda y derecha
+    D.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { cerrarIndice(true); return; }
+      if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+      if (ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+      var t = ev.target, tag = (t.tagName || "").toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+      if (t.closest && t.closest(".tabla-envoltura, .diagrama-lienzo, [role=listbox]")) return;
+      ev.preventDefault();
+      ir(actual + (ev.key === "ArrowRight" ? 1 : -1));
+    });
+    // deslizar con el dedo
+    var x0 = null, y0 = 0, t0 = 0;
+    cont.addEventListener("touchstart", function (ev) {
+      if (ev.touches.length !== 1 || (ev.target.closest && ev.target.closest(".diagrama-lienzo, .tabla-envoltura, .cartas, input, textarea, select"))) { x0 = null; return; }
+      x0 = ev.touches[0].clientX; y0 = ev.touches[0].clientY; t0 = Date.now();
+    }, { passive: true });
+    cont.addEventListener("touchend", function (ev) {
+      if (x0 === null) return;
+      var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8 && Date.now() - t0 < 900) ir(actual + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    pintar();
+    // llegada con #ancla (buscador, «continúa», glosario): ir al punto exacto
+    var hash = decodeURIComponent(location.hash.slice(1));
+    if (hash === "fin") { try { history.replaceState(null, "", "#" + hojas[actual].getAttribute("data-ancla")); } catch (e) {} }
+    else if (hash) {
+      var dest = D.getElementById(hash);
+      if (dest && dest.closest(".hoja") && dest.id !== hojas[actual].getAttribute("data-ancla")) setTimeout(function () { dest.scrollIntoView({ block: "start" }); }, 60);
+    }
+    if (actual > 0) {
+      if (voz) voz.textContent = "Página " + (actual + 1) + " de " + N + ": " + titulo(actual);
+      var p1 = progreso(); if (p1.ultimo && p1.ultimo.codigo === PAG.codigo) { p1.ultimo.seccion = hojas[actual].getAttribute("data-ancla"); guardarProgreso(p1); }
+    }
+  }
+
   // ------------------------------------------------------------ buscador sin internet
   var INDICE = window.YTS_INDICE || [], DATOS = window.YTS_DATOS || { temas: [], subtemas: [] };
   var cacheIdx = null;
@@ -261,9 +390,13 @@
     });
     $$("[data-imprimir]").forEach(function (b) { b.addEventListener("click", function () { window.print(); }); });
 
-    // índice lateral activo y sección para «continúa»
+    // ---------------------------------------------------------- modo libro: páginas que se pasan hacia los lados
+    var libro = $("[data-libro]");
+    if (libro && H.classList.contains("libro")) iniciarLibro(libro);
+
+    // índice lateral activo y sección para «continúa» (solo si no hay modo libro)
     var enlacesToc = $$(".toc > ol > li > a");
-    if ("IntersectionObserver" in window && enlacesToc.length) {
+    if (!libro && "IntersectionObserver" in window && enlacesToc.length) {
       var io2 = new IntersectionObserver(function (ents) {
         ents.forEach(function (en) {
           if (!en.isIntersecting) return;
