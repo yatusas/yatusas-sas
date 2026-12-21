@@ -1,11 +1,11 @@
 /* YATUSAS · SAS — estilos del sitio. Paleta tomada del logo planeta:
    azul marino #0D3B57 · verde azulado #0F7B7D · naranja #F57F00 · cielo #5BBDE8 · sol #FFC83D · hoja #7BB943 */
 
-@font-face { font-family: "Nunito"; src: url("fonts/Nunito-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url("fonts/Nunito-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "Nunito"; src: url("fonts/Nunito-800.ttf") format("truetype"); font-weight: 800; font-display: swap; }
-@font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-600.ttf") format("truetype"); font-weight: 600; font-display: swap; }
-@font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-800.ttf") format("truetype"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-400.woff") format("woff"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-700.woff") format("woff"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Nunito"; src: url("fonts/Nunito-800.woff") format("woff"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-600.woff") format("woff"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Baloo 2"; src: url("fonts/Baloo2-800.woff") format("woff"); font-weight: 800; font-display: swap; }
 
 :root {
   --navy: #0D3B57; --teal: #0F7B7D; --teal-osc: #0B5F61; --naranja: #F57F00; --naranja-txt: #B45309;

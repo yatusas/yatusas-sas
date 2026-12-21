@@ -287,7 +287,10 @@ function pagina({ titulo, descripcion, cuerpo, activo = "", estilo = "", clase =
 <meta name="theme-color" content="#0D3B57">
 <link rel="icon" type="image/png" href="assets/marca/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/marca/icono-192.png">
-<link rel="preload" href="assets/fonts/Nunito-400.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito-400.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Baloo2-800.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/fonts/Nunito-700.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="assets/estilos.css?v=${VERSION}">
 <script>try{var p=JSON.parse(localStorage.getItem("yts:prefs")||"{}");if(p.tema==="lectura")document.documentElement.classList.add("lectura");else if(p.tema==="oscuro"||(p.tema!=="claro"&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("oscuro");if(p.letra)document.documentElement.style.setProperty("--escala",p.letra)}catch(e){}${libro ? 'document.documentElement.classList.add("libro");' : ""}</script>
 </head>
