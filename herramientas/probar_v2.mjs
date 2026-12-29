@@ -125,7 +125,7 @@ async function resto() {
   dice((await p.locator("[data-xp]").textContent()).includes(`${i * 10} XP`), `${i} retos resueltos: ${await p.locator("[data-xp]").textContent()}`);
   const memo = JSON.parse(fs.readFileSync(path.join(RAIZ, "flashcards", "1.2.json"), "utf8").replace(/^\uFEFF/, "")); await p.goto(B + "mision-1-2.html#tarjetas"); for (let k = 0; k <= memo.length; k++) { await p.locator(".naipe").click(); if (!k) { await revisa(p, "tarjeta girada"); await cap(p, "memoria"); } await p.locator("#tarjetas").getByRole("button", { name: k ? "La sabía" : "Repasar después" }).click(); }
   dice((await p.locator("#tarjetas .resultado").textContent()).includes("12 tarjetas"), "tarjetas de memoria: 12 vistas y una repetida"); await revisa(p, "fin de tarjetas");
-  await p.goto(B + "mision-1-2.html#resumen"); await p.locator("#resumen .termino").first().click(); dice(await p.locator(".globo").isVisible(), "tocar un término muestra su definición"); await revisa(p, "globo"); await cap(p, "termino"); await p.keyboard.press("Escape"); await p.keyboard.press("ArrowRight"); dice(await p.locator("#t-1-2-1-1-2-2-sistemas-y-enfoque-sistemico").isVisible(), "la flecha del teclado pasa de tarjeta");
+  await p.goto(B + "mision-1-2.html#resumen"); await p.locator("#resumen .termino").first().click(); dice(await p.locator(".globo").isVisible(), "tocar un término muestra su definición"); await revisa(p, "globo"); await cap(p, "termino"); await p.keyboard.press("Escape"); await p.keyboard.press("ArrowRight"); dice(await p.locator("#video").isVisible(), "después del resumen viene el video"); await p.keyboard.press("ArrowRight"); dice(await p.locator("#t-1-2-1-1-2-2-sistemas-y-enfoque-sistemico").isVisible(), "la flecha del teclado pasa de tarjeta");
   await p.locator("[data-mochila]").click(); await revisa(p, "glosario"); await p.keyboard.press("Escape"); dice(!(await p.locator(".mochila").isVisible()), "el glosario se cierra con Escape");
   await p.context().close();
 }
@@ -302,10 +302,27 @@ async function glosario() {
   const p = await abrir(1440, 900); await p.goto(B + "glosario.html"); const n = await p.locator("[data-temas]:visible").count(); await cap(p, "glosario-1440"); await p.locator('[data-glo="1"]').click(); const m = await p.locator("[data-temas]:visible").count(); dice(m > 40 && m < n, `glosario: ${n} términos; ${m} del tema 1`); await revisa(p, "glosario filtrado");
   await p.locator('[data-glo="8"]').click(); await p.keyboard.press("/"); await p.keyboard.type("biocapacidad"); await p.keyboard.press("Enter"); await p.waitForTimeout(150); dice(await p.locator("#g-biocapacidad").evaluate((e) => { const r = e.getBoundingClientRect(); return !e.hidden && r.top >= 40 && r.bottom <= innerHeight; }), "un resultado de búsqueda se ve aunque haya un filtro"); await p.context().close();
 }
+// videos: nada se pide a YouTube antes de tocar; se reproducen de verdad y se quitan al salir (necesita internet)
+async function videos(w, h, m, corto) {
+  const c = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" }), p = await c.newPage(), pide = []; p.setDefaultTimeout(12000);
+  p.on("request", (q) => { if (!q.url().startsWith(B)) pide.push(q.url()); }); p.on("pageerror", (e) => mal(`${w} error: ${e.message}`));
+  p.on("console", (k) => { if (/Content Security/.test(k.text()) && k.location().url.startsWith(B)) mal(`${w} consola: ${k.text().slice(0, 200)}`); });
+  const suena = async (id) => { const f = p.frameLocator("iframe"), v = f.locator("video"); await v.waitFor({ state: "attached" }); let s = 0; for (let i = 0; i < 40 && !(s > 0.3); i++) { await p.waitForTimeout(250); s = await v.evaluate((e) => e.currentTime); } return s > 0.3 && (await p.locator("iframe").getAttribute("src")).includes(`youtube-nocookie.com/embed/${id}`); };
+  await p.goto(B + `mision-${m.replace(".", "-")}.html#video`); await p.waitForTimeout(200); dice(!pide.length, `${m} a ${w}: nada se pide a YouTube antes de tocar`); await revisa(p, `${w} ${m} video`); await cap(p, `video-${m}-${w}`);
+  const t = p.locator(".video-tapa:visible"), id = await t.getAttribute("data-video"); await t.focus(); await p.keyboard.press("Enter"); dice(await suena(id), `${m} a ${w}: la clase se reproduce`); await cap(p, `video-${m}-suena-${w}`);
+  await p.locator('.mandos [data-ir="sig"]').click(); dice(!(await p.locator("iframe").count()), `${m} a ${w}: el video se detiene al pasar de página`);
+  if (corto) {
+    const s = p.locator(".corto").first(), ancla = await s.evaluate((e) => e.closest(".pantalla").id); await p.goto(B + `mision-${m.replace(".", "-")}.html#${ancla}`); await p.reload(); await cap(p, `corto-${m}-${w}`); const k = await s.getAttribute("data-video"); await s.click(); dice(await suena(k), `${m} a ${w}: el video corto se reproduce`); await cap(p, `corto-${m}-suena-${w}`);
+    const b = await p.locator(".video-corto").boundingBox(); dice(b.x >= 0 && b.y >= 0 && b.x + b.width <= w && b.y + b.height <= h, `${m} a ${w}: la ventana del corto entra completa`);
+    await p.getByRole("button", { name: "Cerrar" }).last().click(); dice(!(await p.locator("iframe, .video-corto").count()) && await s.evaluate((e) => e === document.activeElement), `${m} a ${w}: al cerrar se detiene y vuelve al botón`);
+  }
+  await c.close(); return 1;
+}
 // grupos independientes: se lanzan a la vez en procesos distintos (ver probar_v2.ps1)
 const GRUPOS = {
   a: [() => anchos(360, 780, 1), () => anchos(360, 780, 2)], i: [() => anchos(390, 844, 1), () => anchos(390, 844, 2)], j: [() => anchos(768, 1024, 1), () => anchos(768, 1024, 2)], b: [resto, () => anchos(1024, 768, 1), () => anchos(1024, 768, 2)], c: [() => anchos(1440, 900, 1), () => anchos(1440, 900, 2)],
   f: [() => recaptura(1440, 900, "raton"), () => recaptura(390, 844, "tactil"), () => recaptura(1024, 768, "teclado"), () => piramide(1440, 900, "arrastre"), () => piramide(360, 780, "tactil"), () => piramide(1024, 768, "teclado"), () => ciclo(1440, 900, "arrastre"), () => ciclo(390, 844, "tactil"), () => ciclo(360, 780, "tactil"), () => bioma(1440, 900), () => bioma(390, 844), () => bioma(360, 780), () => sucesion(1440, 900, "teclado"), () => sucesion(390, 844, "tactil")],
+  k: [() => videos(1440, 900, "1.1", true), () => videos(390, 844, "2.1", true), () => videos(360, 640, "1.2", true), () => videos(1024, 768, "8.3")],
   g: [() => desafio(1440, 900, 2), () => desafio(390, 844, 2), ...["2.1", "2.2", "2.3", "2.4", "2.5"].map((m) => () => retosDe(m))],
   h: MIS.filter((m) => m < "3").map((m) => () => retosDe(m, 360, 780, false)),
   // por tema (3 a 8): t3 = retos con errores a 360 px y limpios a 1024, minijuegos en tres modos y desafío en dos anchos

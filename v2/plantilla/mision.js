@@ -11,7 +11,7 @@
     if (i < 0 || i >= pant.length) return;
     var dir = i >= act ? "der" : "izq";
     pant.forEach(function (p, k) { p.hidden = k !== i; p.classList.remove("der", "izq"); });
-    if (i !== act) pant[i].classList.add(dir);
+    if (i !== act) { pant[i].classList.add(dir); UI.cierraVideo(); }
     act = i;
     var paso = pasoDe(i), del = pant.filter(function (p) { return +p.dataset.paso === paso; });
     $$("[data-paso-ir]").forEach(function (b) { var n = +b.dataset.pasoIr; b.classList.toggle("hecho", n < paso); if (n === paso) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });

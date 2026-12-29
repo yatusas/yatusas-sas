@@ -141,4 +141,9 @@
   - Textos fuente de los temas 3–8: `t3.py`–`t8.py`, que usan `herramientas/autor.py`. Copia en `VIDEO IB\scripts\yatusas-sas\autor_temas`. Se puede editar también el JSON directamente.
   - `probar_v2.ps1` tiene además los grupos `t3`–`t8` (retos, juegos y desafío) y `v3`–`v8` (vistas en 5 anchos); `probar_v2.mjs juego=8.1` prueba un solo minijuego.
   - Prueba final: 4645 vistas en 5 anchos (360 a 1440 px) de las páginas y los 8 temas, y los 27 minijuegos y 8 desafíos completos con ratón, teclado y toque: 0 problemas. El grupo `t6` tarda unos 51 s: pasarlo con más margen (`probar_v2.mjs t6 85`). Falta: otros navegadores, lector de pantalla real y estudiantes.
-- **Siguiente:** revisión del usuario de los 8 temas; con su visto bueno, FASE 3 (control y publicación sin cuentas, con cabeceras de seguridad). Los videos esperan los enlaces del usuario.
+- **Videos (2026-12-29): el usuario dio su canal, https://youtube.com/@yatusas.** Lista completa en `videos.csv` (subtema, título, enlace, tipo, apartado, segundos; se edita en Excel y se vuelve a construir).
+  - 27 clases largas: pantalla «La clase en video» en la Intro de cada misión. 46 shorts: botón al final de su apartado (los numerados 1.x según su título; los de 2.1 y 2.2 asignados por tema). Página `videos.html` con las 27 clases y las pruebas 1 y 2 (usan casos originales).
+  - **Fuera del sitio, a la espera de lo que decida el usuario:** Trabajo Interno (`UCe7n8A1uBw`) y Monografía (`5oFMDYan4EA`), porque muestran trabajos reales de estudiantes y el encargo los prohíbe en el sitio.
+  - Seguridad: youtube-nocookie.com, nada se pide a YouTube antes de tocar, se quita al salir. Con doble clic (`file://`) YouTube no permite insertarse: el video se abre en otra pestaña. Al publicar, usar `Referrer-Policy: strict-origin-when-cross-origin` (con `no-referrer` YouTube da error).
+  - Prueba nueva: grupo `k` (reproduce videos de verdad; necesita internet). Prueba completa: `herramientas/probar_todo.ps1`.
+- **Siguiente:** revisión del usuario de los 8 temas; con su visto bueno, FASE 3 (control y publicación sin cuentas, con cabeceras de seguridad).

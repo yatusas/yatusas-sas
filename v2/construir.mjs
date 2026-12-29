@@ -33,8 +33,22 @@ const I = {
   hoja: '<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>',
   mochila: '<path d="M6 9a6 6 0 0112 0v11H6zM9 5a3 3 0 016 0M9 13h6v4H9z"/>',
   check: '<path d="M4 12.500l5 5L20 6.500"/>',
+  ver: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
 };
 const ico = (n, c = "") => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${I[n]}</svg>`;
+
+// ------------------------------------------------------------------ videos del canal YATUSAS (videos.csv, editable en Excel)
+// Nada se pide a YouTube hasta que el estudiante toca el video. El enlace funciona también sin JavaScript.
+const VIDEOS = leer(RAIZ, "videos.csv").split(/\r?\n/).slice(1).filter(Boolean).map((l) => {
+  const [sub, titulo, enlace, tipo, apartado, seg] = [...l.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2] ?? "").replace(/""/g, '"'));
+  const id = (enlace.match(/(?:v=|shorts\/|youtu\.be\/)([\w-]{11})(?:$|[&?])/) ?? [])[1];
+  if (!id || !["clase", "corto", "evaluacion"].includes(tipo) || !(+seg > 0)) throw new Error(`videos.csv: línea incorrecta: ${l}`);
+  return { sub, titulo, id, tipo, apartado, seg: +seg };
+});
+const dura = (s) => (s < 100 ? `${s} s` : `${Math.round(s / 60)} min`);
+const enlaceVideo = (v, clase, dentro) => `<a class="${clase}" data-video="${v.id}" data-titulo="${esc(v.titulo)}"${v.tipo === "corto" ? " data-corto" : ""} href="https://www.youtube.com/${v.tipo === "corto" ? "shorts/" : "watch?v="}${v.id}" target="_blank" rel="noopener">${dentro}</a>`;
+const videoGrande = (v, clave) => `<figure class="video"><div class="video-marco">${enlaceVideo(v, "video-tapa", `${clave ? `<img src="recursos/img/${clave}-1280.webp" alt="" loading="lazy" width="1280" height="720">` : ""}<span class="video-boton">${ico("ver")}<span>${clave ? "Ver la clase" : esc(v.titulo)} · ${dura(v.seg)}</span></span>`)}</div><figcaption>Video de YATUSAS en YouTube. Se carga solo cuando lo tocas. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Abrir en YouTube</a></figcaption></figure>`;
+const enRango = (tit, ap) => { const m = tit.match(/^(\d\.\d)\.(\d+)(?:–\d\.\d\.(\d+))?/), [, b, n] = ap.match(/^(\d\.\d)\.(\d+)$/); return m && m[1] === b && +n >= +m[2] && +n <= +(m[3] ?? m[2]); };
 
 // ------------------------------------------------------------------ Markdown -> bloques
 // Un término en **negrita** se muestra en el color del tema solo si está en el glosario (la primera vez) y se puede tocar.
@@ -160,11 +174,11 @@ function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [] }) 
     <div class="busca-caja"><label class="oculto" for="q">Buscar en el sitio</label>${ico("buscar")}<input id="q" type="search" placeholder="Buscar un concepto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="resultados" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd></div>
     <div class="panel" id="resultados" role="listbox" aria-label="Resultados" hidden></div>
   </div>
-  <nav class="menu" aria-label="Principal"><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></nav>
+  <nav class="menu" aria-label="Principal"><a href="videos.html">Videos</a><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></nav>
   <a class="xp" href="progreso.html" data-xp title="Ver mi progreso">Mi progreso</a>
 </div>${numeros(tema)}</header>
 ${cuerpo}
-<footer class="pie"><p class="pie-enlaces"><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></p><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
+<footer class="pie"><p class="pie-enlaces"><a href="videos.html">Videos</a><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></p><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
 ${datos ? `<script type="application/json" id="datos">${JSON.stringify(datos).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="indice.js?v=${V}" defer></script><script src="almacen.js?v=${V}" defer></script><script src="app.js?v=${V}" defer></script>${guiones.map((g) => `<script src="${g}.js?v=${V}" defer></script>`).join("")}
 </body>
@@ -213,6 +227,8 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const min = [...sec["en-1-minuto"].matchAll(/^-\s+(.+)$/gm)].map((m) => m[1]);
   add(1, `<div class="portada-mision">${foto(M.portada, { clase: "paralaje", sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Misión ${cod} · Tema ${tema.num} ${esc(tema.titulo)}</p><h1>${esc(fm.titulo)}</h1><p class="lema">${esc(M.lema)}</p><p class="guia">${esc(fm.pregunta_guia)}</p><button type="button" class="boton" data-ir="sig">Empezar la misión ${ico("sig")}</button></div></div>`, "intro", "ancha");
   add(1, `<h2>La misión en 1 minuto</h2><ol class="minuto">${min.map((x) => `<li>${R.enLinea(x)}</li>`).join("")}</ol>`, "resumen");
+  const clase = VIDEOS.find((v) => v.sub === cod && v.tipo === "clase"), cortos = VIDEOS.filter((v) => v.sub === cod && v.tipo === "corto"), puestos = new Set();
+  if (clase) { add(1, `<h2>La clase en video</h2>${videoGrande(clase, M.portada)}`, "video"); INDICE.push({ t: `Video: ${clase.titulo}`, c: `Misión ${cod}`, u: `${url}#video`, x: `Clase en video de ${fm.titulo}` }); }
 
   // 2 · teoría en tarjetas breves, con un reto entre ellas
   let nT = 0; const retos = [];
@@ -220,13 +236,16 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   for (const a of partir(sec.apuntes, 3)) {
     const k = prefijo(a.titulo); usadasM.add(k); const ts = R.tarjetas(a.texto), id = `t-${slug(a.titulo)}`;
     INDICE.push({ t: limpio(a.titulo), c: `Misión ${cod}`, u: `${url}#${id}`, x: sinMarcas(a.texto).replace(/[|:#>-]+/g, " ").replace(/\s+/g, " ").slice(0, 500) });
+    const vs = cortos.filter((v) => enRango(a.titulo, v.apartado)); vs.forEach((v) => puestos.add(v));
     ts.forEach((h, i) => {
+      if (vs.length && i === ts.length - 1) h += `<p class="cortos">${vs.map((v) => enlaceVideo(v, "corto", `${ico("ver")}<span>${esc(v.titulo)} · ${dura(v.seg)}</span>`)).join("")}</p>`;
       const conFoto = i === 0 && M.fotos[k];
       add(2, `<div class="tarjeta${conFoto ? " con-foto" : ""}"><div class="tarjeta-txt"><p class="ruta">${esc((a.titulo.match(/^[\d.–]+/) ?? [""])[0])}${ts.length > 1 ? ` · ${i + 1} de ${ts.length}` : ""}</p><h2>${esc(limpio(a.titulo))}</h2>${h}</div>${conFoto ? foto(M.fotos[k]) : ""}</div>`, i ? `${id}-${i + 1}` : id); nT++;
     });
     if (M.diagramas[k]) { add(2, `<h2>Míralo en el diagrama</h2>${diagrama(M.diagramas[k])}`, `d-${slug(M.diagramas[k])}`); }
     if (M.retos[k]) { add(2, `<div class="reto" data-reto="${retos.length}"><p class="ruta">Reto</p></div>`, `reto-${retos.length + 1}`); retos.push(M.retos[k]); }
   }
+  for (const v of cortos) if (!puestos.has(v)) throw new Error(`${cod}: el video corto ${v.apartado} no tiene apartado`);
   for (const g of ["fotos", "diagramas", "retos"]) for (const k of Object.keys(M[g])) if (!usadasM.has(k)) throw new Error(`${cod}: ${g} apunta a ${k}, que no existe`);
   const fotosCaso = [M.fotoCaso].flat();
   partir(sec["caso-de-estudio"], 3).forEach((caso, q) => { const partesCaso = R.tarjetas(caso.texto, 130), pre = q ? `caso${q + 1}` : "caso", fc = fotosCaso[q];
@@ -312,6 +331,13 @@ fs.writeFileSync(path.join(SALIDA, "glosario.html"), pagina({
   cuerpo: `<main id="contenido" class="glosario"><h1>Glosario</h1><div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-glo="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-glo="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}<p data-glo-cuenta aria-live="polite">${terminos.length} términos</p></div>
 <nav class="letras" aria-label="Letras">${LETRAS.map((l) => `<a href="#letra-${l}">${l}</a>`).join("")}</nav>
 ${LETRAS.map((l) => `<section class="letra" id="letra-${l}"><h2>${l}</h2><dl>${terminos.filter((t) => inicial(t) === l).map((t) => { const cs = [...new Set(t.defs.flatMap((d) => d.s))]; return `<div id="g-${t.k}" data-temas="${[...new Set(cs.map((c) => c[0]))].join(" ")}"><dt>${esc(t.n)}</dt>${t.defs.map((d) => `<dd>${esc(d.d)} ${d.s.map((c) => `<a class="glo-cod t${c[0]}" href="${MISIONES[c]?.url ?? `tema-${c[0]}.html`}" aria-label="Ir a ${c}">${c}</a>`).join(" ")}</dd>`).join("")}</div>`; }).join("")}</dl></section>`).join("\n")}</main>`,
+}));
+fs.writeFileSync(path.join(SALIDA, "videos.html"), pagina({
+  titulo: "Videos · YATUSAS", desc: "Las 27 clases en video del canal YATUSAS y cómo resolver las pruebas 1 y 2.", clase: "p-videos",
+  cuerpo: `<main id="contenido" class="videos"><h1>Videos</h1><p>Una clase por misión, del canal YATUSAS. Toca una para verla dentro de su misión.</p>
+${TEMAS.map((t) => `<section class="t${t.num}"><h2>${t.num}. ${esc(t.titulo)}</h2><ul class="video-lista">${t.subtemas.map((s) => [s, VIDEOS.find((v) => v.sub === s.codigo && v.tipo === "clase")]).filter(([, v]) => v).map(([s, v]) => `<li><a href="${MISIONES[s.codigo].url}#video">${ico("ver")}<span>${s.codigo} ${esc(s.titulo)}</span><small>${dura(v.seg)}</small></a></li>`).join("")}</ul></section>`).join("\n")}
+<section><h2>Prepárate para las pruebas</h2><div class="video-par">${VIDEOS.filter((v) => v.tipo === "evaluacion").map((v) => videoGrande(v)).join("")}</div></section>
+<p><a class="boton sec" href="https://www.youtube.com/@yatusas" target="_blank" rel="noopener">Ir al canal YATUSAS</a></p></main>`,
 }));
 fs.writeFileSync(path.join(SALIDA, "progreso.html"), pagina({
   titulo: "Mi progreso · YATUSAS", desc: "Tu nivel, tu racha, tus insignias y lo que te conviene reforzar.", clase: "p-progreso", guiones: ["piezas", "progreso"],

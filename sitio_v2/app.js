@@ -14,7 +14,26 @@
     return e;
   }
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, premio: premio };
+  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, premio: premio, cierraVideo: cierraVideo };
+
+  // ---- videos de YouTube: el reproductor (sin cookies) se crea al tocar y se quita al salir
+  var tapas = []; // marcos con el reproductor puesto: [marco, tapa]
+  function reproductor(a) {
+    return h("iframe", { src: "https://www.youtube-nocookie.com/embed/" + a.dataset.video + "?autoplay=1&rel=0&playsinline=1&hl=es", title: "Video: " + a.dataset.titulo, allow: "autoplay; encrypted-media; fullscreen; picture-in-picture", allowfullscreen: true, referrerpolicy: "strict-origin-when-cross-origin" });
+  }
+  function cierraVideo() { tapas.splice(0).forEach(function (t) { t[0].replaceChildren(t[1]); }); }
+  D.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[data-video]");
+    if (!a || !/^[\w-]{11}$/.test(a.dataset.video) || ev.ctrlKey || ev.metaKey || ev.shiftKey || location.protocol === "file:") return; // YouTube no se deja insertar en archivos abiertos con doble clic: se abre en otra pestaña
+    ev.preventDefault(); cierraVideo();
+    var f = reproductor(a);
+    if (a.hasAttribute("data-corto")) {
+      var d = h("dialog", { class: "video-corto", "aria-label": a.dataset.titulo }, h("div", { class: "video-corto-cab" }, h("p", {}, a.dataset.titulo), h("button", { type: "button", class: "boton sec", clic: function () { d.close(); } }, "Cerrar")), h("div", { class: "video-alto" }, f), h("a", { href: a.href, target: "_blank", rel: "noopener" }, "Abrir en YouTube"));
+      d.addEventListener("close", function () { d.remove(); a.focus({ preventScroll: true }); });
+      d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
+      D.body.append(d); d.showModal();
+    } else { tapas.push([a.parentNode, a]); a.parentNode.replaceChildren(f); f.focus(); }
+  });
 
   // ---- XP en el encabezado
   var nivelAntes = null;
