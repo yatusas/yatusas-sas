@@ -1,0 +1,170 @@
+{
+ "tema-1": {
+  "alt": "La Tierra completa vista desde el espacio",
+  "autor": "Harrison Schmitt / Apollo 17",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg",
+  "w": 1280,
+  "h": 1280
+ },
+ "tema-2": {
+  "alt": "Mangle con sus raíces aéreas dentro del agua",
+  "autor": "James St. John",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle_(red_mangrove)_(San_Salvador_Island,_Bahamas)_1_(15784499775).jpg",
+  "w": 1280,
+  "h": 851
+ },
+ "tema-3": {
+  "alt": "Colibrí cola de espátula posado en una rama",
+  "autor": "Thibaud Aronson",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://www.inaturalist.org/photos/114707771",
+  "w": 1280,
+  "h": 853
+ },
+ "tema-4": {
+  "alt": "Lago de altura con montañas nevadas detrás",
+  "autor": "Miradas.com.br",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/56649646@N02/5914066651",
+  "w": 1024,
+  "h": 642
+ },
+ "tema-5": {
+  "alt": "Andenes de cultivo de Tipón, en el Cusco",
+  "autor": "Emmanuel Dyan",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/17616316@N00/4286040587",
+  "w": 1024,
+  "h": 680
+ },
+ "tema-6": {
+  "alt": "Capa de la atmósfera sobre las nubes, vista desde el espacio",
+  "autor": "NASA Earth Observatory",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Top_of_Atmosphere.jpg",
+  "w": 1280,
+  "h": 850
+ },
+ "tema-7": {
+  "alt": "Laguna en el salar de Atacama al atardecer",
+  "autor": "Francesco Mocellin",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "tema-8": {
+  "alt": "Edificios de la ciudad de Lima vistos desde lo alto",
+  "autor": "Federico",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:City_of_Lima,_Peru.jpg",
+  "w": 1024,
+  "h": 768
+ },
+ "1.2-bosque": {
+  "alt": "Bosque lluvioso con troncos cubiertos de musgo",
+  "autor": "Olympic National Park",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Hoh_Rainforest,_mossy_log_tree_NPS_Photo_(16680304244).jpg",
+  "w": 1280,
+  "h": 823
+ },
+ "1.2-arbol": {
+  "alt": "Roble solitario junto a un campo de cebada",
+  "autor": "Simon Mortimer",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barley_field_and_lone_oak_tree_-_geograph.org.uk_-_6170865.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-hojarasca": {
+  "alt": "Suelo de un bosque cubierto de hojas secas y pequeños hongos",
+  "autor": "Z3lvs",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Forest_floor_with_small_mushrooms_and_a_fallen_orange_maple_leaf,_Potawatomi_State_Park,_Wisconsin.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.2-biosfera2": {
+  "alt": "Gran invernadero de vidrio de Biosfera 2, en Arizona",
+  "autor": "Daniel Oberhaus",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Biosphere_2.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-bromelia": {
+  "alt": "Bromelias con flores moradas",
+  "autor": "Chad Landry",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bromeliad_-_Guzmania_Lingulata.jpg",
+  "w": 1280,
+  "h": 852
+ },
+ "1.2-margaritas": {
+  "alt": "Margaritas blancas vistas desde abajo",
+  "autor": "Steinar Engeland steinart",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Daisies_from_below_(Unsplash).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-dosel": {
+  "alt": "Dosel de un bosque nuboso con montañas al fondo",
+  "autor": "Cephas",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Monteverde_Costa_Rica_03.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-hielo_artico": {
+  "alt": "Científicos toman muestras sobre el hielo del Ártico junto a un barco",
+  "autor": "Kathryn Hansen",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Arctic_sea_ice_melt_(956).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-eutrofizacion": {
+  "alt": "Lago con parte de su superficie cubierta de algas",
+  "autor": "Smaack",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eutrophied_lake_-_Maack_-_200908_02.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.2-lobos": {
+  "alt": "Lobo de pelaje oscuro mirando de frente",
+  "autor": "Shanthanu Bhardwaj",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gray_Wolf_(7828692538).jpg",
+  "w": 1280,
+  "h": 955
+ },
+ "1.2-lago": {
+  "alt": "Lago Titicaca cerca de Capachica, en el Perú",
+  "autor": "Miro Denck",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lake_Titicaca_near_Capachica,_Peru.jpg",
+  "w": 1280,
+  "h": 858
+ },
+ "1.2-pradera": {
+  "alt": "Pradera de pastos altos con flores amarillas",
+  "autor": "U.S. Fish and Wildlife Service - Midwest Region",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Konza_Prairie_(19565258179).jpg",
+  "w": 1280,
+  "h": 814
+ },
+ "1.2-amazonia": {
+  "alt": "Vista aérea de la selva amazónica atravesada por un río",
+  "autor": "lubasi",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg",
+  "w": 1000,
+  "h": 614
+ }
+}

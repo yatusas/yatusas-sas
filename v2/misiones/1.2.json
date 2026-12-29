@@ -1,0 +1,109 @@
+{
+  "lema": "Arma un bosque pieza por pieza y descubre qué lo mantiene en pie.",
+  "portada": "1.2-bosque",
+  "fotos": {
+    "1.2.1": "1.2-dosel",
+    "1.2.3": "1.2-arbol",
+    "1.2.4": "1.2-hojarasca",
+    "1.2.5": "1.2-biosfera2",
+    "1.2.6": "1.2-bromelia",
+    "1.2.8": "1.2-margaritas",
+    "1.2.9": "1.2-lago",
+    "1.2.10": "1.2-hielo_artico",
+    "1.2.12": "1.2-eutrofizacion",
+    "1.2.15": "1.2-lobos",
+    "1.2.16": "1.2-pradera"
+  },
+  "diagramas": { "1.2.10": "1.2-retro" },
+  "retos": {
+    "1.2.1": {
+      "tipo": "elige",
+      "pregunta": "Un equipo estudia un manglar. ¿Cuál de estas preguntas usa el enfoque sistémico?",
+      "opciones": ["¿Cuánto mide una hoja de mangle?", "¿Cómo cambia todo el manglar si llega menos agua dulce?", "¿Qué forma tiene la raíz de un mangle?"],
+      "correcta": 1,
+      "explicacion": "El enfoque sistémico mira el conjunto y las interacciones: un cambio en una parte afecta al resto. Las otras preguntas estudian una sola parte."
+    },
+    "1.2.4": {
+      "tipo": "clasifica",
+      "pregunta": "¿La sustancia solo se movió o se convirtió en otra cosa?",
+      "grupos": ["Transferencia", "Transformación"],
+      "items": [
+        { "t": "Las hojas caen al suelo", "g": 0, "por": "Siguen siendo hojas: solo cambió su lugar." },
+        { "t": "Fotosíntesis", "g": 1, "por": "La energía de la luz pasa a energía química." },
+        { "t": "El agua corre por un río", "g": 0, "por": "Es la misma agua en otro lugar." },
+        { "t": "Evaporación", "g": 1, "por": "El agua cambia de estado: de líquido a gas." },
+        { "t": "Respiración", "g": 1, "por": "La biomasa se convierte en CO₂ y agua." }
+      ]
+    },
+    "1.2.5": {
+      "tipo": "clasifica",
+      "pregunta": "¿Intercambia materia con su entorno?",
+      "grupos": ["Abierto", "Cerrado"],
+      "items": [
+        { "t": "Un lago", "g": 0, "por": "Entran y salen agua, nutrientes y energía." },
+        { "t": "Biosfera 2", "g": 1, "por": "Se selló para que la materia no entrara ni saliera." },
+        { "t": "Una persona", "g": 0, "por": "Come, respira y elimina desechos: intercambia materia y energía." },
+        { "t": "El ciclo global del agua", "g": 1, "por": "El agua circula dentro del planeta." }
+      ]
+    },
+    "1.2.8": {
+      "tipo": "ordena",
+      "pregunta": "Tu temperatura sube. Toca los pasos en el orden en que el cuerpo la corrige.",
+      "pasos": ["Sube la temperatura del cuerpo", "Empiezas a sudar", "El sudor se evapora", "El cuerpo se enfría", "La temperatura vuelve a su nivel normal"],
+      "explicacion": "La salida frena el cambio inicial: es retroalimentación negativa, y estabiliza."
+    },
+    "1.2.10": {
+      "tipo": "ordena",
+      "pregunta": "Arma el bucle del hielo: toca los pasos en orden.",
+      "pasos": ["Sube la temperatura", "Se derrite el hielo", "Baja el albedo", "La superficie absorbe más energía", "La temperatura sube todavía más"],
+      "explicacion": "El cambio se amplifica en cada vuelta: es retroalimentación positiva. «Positiva» no quiere decir «buena»."
+    },
+    "1.2.12": {
+      "tipo": "elige",
+      "pregunta": "Un lago recibe un poco más de fertilizante y, de golpe, se vuelve turbio y ya no se recupera. ¿Qué pasó?",
+      "opciones": ["Llegó a un equilibrio de estado estacionario", "Se convirtió en un sistema cerrado", "Cruzó un punto de inflexión"],
+      "correcta": 2,
+      "explicacion": "Un cambio pequeño produjo una respuesta muy grande y el lago pasó a un nuevo estado estable."
+    },
+    "1.2.16": {
+      "tipo": "elige",
+      "pregunta": "Llega una sequía larga. ¿Cuál resiste mejor?",
+      "opciones": ["Un lago grande", "Un charco", "Los dos resisten igual"],
+      "correcta": 0,
+      "explicacion": "Un almacenamiento grande hace más resiliente al sistema. El charco se seca en poco tiempo."
+    }
+  },
+  "juego": {
+    "plantilla": "arma-el-sistema",
+    "titulo": "Arma el bosque",
+    "ayuda": "Arrastra cada pieza a su lugar. También puedes tocar una pieza y luego su casilla.",
+    "fuera": ["Atmósfera", "Ríos y aguas subterráneas"],
+    "rondas": [
+      {
+        "titulo": "Primero, los almacenamientos",
+        "pista": "Son las cajas: lugares donde se acumula materia o energía.",
+        "piezas": [
+          { "id": "biomasa", "t": "Biomasa", "por": "Hojas, troncos y raíces. Es el almacenamiento más grande del bosque.", "pista": "Aquí está la materia viva: recibe la fotosíntesis." },
+          { "id": "hojarasca", "t": "Hojarasca", "por": "Hojas y ramas muertas que esperan ser descompuestas.", "pista": "Está sobre el suelo y recibe la lluvia." },
+          { "id": "nutrientes", "t": "Nutrientes del suelo", "por": "Minerales como nitratos y fosfatos. En la selva tropical este almacenamiento es pequeño.", "pista": "Está en lo más bajo, junto a la salida hacia los ríos." }
+        ]
+      },
+      {
+        "titulo": "Ahora, los flujos",
+        "pista": "Son las flechas. Fíjate de dónde sale y a dónde llega cada una.",
+        "piezas": [
+          { "id": "fotosintesis", "t": "Fotosíntesis", "f": 1, "por": "Transformación: el CO₂ y el agua, con la luz, se convierten en biomasa.", "pista": "Va del aire a la biomasa." },
+          { "id": "respiracion", "t": "Respiración", "f": 1, "por": "Transformación: la biomasa se convierte en CO₂ y agua, y se libera energía.", "pista": "Sale de la biomasa hacia el aire." },
+          { "id": "lluvia", "t": "Lluvia", "f": 0, "por": "Transferencia: el agua solo cambia de lugar.", "pista": "Baja del aire hasta la hojarasca." },
+          { "id": "caida", "t": "Caída de hojas", "f": 0, "por": "Transferencia: pasan de la planta al suelo y siguen siendo hojas.", "pista": "Va de la biomasa a la hojarasca." },
+          { "id": "descomposicion", "t": "Descomposición", "f": 1, "por": "Transformación: hongos y bacterias convierten los restos en nutrientes.", "pista": "Va de la hojarasca a los nutrientes." },
+          { "id": "absorcion", "t": "Absorción", "f": 0, "por": "Transferencia: las raíces llevan agua y nutrientes a la planta.", "pista": "Sube de los nutrientes a la biomasa." },
+          { "id": "lixiviacion", "t": "Lixiviación", "f": 0, "por": "Transferencia: la lluvia arrastra nutrientes fuera del sistema.", "pista": "Sale de los nutrientes hacia los ríos." }
+        ]
+      }
+    ],
+    "cierre": "Falta la energía: entra como luz solar y sale como calor. No se recicla, fluye. Tócala en el diagrama completo.",
+    "diagrama": "1.2-bosque"
+  },
+  "insignia": { "nombre": "Arquitecto de sistemas", "texto": "Sabes armar un ecosistema con almacenamientos y flujos." }
+}
