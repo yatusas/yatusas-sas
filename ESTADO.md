@@ -177,3 +177,7 @@
 - **Niveles:** Pionero I (0), II (100), III (250) → Seral I a V (450 a 1750) → Clímax I a V (2200 a 5200). El máximo del curso es de unos 8700 XP.
 - **Recompensas:** `plantilla/fiesta.js` (insignia a color con anillo y candado, confeti, giro, contador, sonido apagado por defecto). Con movimiento reducido no hay confeti ni giro.
 - **Pruebas nuevas:** grupos `x` e `y` de `herramientas/probar_v2.mjs` (misión completa por bloques en 5 anchos, celebración, enlaces de navegación).
+- **29-12-2026, intro adelantada:** al ver el piloto, el usuario dijo «me gusta pero falta la intro, la animación». No escribió «APROBADO MISIÓN», así que la FASE 2 sigue esperando. Storyboard hecho en `revision/storyboard/` (`storyboard.jpg`, 5 fotogramas en computadora y celular, y `borrador_intro.mp4`, 7 s). ⛔ Espera «APROBADO STORYBOARD»; la intro aún NO está en el sitio.
+  - `v2/intro/logo-trazos.svg`: el logo en 42 piezas, con las letras en trazos sacados de la fuente original (se comparó con el logo: igual a la vista). Lo genera `herramientas/logo_piezas.mjs`.
+  - `v2/intro/boceto.js`: dibuja el instante t (0 a 7 s). Para el sitio falta: quitar estilos en línea que choquen con la CSP, medir fluidez en celular (el desenfoque de los rayos es lo más pesado), Esc/clic/Saltar, una vez por sesión, movimiento reducido (logo fijo 1 s) y no bloquear la carga.
+  - Se hizo sin el video de referencia: `referencia/intro_referencia.mp4` no está. En Descargas hay dos videos de WhatsApp del 29-12 (1:49 y 2:27 p. m.) que no se abrieron; preguntar si es uno de ellos.
