@@ -7,7 +7,7 @@ const srv = http.createServer((q, r) => { const f = path.join(SITIO, decodeURICo
 const nav = await chromium.launch({ channel: "chrome", headless: true }), dir = fs.mkdtempSync(path.join(os.tmpdir(), "intro-")), ff = (a) => { const f = spawnSync(process.argv[2], ["-y", "-loglevel", "error", ...a], { encoding: "utf8" }); if (f.stderr) console.log(f.stderr); };
 async function graba(w, h, fps, tag) {
   const p = await nav.newPage({ viewport: { width: w, height: h }, reducedMotion: "no-preference" }); p.on("pageerror", (e) => console.log("ERROR", e.message));
-  await p.addInitScript(() => { let Q = [], t = 1000; window.requestAnimationFrame = (f) => Q.push(f); window.paso = (ms) => { t += ms; const L = Q; Q = []; L.forEach((f) => f(t)); }; }); // el reloj lo mueve la grabación
+  await p.addInitScript(() => { performance.now = () => 0; let Q = [], t = 1000; window.requestAnimationFrame = (f) => Q.push(f); window.paso = (ms) => { t += ms; const L = Q; Q = []; L.forEach((f) => f(t)); }; }); // el reloj lo mueve la grabación
   await p.goto(`http://127.0.0.1:${srv.address().port}/index.html`); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); await p.evaluate(() => window.paso(0)); const N = Math.round(fps * 7.6), sub = Math.ceil(60 / fps);
   for (let i = 0; i < N; i++) { await p.evaluate(([s, m]) => { for (let j = 0; j < s; j++) window.paso(m); }, [sub, 1000 / fps / sub]); await p.screenshot({ path: path.join(dir, tag + String(i).padStart(4, "0") + ".jpg"), type: "jpeg", quality: 90 }); }
   await p.close();

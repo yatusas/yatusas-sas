@@ -41,16 +41,23 @@
   var fondo = hoja(256, function (g, n) { var d = g.createRadialGradient(n / 2, n / 2, 0, n / 2, n / 2, n / 2); d.addColorStop(0, "#0E4457"); d.addColorStop(.45, "#0A2A3A"); d.addColorStop(1, "#04121A"); g.fillStyle = d; g.fillRect(0, 0, n, n); }), RF = Math.hypot(ancho, H) * .62;
   var rayos = hoja(360, function (g, n) { var c = n / 2; g.globalCompositeOperation = "lighter"; for (var i = 0; i < 30; i++) { var z = azar(i + 40), a = i * Math.PI / 15 + z() * .2, an = .012 + z() * z() * .05, l = c * (.6 + z() * .4), col = i % 3 ? "127,211,240" : "255,226,120"; for (var q = 0; q < 4; q++) { var b = an * (.4 + q * .45), d = g.createRadialGradient(c, c, 0, c, c, l); d.addColorStop(0, "rgba(" + col + ",.2)"); d.addColorStop(1, "rgba(" + col + ",0)"); g.fillStyle = d; g.beginPath(); g.moveTo(c, c); g.lineTo(c + Math.cos(a - b) * l, c + Math.sin(a - b) * l); g.lineTo(c + Math.cos(a + b) * l, c + Math.sin(a + b) * l); g.fill(); } } });
 
-  var nivel = performance.now() - arranque > 45 ? 2 : 0; // preparar esto toma unos 10 ms; si tomó mucho más, el equipo es lento y va la versión liviana
+  var nivel = performance.now() - arranque > 60 ? 2 : 0; // preparar esto toma unos 10 ms; si tomó mucho más, el equipo es lento y va la versión liviana
   if (nivel) { r = Math.min(r, .8); mide(); }
+  // ---- el sistema: los 8 temas, cada uno con sus figuras del logo y su número, en óvalo alrededor del centro
+  var ES = L / 800, alto = H > ancho, TH = alto ? Math.min(ancho * .22, 120) : Math.min(H * .15, 140), TW = alto ? TH : TH * 1.4, NODOS = [];
+  for (var i = 0; i < 8; i++) { var an0 = i * Math.PI / 4 - Math.PI / 2, R0 = .385 * L; NODOS.push([cx + Math.cos(an0) * R0 * (alto ? 1 : 1.55), cy + Math.sin(an0) * R0 * (alto ? 1.4 : 1)]); }
+  function en800(p) { return [(p[0] - cx + L / 2) / ES, (p[1] - cy + L / 2) / ES]; }
+  var TEMA = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 5, 6, 6, 7, 7, 7, 8, 8, 8, 3, 3]; // tema de cada figura, en el orden en que están en el logo
+  var CAJA = [[314,57,180,134],[279,65,212,131],[310,68,173,126],[334,7,132,173],[324,71,149,101],[303,-8,204,198],[286,31,208,164],[274,89,231,115]]; // x, y, ancho y alto de las figuras de cada tema, enderezadas (medidas en logo-trazos.svg)
+
   // ---- piezas del logo: cada una con su momento y su forma de entrar
   var pz = []; (function () {
-    var hijos = Array.prototype.slice.call(svg.children).filter(function (e) { return e.tagName !== "defs"; }), obj = 0, num = 0;
+    var hijos = Array.prototype.slice.call(svg.children).filter(function (e) { return e.tagName !== "defs"; }), obj = 0, num = 0, grupos = [];
     function p(e, ini, dura, tipo, ox, oy, o) { var g = D.createElementNS(S, "g"); e[0].before(g); e.forEach(function (q) { g.append(q); }); g.setAttribute("opacity", 0); pz.push(Object.assign({ g: g, i: ini, d: dura, t: tipo, x: ox, y: oy, k: 0 }, o)); }
     for (var i = 0; i < hijos.length; i++) {
       var e = hijos[i], m = /^rotate\((-?[\d.]+) 400 400\)/.exec(e.getAttribute("transform") || ""), tx = e.getAttribute("data-texto"), R = e.getAttribute("r");
-      if (m) { var a = +m[1] * Math.PI / 180; p([e], 4.15 + (obj * 8 % 21) * .042, .6, "vuela", 400 + 250 * Math.sin(a), 400 - 250 * Math.cos(a), { dx: Math.sin(a), dy: -Math.cos(a), giro: obj % 2 ? 80 : -80 }); obj++; }
-      else if (R === "17") { p([e, hijos[i + 1]], 4.05 + num * .07, .35, "salta", +e.getAttribute("cx"), +e.getAttribute("cy")); num++; i++; }
+      if (m) { var n = TEMA[obj++] - 1; (grupos[n] = grupos[n] || []).push(e); }
+      else if (R === "17") { var u0 = +e.getAttribute("cx"), v0 = +e.getAttribute("cy"), nn = NODOS[num]; p([e, hijos[i + 1]], 1.7 + num * .07, .4, "tema", u0, v0, { v: 3.9 + num * .07, de: en800([nn[0], nn[1] + TH / 2 + 15]), a: [u0, v0], giro: 0, s: Math.max(1, 13 / (17 * ES)) }); num++; i++; }
       else if (R === "232" || R === "218" || R === "203") p([e], 3.75 + (232 - R) * .006, .4, "crece", 400, 400);
       else if (R === "158") p([e], 3.6, .4, "crece", 400, 400);
       else if (tx === "SAS") Array.prototype.slice.call(e.children).forEach(function (q, j) { var b = q.getBBox(); p([q], 4.35 + j * .14, .4, "cae", b.x + b.width / 2, b.y + b.height / 2); });
@@ -58,29 +65,36 @@
       else if (tx) Array.prototype.slice.call(e.children).forEach(function (q, j, T) { var b = q.getBBox(); p([q], 4.55 + j / T.length * .4, .25, "salta", b.x + b.width / 2, b.y + b.height / 2); });
       else p([e], 5, .35, "salta", 400, 528);
     }
+    grupos.forEach(function (G, n) { // se endereza cada grupo para el esquema; al volar gira hasta su sitio exacto en el logo
+      var th = n * 45 > 180 ? n * 45 - 360 : n * 45, w = D.createElementNS(S, "g"); G[0].before(w); G.forEach(function (q) { w.append(q); }); w.setAttribute("transform", "rotate(" + -th + " 400 400)");
+      p([w], 1.6 + n * .07, .4, "tema", 0, 0, { v: 3.9 + n * .07, de: en800(NODOS[n]), giro: th, n: n }); var q = pz[pz.length - 1], b = CAJA[n], a = th * Math.PI / 180; q.x = b[0] + b[2] / 2; q.y = b[1] + b[3] / 2; q.s = Math.min(TW / b[2], TH / b[3]) / ES;
+      q.a = [400 + Math.cos(a) * (q.x - 400) - Math.sin(a) * (q.y - 400), 400 + Math.sin(a) * (q.x - 400) + Math.cos(a) * (q.y - 400)];
+    });
   })();
   function logo(t) {
-    if (t >= 3.55) porta.classList.add("ve");
+    if (t >= 1.55) porta.classList.add("ve");
     pz.forEach(function (q) {
-      var k = tramo(t, q.i, q.i + q.d); if (k === q.k) return; q.k = k; var s = 1, X = 0, Y = 0, g = 0, f = 1 - sale(k);
-      if (q.t === "crece") s = mezcla(.2, 1, rebote(k)); else if (q.t === "salta") s = Math.max(0, rebote(k)); else if (q.t === "cae") s = mezcla(2.6, 1, 1 - f); else { X = q.dx * f * 420; Y = q.dy * f * 420; g = q.giro * f; s = mezcla(1.7, 1, 1 - f); }
-      q.g.setAttribute("opacity", Math.min(1, k * 2.4)); if (k === 1) q.g.removeAttribute("transform"); else q.g.setAttribute("transform", "translate(" + (q.x + X) + " " + (q.y + Y) + ") rotate(" + g + ") scale(" + s + ") translate(" + -q.x + " " + -q.y + ")");
+      if (q.t === "tema") { var ki = tramo(t, q.i, q.i + q.d), kv = tramo(t, q.v, q.v + .85); if (ki + kv === q.k) return; q.k = ki + kv; var c = donde(q, suave(kv)); q.g.setAttribute("opacity", Math.min(1, ki * 2.4)); q.g.setAttribute("transform", "translate(" + c[0] + " " + c[1] + ") rotate(" + q.giro * suave(kv) + ") scale(" + Math.max(0, rebote(ki)) * mezcla(q.s, 1, suave(kv)) + ") translate(" + -q.x + " " + -q.y + ")"); return; }
+      var k = tramo(t, q.i, q.i + q.d); if (k === q.k) return; q.k = k; var s = 1, f = 1 - sale(k);
+      if (q.t === "crece") s = mezcla(.2, 1, rebote(k)); else if (q.t === "salta") s = Math.max(0, rebote(k)); else s = mezcla(2.6, 1, 1 - f);
+      q.g.setAttribute("opacity", Math.min(1, k * 2.4)); if (k === 1) q.g.removeAttribute("transform"); else q.g.setAttribute("transform", "translate(" + q.x + " " + q.y + ") scale(" + s + ") translate(" + -q.x + " " + -q.y + ")");
     });
     var v = vuelo(suave(tramo(t, 5.6, 6.7))); pon(v[0], v[1], v[2]); return v;
   }
+  function donde(q, k) { var c = Math.sin(k * Math.PI) * .22; return [mezcla(q.de[0], q.a[0], k) - (q.a[1] - q.de[1]) * c, mezcla(q.de[1], q.a[1], k) + (q.a[0] - q.de[0]) * c]; } // viaje en curva, del esquema al logo
   function vuelo(k) { return [mezcla(cx, META[0], k), mezcla(cy, META[1], k) - Math.sin(k * Math.PI) * H * .05, mezcla(L, META[2], k), k]; }
 
-  // ---- el sistema: 8 almacenamientos (los 8 temas) en el lugar de los números del logo, unidos por flujos
-  function nodo(i, c) { var a = i * Math.PI / 4 - Math.PI / 2, R = 217 / 800 * L * mezcla(1.42, 1, c); return [cx + Math.cos(a) * R * (ancho > H ? mezcla(1.55, 1, c) : 1), cy + Math.sin(a) * R]; }
+  // ---- los flujos que unen los 8 temas
   var LAZOS = []; for (var i = 0; i < 8; i++) LAZOS.push([i, (i + 1) % 8, 1]); [[0, 3], [2, 5], [4, 7], [6, 1]].forEach(function (z) { LAZOS.push([z[0], z[1], 0]); });
-  function curva(z, N) { var a = N[z[0]], b = N[z[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; return [a, z[2] ? [mx + (mx - cx) * .256, my + (my - cy) * .256] : [mx + (b[1] - a[1]) * .2, my - (b[0] - a[0]) * .2], b]; }
+  function curva(z, N) { var a = N[z[0]], b = N[z[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; return [a, z[2] ? [mx + (mx - cx) * .256, my + (my - cy) * .256] : [mx + (cx - mx) * .6, my + (cy - my) * .6], b]; }
   function enCurva(c, k) { var q = 1 - k; return [q * q * c[0][0] + 2 * q * k * c[1][0] + k * k * c[2][0], q * q * c[0][1] + 2 * q * k * c[1][1] + k * k * c[2][1]]; }
   function corte(c, m) { var a = 0, b = 1; function dentro(p, n) { return Math.abs(p[0] - n[0]) < m[0] / 2 + 8 && Math.abs(p[1] - n[1]) < m[1] / 2 + 8; } while (a < .45 && dentro(enCurva(c, a), c[0])) a += .02; while (b > .55 && dentro(enCurva(c, b), c[2])) b -= .02; return [a, b - .015]; }
   var P = []; (function () { var z = azar(7); for (var i = 0; i < (movil ? 520 : 1200); i++) P.push({ c: z() * 2 - 1, f: z(), v: .1 + z() * .1, m: (.6 + z() * z() * 2.6) * (movil ? .8 : 1), z: Math.floor(z() * 12), k: z(), e: (z() - .5) * 9 * U, col: CHISPA[[.16, .5, .62, 1].findIndex(function (l) { return this < l; }, z())] }); })();
+  var M0 = [TW + 10, TH + 22], C = LAZOS.map(function (z) { return curva(z, NODOS); }), CO = C.map(function (c) { return corte(c, M0); });
 
   // nivel sube también a mitad de camino si los cuadros se atrasan: menos partículas y menos definición
   function cuadro(t) {
-    var va = 1 - suave(tramo(t, 5.9, 6.75)), cierre = suave(tramo(t, 3.1, 3.7)); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, ancho, H); x.globalAlpha = va; x.fillStyle = "#04121A"; x.fillRect(0, 0, ancho, H); x.drawImage(fondo, cx - RF, cy - RF, 2 * RF, 2 * RF);
+    var va = 1 - suave(tramo(t, 5.9, 6.75)), N = NODOS; x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, ancho, H); x.globalAlpha = va; x.fillStyle = "#04121A"; x.fillRect(0, 0, ancho, H); x.drawImage(fondo, cx - RF, cy - RF, 2 * RF, 2 * RF);
     x.globalCompositeOperation = "lighter"; x.lineCap = "round"; var luz = tramo(t, 3.35, 3.75) * (1 - tramo(t, 5.4, 6.2)), pico = Math.exp(-Math.pow((t - 3.78) / .2, 2)), R = Math.hypot(ancho, H) * .8;
     if (luz) { x.save(); x.translate(cx, cy); x.rotate(t * .06); x.globalAlpha = lim(luz * (.26 + pico * .5)); x.drawImage(rayos, -R, -R, 2 * R, 2 * R); x.restore(); }
 
@@ -88,7 +102,7 @@
     var su = suave(tramo(t, 3.4, 4.2)) * va; if (su) for (var f = 0, hz = H * .8, colu = nivel ? 26 : movil ? 44 : 84; f < 24; f += nivel ? 2 : 1) { var pr = Math.pow((f + (t * .6 % 1)) / 24, 2.1), py = hz + pr * H * .23, tam = .8 + pr * 2.6; for (var q = 0; q < colu; q++) { var u = (q / (colu - 1) - .5) * 2, px = cx + u * ancho * (.62 + pr * 1.25); if (px < -5 || px > ancho + 5) continue; x.globalAlpha = su * (.16 + .75 * pr) * (1 - Math.abs(u) * .55); x.fillStyle = (q + f) % 9 ? "#38C6D9" : "#FFD23F"; x.fillRect(px, py + Math.sin(u * 7 + t * 2 + f * .5) * (3 + pr * 16) * U, tam, tam); } }
 
     // un río de energía que después corre por los flujos del sistema
-    var N = null, C = null, junta = suave(tramo(t, 1.75, 2.6)), apaga = 1 - tramo(t, 3.4, 3.8); if (junta && t < 3.85) { N = []; for (var i = 0; i < 8; i++) N.push(nodo(i, cierre)); C = LAZOS.map(function (z) { return curva(z, N); }); }
+    var i, junta = suave(tramo(t, 1.35, 2.2)), apaga = 1 - tramo(t, 3.4, 3.8);
     if (apaga) for (i = 0; i < P.length; i += 1 + nivel) {
       var p = P[i], k = (p.f + p.v * t) % 1.2 - .1, ang = k * 5.2 + t * .5 + p.c * 1.15, fa = k * 4.4 + t * .55, an = H * (movil ? .15 : .24), pro = Math.cos(ang); px = k * ancho; py = cy + Math.sin(fa) * H * .13 + Math.sin(ang) * an * (.35 + .65 * Math.abs(p.c)); var dx = ancho * .018, dy = (Math.cos(fa) * 4.4 * H * .13 + pro * 5.2 * an * .5) * .018;
       if (junta) { var kk = (p.k + t * .42) % 1, b = enCurva(C[p.z], kk), b2 = enCurva(C[p.z], Math.min(1, kk + .02)); px = mezcla(px, b[0] + p.e, junta); py = mezcla(py, b[1] + p.e, junta); dx = mezcla(dx, b2[0] - b[0], junta); dy = mezcla(dy, b2[1] - b[1], junta); }
@@ -96,17 +110,16 @@
     }
     if (junta < 1) brillo(cx, cy, H * .55, "#17B3B0", .3 * (1 - junta) * lim(t / .4));
 
-    // almacenamientos y flujos
-    var sis = tramo(t, 2, 2.4) * (1 - tramo(t, 3.55, 3.8)); if (sis && C) {
-      var esc = Math.max(.72, U), M0 = [mezcla(88, 34, cierre) * esc, mezcla(54, 34, cierre) * esc]; x.lineWidth = 2.2;
-      C.forEach(function (c, i) { var k = tramo(t, 2.1 + i * .035, 2.55 + i * .035); if (!k) return; var co = corte(c, M0); x.globalAlpha = sis * .75; x.strokeStyle = x.fillStyle = COL[LAZOS[i][0]]; x.beginPath(); for (var j = 0; j <= 20; j++) { var b = enCurva(c, co[0] + j / 20 * (co[1] - co[0]) * k); x[j ? "lineTo" : "moveTo"](b[0], b[1]); } x.stroke(); if (k < 1) return; var f = enCurva(c, co[1]), g = enCurva(c, co[1] - .04), a = Math.atan2(f[1] - g[1], f[0] - g[0]), l = 13 * Math.max(.8, U); x.beginPath(); x.moveTo(f[0] + Math.cos(a) * l * .5, f[1] + Math.sin(a) * l * .5); x.lineTo(f[0] + Math.cos(a + 2.5) * l, f[1] + Math.sin(a + 2.5) * l); x.lineTo(f[0] + Math.cos(a - 2.5) * l, f[1] + Math.sin(a - 2.5) * l); x.fill(); });
-      N.forEach(function (n, i) { var k = rebote(tramo(t, 2 + i * .07, 2.35 + i * .07)); if (k <= 0) return; var w = M0[0] * k, h = M0[1] * k, X = n[0] - w / 2, Y = n[1] - h / 2, ni = .5 + .22 * Math.sin(t * 2.4 + i); brillo(n[0], n[1], w * 1.4, COL[i], sis * .4); x.globalCompositeOperation = "source-over"; x.globalAlpha = sis; x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, Math.min(mezcla(10, h / 2, cierre), h / 2)); else x.rect(X, Y, w, h); x.fillStyle = "#07212D"; x.fill(); x.save(); x.clip(); x.globalAlpha = sis * .75; x.fillStyle = COL[i]; x.fillRect(X, Y + h * (1 - ni), w, h); x.restore(); x.globalAlpha = sis; x.strokeStyle = COL[i]; x.lineWidth = 3; x.stroke(); x.globalCompositeOperation = "lighter"; });
+    // flujos entre los temas y un halo del color de cada uno
+    var sis = tramo(t, 1.6, 2) * (1 - tramo(t, 3.5, 3.85)); if (sis) {
+      x.lineWidth = 2.4; C.forEach(function (c, i) { var k = tramo(t, 1.85 + i * .035, 2.3 + i * .035); if (!k) return; var co = CO[i]; x.globalAlpha = sis * .8; x.strokeStyle = x.fillStyle = COL[LAZOS[i][0]]; x.beginPath(); for (var j = 0; j <= 20; j++) { var b = enCurva(c, co[0] + j / 20 * (co[1] - co[0]) * k); x[j ? "lineTo" : "moveTo"](b[0], b[1]); } x.stroke(); if (k < 1) return; var f = enCurva(c, co[1]), g = enCurva(c, co[1] - .04), a = Math.atan2(f[1] - g[1], f[0] - g[0]), l = 13 * Math.max(.8, U); x.beginPath(); x.moveTo(f[0] + Math.cos(a) * l * .5, f[1] + Math.sin(a) * l * .5); x.lineTo(f[0] + Math.cos(a + 2.5) * l, f[1] + Math.sin(a + 2.5) * l); x.lineTo(f[0] + Math.cos(a - 2.5) * l, f[1] + Math.sin(a - 2.5) * l); x.fill(); });
+      N.forEach(function (n, i) { brillo(n[0], n[1], TH * 1.15 * rebote(tramo(t, 1.6 + i * .07, 2 + i * .07)), COL[i], sis * .5); });
     }
 
     // destello, estelas de las piezas y del logo al volar
     var v = logo(t); if (luz) brillo(v[0], v[1], L * .8, "#5ACDE6", luz * .5);
     if (pico > .01) { brillo(cx, cy, Math.max(ancho, H) * .6, "#FFF8DC", pico); x.globalAlpha = pico * .9; var gl = x.createLinearGradient(0, 0, ancho, 0); gl.addColorStop(0, "#FFF6D000"); gl.addColorStop(.5, "#FFF6D0"); gl.addColorStop(1, "#FFF6D000"); x.fillStyle = gl; x.fillRect(0, cy - 3, ancho, 6); }
-    pz.forEach(function (q) { if (q.t !== "vuela" || q.k <= 0 || q.k >= 1) return; var f = 1 - sale(q.k), e = L / 800, ax = cx - L / 2 + (q.x + q.dx * f * 420) * e, ay = cy - L / 2 + (q.y + q.dy * f * 420) * e, B = 190 * e * (f + .25), g = x.createLinearGradient(ax, ay, ax + q.dx * B, ay + q.dy * B); g.addColorStop(0, "rgba(255,226,120,.7)"); g.addColorStop(1, "rgba(255,226,120,0)"); x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = 9 * e; x.beginPath(); x.moveTo(ax, ay); x.lineTo(ax + q.dx * B, ay + q.dy * B); x.stroke(); });
+    pz.forEach(function (q) { if (q.n == null || t <= q.v || t >= q.v + .85) return; var k = tramo(t, q.v, q.v + .85); for (var j = 1; j < 9; j++) { var c = donde(q, suave(Math.max(0, k - j * .035))); brillo(cx - L / 2 + c[0] * ES, cy - L / 2 + c[1] * ES, TH * (.5 - j * .04), COL[q.n], (1 - j / 9) * .24 * Math.sin(k * Math.PI)); } }); // estela del color del tema
     if (v[3] > 0 && v[3] < 1) { x.globalCompositeOperation = "source-over"; for (i = 1; i < 26; i++) { var e = vuelo(Math.max(0, v[3] - i * .018)), z = azar(i); brillo(e[0] + (z() - .5) * v[2] * .5, e[1] + (z() - .5) * v[2] * .5, 5 + z() * 9, i % 3 ? "#FFD23F" : "#17B3B0", (1 - i / 26) * .9); } }
     saltar.style.opacity = va; tapa.style.opacity = 1 - suave(tramo(t, 6.55, 7)); if (t >= 6.7) raiz.classList.add("intro-llega"); // el logo ya está en la cabecera; aparece el logo grande de Inicio
   }
