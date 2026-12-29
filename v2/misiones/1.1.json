@@ -1,0 +1,103 @@
+{
+  "lema": "Descubre por qué dos personas miran el mismo lugar y ven cosas distintas.",
+  "portada": "1.1-atolon",
+  "fotoCaso": "1.1-male",
+  "fotos": {
+    "1.1.1": "1.1-mina",
+    "1.1.3": "1.1-marcha",
+    "1.1.5": "1.1-censo",
+    "1.1.6": "1.1-uluru",
+    "1.1.8": "1.1-desalinizadora",
+    "1.1.9": "1.1-ballena",
+    "1.1.10": "1.1-earthrise"
+  },
+  "diagramas": { "1.1.7": "1.1-sva" },
+  "retos": {
+    "1.1.1": {
+      "tipo": "clasifica",
+      "pregunta": "¿Es una perspectiva o un argumento?",
+      "grupos": ["Perspectiva", "Argumento"],
+      "items": [
+        { "t": "«Para mí, el bosque es trabajo»", "g": 0, "por": "Cuenta cómo ve el bosque esa persona." },
+        { "t": "«Hay que cerrar la fábrica, porque sus vertidos matan a los peces»", "g": 1, "por": "Da una razón para defender una postura." },
+        { "t": "«Veo el río como parte de mi familia»", "g": 0, "por": "Muestra su forma de ver el río, sin intentar convencer." },
+        { "t": "«La reserva conviene, porque el turismo crea empleos»", "g": 1, "por": "La razón sirve para convencer a otros." }
+      ]
+    },
+    "1.1.3": {
+      "tipo": "elige",
+      "pregunta": "Una empresa cambia sus envases por otros reutilizables y lo cuenta en su publicidad. ¿Qué valor se nota?",
+      "opciones": ["La rapidez", "La tradición", "La sostenibilidad"],
+      "correcta": 2,
+      "explicacion": "Los valores no se ven a simple vista, pero se notan en las acciones, las políticas y la publicidad."
+    },
+    "1.1.5": {
+      "tipo": "elige",
+      "pregunta": "¿Cuál de estas preguntas usarías en una encuesta de valores?",
+      "opciones": ["¿No crees que esa terrible fábrica debería cerrar?", "¿Qué tan de acuerdo estás con cerrar la fábrica?", "¿Estás con la naturaleza o con la contaminación?"],
+      "correcta": 1,
+      "explicacion": "Es clara y neutral. Las otras dos empujan hacia una respuesta."
+    },
+    "1.1.6": {
+      "tipo": "clasifica",
+      "pregunta": "¿De una persona o de todo un grupo?",
+      "grupos": ["Perspectiva", "Cosmovisión"],
+      "items": [
+        { "t": "Todo un pueblo considera sagrada su montaña", "g": 1, "por": "Es una lente compartida por un grupo." },
+        { "t": "Una vecina opina que la laguna necesita descansar", "g": 0, "por": "Es la forma de ver de una sola persona." },
+        { "t": "Una religión enseña a cuidar la naturaleza", "g": 1, "por": "La comparten muchas personas y guía cómo actúan." },
+        { "t": "Un joven ve la mina como progreso", "g": 0, "por": "Describe cómo él ve una situación concreta." }
+      ]
+    },
+    "1.1.9": {
+      "tipo": "ordena",
+      "pregunta": "¿Cómo se frenó la caza de ballenas? Toca los pasos en orden.",
+      "pasos": ["Greenpeace se enfrenta a balleneros en el Pacífico", "La campaña «Salvar a las ballenas» se hace famosa", "Cambia la opinión pública", "Se aprueba la moratoria", "La moratoria entra en vigor"],
+      "explicacion": "De 1975 a 1986: un grupo de presión cambió la forma de pensar de la gente, y eso ayudó a cambiar las reglas."
+    },
+    "1.1.10": {
+      "tipo": "ordena",
+      "pregunta": "Arma la línea de tiempo del movimiento ambientalista.",
+      "inicio": "Empieza por lo más antiguo: un desastre en Japón.",
+      "pasos": ["Desastre de Minamata", "Libro «Primavera silenciosa»", "Foto «Salida de la Tierra»", "Conferencia de Estocolmo", "Fuga de gas en Bhopal", "Cumbre de la Tierra de Río"],
+      "explicacion": "1956, 1962, 1968, 1972, 1984 y 1992. Hay un desastre, un libro, una foto y dos acuerdos: el movimiento creció por muchos caminos."
+    }
+  },
+  "juego": {
+    "plantilla": "clasifica",
+    "titulo": "¿Quién lo propone?",
+    "ayuda": "Arrastra la tarjeta a su lugar, o toca el lugar correcto.",
+    "titulo_fin": "¡Espectro completo!",
+    "boton_fin": "Ver el espectro completo",
+    "rondas": [
+      {
+        "titulo": "Primero, el SVA por dentro",
+        "pista": "¿Influye en la persona o nace de ella?",
+        "grupos": ["Entra al SVA", "Sale del SVA"],
+        "items": [
+          { "t": "Una clase sobre el clima", "g": 0, "por": "La educación es una entrada: influye en la perspectiva.", "pista": "¿La persona la recibe o la produce?" },
+          { "t": "Dejar de usar bolsas de plástico", "g": 1, "por": "Es un curso de acción: una salida.", "pista": "Esto ya lo hace la persona." },
+          { "t": "Un documental sobre el océano", "g": 0, "por": "Los medios de comunicación son una entrada.", "pista": "¿La persona lo recibe o lo produce?" },
+          { "t": "Elegir una tienda que contamina menos", "g": 1, "por": "Es una elección: una salida del SVA.", "pista": "Es algo que la persona decide." }
+        ]
+      },
+      {
+        "titulo": "Ahora, el espectro",
+        "pista": "Falta agua y sube el CO₂. ¿Desde qué postura se propone cada idea?",
+        "escala": true,
+        "grupos": ["Ecocentrismo", "Antropocentrismo", "Tecnocentrismo"],
+        "items": [
+          { "t": "Sembrar nubes para que llueva", "g": 2, "por": "Confía en la tecnología para tener más agua.", "pista": "¿Quién confía más en la tecnología?" },
+          { "t": "Cobrar un impuesto a quien contamina", "g": 1, "por": "Usa reglas e impuestos para gestionar el planeta.", "pista": "Los impuestos y las leyes son herramientas para gestionar." },
+          { "t": "Consumir menos y preferir soluciones locales", "g": 0, "por": "Vive dentro de los límites de la naturaleza.", "pista": "No usa máquinas ni impuestos: cambia la forma de vivir." },
+          { "t": "Capturar el CO₂ con máquinas", "g": 2, "por": "Busca una solución técnica sin frenar la economía.", "pista": "¿Quién espera que la innovación lo resuelva?" },
+          { "t": "Dejar en el río el agua que necesitan los peces", "g": 0, "por": "Pone primero el hábitat y sus límites.", "pista": "Aquí la naturaleza va primero." },
+          { "t": "Debatir una ley del agua hasta lograr un acuerdo", "g": 1, "por": "Busca consenso para usar el agua de forma sostenible.", "pista": "Leyes, debate y consenso: ¿a quién te recuerda?" }
+        ]
+      }
+    ],
+    "cierre": "En la vida real casi nadie está en una sola zona: las posturas se mezclan. Toca el espectro para ver los extremos.",
+    "diagrama": "1.1-espectro"
+  },
+  "insignia": { "nombre": "Mirada amplia", "texto": "Sabes reconocer qué hay detrás de una postura ambiental." }
+}

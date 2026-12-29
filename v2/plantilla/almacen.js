@@ -3,23 +3,25 @@
 // No guarda datos personales.
 (function () {
   var CLAVE = "yts2", memoria = null;
-  function base() { return { xp: {}, insignias: {}, ultimo: null, dias: [] }; }
+  function base() { return { xp: {}, insignias: {}, quiz: {}, tiempo: {}, ultimo: null, dias: [] }; }
   function leer() {
     if (memoria) return memoria;
     try { memoria = Object.assign(base(), JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) { memoria = base(); }
     return memoria;
   }
   function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(memoria)); } catch (e) { /* modo privado: queda en memoria */ } }
+  addEventListener("storage", function (ev) { if (ev.key === CLAVE) memoria = null; }); // otra pestaña guardó algo
   function hoy(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function haceDias(n) { var d = new Date(); d.setDate(d.getDate() - n); return d; }
+  function estudio(a) { if (a.dias.indexOf(hoy()) < 0) a.dias = a.dias.concat(hoy()).slice(-400); }
   var NIVELES = [["Pionero", 0], ["Seral", 2000], ["Clímax", 6000]];
 
   window.Almacen = {
-    // guarda solo la mejor marca de cada parte: repetir no infla el puntaje
+    // guarda solo la mejor marca de cada parte: repetir no infla el puntaje. Devuelve los puntos nuevos.
     xp: function (codigo, parte, puntos) {
       var a = leer(), s = a.xp[codigo] || (a.xp[codigo] = {}), antes = s[parte] || 0;
       if (puntos > antes) s[parte] = puntos;
-      if (a.dias.indexOf(hoy()) < 0) a.dias = a.dias.concat(hoy()).slice(-400);
-      guardar();
+      estudio(a); guardar();
       return Math.max(0, puntos - antes);
     },
     xpDe: function (codigo) { var s = leer().xp[codigo] || {}; return Object.keys(s).reduce(function (t, k) { return t + s[k]; }, 0); },
@@ -36,6 +38,27 @@
       return n;
     },
     insignia: function (codigo, nombre) { var a = leer(); if (nombre && !a.insignias[codigo]) { a.insignias[codigo] = nombre; guardar(); } return a.insignias[codigo] || null; },
-    ultimo: function (u) { var a = leer(); if (u) { a.ultimo = u; guardar(); } return a.ultimo; }
+    ultimo: function (u) { var a = leer(); if (u) { a.ultimo = u; guardar(); } return a.ultimo; },
+    // porcentaje de aciertos: se recuerda el último intento (para saber qué reforzar) y el mejor
+    quiz: function (codigo, pct) {
+      var a = leer(), q = a.quiz[codigo];
+      if (pct !== undefined) { q = a.quiz[codigo] = { ultimo: pct, mejor: Math.max(pct, q ? q.mejor : 0) }; guardar(); }
+      return q || null;
+    },
+    // segundos de estudio por día y tema
+    tiempo: function (tema, seg) {
+      var a = leer(), d = a.tiempo[hoy()] || (a.tiempo[hoy()] = {});
+      d[tema] = (d[tema] || 0) + seg; estudio(a);
+      var f = Object.keys(a.tiempo).sort(); while (f.length > 400) delete a.tiempo[f.shift()];
+      guardar();
+    },
+    dias: function (n) { // los últimos n días, del más antiguo a hoy: [{fecha, seg}]
+      var t = leer().tiempo, r = [];
+      for (var i = n - 1; i >= 0; i--) { var d = haceDias(i), x = t[hoy(d)] || {}; r.push({ fecha: d, seg: Object.keys(x).reduce(function (s, k) { return s + x[k]; }, 0) }); }
+      return r;
+    },
+    tiempoTotal: function (tema) { var t = leer().tiempo, s = 0; Object.keys(t).forEach(function (f) { Object.keys(t[f]).forEach(function (k) { if (tema === undefined || +k === tema) s += t[f][k]; }); }); return s; },
+    datos: function () { return JSON.stringify(leer(), null, 1); },
+    borrar: function () { memoria = base(); try { localStorage.removeItem(CLAVE); } catch (e) { /* nada que borrar */ } }
   };
 })();

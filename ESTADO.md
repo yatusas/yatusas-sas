@@ -99,20 +99,28 @@
 - **Copia de seguridad:** `respaldo_v1/` (local, 250 archivos verificados) y rama `respaldo_v1` en GitHub. No borrarlas.
 - **Fases y frases de aprobación:**
   - [x] FASE 0 · Diagnóstico → `diagnostico.md`. «APROBADO DIAGNÓSTICO» recibido el 2026-12-29 (autoriza las descargas gratuitas de su sección 9).
-  - [ ] FASE 1 · UX y diseño: **entregada el 2026-12-29**. ⛔ **ESPERA «APROBADO DISEÑO».** Abrir `ux/index.html` (mapa, flujos, bocetos, sistema de diseño, capturas) y `ux/prototipo/index.html`.
+  - [x] FASE 1 · UX y diseño: entregada; «APROBADO DISEÑO» recibido el 2026-12-29. Abrir `ux/index.html` (mapa, flujos, bocetos, sistema de diseño, capturas) y `ux/prototipo/index.html`.
   - **Orden cambiado por el usuario (2026-12-29): «el logeo … lo haremos al último», con base de datos de usuarios y contraseñas.**
-  - [ ] FASE 2 (antes 3) · Gamificación y contenido, de a un tema por vez; progreso y «Mi progreso» guardados en el navegador, con el almacenamiento aislado para conectarlo luego a la base de datos.
+  - [ ] **EN CURSO. Tema 1 terminado el 2026-12-29; espera la aprobación del usuario antes del tema 2.** FASE 2 (antes 3) · Gamificación y contenido, de a un tema por vez; progreso y «Mi progreso» guardados en el navegador, con el almacenamiento aislado para conectarlo luego a la base de datos.
   - [ ] FASE 3 (antes 4) · Control y publicación sin cuentas, con cabeceras de seguridad.
   - [ ] FASE 4 (antes 2) · Cuentas, base de datos, panel del docente, privacidad y su seguridad. ⛔ «APROBADO PLATAFORMA».
 - **Propuestas por defecto (si el usuario no dice otra cosa):** Supabase + Cloudflare Workers (cabeceras `_headers`); se mantiene `build.mjs`; solo NM, sin lentes NS; la misión avanza en horizontal, como el modo libro; se puede estudiar y ganar XP sin cuenta.
 - **Pendiente del usuario:** Supabase o Firebase, videos o URL del canal, permiso para pasar a trazos las letras del logo SVG (usa Segoe UI), dominio, responsable de los datos.
 - **No publicar el rediseño antes de la fase de control y publicación (FASE 3 nueva).** El sitio público sigue siendo la versión 1.
 - **Cómo está hecha la versión 2 (carpeta `v2/`, no toca la versión 1):**
-  - `v2/construir.mjs` lee el mismo `contenido/`, `quiz/`, `flashcards/` y `diagramas/`, y genera `ux/prototipo/`. Avisa si falta alguna frase del contenido original, si hay enlaces rotos o código en línea.
-  - `v2/misiones/<código>.json` = lo único que se escribe por subtema: lema, fotos, retos (`elige`, `clasifica`, `ordena`), minijuego e insignia. Solo existe 1.2.
-  - `v2/plantilla/`: `estilos.css`, `app.js` (búsqueda, carrusel, diagramas), `mision.js` (misión), `almacen.js` (único archivo que guarda progreso; ahí se conectará la base de datos).
+  - `v2/construir.mjs` lee el mismo `contenido/`, `quiz/`, `flashcards/` y `diagramas/`, y genera `sitio_v2/` (abrir `sitio_v2/index.html`). `ux/prototipo/` queda como registro del diseño aprobado. Avisa si falta alguna frase del contenido original, si hay enlaces rotos o código en línea.
+  - `v2/misiones/<código>.json` = lo único que se escribe por subtema: lema, fotos, retos (`elige`, `clasifica`, `ordena`), minijuego e insignia. Existen 1.1, 1.2 y 1.3. `v2/desafios/<tema>.json` = desafío final (existe el 1).
+  - `v2/plantilla/`: `estilos.css`, `app.js` (búsqueda, carrusel, diagramas, tiempo de estudio, recompensa), `piezas.js` (retos, arrastrar, hojas), `juegos.js` (plantillas `arma-el-sistema`, `clasifica`, `decide`), `mision.js`, `desafio.js`, `progreso.js`, `glosario.js`, `almacen.js` (único archivo que guarda progreso; ahí se conectará la base de datos).
   - `herramientas/recursos_v2.py`: fuentes recortadas, fotos en WebP y `creditos.json`. Repetirlo al agregar fotos o caracteres nuevos.
-  - `v2/ux.mjs` genera `ux/index.html`. `herramientas/probar_v2.ps1` construye y prueba todo en 4 grupos a la vez (~45 s, con el Chrome instalado y una política de seguridad estricta).
+  - `v2/ux.mjs` genera `ux/index.html`. `herramientas/probar_v2.ps1` construye y prueba todo en 5 grupos, de dos en dos porque más a la vez satura el equipo (~50 s, con el Chrome instalado y una política de seguridad estricta).
 - **Resultado de la prueba (2026-12-29):** 240 vistas en 5 anchos sin títulos cortados, desbordes, negritas fuera de títulos ni contrastes bajos; minijuego completo con ratón, toque y teclado. Falta: lector de pantalla real, otros navegadores y estudiantes.
 - **XP:** reto o pieza 10 (5 con errores), quiz 20 por acierto, tarjetas de memoria 10; 1.2 = 280. Niveles 0 / 2000 / 6000, por ajustar con las 27 misiones.
-- **Siguiente tras «APROBADO DISEÑO»:** FASE 2, tema 1 (1.1 y 1.3, desafío final, «Mi progreso» y glosario general). Los videos esperan los enlaces del usuario.
+- **Tema 1 (2026-12-29):**
+  - 1.1 Perspectivas: 33 pantallas, 6 retos, minijuego «¿Quién lo propone?» (clasificar), insignia «Mirada amplia», 270 XP.
+  - 1.2 Sistemas: 38 pantallas, 7 retos, «arma el sistema», insignia «Arquitecto de sistemas», 280 XP.
+  - 1.3 Sostenibilidad: 43 pantallas, 8 retos, minijuego «Lleva la ciudad a la rosquilla» (decidir), insignia «Equilibrio justo», 290 XP.
+  - Desafío final «La laguna en disputa» (caso inventado, lo dice): 8 escenas, 3 hojas, 200 XP, insignia «Raíces firmes».
+  - «Mi progreso» (nivel, racha, tiempos, reforzar, avance por tema, insignias, descargar y borrar datos) y glosario general de los 8 temas (482 términos).
+  - Prueba final: 630 vistas en 5 anchos y 71 comprobaciones, 0 problemas. Las leyendas de las fotos originales ahora se conservan como párrafos.
+  - Fotos de 1.1 en `D:\PROYECTOS CLAUDE\VIDEOS\recursos\tema-1-1`; el resto sale de las carpetas de los videos. Wikimedia rechaza las descargas por guion: no insistir, usar fotos locales con licencia o bajarlas con el navegador.
+- **Siguiente (tras la aprobación del tema 1):** tema 2, sus 5 misiones y su desafío final, con las mismas plantillas. Los videos esperan los enlaces del usuario.

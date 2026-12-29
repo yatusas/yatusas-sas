@@ -1,6 +1,6 @@
 # Prepara los recursos de la versión 2: fuentes recortadas, fotos livianas con su crédito y logo sin margen vacío.
 # Uso: python -I -X utf8 herramientas/recursos_v2.py
-import json, pathlib
+import html, json, pathlib
 from concurrent.futures import ThreadPoolExecutor
 from fontTools import subset
 from PIL import Image
@@ -48,6 +48,24 @@ for n, alt in {
 }.items():
     SEL[f"1.2-{n}"] = ("1-2", n, alt)
 
+for n, (t, orig, alt) in {
+    "1.1-atolon": ("1-1", "atolon", "Atolones y arrecifes de las Maldivas vistos desde el aire"), "1.1-male": ("1-1", "male", "La isla de Malé, capital de las Maldivas, rodeada de mar"),
+    "1.1-mina": ("1-1", "mina", "Máquina gigante en la mina de carbón Black Thunder, en Wyoming"), "1.1-marcha": ("1-1", "marcha", "Marcha de estudiantes por el clima en una plaza"),
+    "1.1-ballena": ("1-1", "ballena", "Ballena jorobada saltando fuera del agua"), "1.1-censo": ("8-1", "censo", "Encuestador con una tableta en una comunidad de Bangladés"),
+    "1.1-uluru": ("7-1", "uluru", "Uluru, la gran roca roja del centro de Australia"), "1.1-desalinizadora": ("4-2", "desalinizadora", "Tuberías de una planta desalinizadora en Almería"),
+    "1.1-earthrise": ("1-2", "earthrise", "La Tierra asomando sobre el horizonte de la Luna"), "d1-laguna": ("4-4", "lago_limpio", "Lago de agua clara entre montañas"),
+    "1.3-eolico": ("1-3", "eolico", "Turbinas eólicas sobre una montaña"), "1.3-troncos": ("1-3", "troncos", "Troncos apilados junto a un camino forestal"),
+    "1.3-bisontes": ("1-3", "bisontes", "Bisontes europeos en fila sobre la nieve"), "1.3-niyamgiri": ("1-3", "niyamgiri", "Campos verdes al pie de la montaña Niyamgiri, en la India"),
+    "1.3-mercado": ("1-3", "mercado", "Mercado de pescados lleno de compradores"), "1.3-brundtland": ("1-3", "brundtland", "Gro Harlem Brundtland, que dirigió el Informe Brundtland"),
+    "1.3-terranova_pesca": ("1-3", "terranova_pesca", "Botes de pesca en un puerto de Terranova"), "1.3-tala_rasa": ("1-3", "tala_rasa", "Ladera cubierta de restos de árboles talados"),
+    "1.3-bhopal": ("1-3", "bhopal", "Fábrica de pesticidas de Bhopal en 1985"), "1.3-bicicleta": ("1-3", "bicicleta", "Ciclovía con plantas en una ciudad"),
+    "1.3-muestreo_rio": ("1-3", "muestreo_rio", "Dos personas buscan invertebrados en una muestra de río"), "1.3-vacas": ("1-3", "vacas", "Ganado en un corral de engorde"),
+    "1.3-voluntarios": ("1-3", "voluntarios", "Voluntarios de ciencia ciudadana junto a una laguna"), "1.3-asamblea_onu": ("1-3", "asamblea_onu", "Sala de la Asamblea General de la ONU"),
+    "1.3-luces_noche": ("1-3", "luces_noche", "América de noche vista desde el espacio"), "1.3-amsterdam": ("1-3", "amsterdam", "Casas junto a un canal de Ámsterdam"),
+    "1.3-reparacion": ("1-3", "reparacion", "Un hombre trabaja en un taller de reparación"), "1.3-bacalao": ("1-3", "bacalao", "Bacalao del Atlántico nadando"),
+}.items():
+    SEL[n] = (t, orig, alt)
+
 def foto(kv):
     k, (t, n, alt) = kv
     base = FOTOS / f"tema-{t}"
@@ -58,7 +76,7 @@ def foto(kv):
     for w in (1280, 640):
         a = im.copy(); a.thumbnail((w, w)); a.save(DEST / "img" / f"{k}-{w}.webp", quality=74, method=5)
         if w == 1280: tam = a.size
-    return k, {"alt": alt, "autor": c["autor"], "licencia": c["licencia"].replace("Public domain", "dominio público"), "url": c["url_pagina"], "w": tam[0], "h": tam[1]}
+    return k, {"alt": alt, "autor": html.unescape(c["autor"]).split("\n")[0].strip(), "licencia": c["licencia"].replace("Public domain", "dominio público"), "url": c["url_pagina"], "w": tam[0], "h": tam[1]}
 
 with ThreadPoolExecutor(6) as p:
     print("\n".join(p.map(fuente, ("SourceSerif4-Semibold", "SourceSans3-Regular", "SourceSans3-It"))))

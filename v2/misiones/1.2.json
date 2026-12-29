@@ -1,6 +1,7 @@
 {
   "lema": "Arma un bosque pieza por pieza y descubre qué lo mantiene en pie.",
   "portada": "1.2-bosque",
+  "fotoCaso": "1.2-amazonia",
   "fotos": {
     "1.2.1": "1.2-dosel",
     "1.2.3": "1.2-arbol",
@@ -76,6 +77,8 @@
   "juego": {
     "plantilla": "arma-el-sistema",
     "titulo": "Arma el bosque",
+    "titulo_fin": "¡Bosque armado!",
+    "boton_fin": "Ver el bosque completo",
     "ayuda": "Arrastra cada pieza a su lugar. También puedes tocar una pieza y luego su casilla.",
     "fuera": ["Atmósfera", "Ríos y aguas subterráneas"],
     "rondas": [

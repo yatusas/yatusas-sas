@@ -1,0 +1,151 @@
+{
+  "lema": "Toma decisiones para una ciudad donde a nadie le falte nada y la naturaleza alcance.",
+  "portada": "1.3-eolico",
+  "fotoCaso": "1.3-bacalao",
+  "fotos": {
+    "1.3.1": "1.3-troncos",
+    "1.3.3": "1.3-bisontes",
+    "1.3.4": "1.3-niyamgiri",
+    "1.3.5": "1.3-mercado",
+    "1.3.6": "1.3-brundtland",
+    "1.3.7": "1.3-terranova_pesca",
+    "1.3.8": "1.3-tala_rasa",
+    "1.3.9": "1.3-bhopal",
+    "1.3.11": "1.3-bicicleta",
+    "1.3.12": "1.3-muestreo_rio",
+    "1.3.13": "1.3-vacas",
+    "1.3.16": "1.3-voluntarios",
+    "1.3.17": "1.3-asamblea_onu",
+    "1.3.19": "1.3-luces_noche",
+    "1.3.20": "1.3-amsterdam",
+    "1.3.21": "1.3-reparacion"
+  },
+  "diagramas": { "1.3.1": "1.3-modelos" },
+  "retos": {
+    "1.3.1": {
+      "tipo": "elige",
+      "pregunta": "En un bosque crecen 100 árboles nuevos cada año. ¿Cuántos puedes cortar al año sin gastar el capital natural?",
+      "opciones": ["150, si la madera se vende bien", "Hasta 100", "Todos, porque el bosque es renovable"],
+      "correcta": 1,
+      "explicacion": "Los 100 árboles nuevos son la renta natural. Si cortas más, empiezas a gastar el capital: el bosque mismo."
+    },
+    "1.3.3": {
+      "tipo": "ordena",
+      "pregunta": "Ordena estos recursos: del que se repone más rápido al más lento.",
+      "inicio": "¿Cuál se renueva en meses?",
+      "pasos": ["Un cultivo", "Un bosque", "El petróleo"],
+      "explicacion": "Meses, décadas y millones de años. Cada recurso tiene su propio ritmo de reposición."
+    },
+    "1.3.8": {
+      "tipo": "clasifica",
+      "pregunta": "¿Qué ve el PIB y qué no?",
+      "grupos": ["Hace subir el PIB", "El PIB no lo cuenta"],
+      "items": [
+        { "t": "Se vende la madera de un bosque talado", "g": 0, "por": "Es una venta: suma valor monetario." },
+        { "t": "Desaparece una especie", "g": 1, "por": "No tiene precio de venta. El PIB verde sí restaría esa pérdida." },
+        { "t": "Un río queda contaminado", "g": 1, "por": "El daño ambiental no se descuenta del PIB." },
+        { "t": "Una fábrica vende más autos", "g": 0, "por": "Son bienes vendidos: el PIB crece." }
+      ]
+    },
+    "1.3.9": {
+      "tipo": "elige",
+      "pregunta": "¿Cuál de estos casos es una injusticia ambiental?",
+      "opciones": ["Una ciudad planta árboles en todos sus parques", "Un grupo mide la calidad del agua de un lago", "Ponen un vertedero tóxico junto al barrio más pobre"],
+      "correcta": 2,
+      "explicacion": "Todas las personas tienen derecho a un ambiente sin contaminación, sin importar sus ingresos. En Warren, en 1982, la gente protestó por un caso así."
+    },
+    "1.3.13": {
+      "tipo": "clasifica",
+      "pregunta": "¿Qué huella es?",
+      "grupos": ["Ecológica", "De carbono", "Hídrica"],
+      "items": [
+        { "t": "El agua que se usa para producir carne de res", "g": 2, "por": "Mide agua, en m³ por año." },
+        { "t": "Los gases de efecto invernadero de una fábrica", "g": 1, "por": "Se mide en toneladas de CO₂ equivalente." },
+        { "t": "La tierra y el agua que hacen falta para abastecer a una ciudad", "g": 0, "por": "Es una superficie: se mide en hectáreas globales y se compara con la biocapacidad." }
+      ]
+    },
+    "1.3.17": {
+      "tipo": "elige",
+      "pregunta": "Una alcaldesa dice: «Los ODS no me aclaran qué hacer en mi distrito». ¿Qué limitación señala?",
+      "opciones": ["Tienden a ignorar los contextos locales", "Solo sirven para países ricos", "Ningún país los aprobó"],
+      "correcta": 0,
+      "explicacion": "Son metas globales que van de arriba hacia abajo. Las otras dos frases son falsas: los adoptaron todos los países de la ONU y valen para todos."
+    },
+    "1.3.19": {
+      "tipo": "elige",
+      "pregunta": "¿Qué pasa cuando se cruza un límite planetario?",
+      "opciones": ["Nada, hasta que se crucen los nueve", "Aumenta el riesgo de cambios abruptos e irreversibles", "El daño se queda en un solo país"],
+      "correcta": 1,
+      "explicacion": "El modelo habla de riesgo: mientras más lejos del límite, menos estable es el sistema Tierra."
+    },
+    "1.3.21": {
+      "tipo": "clasifica",
+      "pregunta": "¿Economía circular o lineal?",
+      "grupos": ["Circular", "Lineal"],
+      "items": [
+        { "t": "Reparar una mochila rota", "g": 0, "por": "Alarga la vida del producto: ciclo técnico." },
+        { "t": "Usar un vaso una vez y botarlo", "g": 1, "por": "Extraer, producir y desechar." },
+        { "t": "Convertir cáscaras en compost", "g": 0, "por": "La materia vuelve a la tierra: ciclo biológico." },
+        { "t": "Tirar un celular que todavía funciona", "g": 1, "por": "Se pierden materiales que podían seguir en uso." },
+        { "t": "Diseñar un envase que no deja residuos", "g": 0, "por": "Elimina los residuos desde el diseño." }
+      ]
+    }
+  },
+  "juego": {
+    "plantilla": "decide",
+    "titulo": "Lleva la ciudad a la rosquilla",
+    "ayuda": "La ciudad es inventada, pero sus problemas son reales. Decide y mira qué pasa con las personas y con la naturaleza.",
+    "titulo_fin": "¡Ciudad en equilibrio!",
+    "boton_fin": "Ver la rosquilla completa",
+    "sectores": [
+      {
+        "t": "Pesca",
+        "situacion": "Se sacan más peces de los que nacen.",
+        "opciones": [
+          { "t": "Poner cuotas según lo que el mar repone", "s": 1, "e": 1, "por": "Se usa la renta natural y no el capital: habrá pesca hoy y mañana." },
+          { "t": "Dar más barcos a todos", "s": 1, "e": 0, "por": "Hay más trabajo por un tiempo, pero los peces pueden colapsar, como el bacalao de Terranova." },
+          { "t": "Prohibir la pesca sin apoyar a las familias", "s": 0, "e": 1, "por": "El mar descansa, pero muchas familias pierden su ingreso." }
+        ]
+      },
+      {
+        "t": "Energía",
+        "situacion": "Hay barrios sin luz y la electricidad viene del carbón.",
+        "opciones": [
+          { "t": "Poner paneles solares y una tarifa que todos puedan pagar", "s": 1, "e": 1, "por": "Llega la luz a cada hogar y bajan las emisiones." },
+          { "t": "Quemar más carbón para que alcance", "s": 1, "e": 0, "por": "Llega la luz, pero suben las emisiones y se agrava el cambio climático." },
+          { "t": "Subir mucho la tarifa a todos", "s": 0, "e": 1, "por": "Baja el consumo, pero quienes ganan menos se quedan sin energía." }
+        ]
+      },
+      {
+        "t": "Agua",
+        "situacion": "El agua no alcanza para todos los barrios.",
+        "opciones": [
+          { "t": "Cuidar la cuenca y asegurar agua para cada hogar", "s": 1, "e": 1, "por": "La fuente se conserva y el acceso es justo." },
+          { "t": "Privatizar el servicio y subir el precio", "s": 0, "e": 1, "por": "Se gasta menos agua, pero las familias con menos dinero no pueden pagarla." },
+          { "t": "Perforar pozos sin límite", "s": 1, "e": 0, "por": "Hay agua por ahora, pero se saca más de la que se repone." }
+        ]
+      },
+      {
+        "t": "Residuos",
+        "situacion": "Casi todo lo que se compra termina en un vertedero.",
+        "opciones": [
+          { "t": "Abrir talleres de reparación y reciclaje", "s": 1, "e": 1, "por": "Es economía circular: los materiales siguen en uso y hay nuevos empleos." },
+          { "t": "Llevar el vertedero al barrio más pobre", "s": 0, "e": 0, "por": "La contaminación sigue y ahora es también una injusticia ambiental." },
+          { "t": "Enviar los residuos a otro país", "s": 0, "e": 0, "por": "El problema solo cambia de lugar, y lo sufre gente que no lo causó." }
+        ]
+      },
+      {
+        "t": "Bosque",
+        "situacion": "Quieren talar el bosque para que suba el PIB.",
+        "opciones": [
+          { "t": "Cosechar, junto con la comunidad, solo lo que crece cada año", "s": 1, "e": 1, "por": "El bosque sigue en pie y la comunidad conserva su sustento y su cultura." },
+          { "t": "Talarlo todo y vender la madera", "s": 1, "e": 0, "por": "El PIB sube, pero se pierden agua limpia, suelo y biodiversidad." },
+          { "t": "Cerrarlo a la comunidad que vive de él", "s": 0, "e": 1, "por": "Los árboles quedan, pero la gente pierde su sustento y parte de su cultura." }
+        ]
+      }
+    ],
+    "cierre": "Sin rojo adentro, a nadie le falta lo básico. Sin rojo afuera, la naturaleza puede reponerse. Toca la rosquilla de Kate Raworth para conocer sus partes.",
+    "diagrama": "1.3-rosquilla"
+  },
+  "insignia": { "nombre": "Equilibrio justo", "texto": "Sabes decidir pensando en las personas y en la naturaleza a la vez." }
+}

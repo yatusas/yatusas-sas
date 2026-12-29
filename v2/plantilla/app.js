@@ -14,12 +14,37 @@
     return e;
   }
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP };
+  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, premio: premio };
 
   // ---- XP en el encabezado
-  function pintarXP() { var n = window.Almacen.nivel(), e = $("[data-xp]"); e.textContent = n.nombre + " · " + n.total + " XP"; }
+  var nivelAntes = null;
+  function pintarXP(mas) {
+    var n = window.Almacen.nivel(), e = $("[data-xp]"); e.textContent = n.nombre + " · " + n.total + " XP";
+    if (mas) {
+      var sube = nivelAntes && nivelAntes !== n.nombre, a = h("div", { class: "aviso-xp", role: "status" }, (sube ? "¡Subiste a " + n.nombre + "! " : "") + "+" + mas + " XP");
+      D.body.append(a); setTimeout(function () { a.remove(); }, sube ? 3500 : 1600);
+    }
+    nivelAntes = n.nombre;
+  }
+  // tarjeta de recompensa, igual en misiones y desafíos
+  function premio(c, o) {
+    var A = window.Almacen, n = A.nivel(), ins = A.insignia(o.codigo), r = A.racha(), barra = h("span", {}), pct = n.sig ? (n.total - n.desde) / (n.sig[1] - n.desde) * 100 : 100;
+    c.replaceChildren(
+      h("div", { class: "medalla" + (ins ? "" : " apagada"), "aria-hidden": "true" }, h("span", {}, o.sello || o.codigo)),
+      h("div", {}, h("h2", {}, ins ? "Insignia: " + o.insignia.nombre : "Tu insignia te espera"), h("p", {}, ins ? o.insignia.texto : o.falta),
+        h("dl", { class: "marcas" }, h("div", {}, h("dt", {}, o.rotulo), h("dd", {}, A.xpDe(o.codigo) + " XP")), h("div", {}, h("dt", {}, "Nivel"), h("dd", {}, n.nombre)), h("div", {}, h("dt", {}, "Racha"), h("dd", {}, r + (r === 1 ? " día" : " días")))),
+        h("div", { class: "nivel" }, barra), h("p", { class: "ayuda" }, n.sig ? "Te faltan " + (n.sig[1] - n.total) + " XP para el nivel " + n.sig[0] + "." : "Llegaste a la comunidad clímax."),
+        h("a", { class: "boton", href: o.boton[0] }, o.boton[1])));
+    requestAnimationFrame(function () { barra.style.setProperty("width", pct + "%"); });
+  }
+  // tiempo de estudio: cuenta cada 10 s solo si la página está a la vista y hubo actividad en los últimos 2 minutos
+  var temaPag = +D.body.dataset.tema, ultimaAct = Date.now();
+  if (temaPag) {
+    ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (t) { addEventListener(t, function () { ultimaAct = Date.now(); }, { passive: true }); });
+    setInterval(function () { if (D.visibilityState === "visible" && Date.now() - ultimaAct < 120000) window.Almacen.tiempo(temaPag, 10); }, 10000);
+  }
   pintarXP();
-  $$("[data-sub]").forEach(function (a) { var x = window.Almacen.xpDe(a.dataset.sub); if (x) $(".cam-est", a).textContent = x + " XP"; });
+  $$("[data-sub]").forEach(function (a) { var x = window.Almacen.xpDe(a.dataset.sub), i = window.Almacen.insignia(a.dataset.sub); if (x) $(".cam-est", a).textContent = x + " XP" + (i ? " ★" : ""); });
   var u = window.Almacen.ultimo(), bc = $("[data-continuar]");
   if (bc && u && /^mision-\d-\d\.html#[\w-]+$/.test(u.url)) { bc.href = u.url; $("span", bc).textContent = "Continuar donde me quedé"; }
 

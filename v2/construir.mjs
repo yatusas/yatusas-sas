@@ -1,5 +1,5 @@
 // YATUSAS · SAS, versión 2 (misiones). Uso: node v2/construir.mjs
-// Genera ux/prototipo/. Lee el mismo contenido de la versión 1 y no lo modifica.
+// Genera sitio_v2/. Lee el mismo contenido de la versión 1 y no lo modifica.
 // Seguridad: las páginas no llevan programas ni estilos escritos dentro del HTML (compatibles con una CSP estricta).
 import fs from "node:fs";
 import path from "node:path";
@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const V2 = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.dirname(V2);
-const SALIDA = path.join(RAIZ, "ux", "prototipo");
+const SALIDA = path.join(RAIZ, "sitio_v2");
 const leer = (...p) => fs.readFileSync(path.join(...p), "utf8").replace(/^\uFEFF/, "");
 const json = (...p) => JSON.parse(leer(...p));
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -17,6 +17,7 @@ const sinMarcas = (s) => s.replace(/\*\*|==|`/g, "").replace(/\[([^\]]+)\]\([^)]
 
 const TEMAS = json(RAIZ, "datos", "temario.json").temas;
 const CRED = json(V2, "recursos", "creditos.json");
+const DESAFIOS = Object.fromEntries(fs.readdirSync(path.join(V2, "desafios")).filter((x) => x.endsWith(".json")).map((f) => [f.replace(".json", ""), json(V2, "desafios", f)]));
 const V = Date.now().toString(36);
 
 // ------------------------------------------------------------------ iconos propios
@@ -73,7 +74,8 @@ function lector(glosario) {
         out.push({ html: `<aside class="recuadro"><h4>${esc(titulo)}</h4>${b.map((x) => x.html).join("")}</aside>`, n: b.reduce((a, x) => a + x.n, 0) + 6, solo: true });
         continue;
       }
-      if (/^::(foto|diagrama)/.test(t)) { cierra(); i++; continue; } // las fotos y los diagramas se colocan aparte
+      // las fotos y los diagramas se colocan aparte, pero la leyenda de una foto es contenido y se conserva como párrafo
+      if (/^::(foto|diagrama)/.test(t)) { cierra(); const ley = t.startsWith("::foto") && t.split("|")[2]; if (ley) out.push({ html: `<p>${enLinea(ley.trim())}</p>`, n: pal(ley) }); i++; continue; }
       if (t.startsWith("|")) {
         cierra(); const f = [];
         while (i < L.length && L[i].trim().startsWith("|")) f.push(L[i++].trim());
@@ -130,11 +132,11 @@ function diagrama(id) {
   s = s.replace(/\sstyle="--d:\s*([\d.]+)s"/g, ' data-d="$1"').replace(/\sfont-weight="\d+"/g, "").replace("<svg", '<svg role="group"').replace(/data-info="([^"]*)"/g, (_, x) => `data-info="${x.replace(/\*\*/g, "")}"`);
   if (/\sstyle="/.test(s)) throw new Error(`${id}: quedan estilos en línea`);
   const t = (s.match(/<title>([\s\S]*?)<\/title>/) ?? [])[1];
-  return `<figure class="diagrama" data-diagrama><div class="diagrama-marco" tabindex="0" role="region" aria-label="${esc(t)}">${s}</div><p class="diagrama-info" aria-live="polite">Toca una parte del diagrama para ver qué hace.</p><figcaption>Diagrama propio de YATUSAS</figcaption></figure>`;
+  return `<figure class="diagrama" data-diagrama><div class="diagrama-marco" tabindex="0" role="region" aria-label="${esc(t)}">${s}</div><p class="diagrama-info" aria-live="polite">Toca una parte del diagrama para ver qué hace.<span class="solo-movil"> Desliza para verlo completo.</span></p><figcaption>Diagrama propio de YATUSAS</figcaption></figure>`;
 }
 const PIE = "© YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.";
 const numeros = (act) => `<nav class="numeros" aria-label="Temas del 1 al 8"><ol>${TEMAS.map((t) => `<li><a class="num t${t.num}" href="tema-${t.num}.html"${t.num === act ? ' aria-current="true"' : ""} aria-label="Tema ${t.num}: ${esc(t.titulo)}">${t.num}<span class="num-nombre" aria-hidden="true">${esc(t.titulo)}</span></a></li>`).join("")}</ol></nav>`;
-function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos }) {
+function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [] }) {
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -148,7 +150,7 @@ function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos }) {
 <link rel="preload" href="recursos/fonts/SourceSans3-Regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="estilos.css?v=${V}">
 </head>
-<body class="${clase}${tema ? ` t${tema}` : ""}">
+<body class="${clase}${tema ? ` t${tema}` : ""}"${tema ? ` data-tema="${tema}"` : ""}>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="cab"><div class="cab-in">
   <a class="marca" href="index.html"><img src="recursos/marca/logo-160.webp" width="167" height="160" alt=""><span><span class="marca-1">YATUSAS</span><span class="marca-2">Sistemas Ambientales y Sociedades</span></span></a>
@@ -157,20 +159,20 @@ function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos }) {
     <div class="busca-caja"><label class="oculto" for="q">Buscar en el sitio</label>${ico("buscar")}<input id="q" type="search" placeholder="Buscar un concepto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="resultados" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd></div>
     <div class="panel" id="resultados" role="listbox" aria-label="Resultados" hidden></div>
   </div>
-  <nav class="menu" aria-label="Principal"><a href="pendiente.html#glosario">Glosario</a><a href="pendiente.html#progreso">Mi progreso</a></nav>
-  <p class="xp" data-xp></p>
+  <nav class="menu" aria-label="Principal"><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></nav>
+  <a class="xp" href="progreso.html" data-xp title="Ver mi progreso">Mi progreso</a>
 </div>${numeros(tema)}</header>
 ${cuerpo}
-<footer class="pie"><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
+<footer class="pie"><p class="pie-enlaces"><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></p><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
 ${datos ? `<script type="application/json" id="datos">${JSON.stringify(datos).replace(/</g, "\\u003c")}</script>` : ""}
-<script src="indice.js?v=${V}" defer></script><script src="almacen.js?v=${V}" defer></script><script src="app.js?v=${V}" defer></script>${datos ? `<script src="mision.js?v=${V}" defer></script>` : ""}
+<script src="indice.js?v=${V}" defer></script><script src="almacen.js?v=${V}" defer></script><script src="app.js?v=${V}" defer></script>${guiones.map((g) => `<script src="${g}.js?v=${V}" defer></script>`).join("")}
 </body>
 </html>`;
 }
 
 // ------------------------------------------------------------------ misiones
 const MISIONES = {};
-const INDICE = [];
+const INDICE = [], INDICE_MISIONES = {};
 for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWith(".json"))) {
   const cod = f.replace(".json", ""), M = json(V2, "misiones", f), tema = TEMAS.find((t) => t.num === +cod[0]);
   const crudo = leer(RAIZ, "contenido", `T${cod[0]}`, `${cod}.md`).replace(/\r/g, "");
@@ -179,6 +181,8 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const glos = [...sec.glosario.matchAll(/^-\s+\*\*(.+?)\*\*\s*:\s*(.+)$/gm)].map((m) => ({ t: m[1], d: sinMarcas(m[2]) }));
   const R = lector(glos), url = `mision-${cod.replace(".", "-")}.html`;
   MISIONES[cod] = { url, lema: M.lema };
+  INDICE_MISIONES[cod] = { t: fm.titulo, u: url, i: M.insignia.nombre };
+  const usadasM = new Set();
   const pant = []; // pantallas de la misión: {paso, html, id}
   const add = (paso, html, id, cl = "") => pant.push(`<section class="pantalla ${cl}" data-paso="${paso}" id="${id}" tabindex="-1">${html}</section>`);
 
@@ -191,7 +195,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   let nT = 0; const retos = [];
   const prefijo = (t) => (t.match(/^\d\.\d\.\d+/) ?? [""])[0], limpio = (t) => t.replace(/^\d\.\d\.\d+(–\d\.\d\.\d+)?\s*/, "");
   for (const a of partir(sec.apuntes, 3)) {
-    const k = prefijo(a.titulo), ts = R.tarjetas(a.texto), id = `t-${slug(a.titulo)}`;
+    const k = prefijo(a.titulo); usadasM.add(k); const ts = R.tarjetas(a.texto), id = `t-${slug(a.titulo)}`;
     INDICE.push({ t: limpio(a.titulo), c: `Misión ${cod}`, u: `${url}#${id}`, x: sinMarcas(a.texto).replace(/[|:#>-]+/g, " ").replace(/\s+/g, " ").slice(0, 500) });
     ts.forEach((h, i) => {
       const conFoto = i === 0 && M.fotos[k];
@@ -200,28 +204,28 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
     if (M.diagramas[k]) { add(2, `<h2>Míralo en el diagrama</h2>${diagrama(M.diagramas[k])}`, `d-${slug(M.diagramas[k])}`); }
     if (M.retos[k]) { add(2, `<div class="reto" data-reto="${retos.length}"><p class="ruta">Reto</p></div>`, `reto-${retos.length + 1}`); retos.push(M.retos[k]); }
   }
+  for (const g of ["fotos", "diagramas", "retos"]) for (const k of Object.keys(M[g])) if (!usadasM.has(k)) throw new Error(`${cod}: ${g} apunta a ${k}, que no existe`);
   const caso = partir(sec["caso-de-estudio"], 3)[0], partesCaso = R.tarjetas(caso.texto, 130);
-  partesCaso.forEach((h, i) => add(2, `<div class="tarjeta${i ? "" : " con-foto"}"><div class="tarjeta-txt"><p class="ruta">Caso real${partesCaso.length > 1 ? ` · ${i + 1} de ${partesCaso.length}` : ""}</p><h2>${esc(caso.titulo)}</h2>${h}</div>${i ? "" : foto(`${cod}-amazonia`)}</div>`, i ? `caso-${i + 1}` : "caso"));
+  partesCaso.forEach((h, i) => add(2, `<div class="tarjeta${i ? "" : " con-foto"}"><div class="tarjeta-txt"><p class="ruta">Caso real${partesCaso.length > 1 ? ` · ${i + 1} de ${partesCaso.length}` : ""}</p><h2>${esc(caso.titulo)}</h2>${h}</div>${i ? "" : foto(M.fotoCaso)}</div>`, i ? `caso-${i + 1}` : "caso"));
   add(2, `<div class="reto" data-memoria><p class="ruta">Repaso</p><h2>Tarjetas de memoria</h2></div>`, "tarjetas");
   // 3 · minijuego, 4 · quiz, 5 · recompensa
-  add(3, `<div class="juego" data-juego><h2>${esc(M.juego.titulo)}</h2><p class="ayuda">${esc(M.juego.ayuda)}</p></div><div class="juego-fin" hidden><h2>¡Bosque armado!</h2><p>${esc(M.juego.cierre)}</p>${diagrama(M.juego.diagrama)}</div>`, "juego");
+  add(3, `<div class="juego" data-juego><h2>${esc(M.juego.titulo)}</h2><p class="ayuda">${esc(M.juego.ayuda)}</p></div><div class="juego-fin" hidden><h2>${esc(M.juego.titulo_fin)}</h2><p>${esc(M.juego.cierre)}</p>${diagrama(M.juego.diagrama)}</div>`, "juego");
   add(4, `<div data-quiz><h2>Quiz: cuida tus 3 hojas</h2></div>`, "quiz");
   const con = [...sec.conexiones.matchAll(/^-\s+\[(\d\.\d)\]\s*(.+)$/gm)];
   add(5, `<div class="premio" data-premio></div><div class="extra"><details><summary>Errores frecuentes</summary>${R.html(sec["errores-frecuentes"])}</details><details><summary>Términos de instrucción</summary>${R.html(sec["terminos-de-instruccion"])}</details><details><summary>Se relaciona con</summary><ul>${con.map((m) => `<li><span class="rotulo">${m[1]}</span> ${R.enLinea(m[2])}</li>`).join("")}</ul></details><details><summary>Fuentes</summary>${R.html(sec.fuentes)}</details></div>`, "recompensa");
-  glos.forEach((g, i) => INDICE.push({ t: g.t, c: "Glosario", u: `${url}#glosario-${i}`, x: g.d }));
 
   // control: cada frase del contenido original debe estar en la misión
   const plano = (s) => norm(s.replace(/<[^>]+>/g, " ").replace(/&(amp|lt|gt|quot);/g, " ")).replace(/[^a-z0-9ñ]+/g, " ").trim();
   const todo = plano(pant.join(" ") + " " + glos.map((g) => `${g.t} ${g.d}`).join(" ")), usadas = ["en-1-minuto", "apuntes", "caso-de-estudio", "glosario", "errores-frecuentes", "conexiones", "terminos-de-instruccion", "fuentes"];
   for (const [k, t] of Object.entries(sec)) {
     if (!usadas.includes(k)) { console.log(`  ${cod}: sección sin usar «${k}» (${t.trim().split(/\s+/).length} palabras)`); continue; }
-    for (const l of t.split("\n").map((x) => x.trim()).filter((x) => x && !/^(::|\|[\s|:-]+$|#{3} \d)/.test(x))) for (const c of l.startsWith("|") ? l.split("|") : [l.replace(/^(-|\d+\.|#+|:::\w*)\s*/, "").replace(/^\[(\d\.\d)\]/, "$1")]) { const f = plano(sinMarcas(c)); if (f && !todo.includes(f)) console.log(`  ${cod}: FALTA en ${k}: ${c.slice(0, 110)}`); }
+    for (const l of t.split("\n").map((x) => x.trim()).filter((x) => x && !/^(::diagrama|:::$|\|[\s|:-]+$|#{3} \d)/.test(x))) for (const c of l.startsWith("::foto") ? [l.split("|")[2]] : l.startsWith("|") ? l.split("|") : [l.replace(/^(-|\d+\.|#+|:::\w*)\s*/, "").replace(/^\[(\d\.\d)\]/, "$1")]) { const f = plano(sinMarcas(c)); if (f && !todo.includes(f)) console.log(`  ${cod}: FALTA en ${k}: ${c.slice(0, 110)}`); }
   }
 
   const PASOS = [["intro", "Intro"], ["teoria", "Teoría"], ["juego", "Juego"], ["quiz", "Quiz"], ["premio", "Recompensa"]];
   fs.mkdirSync(SALIDA, { recursive: true });
   fs.writeFileSync(path.join(SALIDA, url), pagina({
-    titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num,
+    titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", "juegos", "mision"],
     cuerpo: `<div class="pasos"><ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol><div class="avance"><span data-avance></span></div></div>
 <main id="contenido" class="mision">${pant.join("\n")}</main>
 <div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Glosario</span></button><p class="cuenta" data-cuenta aria-live="polite"></p><button type="button" class="boton" data-ir="sig"><span>Siguiente</span>${ico("sig")}</button></div>
@@ -248,15 +252,47 @@ for (const t of TEMAS) {
   fs.writeFileSync(path.join(SALIDA, `tema-${t.num}.html`), pagina({
     titulo: `Tema ${t.num}: ${t.titulo} · YATUSAS`, desc: `Misiones del tema ${t.num}: ${t.titulo}.`, clase: "p-tema", tema: t.num,
     cuerpo: `<main id="contenido"><section class="tema-cab">${foto(`tema-${t.num}`, { clase: "paralaje", sizes: "100vw", pronto: true })}<div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
-<ol class="camino">${t.subtemas.map((s) => { const u = pagSub(s), d = `<span class="cam-cod">${s.codigo}</span><span class="cam-tit">${esc(s.titulo)}</span>`; return `<li>${u ? `<a href="${u}" data-sub="${s.codigo}">${d}<span class="cam-est">Jugar</span></a>` : `<div class="cam-off">${d}<span class="cam-est">En la fase 2</span></div>`}</li>`; }).join("")}<li><div class="cam-off cam-final">${ico("premio")}<span class="cam-tit">Desafío final del tema ${t.num}</span><span class="cam-est">En la fase 2</span></div></li></ol></main>`,
+<ol class="camino">${t.subtemas.map((s) => { const u = pagSub(s), d = `<span class="cam-cod">${s.codigo}</span><span class="cam-tit">${esc(s.titulo)}</span>`; return `<li>${u ? `<a href="${u}" data-sub="${s.codigo}">${d}<span class="cam-est">Jugar</span></a>` : `<div class="cam-off">${d}<span class="cam-est">En construcción</span></div>`}</li>`; }).join("")}<li>${DESAFIOS[t.num] ? `<a class="cam-final" href="desafio-${t.num}.html" data-sub="D${t.num}">${ico("premio")}<span class="cam-tit">Desafío final: ${esc(DESAFIOS[t.num].titulo)}</span><span class="cam-est">Jugar</span></a>` : `<div class="cam-off cam-final">${ico("premio")}<span class="cam-tit">Desafío final del tema ${t.num}</span><span class="cam-est">En construcción</span></div>`}</li></ol></main>`,
   }));
 }
-fs.writeFileSync(path.join(SALIDA, "pendiente.html"), pagina({
-  titulo: "Fuera del prototipo · YATUSAS", desc: "Esta parte se construye en la fase 2.", clase: "p-aviso",
-  cuerpo: `<main id="contenido" class="aviso"><h1>Esta parte aún no está en el prototipo</h1><p>El glosario general y el panel «Mi progreso» están dibujados en los bocetos de <a href="../index.html#bocetos">la carpeta ux</a> y se construyen en la fase 2.</p><p>Aquí puedes probar el inicio, las páginas de tema y la misión 1.2.</p><a class="boton" href="mision-1-2.html"><span>Ir a la misión 1.2</span>${ico("sig")}</a></main>`,
-}));
 
-fs.writeFileSync(path.join(SALIDA, "indice.js"), `"use strict";\nwindow.YTS_INDICE=${JSON.stringify(INDICE)};\n`);
+// ------------------------------------------------------------------ desafíos finales
+for (const [n, D] of Object.entries(DESAFIOS)) {
+  const t = TEMAS.find((x) => x.num === +n);
+  INDICE.push({ t: `Desafío final: ${D.titulo}`, c: `Tema ${n}`, u: `desafio-${n}.html`, x: D.intro });
+  fs.writeFileSync(path.join(SALIDA, `desafio-${n}.html`), pagina({
+    titulo: `Desafío final del tema ${n}: ${D.titulo} · YATUSAS`, desc: D.intro, clase: "p-desafio", tema: t.num, guiones: ["piezas", "desafio"],
+    cuerpo: `<main id="contenido" class="mision"><div class="portada-mision" data-intro>${foto(D.portada, { clase: "paralaje", sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Desafío final · Tema ${n} ${esc(t.titulo)}</p><h1>${esc(D.titulo)}</h1><p class="lema">${esc(D.intro)}</p><p class="guia">${D.escenas.length} escenas y 3 hojas. Cada escena con errores te cuesta una hoja.</p><button type="button" class="boton" data-empezar>Aceptar el desafío ${ico("sig")}</button></div></div><div class="desafio" data-desafio hidden></div></main>`,
+    datos: { tema: t.num, escenas: D.escenas, cierre: D.cierre, insignia: D.insignia },
+  }));
+}
+
+// ------------------------------------------------------------------ glosario general: los términos de los 27 subtemas
+const TERM = new Map();
+for (const t of TEMAS) for (const s of t.subtemas) {
+  const g = (leer(RAIZ, "contenido", `T${t.num}`, `${s.codigo}.md`).replace(/\r/g, "").split(/^## Glosario\s*$/m)[1] ?? "").split(/^## /m)[0];
+  for (const [, n, d] of g.matchAll(/^-\s+\*\*(.+?)\*\*\s*:\s*(.+)$/gm)) {
+    const k = slug(n), def = sinMarcas(d).trim(); if (!TERM.has(k)) TERM.set(k, { n: sinMarcas(n), defs: [] });
+    const e = TERM.get(k), igual = e.defs.find((x) => plano2(x.d) === plano2(def)); if (igual) igual.s.push(s.codigo); else e.defs.push({ d: def, s: [s.codigo] });
+  }
+}
+function plano2(s) { return norm(s).replace(/[^a-z0-9]+/g, " ").trim(); }
+const terminos = [...TERM.entries()].map(([k, e]) => ({ k, ...e })).sort((a, b) => norm(a.n).localeCompare(norm(b.n), "es"));
+const inicial = (t) => (norm(t.n).match(/[a-z]/) ?? ["#"])[0].toUpperCase(), LETRAS = [...new Set(terminos.map(inicial))].sort();
+terminos.forEach((t) => INDICE.push({ t: t.n, c: "Glosario", u: `glosario.html#g-${t.k}`, x: t.defs[0].d }));
+fs.writeFileSync(path.join(SALIDA, "glosario.html"), pagina({
+  titulo: "Glosario · YATUSAS", desc: `${terminos.length} términos de los 8 temas de Sistemas Ambientales y Sociedades.`, clase: "p-glosario", guiones: ["glosario"],
+  cuerpo: `<main id="contenido" class="glosario"><h1>Glosario</h1><div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-glo="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-glo="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}<p data-glo-cuenta aria-live="polite">${terminos.length} términos</p></div>
+<nav class="letras" aria-label="Letras">${LETRAS.map((l) => `<a href="#letra-${l}">${l}</a>`).join("")}</nav>
+${LETRAS.map((l) => `<section class="letra" id="letra-${l}"><h2>${l}</h2><dl>${terminos.filter((t) => inicial(t) === l).map((t) => { const cs = [...new Set(t.defs.flatMap((d) => d.s))]; return `<div id="g-${t.k}" data-temas="${[...new Set(cs.map((c) => c[0]))].join(" ")}"><dt>${esc(t.n)}</dt>${t.defs.map((d) => `<dd>${esc(d.d)} ${d.s.map((c) => `<a class="glo-cod t${c[0]}" href="${MISIONES[c]?.url ?? `tema-${c[0]}.html`}" aria-label="Ir a ${c}">${c}</a>`).join(" ")}</dd>`).join("")}</div>`; }).join("")}</dl></section>`).join("\n")}</main>`,
+}));
+fs.writeFileSync(path.join(SALIDA, "progreso.html"), pagina({
+  titulo: "Mi progreso · YATUSAS", desc: "Tu nivel, tu racha, tus insignias y lo que te conviene reforzar.", clase: "p-progreso", guiones: ["piezas", "progreso"],
+  cuerpo: `<main id="contenido" class="progreso" data-progreso><h1>Mi progreso</h1><noscript><p>Activa JavaScript para ver tu progreso.</p></noscript></main>`,
+}));
+console.log(`Glosario: ${terminos.length} términos · Desafíos: ${Object.keys(DESAFIOS).join(", ")}`);
+
+fs.writeFileSync(path.join(SALIDA, "indice.js"), `"use strict";\nwindow.YTS_INDICE=${JSON.stringify(INDICE)};\nwindow.YTS_MISIONES=${JSON.stringify(INDICE_MISIONES)};\nwindow.YTS_TEMAS=${JSON.stringify(TEMAS.map((t) => ({ n: t.num, t: t.titulo, c: t.subtemas.map((s) => s.codigo), d: DESAFIOS[t.num]?.insignia.nombre })))};\n`);
 for (const f of fs.readdirSync(path.join(V2, "plantilla"))) fs.copyFileSync(path.join(V2, "plantilla", f), path.join(SALIDA, f));
 fs.cpSync(path.join(V2, "recursos"), path.join(SALIDA, "recursos"), { recursive: true });
 fs.copyFileSync(path.join(RAIZ, "recursos", "marca", "favicon-64.png"), path.join(SALIDA, "recursos", "marca", "favicon-64.png"));
@@ -269,7 +305,7 @@ for (const f of fs.readdirSync(SALIDA).filter((x) => x.endsWith(".html"))) {
   for (const [, u] of h.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (/^(https?:|\.\.\/)/.test(u)) continue;
     const [a, id] = u.split("#"), d = a ? path.join(SALIDA, a.split("?")[0]) : path.join(SALIDA, f);
-    if (!fs.existsSync(d)) { console.log("roto", f, u); mal++; } else if (id && a !== "pendiente.html" && !leer(d).includes(`id="${id}"`)) { console.log("ancla", f, u); mal++; }
+    if (!fs.existsSync(d)) { console.log("roto", f, u); mal++; } else if (id && !leer(d).includes(`id="${id}"`)) { console.log("ancla", f, u); mal++; }
   }
 }
-console.log(`Prototipo en ${SALIDA} · ${INDICE.length} entradas de búsqueda · ${mal} problemas`);
+console.log(`Sitio v2 en ${SALIDA} · ${INDICE.length} entradas de búsqueda · ${mal} problemas`);

@@ -1,0 +1,107 @@
+{
+  "titulo": "La laguna en disputa",
+  "portada": "d1-laguna",
+  "intro": "Una empresa quiere sacar arena de la orilla de la laguna Azul, y el pueblo debe decidir. Tú asesoras a la alcaldía. El lugar es inventado; las ideas son las de las misiones 1.1, 1.2 y 1.3.",
+  "escenas": [
+    {
+      "de": "1.1",
+      "texto": "En la asamblea hablan tres vecinos.",
+      "reto": {
+        "tipo": "clasifica",
+        "pregunta": "¿Qué postura tiene cada uno?",
+        "grupos": ["Ecocéntrica", "Antropocéntrica", "Tecnocéntrica"],
+        "items": [
+          { "t": "«Con una buena ley y multas podemos usarla sin dañarla»", "g": 1, "por": "Propone gestionar la laguna con reglas." },
+          { "t": "«La laguna vale por sí misma: hay que dejarla en paz»", "g": 0, "por": "Da valor propio a la naturaleza." },
+          { "t": "«No se preocupen: una máquina nueva limpiará el agua»", "g": 2, "por": "Confía en que la tecnología lo resolverá." }
+        ]
+      }
+    },
+    {
+      "de": "1.1",
+      "texto": "La alcaldía quiere saber qué valora todo el pueblo.",
+      "reto": {
+        "tipo": "elige",
+        "pregunta": "¿A quién le haces la encuesta?",
+        "opciones": ["A quienes trabajan en la empresa", "A quienes protestan en la plaza", "A una muestra que represente a todo el pueblo"],
+        "correcta": 2,
+        "explicacion": "La muestra debe ser suficiente y representativa, con las mismas preguntas para todos."
+      }
+    },
+    {
+      "de": "1.2",
+      "texto": "Dibujas la laguna como un sistema.",
+      "reto": {
+        "tipo": "clasifica",
+        "pregunta": "¿Es un almacenamiento o un flujo?",
+        "grupos": ["Almacenamiento", "Flujo"],
+        "items": [
+          { "t": "El agua de la laguna", "g": 0, "por": "Es materia acumulada: una caja." },
+          { "t": "La lluvia que cae", "g": 1, "por": "Lleva agua hacia la laguna: una flecha." },
+          { "t": "El río que sale", "g": 1, "por": "Se lleva agua: es una salida." },
+          { "t": "Los peces", "g": 0, "por": "Son biomasa: materia y energía acumuladas." }
+        ]
+      }
+    },
+    {
+      "de": "1.2",
+      "texto": "La laguna recibe luz, agua y nutrientes; y pierde agua y calor.",
+      "reto": {
+        "tipo": "elige",
+        "pregunta": "¿Qué tipo de sistema es?",
+        "opciones": ["Abierto", "Cerrado", "No es un sistema"],
+        "correcta": 0,
+        "explicacion": "Intercambia materia y energía con su entorno. Por eso, lo que pase en la orilla la afecta."
+      }
+    },
+    {
+      "de": "1.2",
+      "texto": "Imaginas qué pasaría si sacan la arena de la orilla.",
+      "reto": {
+        "tipo": "ordena",
+        "pregunta": "Toca los pasos en orden.",
+        "inicio": "Todo empieza en la orilla.",
+        "pasos": ["Se arrancan las plantas de la orilla", "La tierra suelta cae al agua", "El agua se enturbia", "Llega menos luz al fondo", "Mueren todavía más plantas"],
+        "explicacion": "Cada vuelta empeora la anterior: es retroalimentación positiva, y puede llevar a un punto de inflexión."
+      }
+    },
+    {
+      "de": "1.2",
+      "texto": "La alcaldía pide un plan para que la laguna aguante los cambios.",
+      "reto": {
+        "tipo": "elige",
+        "pregunta": "¿Qué plan la hace más resiliente?",
+        "opciones": ["Criar solo el pez que mejor se vende", "Proteger muchas especies y conservar su nivel de agua", "Sacar agua hasta dejarla a la mitad"],
+        "correcta": 1,
+        "explicacion": "La resiliencia aumenta con la diversidad y con el tamaño de los almacenamientos."
+      }
+    },
+    {
+      "de": "1.3",
+      "texto": "Ya hay un acuerdo. Revisas sus medidas.",
+      "reto": {
+        "tipo": "clasifica",
+        "pregunta": "¿Qué pilar de la sostenibilidad cuida cada una?",
+        "grupos": ["Ambiental", "Social", "Económico"],
+        "items": [
+          { "t": "Una zona sin extracción, para que vuelvan las plantas", "g": 0, "por": "Permite que el ecosistema se regenere." },
+          { "t": "Mantener la fiesta tradicional en la orilla", "g": 1, "por": "Protege la cultura y la comunidad." },
+          { "t": "Empleos de turismo que duren muchos años", "g": 2, "por": "Cubre las necesidades de hoy y también las del futuro." }
+        ]
+      }
+    },
+    {
+      "de": "1.3",
+      "texto": "Último dato: la huella ecológica del pueblo es de 2,1 hectáreas globales por persona, y su biocapacidad, de 2,6.",
+      "reto": {
+        "tipo": "elige",
+        "pregunta": "¿Qué informas a la alcaldía?",
+        "opciones": ["El pueblo ya no es sostenible", "Falta conocer el PIB para saberlo", "El pueblo consume menos de lo que su territorio puede reponer"],
+        "correcta": 2,
+        "explicacion": "La huella es menor que la biocapacidad. Si algún día la supera, dejará de ser sostenible."
+      }
+    }
+  ],
+  "cierre": "La laguna sigue viva, y el pueblo también. Usaste perspectivas, sistemas y sostenibilidad en un mismo caso.",
+  "insignia": { "nombre": "Raíces firmes", "texto": "Dominas los fundamentos: perspectivas, sistemas y sostenibilidad." }
+}
