@@ -148,9 +148,8 @@
   - Prueba nueva: grupo `k` (reproduce videos de verdad; necesita internet). Prueba completa: `herramientas/probar_todo.ps1`.
 - **Siguiente:** revisión del usuario de los 8 temas; con su visto bueno, FASE 3 (control y publicación sin cuentas, con cabeceras de seguridad).
 
-## Portadas 3D, demo de los juegos y quiz de 3 intentos (pedido del usuario, 29-12-2026)
-- **Portadas de los 8 temas:** foto real completa (3:2, sin recorte) y con movimiento 3D, en el inicio y dentro del tema. Se generan con `herramientas/portadas_3d.py` (mapa de profundidad propio de cada foto; la Tierra gira sobre una esfera; el colibrí se separa del fondo) → `v2/recursos/portadas/tema-N.webp` y `.mp4` (3 MB en total). Se mueven solo al verse; botón «Detener el movimiento»; quietas si el equipo pide menos movimiento. Crédito con «Adaptada: movimiento 3D de YATUSAS» (temas 3 y 7: misma licencia CC BY-SA).
-- **Portadas de misiones y desafíos:** foto completa, con inclinación 3D al entrar y al pasar el cursor.
+## Portadas en 2D, demo de los juegos y quiz de 3 intentos (29-12-2026)
+- **DECISIÓN DEL USUARIO (29-12-2026): «NO ME GUSTAN LAS IMÁGENES CON MOVIMIENTO (…) QUE TODO SEA EN 2D».** Portadas de temas, misiones y desafíos: foto fija, completa, con su proporción real y sin efectos (sin video, inclinación ni paralaje). La Tierra (cuadrada) va sobre negro en 3:2. Las tarjetas de memoria ya no giran en 3D. No volver a proponer 3D ni movimiento en fotos. El intento 3D está apartado en `respaldo_portadas_3d/` (no se publica ni se borra).
 - **Demo de cada juego:** `v2/plantilla/demo.js`. Trabaja sobre el juego real: oscurece el resto, una flecha señala y una mano muestra el gesto. Se abre sola la primera vez en cada misión; después, botón «¿Cómo se juega?». Los retos y desafíos tienen el botón. Un juego nuevo necesita sus pasos en `PASOS`.
 - **Quiz:** 3 intentos (cada error gasta uno). Sin intentos, la única salida es «Volver al inicio de la misión»; el quiz empieza otra vez desde la pregunta 1, con las preguntas en otro orden (las opciones no se mezclan: hay explicaciones que dicen «la primera opción»). El desafío final conserva sus 3 hojas.
-- Pruebas nuevas en `probar_v2.mjs`: grupos `l`, `m` (demos) y `n`, `o` (portadas). Al publicar, la CSP necesita `media-src 'self'`.
+- Pruebas nuevas en `probar_v2.mjs`: grupos `l`, `m` (demos) y `n`, `o` (portadas completas y fijas).

@@ -1,0 +1,2439 @@
+{
+ "tema-1": {
+  "alt": "La Tierra completa vista desde el espacio",
+  "autor": "Harrison Schmitt / Apollo 17",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble,_AS17-148-22727.jpg",
+  "w": 1280,
+  "h": 1280
+ },
+ "tema-2": {
+  "alt": "Mangle con sus raíces aéreas dentro del agua",
+  "autor": "James St. John",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rhizophora_mangle_(red_mangrove)_(San_Salvador_Island,_Bahamas)_1_(15784499775).jpg",
+  "w": 1280,
+  "h": 851
+ },
+ "tema-3": {
+  "alt": "Colibrí cola de espátula posado en una rama",
+  "autor": "Thibaud Aronson",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://www.inaturalist.org/photos/114707771",
+  "w": 1280,
+  "h": 853
+ },
+ "tema-4": {
+  "alt": "Lago de altura con montañas nevadas detrás",
+  "autor": "Miradas.com.br",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/56649646@N02/5914066651",
+  "w": 1024,
+  "h": 642
+ },
+ "tema-5": {
+  "alt": "Andenes de cultivo de Tipón, en el Cusco",
+  "autor": "Emmanuel Dyan",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/17616316@N00/4286040587",
+  "w": 1024,
+  "h": 680
+ },
+ "tema-6": {
+  "alt": "Capa de la atmósfera sobre las nubes, vista desde el espacio",
+  "autor": "NASA Earth Observatory",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Top_of_Atmosphere.jpg",
+  "w": 1280,
+  "h": 850
+ },
+ "tema-7": {
+  "alt": "Laguna en el salar de Atacama al atardecer",
+  "autor": "Francesco Mocellin",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "tema-8": {
+  "alt": "Edificios de la ciudad de Lima vistos desde lo alto",
+  "autor": "Federico",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:City_of_Lima,_Peru.jpg",
+  "w": 1024,
+  "h": 768
+ },
+ "1.2-bosque": {
+  "alt": "Bosque lluvioso con troncos cubiertos de musgo",
+  "autor": "Olympic National Park",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Hoh_Rainforest,_mossy_log_tree_NPS_Photo_(16680304244).jpg",
+  "w": 1280,
+  "h": 823
+ },
+ "1.2-arbol": {
+  "alt": "Roble solitario junto a un campo de cebada",
+  "autor": "Simon Mortimer",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barley_field_and_lone_oak_tree_-_geograph.org.uk_-_6170865.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-hojarasca": {
+  "alt": "Suelo de un bosque cubierto de hojas secas y pequeños hongos",
+  "autor": "Z3lvs",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Forest_floor_with_small_mushrooms_and_a_fallen_orange_maple_leaf,_Potawatomi_State_Park,_Wisconsin.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.2-biosfera2": {
+  "alt": "Gran invernadero de vidrio de Biosfera 2, en Arizona",
+  "autor": "Daniel Oberhaus",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Biosphere_2.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-bromelia": {
+  "alt": "Bromelias con flores moradas",
+  "autor": "Chad Landry",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bromeliad_-_Guzmania_Lingulata.jpg",
+  "w": 1280,
+  "h": 852
+ },
+ "1.2-margaritas": {
+  "alt": "Margaritas blancas vistas desde abajo",
+  "autor": "Steinar Engeland steinart",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Daisies_from_below_(Unsplash).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-dosel": {
+  "alt": "Dosel de un bosque nuboso con montañas al fondo",
+  "autor": "Cephas",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Monteverde_Costa_Rica_03.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-hielo_artico": {
+  "alt": "Científicos toman muestras sobre el hielo del Ártico junto a un barco",
+  "autor": "Kathryn Hansen",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Arctic_sea_ice_melt_(956).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.2-eutrofizacion": {
+  "alt": "Lago con parte de su superficie cubierta de algas",
+  "autor": "Smaack",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Eutrophied_lake_-_Maack_-_200908_02.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.2-lobos": {
+  "alt": "Lobo de pelaje oscuro mirando de frente",
+  "autor": "Shanthanu Bhardwaj",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gray_Wolf_(7828692538).jpg",
+  "w": 1280,
+  "h": 955
+ },
+ "1.2-lago": {
+  "alt": "Lago Titicaca cerca de Capachica, en el Perú",
+  "autor": "Miro Denck",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lake_Titicaca_near_Capachica,_Peru.jpg",
+  "w": 1280,
+  "h": 858
+ },
+ "1.2-pradera": {
+  "alt": "Pradera de pastos altos con flores amarillas",
+  "autor": "U.S. Fish and Wildlife Service - Midwest Region",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Konza_Prairie_(19565258179).jpg",
+  "w": 1280,
+  "h": 814
+ },
+ "1.1-atolon": {
+  "alt": "Atolones y arrecifes de las Maldivas vistos desde el aire",
+  "autor": "Luka Peternel",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Guriadhoo-2019-aerial-view-Luka-Peternel.jpg",
+  "w": 1280,
+  "h": 997
+ },
+ "1.1-male": {
+  "alt": "La isla de Malé, capital de las Maldivas, rodeada de mar",
+  "autor": "Shahee Ilyas",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Male-total.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.1-mina": {
+  "alt": "Máquina gigante en la mina de carbón Black Thunder, en Wyoming",
+  "autor": "KimonBerlin",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:%22Ursa_Major%22_dragline_at_Black_Thunder_Coal_Mine_(3911596414).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.1-marcha": {
+  "alt": "Marcha de estudiantes por el clima en una plaza",
+  "autor": "Ehitaja",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:School_strike_for_climate_in_Tartu%2C_Estonia%2C_on_March_15%2C_2019_07.jpg",
+  "w": 1280,
+  "h": 720
+ },
+ "1.1-ballena": {
+  "alt": "Ballena jorobada saltando fuera del agua",
+  "autor": "NPS / Kaitlin Thoreson",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_Breaching_in_Hervey_Bay%2C_Alaska.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.1-censo": {
+  "alt": "Encuestador con una tableta en una comunidad de Bangladés",
+  "autor": "Vugon kumar",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Digital_Census_Bangladesh_2022_Enumerator_Self_Portrait.jpg",
+  "w": 957,
+  "h": 1280
+ },
+ "1.1-uluru": {
+  "alt": "Uluru, la gran roca roja del centro de Australia",
+  "autor": "Dietmar Rabich",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3636.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.1-desalinizadora": {
+  "alt": "Tuberías de una planta desalinizadora en Almería",
+  "autor": "David Martínez Vicente",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/42215050@N05/6816041887",
+  "w": 1024,
+  "h": 768
+ },
+ "1.1-earthrise": {
+  "alt": "La Tierra asomando sobre el horizonte de la Luna",
+  "autor": "NASA / Bill Anders",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+  "w": 1280,
+  "h": 1280
+ },
+ "d1-laguna": {
+  "alt": "Lago de agua clara entre montañas",
+  "autor": "David Fallas",
+  "licencia": "CC0",
+  "url": "https://wordpress.org/photos/photo/4186a5e9eb/",
+  "w": 1280,
+  "h": 960
+ },
+ "1.3-eolico": {
+  "alt": "Turbinas eólicas sobre una montaña",
+  "autor": "Flyttblock",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Wind_farm_on_snowy_mountain_landscape_Turkey_01.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.3-troncos": {
+  "alt": "Troncos apilados junto a un camino forestal",
+  "autor": "Trevor Littlewood",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Timber_stacks_beside_forest_road_-_geograph.org.uk_-_6888716.jpg",
+  "w": 1280,
+  "h": 916
+ },
+ "1.3-bisontes": {
+  "alt": "Bisontes europeos en fila sobre la nieve",
+  "autor": "RedPandaRomania",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Zimbri_%C3%AEn_s%C4%83lb%C4%83ticie.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.3-niyamgiri": {
+  "alt": "Campos verdes al pie de la montaña Niyamgiri, en la India",
+  "autor": "Pillai Sree Vidya",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Niyamagiri_hill_01.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.3-mercado": {
+  "alt": "Mercado de pescados lleno de compradores",
+  "autor": "John Espinoza",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:The_seafood_market_largest_in_Latin_America_is_completely_filled_in_holy_week..JPG",
+  "w": 1280,
+  "h": 853
+ },
+ "1.3-brundtland": {
+  "alt": "Gro Harlem Brundtland, que dirigió el Informe Brundtland",
+  "autor": "GAD",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Gro_Harlem_Brundtland_2009.jpg",
+  "w": 1094,
+  "h": 1280
+ },
+ "1.3-terranova_pesca": {
+  "alt": "Botes de pesca en un puerto de Terranova",
+  "autor": "ALAN SCHMIERER",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:NEWFOUNDLAND_-_21_(11117458196).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.3-tala_rasa": {
+  "alt": "Ladera cubierta de restos de árboles talados",
+  "autor": "U.S. Forest Service- Pacific Northwest Region",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Clearcut_log_truck_(25457705296).jpg",
+  "w": 1280,
+  "h": 829
+ },
+ "1.3-bhopal": {
+  "alt": "Fábrica de pesticidas de Bhopal en 1985",
+  "autor": "Bhopal Medical Appeal, Martin Stott",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Union_Carbide_pesticide_factory,_Bhopal,_India,_1985.jpg",
+  "w": 1280,
+  "h": 784
+ },
+ "1.3-bicicleta": {
+  "alt": "Ciclovía con plantas en una ciudad",
+  "autor": "David Edgar",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cycle_lane_on_Oxford_Road,_Manchester_with_counter.jpg",
+  "w": 1046,
+  "h": 1280
+ },
+ "1.3-muestreo_rio": {
+  "alt": "Dos personas buscan invertebrados en una muestra de río",
+  "autor": "U.S. Fish and Wildlife Service Southeast Region",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Searching_for_macroinvertebrates_(5574780838).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "1.3-vacas": {
+  "alt": "Ganado en un corral de engorde",
+  "autor": "Quintin Soloviev",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Beef_cattle_in_a_feedlot_in_New_Mexico.jpg",
+  "w": 1280,
+  "h": 921
+ },
+ "1.3-voluntarios": {
+  "alt": "Voluntarios de ciencia ciudadana junto a una laguna",
+  "autor": "Mount Rainier NPS",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Citizen_Science_Volunteers_-_44049015302.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.3-asamblea_onu": {
+  "alt": "Sala de la Asamblea General de la ONU",
+  "autor": "Basil D Soufi",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:United_Nations_General_Assembly_Hall_(3).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.3-luces_noche": {
+  "alt": "América de noche vista desde el espacio",
+  "autor": "NASA Earth Observatory",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Black_Marble_Americas.jpg",
+  "w": 1280,
+  "h": 1280
+ },
+ "1.3-amsterdam": {
+  "alt": "Casas junto a un canal de Ámsterdam",
+  "autor": "Basile Morin",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Colorful_canal_houses_at_golden_hour_in_Damrak_avenue_Amsterdam_the_Netherlands.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "1.3-reparacion": {
+  "alt": "Un hombre trabaja en un taller de reparación",
+  "autor": "Redaktion NdW",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Repair_Lab_(48115819418).jpg",
+  "w": 1280,
+  "h": 855
+ },
+ "1.3-bacalao": {
+  "alt": "Bacalao del Atlántico nadando",
+  "autor": "Wilhelm Thomas Fiege",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Atlantic_Cod,_Atlantischer_Kabeljau_(Gadus_morhua).jpg",
+  "w": 1280,
+  "h": 854
+ },
+ "2.1-elefantes": {
+  "alt": "Tres elefantes, uno de ellos cría, en la sabana",
+  "autor": "Ray in Manila",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/21186555@N07/50627864261",
+  "w": 1023,
+  "h": 688
+ },
+ "2.1-mula": {
+  "alt": "Una mula mira a la cámara desde su corral",
+  "autor": "NasserHalaweh",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Equidae_E._africanus_asinus_x_E._ferus_caballus_(Mule).jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "2.1-museo_insectos": {
+  "alt": "Caja de museo con escarabajos ordenados por especie",
+  "autor": "Natural History Museum:  Coleoptera Section from South Kensingon, London, UK",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Drawer_31_from_the_Vorisek_collection_of_Cerambycidae_(Natural_History_Museum,_London)_(32134869383).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "2.1-disco_secchi": {
+  "alt": "Una científica mide el agua desde un bote",
+  "autor": "Bilous Olena",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kaniv_Reservoir_Expedition_5.jpg",
+  "w": 868,
+  "h": 1280
+ },
+ "2.1-reinita": {
+  "alt": "Reinita de Kirtland, de pecho amarillo, posada en una rama",
+  "autor": "Andrew C",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kirtland%27s_Warbler_(Setophaga_kirtlandii)_(26808803076).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "2.1-coral": {
+  "alt": "Pólipos de coral que brillan de color verde",
+  "autor": "Christian Gloor from Wakatobi Dive Resort, Indonesia",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Coral_polyps_(11956122323).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "2.1-langostas": {
+  "alt": "Langostas del desierto vuelan sobre una carretera",
+  "autor": "Adam Matan",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Desert_Locust_swarm.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "2.1-multitud": {
+  "alt": "Calle del centro de Lima llena de gente",
+  "autor": "mckaysavage",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/56796376@N00/7012596919",
+  "w": 1024,
+  "h": 683
+ },
+ "2.1-cuadrante": {
+  "alt": "Dos personas con traje de buceo muestrean dentro del agua",
+  "autor": "acer_science",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/133626298@N04/24730237446",
+  "w": 1024,
+  "h": 768,
+  "pie": "Muestreo de arrecifes de ostras en Alabama."
+ },
+ "2.1-serengeti": {
+  "alt": "Cebras y ñus en una pradera africana",
+  "autor": "wwarby",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/26782864@N00/2405375042",
+  "w": 1024,
+  "h": 768
+ },
+ "2.1-pisaster": {
+  "alt": "Estrella de mar ocre sobre rocas con algas",
+  "autor": "Weather Together",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/145331624@N04/28428758646",
+  "w": 1024,
+  "h": 1024
+ },
+ "2.1-aguti": {
+  "alt": "Un agutí come sentado en el suelo del bosque",
+  "autor": "Wagner Machado Carlos Lemes",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/88284858@N00/11505981775",
+  "w": 1023,
+  "h": 752
+ },
+ "2.1-renos": {
+  "alt": "Un grupo de renos corre por una pradera",
+  "autor": "Giles Laurent",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:193_Herd_of_Reindeers_running_in_Southern_Iceland_Photo_by_Giles_Laurent.jpg",
+  "w": 1280,
+  "h": 854,
+  "pie": "Renos en Islandia."
+ },
+ "2.2-hongos": {
+  "alt": "Hongos anaranjados que crecen sobre un tronco caído",
+  "autor": "Thomas Shahan 3",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/49580580@N02/50385982028",
+  "w": 1024,
+  "h": 683
+ },
+ "2.2-hoja_luz": {
+  "alt": "Luz que atraviesa una hoja verde",
+  "autor": "Image Catalog",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/132795455@N08/18027332976",
+  "w": 1024,
+  "h": 768
+ },
+ "2.2-termografia": {
+  "alt": "Imagen térmica de un animal: las zonas calientes brillan más",
+  "autor": "jurvetson",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/44124348109@N01/2118342850",
+  "w": 1024,
+  "h": 801
+ },
+ "2.2-lombriz": {
+  "alt": "Lombriz de tierra sobre el suelo",
+  "autor": "Ivan Radic",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/26344495@N05/10744798896",
+  "w": 1024,
+  "h": 685
+ },
+ "2.2-oveja": {
+  "alt": "Rebaño de ovejas en una ladera verde",
+  "autor": "blmcalifornia",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/50976304@N07/7136289043",
+  "w": 1024,
+  "h": 683
+ },
+ "2.2-arenques": {
+  "alt": "Muchos arenques recién pescados",
+  "autor": "16:9clue",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/53255320@N07/6805917663",
+  "w": 1024,
+  "h": 576
+ },
+ "2.2-balanza": {
+  "alt": "Balanza de laboratorio con una muestra",
+  "autor": "XericX",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/32861178@N00/16525630324",
+  "w": 1024,
+  "h": 683
+ },
+ "2.2-microplasticos": {
+  "alt": "Fragmentos de microplástico de muchos colores",
+  "autor": "Oregon State University",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/33247428@N08/21282786668",
+  "w": 1024,
+  "h": 673
+ },
+ "2.2-central": {
+  "alt": "Central eléctrica con una columna de humo al atardecer",
+  "autor": "Rennett Stowe",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/10393601@N08/3518071026",
+  "w": 1024,
+  "h": 797
+ },
+ "2.2-aguila_calva": {
+  "alt": "Águila calva de perfil",
+  "autor": "Opt1mus76",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/62974691@N08/8626880581",
+  "w": 1024,
+  "h": 768
+ },
+ "2.3-bosque_maduro": {
+  "alt": "Bosque maduro de árboles muy altos",
+  "autor": "Ken Lund",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/75683070@N00/219346064",
+  "w": 1024,
+  "h": 768
+ },
+ "2.3-hojarasca": {
+  "alt": "Hojas secas en el suelo de un bosque",
+  "autor": "grace_kat",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/13835286@N06/5868472387",
+  "w": 1024,
+  "h": 768
+ },
+ "2.3-carbon_mina": {
+  "alt": "Mina de carbón a cielo abierto",
+  "autor": "U.S. Department of Agriculture",
+  "licencia": "CC0",
+  "url": "https://www.rawpixel.com/image/3261751/free-photo-image-mining-coal-mine",
+  "w": 1280,
+  "h": 854
+ },
+ "2.3-oceano": {
+  "alt": "Olas del mar en una orilla",
+  "autor": "jlodder",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/45040421@N06/6020720070",
+  "w": 1024,
+  "h": 683
+ },
+ "2.3-bosque_quemado": {
+  "alt": "Bosque con el suelo cubierto de ceniza tras un incendio",
+  "autor": "Coconino NF Photography",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/42034606@N05/14712412216",
+  "w": 1024,
+  "h": 768
+ },
+ "2.3-cultivo_cobertura": {
+  "alt": "Campo cubierto de plantas bajas que protegen el suelo",
+  "autor": "Binder Of Daemons",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/51035721459@N01/4194646014",
+  "w": 1024,
+  "h": 768
+ },
+ "2.3-arrecife": {
+  "alt": "Arrecife de coral con peces pequeños",
+  "autor": "NOAA's National Ocean Service",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/40322276@N04/5514332777",
+  "w": 1024,
+  "h": 768
+ },
+ "2.3-plantar": {
+  "alt": "Una bióloga planta un árbol en el bosque",
+  "autor": "USFWS/Southeast",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/41464593@N02/10344310516",
+  "w": 1024,
+  "h": 683
+ },
+ "2.3-amazonia_humo": {
+  "alt": "Humo de incendios sobre la Amazonía visto desde el espacio",
+  "autor": "NASA Goddard Photo and Video",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/24662369@N07/27374763563",
+  "w": 1024,
+  "h": 603
+ },
+ "2.4-tundra": {
+  "alt": "Tundra cubierta de algodón ártico",
+  "autor": "subarcticmike",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/31856336@N03/5952951634",
+  "w": 1024,
+  "h": 625
+ },
+ "2.4-tormenta": {
+  "alt": "Nube de tormenta que crece detrás de unas colinas",
+  "autor": "thienzieyung",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/26978304@N08/7093224401",
+  "w": 1024,
+  "h": 768
+ },
+ "2.4-saguaro": {
+  "alt": "Cactus saguaro con la punta en forma de abanico",
+  "autor": "BLMArizona",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/141771506@N07/26606962822",
+  "w": 1023,
+  "h": 718
+ },
+ "2.4-itcz": {
+  "alt": "América y sus nubes vistas desde el espacio",
+  "autor": "NASA Goddard Photo and Video",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/24662369@N07/13989104603",
+  "w": 1024,
+  "h": 1024
+ },
+ "2.4-humboldt": {
+  "alt": "Pelícanos peruanos y un pingüino de Humboldt sobre las rocas",
+  "autor": "Nature.Catcher",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/96826734@N08/16806605953",
+  "w": 1024,
+  "h": 683
+ },
+ "2.4-linea_arboles": {
+  "alt": "Bosque que termina a media ladera en los Alpes",
+  "autor": "Brian Haas",
+  "licencia": "CC0",
+  "url": "https://wordpress.org/photos/photo/116a44cc30/",
+  "w": 1280,
+  "h": 960
+ },
+ "2.4-nevado": {
+  "alt": "Nevado Huascarán, en la Cordillera Blanca",
+  "autor": "Dick Culbert",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/92252798@N07/25382453515",
+  "w": 1024,
+  "h": 503,
+  "pie": "Huascarán."
+ },
+ "2.5-musgo": {
+  "alt": "Rocas cubiertas de musgo dentro de un bosque",
+  "autor": "Image Catalog",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/132795455@N08/19129426146",
+  "w": 1023,
+  "h": 685
+ },
+ "2.5-costa_rocosa": {
+  "alt": "Costa rocosa con vegetación en la parte alta",
+  "autor": "Kirt Edblom",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/27190564@N02/15665920451",
+  "w": 1024,
+  "h": 683
+ },
+ "2.5-transecto_costa": {
+  "alt": "Dos científicas registran datos junto a una cinta sobre las rocas",
+  "autor": "USFWS Pacific Southwest Region",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/54430347@N04/26373321933",
+  "w": 1024,
+  "h": 768
+ },
+ "2.5-liquen": {
+  "alt": "Líquenes de colores sobre una roca",
+  "autor": "Accretion Disc",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/23642145@N00/6402481603",
+  "w": 1024,
+  "h": 768
+ },
+ "2.5-morrena": {
+  "alt": "Glaciares y montañas nevadas vistos desde el aire",
+  "autor": "subarcticmike",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/31856336@N03/7048837663",
+  "w": 1024,
+  "h": 623
+ },
+ "2.5-roble": {
+  "alt": "Bosque en otoño con el suelo cubierto de hojas",
+  "autor": "Tatters ✾",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/62938898@N00/10636135415",
+  "w": 1024,
+  "h": 681
+ },
+ "2.5-sabana_fuego": {
+  "alt": "Fuego en un pastizal con arbustos",
+  "autor": "U. S. Fish and Wildlife Service - Northeast Region",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/43322816@N08/5474620598",
+  "w": 1024,
+  "h": 768
+ },
+ "2.5-volcan": {
+  "alt": "El volcán Anak Krakatau echa humo sobre el mar",
+  "autor": "buitenzorger",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/8386964@N03/7995726287",
+  "w": 1024,
+  "h": 683,
+  "pie": "Anak Krakatau."
+ },
+ "2.5-campo_abandonado": {
+  "alt": "Campo abandonado con piedras en fila junto al mar",
+  "autor": "Mary Gillham Archive Project",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/139791896@N06/34485812606",
+  "w": 1024,
+  "h": 626,
+  "pie": "Campo abandonado en Irlanda."
+ },
+ "2.2-sol_bosque": {
+  "alt": "La luz del sol entra entre las copas de un bosque",
+  "autor": "Nicholas_T",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/14922165@N00/9779344156",
+  "w": 1024,
+  "h": 683
+ },
+ "2.4-selva": {
+  "alt": "Selva amazónica cerca de Puerto Maldonado",
+  "autor": "Ivan Mlinaric",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/22399204@N08/3187862336",
+  "w": 1023,
+  "h": 685
+ },
+ "2.2-mineria": {
+  "alt": "Imagen satelital de la minería de oro ilegal junto a un río de Madre de Dios",
+  "autor": "Coordenação-Geral de Observação da Terra",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Garimpo_de_ouro_ilegal_na_Amaz%C3%B4nia_em_Madre_de_Dios,_Per%C3%BA.jpg",
+  "w": 1280,
+  "h": 721,
+  "pie": "Madre de Dios desde el espacio."
+ },
+ "d2-humedal": {
+  "alt": "Carrizos secos alrededor de un humedal",
+  "autor": "ahisgett",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/37804979@N00/4326149986",
+  "w": 1024,
+  "h": 647
+ },
+ "3.1-tortuga": {
+  "alt": "Tortuga gigante comiendo hierba",
+  "autor": "5of7",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/53936799@N05/5526603796",
+  "w": 1024,
+  "h": 683
+ },
+ "3.1-colibri": {
+  "alt": "Macho de colibrí cola de espátula con sus dos raquetas",
+  "autor": "Thibaud Aronson",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://www.inaturalist.org/photos/114707771",
+  "w": 1280,
+  "h": 853
+ },
+ "3.1-kinabalu": {
+  "alt": "Monte Kinabalu entre nubes",
+  "autor": "berniedup",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/65695019@N07/6658735769",
+  "w": 1024,
+  "h": 768
+ },
+ "3.1-guepardos": {
+  "alt": "Cría de guepardo",
+  "autor": "Steve Wilson - over 10 million views Thanks !!",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/26811962@N05/10803434766",
+  "w": 1023,
+  "h": 676
+ },
+ "3.1-bosque_nuboso": {
+  "alt": "Bosque nuboso con árboles muy altos",
+  "autor": "Cristóbal Alvarado Minic",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/27478499@N04/3207580447",
+  "w": 1024,
+  "h": 768
+ },
+ "3.1-darwin": {
+  "alt": "Retrato de Charles Darwin sentado",
+  "autor": "L2F1",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/40686262@N05/5670753788",
+  "w": 815,
+  "h": 1024
+ },
+ "3.1-sinsonte": {
+  "alt": "Sinsonte sobre una playa de arena rojiza",
+  "autor": "derek.simeone",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/127159704@N02/36855772814",
+  "w": 1024,
+  "h": 683
+ },
+ "3.1-perros": {
+  "alt": "Tres perros de razas distintas",
+  "autor": "Tobyotter",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/78428166@N00/4415190041",
+  "w": 1024,
+  "h": 768
+ },
+ "3.1-alpes": {
+  "alt": "Cordillera nevada con paredes de roca",
+  "autor": "James E. Petts",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/14730981@N08/37395397315",
+  "w": 1024,
+  "h": 768
+ },
+ "3.1-selva": {
+  "alt": "Dosel de una selva tropical",
+  "autor": "halseike",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/99624358@N00/5344010084",
+  "w": 1024,
+  "h": 768
+ },
+ "3.1-escarabajo": {
+  "alt": "Escarabajo negro sobre el suelo del bosque",
+  "autor": "Lennart Tange",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/77856868@N04/7236316916",
+  "w": 1024,
+  "h": 683
+ },
+ "3.1-observadores": {
+  "alt": "Tres personas muestrean insectos con redes junto a un arroyo",
+  "autor": "Mount Rainier NPS",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/78037339@N03/44094809031",
+  "w": 1024,
+  "h": 697
+ },
+ "3.2-loros": {
+  "alt": "Guacamayo rojo posado en una rama",
+  "autor": "Andy Hay",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/29172291@N00/30407219098",
+  "w": 1024,
+  "h": 683
+ },
+ "3.2-titicaca": {
+  "alt": "Balsa de totora en el lago Titicaca",
+  "autor": "wallygrom",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/33037982@N04/3399304325",
+  "w": 1024,
+  "h": 666
+ },
+ "3.2-lince": {
+  "alt": "Lince ibérico echado a la sombra",
+  "autor": "Frank.Vassen",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/42244964@N03/32609200053",
+  "w": 1024,
+  "h": 671
+ },
+ "3.2-pangolin": {
+  "alt": "Pangolín sobre un tronco",
+  "autor": "romana klee",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/28581290@N08/8206934763",
+  "w": 1024,
+  "h": 720
+ },
+ "3.2-palma": {
+  "alt": "Selva junto a un terreno deforestado, vistos desde el aire",
+  "autor": "berniedup",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/65695019@N07/15263177368",
+  "w": 1024,
+  "h": 744
+ },
+ "3.2-pez_leon": {
+  "alt": "Pez león de aletas rayadas",
+  "autor": "Charles Patrick Ewing",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/132033298@N04/29356679254",
+  "w": 1024,
+  "h": 683
+ },
+ "3.2-puya": {
+  "alt": "Puyas de Raimondi en una ladera andina",
+  "autor": "tacowitte",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/31817492@N00/7868552770",
+  "w": 1024,
+  "h": 768
+ },
+ "3.2-rinoceronte": {
+  "alt": "Rinoceronte con su cría en la sabana",
+  "autor": "JULIAN MASON",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/30937273@N06/3520107213",
+  "w": 1023,
+  "h": 685
+ },
+ "3.2-aguila": {
+  "alt": "Águila que vuela junto a su nido",
+  "autor": "U. S. Fish and Wildlife Service - Northeast Region",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/43322816@N08/7050464315",
+  "w": 1024,
+  "h": 956
+ },
+ "3.2-plastico": {
+  "alt": "Plásticos y restos de algas acumulados",
+  "autor": "Kevin Krejci",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/48889057888@N01/4408273247",
+  "w": 1024,
+  "h": 681
+ },
+ "3.3-bosque_nativo": {
+  "alt": "Sendero en un bosque húmedo con helechos",
+  "autor": "virginsuicide photography",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/28269958@N07/4915298184",
+  "w": 1024,
+  "h": 768
+ },
+ "3.3-lobo": {
+  "alt": "Lobos grises descansan junto a unos troncos",
+  "autor": "jurvetson",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/44124348109@N01/4746194998",
+  "w": 1024,
+  "h": 766
+ },
+ "3.3-manu": {
+  "alt": "Atardecer sobre un río amazónico",
+  "autor": "Ivan Mlinaric",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/22399204@N08/3185582561",
+  "w": 1023,
+  "h": 685
+ },
+ "3.3-vinca": {
+  "alt": "Flores rosadas de la vinca de Madagascar",
+  "autor": "Dinesh Valke",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/91314344@N00/368807490",
+  "w": 1024,
+  "h": 768
+ },
+ "3.3-jardin_botanico": {
+  "alt": "Invernadero de un jardín botánico",
+  "autor": "mattriley89",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/114203744@N07/15105080538",
+  "w": 1024,
+  "h": 680
+ },
+ "3.3-panda": {
+  "alt": "Dos pandas gigantes comen bambú",
+  "autor": "Judy Gallagher",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/52450054@N04/6315478987",
+  "w": 1024,
+  "h": 683
+ },
+ "3.3-semillas": {
+  "alt": "Laboratorio de un banco de semillas",
+  "autor": "jaygooby",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/99564668@N00/402458686",
+  "w": 1024,
+  "h": 768
+ },
+ "3.3-ecoducto": {
+  "alt": "Cartel de cruce de fauna junto a una carretera",
+  "autor": "gripso_banana_prune",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/16687586@N00/205099561",
+  "w": 1024,
+  "h": 768
+ },
+ "3.3-castor": {
+  "alt": "Dique de castores en un arroyo",
+  "autor": "GrandTetonNPS",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/144302732@N07/40351397350",
+  "w": 1024,
+  "h": 683
+ },
+ "3.3-ecoturismo": {
+  "alt": "Visitantes en un puente dentro de un bosque",
+  "autor": "mikecogh",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/89165847@N00/48890358641",
+  "w": 1024,
+  "h": 768
+ },
+ "3.3-wapiti": {
+  "alt": "Wapití hembra junto a una cerca",
+  "autor": "Paul Mannix",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/19511776@N00/15888877579",
+  "w": 1023,
+  "h": 685
+ },
+ "d3-valle": {
+  "alt": "Bosque nuboso con árboles muy altos",
+  "autor": "Cristóbal Alvarado Minic",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/27478499@N04/3207580447",
+  "w": 1024,
+  "h": 768
+ },
+ "4.1-lago": {
+  "alt": "Lago altoandino al pie de cerros nevados",
+  "autor": "Miradas.com.br",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/56649646@N02/5914066651",
+  "w": 1024,
+  "h": 642
+ },
+ "4.1-nubes": {
+  "alt": "Nubes con el borde iluminado por el Sol",
+  "autor": "Elessar",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/95243741@N00/2212457767",
+  "w": 1024,
+  "h": 681
+ },
+ "4.1-glaciar": {
+  "alt": "Frente azul de un glaciar",
+  "autor": "Dimitry B",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/61533954@N00/8754152916",
+  "w": 1024,
+  "h": 683
+ },
+ "4.1-lluvia": {
+  "alt": "Lluvia que cae a lo lejos sobre un campo verde",
+  "autor": "blmurch",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/82439748@N00/375769818",
+  "w": 1024,
+  "h": 768
+ },
+ "4.1-ciudad": {
+  "alt": "Ciudad con calles y techos vista desde el aire",
+  "autor": "abdul / yunir",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/34326110@N00/11515495505",
+  "w": 927,
+  "h": 1024
+ },
+ "4.1-pivote": {
+  "alt": "Círculos verdes de cultivos regados, vistos desde el espacio",
+  "autor": "U.S. Geological Survey",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/27784370@N05/17858228815",
+  "w": 1000,
+  "h": 793
+ },
+ "4.1-aral": {
+  "alt": "Barco oxidado sobre la arena del mar de Aral",
+  "autor": "Kryss118",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/21342296@N00/2454429561",
+  "w": 1023,
+  "h": 711
+ },
+ "4.1-lima": {
+  "alt": "Casas de colores en los cerros de Lima",
+  "autor": "Christian Haugen",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/34073237@N04/3655491782",
+  "w": 1024,
+  "h": 682
+ },
+ "4.2-represa": {
+  "alt": "Muro alto de una represa entre montañas",
+  "autor": "L. Richard Martin, Jr.",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/14963903@N06/7104892139",
+  "w": 1023,
+  "h": 685
+ },
+ "4.2-grifo": {
+  "alt": "Chorro de agua que sale de un grifo",
+  "autor": "Steve A Johnson",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/14529257@N03/6307672876",
+  "w": 1024,
+  "h": 704
+ },
+ "4.2-cisterna": {
+  "alt": "Camión cisterna de agua",
+  "autor": "markhillary",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/56087830@N00/2265502051",
+  "w": 1024,
+  "h": 768
+ },
+ "4.2-industria": {
+  "alt": "Torres de enfriamiento que sueltan vapor",
+  "autor": "Leshaines123",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/46018453@N06/8421260554",
+  "w": 1024,
+  "h": 825
+ },
+ "4.2-desalinizadora": {
+  "alt": "Tubos azules dentro de una planta desalinizadora",
+  "autor": "David Martínez Vicente",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/42215050@N05/6816041887",
+  "w": 1024,
+  "h": 768
+ },
+ "4.2-fila_agua": {
+  "alt": "Foto antigua de personas que cargan agua en un lugar árido",
+  "autor": "Fæ",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/50398299@N08/16654449676",
+  "w": 1024,
+  "h": 778
+ },
+ "4.2-ducha": {
+  "alt": "Ducha en una pared de losetas",
+  "autor": "gfairchild",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/36770908@N08/4367100484",
+  "w": 1024,
+  "h": 683
+ },
+ "4.2-goteo": {
+  "alt": "Manguera de riego que suelta una gota junto a la planta",
+  "autor": "JobyOne",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/20260568@N07/5571238862",
+  "w": 1024,
+  "h": 867
+ },
+ "4.2-singapur": {
+  "alt": "Personas junto al mar en un dique de Singapur",
+  "autor": "Tomas Forgac",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/94173538@N00/16621254457",
+  "w": 1024,
+  "h": 682
+ },
+ "4.2-represa_seca": {
+  "alt": "Embalse con poca agua visto desde el espacio",
+  "autor": "anttilipponen",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/150411108@N06/28425520089",
+  "w": 1024,
+  "h": 798,
+  "pie": "Un embalse en sequía."
+ },
+ "4.2-lima": {
+  "alt": "Casas de colores en los cerros de Lima",
+  "autor": "Christian Haugen",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/34073237@N04/3655491782",
+  "w": 1024,
+  "h": 682
+ },
+ "4.3-jaulas": {
+  "alt": "Jaulas de cría de peces en una bahía",
+  "autor": "Sam Beebe",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/28585409@N04/3390986542",
+  "w": 1023,
+  "h": 682
+ },
+ "4.3-diatomeas": {
+  "alt": "Diatomea vista con microscopio",
+  "autor": "Picturepest",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/59923990@N05/20208700129",
+  "w": 1024,
+  "h": 683
+ },
+ "4.3-mercado": {
+  "alt": "Pescados sobre hielo en un mercado",
+  "autor": "Chasqui (Luis Tamayo)",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/77887212@N00/3155005240",
+  "w": 1024,
+  "h": 768
+ },
+ "4.3-atun": {
+  "alt": "Atunes en el suelo de un mercado mayorista",
+  "autor": "singingbeagle",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/77044159@N00/4047045488",
+  "w": 1024,
+  "h": 681
+ },
+ "4.3-red_fantasma": {
+  "alt": "Cangrejo atrapado en una red amarilla",
+  "autor": "NOAA's National Ocean Service",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/40322276@N04/16686942798",
+  "w": 1024,
+  "h": 768
+ },
+ "4.3-arrastre": {
+  "alt": "Cubierta de un barco pesquero entre la niebla",
+  "autor": "NOAA Great Lakes Environmental Research Laboratory",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/43788330@N05/14721810100",
+  "w": 1024,
+  "h": 768
+ },
+ "4.3-anchoveta": {
+  "alt": "Anchoveta sobre la arena",
+  "autor": "the natural moment",
+  "licencia": "CC BY 4.0",
+  "url": "https://www.inaturalist.org/photos/268156439",
+  "w": 1280,
+  "h": 854
+ },
+ "4.3-blanqueamiento": {
+  "alt": "Coral blanqueado en el fondo del mar",
+  "autor": "NOAA's National Ocean Service",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/40322276@N04/15525190564",
+  "w": 1023,
+  "h": 822
+ },
+ "4.3-pescadores": {
+  "alt": "Casas de colores junto a una caleta",
+  "autor": "manumilou",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/50323661@N03/6142275217",
+  "w": 1024,
+  "h": 771
+ },
+ "4.3-paracas": {
+  "alt": "Pelícanos en el mar de Paracas",
+  "autor": "Nouhailler",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/7737054@N07/6646267861",
+  "w": 1024,
+  "h": 768
+ },
+ "4.3-salmon": {
+  "alt": "Salmones bajo el agua",
+  "autor": "Norsk Havbrukssenter",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/51687589@N03/5363715504",
+  "w": 1024,
+  "h": 768
+ },
+ "4.3-bacalao": {
+  "alt": "Bacalao que nada cerca del fondo",
+  "autor": "Glen Bowman",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/10978503@N00/520043914",
+  "w": 1024,
+  "h": 768
+ },
+ "4.3-coral_danado": {
+  "alt": "Buceador que revisa un arrecife",
+  "autor": "Papahānaumokuākea Marine National Monument",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/93641120@N05/16521293439",
+  "w": 1024,
+  "h": 768
+ },
+ "4.4-lago_limpio": {
+  "alt": "Lago de agua transparente entre montañas",
+  "autor": "David Fallas",
+  "licencia": "CC0",
+  "url": "https://wordpress.org/photos/photo/4186a5e9eb/",
+  "w": 1280,
+  "h": 960
+ },
+ "4.4-desague": {
+  "alt": "Desagüe con espuma y basura",
+  "autor": "eutrophication&hypoxia",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/48722974@N07/4514993747",
+  "w": 1024,
+  "h": 768
+ },
+ "4.4-albatros": {
+  "alt": "Cría de albatros rodeada de plásticos",
+  "autor": "NOAA Marine Debris Program",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/78725676@N06/35919052440",
+  "w": 1024,
+  "h": 684
+ },
+ "4.4-medicion": {
+  "alt": "Estudiantes con botas revisan una muestra de un arroyo",
+  "autor": "USFWS/Southeast",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/41464593@N02/8696542450",
+  "w": 1024,
+  "h": 683
+ },
+ "4.4-efemera": {
+  "alt": "Larvas de efímera, un insecto de agua limpia",
+  "autor": "USFWS Mountain Prairie",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/51986662@N05/40927127803",
+  "w": 1024,
+  "h": 794
+ },
+ "4.4-erie": {
+  "alt": "Franjas verdes de algas en el agua",
+  "autor": "NOAA Great Lakes Environmental Research Laboratory",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/43788330@N05/4076024962",
+  "w": 1024,
+  "h": 768
+ },
+ "4.4-peces_muertos": {
+  "alt": "Peces muertos que flotan en el agua",
+  "autor": "eutrophication&hypoxia",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/48722974@N07/4523305415",
+  "w": 1024,
+  "h": 672
+ },
+ "4.4-tratamiento": {
+  "alt": "Tanque redondo de una planta de tratamiento",
+  "autor": "KOMUnews",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/12801018@N00/13131651795",
+  "w": 1024,
+  "h": 547
+ },
+ "4.4-derrame": {
+  "alt": "Piedras de una playa cubiertas de petróleo",
+  "autor": "ARLIS Reference",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/51606297@N07/4750613516",
+  "w": 1024,
+  "h": 699,
+  "pie": "Efectos de otro derrame."
+ },
+ "4.4-nadar": {
+  "alt": "Grandes Lagos vistos desde el espacio, con manchas verdes",
+  "autor": "NASA Goddard Photo and Video",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/24662369@N07/7008725869",
+  "w": 1024,
+  "h": 805
+ },
+ "4.4-lenteja": {
+  "alt": "Superficie cubierta de lenteja de agua entre árboles",
+  "autor": "U.S. Geological Survey",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/27784370@N05/15317740476",
+  "w": 1024,
+  "h": 683,
+  "pie": "Lenteja de agua en un pantano."
+ },
+ "d4-costa": {
+  "alt": "Costa con cerros y neblina sobre el mar",
+  "autor": "Bonnie Moreland (free images)",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/66741228@N05/52399821436",
+  "w": 1024,
+  "h": 683
+ },
+ "5.1-lombriz": {
+  "alt": "Lombriz entre raíces y tierra húmeda",
+  "autor": "pfly",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/24934185@N00/128621319",
+  "w": 1024,
+  "h": 912
+ },
+ "5.1-raices": {
+  "alt": "Red de raíces blancas sobre tierra oscura",
+  "autor": "barnoid",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/50359335@N00/507719383",
+  "w": 1023,
+  "h": 682
+ },
+ "5.1-hojarasca": {
+  "alt": "Hojas rojas caídas sobre el suelo",
+  "autor": "grace_kat",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/13835286@N06/5868472387",
+  "w": 1024,
+  "h": 768
+ },
+ "5.1-perfil": {
+  "alt": "Corte del suelo con capas de distintos colores y una regla",
+  "autor": "SoilScience.info",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/22503286@N06/5140045541",
+  "w": 1024,
+  "h": 689
+ },
+ "5.1-fertilizante": {
+  "alt": "Tractor que esparce abono en un campo",
+  "autor": "eutrophication&hypoxia",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/48722974@N07/4515576722",
+  "w": 1024,
+  "h": 683
+ },
+ "5.1-erosion": {
+  "alt": "Orilla de un arroyo con el suelo arrancado",
+  "autor": "SoilScience.info",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/22503286@N06/5097053743",
+  "w": 1024,
+  "h": 768
+ },
+ "5.1-salinizacion": {
+  "alt": "Terreno con costras blancas de sal y poca vegetación",
+  "autor": "JIRCAS",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/148158860@N03/36556539082",
+  "w": 1023,
+  "h": 712
+ },
+ "5.1-riego": {
+  "alt": "Riego por aspersión sobre un campo",
+  "autor": "UDel Carvel REC",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/29127563@N03/14159069098",
+  "w": 1024,
+  "h": 679
+ },
+ "5.1-pradera": {
+  "alt": "Colinas cubiertas de pasto dorado",
+  "autor": "USFWS Mountain Prairie",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/51986662@N05/5881583401",
+  "w": 1008,
+  "h": 670
+ },
+ "5.1-hongos": {
+  "alt": "Hongos en repisa sobre un tronco",
+  "autor": "WILLPOWER STUDIOS",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/99717632@N00/25253963981",
+  "w": 1024,
+  "h": 768
+ },
+ "5.1-compost": {
+  "alt": "Compostera de madera en un jardín",
+  "autor": "Ciarán Mooney",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/20156581@N03/5921452145",
+  "w": 1024,
+  "h": 768
+ },
+ "5.1-arcilla": {
+  "alt": "Suelo arcilloso seco con grietas",
+  "autor": "Aleatoric Consonance",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/93921318@N00/3772011444",
+  "w": 1024,
+  "h": 768
+ },
+ "5.1-turbera": {
+  "alt": "Turbera con agua y coníferas",
+  "autor": "peupleloup",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/10601432@N08/3030857688",
+  "w": 1024,
+  "h": 766
+ },
+ "5.1-guano": {
+  "alt": "Isla rocosa con un muelle y aves marinas",
+  "autor": "dbrgn",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/156894536@N03/40025975910",
+  "w": 1024,
+  "h": 683
+ },
+ "5.1-andenes": {
+  "alt": "Andenes verdes en una ladera andina",
+  "autor": "Emmanuel Dyan",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/17616316@N00/4286040587",
+  "w": 1024,
+  "h": 680
+ },
+ "5.2-arroz": {
+  "alt": "Arrozal verde con un agricultor a lo lejos",
+  "autor": "shankar s.",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/77742560@N06/43772571175",
+  "w": 1024,
+  "h": 684
+ },
+ "5.2-valle": {
+  "alt": "Campos de cultivo frente a montañas nevadas",
+  "autor": "madprime",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/66843181@N00/3883350430",
+  "w": 1024,
+  "h": 768
+ },
+ "5.2-mujer": {
+  "alt": "Agricultora frente a su campo de maíz",
+  "autor": "sicrump",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/41654978@N06/22436376226",
+  "w": 1024,
+  "h": 768
+ },
+ "5.2-mercado": {
+  "alt": "Vendedoras de verduras en un mercado",
+  "autor": "foxypar4",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/43145783@N00/3350123606",
+  "w": 1024,
+  "h": 658
+ },
+ "5.2-trigo": {
+  "alt": "Cosechadora en un campo de trigo",
+  "autor": "USDAgov",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/41284017@N08/6999739199",
+  "w": 1024,
+  "h": 768
+ },
+ "5.2-invernadero": {
+  "alt": "Persona con lechugas recién cosechadas",
+  "autor": "MMW Horticulture Group",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/89707798@N06/8950329054",
+  "w": 1024,
+  "h": 683
+ },
+ "5.2-pastores": {
+  "alt": "Pastor con su rebaño en una llanura",
+  "autor": "Shane (Lost Australian)",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/78785411@N07/9540894656",
+  "w": 1024,
+  "h": 603
+ },
+ "5.2-tractor": {
+  "alt": "Tractor que fumiga hileras de cultivo",
+  "autor": "USDAgov",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/41284017@N08/8497812386",
+  "w": 1024,
+  "h": 688
+ },
+ "5.2-agroforesteria": {
+  "alt": "Cultivo entre dos hileras de árboles",
+  "autor": "treesftf",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/68632374@N00/6542788917",
+  "w": 1024,
+  "h": 768
+ },
+ "5.2-contorno": {
+  "alt": "Foto antigua de un arado con caballos que sigue la curva de la ladera",
+  "autor": "exit78",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/28826830@N00/28563274814",
+  "w": 1024,
+  "h": 702,
+  "pie": "Arado en contorno."
+ },
+ "5.2-legumbres": {
+  "alt": "Tazón de madera con legumbres",
+  "autor": "WordRidden",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/97844767@N00/69655578",
+  "w": 1024,
+  "h": 763
+ },
+ "5.2-vacas": {
+  "alt": "Vacas en corrales vistas desde arriba",
+  "autor": "Carol M Highsmith",
+  "licencia": "CC0",
+  "url": "https://www.rawpixel.com/image/421891/free-photo-image-cattle-meat-animals",
+  "w": 804,
+  "h": 1024
+ },
+ "5.2-desperdicio": {
+  "alt": "Restos de verduras en un tacho",
+  "autor": "Nick Saltmarsh",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/7554150@N05/3385604490",
+  "w": 1024,
+  "h": 768
+ },
+ "5.2-jamaica": {
+  "alt": "Carretera entre colinas verdes de Jamaica",
+  "autor": "Gail Frederick",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/71365354@N00/157401199",
+  "w": 1024,
+  "h": 676
+ },
+ "d5-valle": {
+  "alt": "Bosque talado y quemado para sembrar",
+  "autor": "Matt-Zimmerman",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/16725630@N00/1524189000",
+  "w": 1024,
+  "h": 768
+ },
+ "6.1-limbo": {
+  "alt": "Atmósfera de la Tierra vista desde el espacio",
+  "autor": "NASA Earth Observatory",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Top_of_Atmosphere.jpg",
+  "w": 1280,
+  "h": 850
+ },
+ "6.1-nubes": {
+  "alt": "Nubes sobre una costa",
+  "autor": "Jason.Chenoweth",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/61232685@N04/8436957282",
+  "w": 1024,
+  "h": 683
+ },
+ "6.1-desierto": {
+  "alt": "Dunas de un desierto",
+  "autor": "mtsrs",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/86587044@N00/12581629",
+  "w": 1024,
+  "h": 713
+ },
+ "6.1-chimenea": {
+  "alt": "Central eléctrica con chimeneas junto al agua",
+  "autor": "futureatlas.com",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/87913776@N00/460375668",
+  "w": 1024,
+  "h": 768
+ },
+ "6.1-glaciar": {
+  "alt": "Agua de deshielo que corre sobre un glaciar",
+  "autor": "docoverachiever",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/90692748@N04/49342247157",
+  "w": 1024,
+  "h": 683
+ },
+ "6.1-almeria": {
+  "alt": "Invernaderos blancos de Almería vistos desde el espacio",
+  "autor": "NASA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Plastic_sea,_Almer%C3%ADa_Spain.jpg",
+  "w": 1280,
+  "h": 848
+ },
+ "6.2-groenlandia": {
+  "alt": "Lagos azules de deshielo sobre el hielo de Groenlandia",
+  "autor": "NASA Goddard Photo and Video",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/24662369@N07/33354485670",
+  "w": 1024,
+  "h": 683
+ },
+ "6.2-hielo_marino": {
+  "alt": "Científicos sobre el hielo marino junto a un barco",
+  "autor": "NASA Goddard Photo and Video",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/24662369@N07/7163119505",
+  "w": 1024,
+  "h": 683
+ },
+ "6.2-autos": {
+  "alt": "Calle llena de taxis y autos",
+  "autor": "joiseyshowaa",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/30201239@N00/7454479488",
+  "w": 1024,
+  "h": 744
+ },
+ "6.2-nucleo": {
+  "alt": "Científicos limpian un núcleo de hielo",
+  "autor": "nebulousness",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/203730436@N06/55393391010",
+  "w": 1024,
+  "h": 683
+ },
+ "6.2-ganado": {
+  "alt": "Vacas que pastan en una ladera",
+  "autor": "Ajznponar",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Cows_grazing_at_the_Korosica_pasture_01.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "6.2-coral": {
+  "alt": "Arrecife con corales blanqueados",
+  "autor": "Jay Galvin",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Coral_Reef_Bleaching.jpg",
+  "w": 1280,
+  "h": 799
+ },
+ "6.2-mosquito": {
+  "alt": "Mosquito que pica la piel de una persona",
+  "autor": "CDC / James D. Gathany",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Anopheles_gambiae_mosquito_feeding_(CDC_PHIL_1354).jpg",
+  "w": 1280,
+  "h": 851
+ },
+ "6.2-permafrost": {
+  "alt": "Suelo de permafrost derrumbado junto al agua",
+  "autor": "NPS Climate Change Response",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/125029725@N07/14413865677",
+  "w": 1024,
+  "h": 768
+ },
+ "6.2-incendio": {
+  "alt": "Incendio forestal de noche",
+  "autor": "Region 5 Photography",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/39108150@N05/15228377759",
+  "w": 1024,
+  "h": 576
+ },
+ "6.2-protesta": {
+  "alt": "Protesta por el clima en un puente",
+  "autor": "Matt From London",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/57868312@N00/32699491127",
+  "w": 1024,
+  "h": 768
+ },
+ "6.2-pastoruri": {
+  "alt": "Roca descubierta por el retroceso del glaciar Pastoruri",
+  "autor": "PsamatheM",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Glacier_Pastoruri-34.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "6.3-eolica": {
+  "alt": "Turbina eólica entre árboles sin hojas",
+  "autor": "bobosh_t",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/31801622@N07/8256766376",
+  "w": 1024,
+  "h": 663
+ },
+ "6.3-paris": {
+  "alt": "Sala llena durante la cumbre del clima de París",
+  "autor": "US Department of State",
+  "licencia": "dominio público",
+  "url": "https://www.flickr.com/photos/127744844@N06/23623787711",
+  "w": 1024,
+  "h": 683
+ },
+ "6.3-electrico": {
+  "alt": "Auto eléctrico conectado a un cargador",
+  "autor": "Alan Trotter",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/87065732@N00/2492684025",
+  "w": 1023,
+  "h": 685
+ },
+ "6.3-bosque": {
+  "alt": "Manos que plantan un pino pequeño",
+  "autor": "Region 5 Photography",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/39108150@N05/3598029211",
+  "w": 1024,
+  "h": 681
+ },
+ "6.3-dique": {
+  "alt": "Barrera móvil contra inundaciones en el Támesis",
+  "autor": "mattbuck (category)",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:London_MMB_%C2%BB117_Thames_Barrier.jpg",
+  "w": 1280,
+  "h": 725,
+  "pie": "Barrera del Támesis, Londres."
+ },
+ "6.3-cultivo": {
+  "alt": "Espigas de maíz contra el cielo",
+  "autor": "Vishruth Harithsa",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/36562784@N03/8122473260",
+  "w": 1023,
+  "h": 775
+ },
+ "6.3-tuvalu": {
+  "alt": "Isla baja con palmeras en medio del océano",
+  "autor": "mrlins",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/68467272@N00/304273866",
+  "w": 1023,
+  "h": 643
+ },
+ "6.4-agujero": {
+  "alt": "Imagen de la capa de ozono sobre la Antártida",
+  "autor": "NOAASatellites",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Ozone_Hole_Over_Antarctica_Reaches_Annual_Maximum_(24270792702).jpg",
+  "w": 1280,
+  "h": 720
+ },
+ "6.4-sol": {
+  "alt": "Primeros rayos del Sol sobre el borde de la Tierra",
+  "autor": "NASA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:ISS-59_Sun%27s_first_rays_peek_above_Earth%27s_limb.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "6.4-quemadura": {
+  "alt": "Brazo con una quemadura solar leve",
+  "autor": "Nemo bis",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mildly_sunburnt_arm.JPG",
+  "w": 1280,
+  "h": 960
+ },
+ "6.4-aerosol": {
+  "alt": "Lata de aerosol",
+  "autor": "Nave do Conhecimento",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lata_de_spray_congelante.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "6.4-punta_arenas": {
+  "alt": "Punta Arenas vista desde el mar",
+  "autor": "W. Bulach",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:00_2521_Punta_Arenas_-_Chile.jpg",
+  "w": 1280,
+  "h": 850
+ },
+ "6.4-refris": {
+  "alt": "Refrigeradoras antiguas al aire libre",
+  "autor": "GlacierNPS",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Three_Old_Refrigerators_Sitting_Outside_(51103049542).jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "6.4-plancton": {
+  "alt": "Remolinos de fitoplancton vistos desde el espacio",
+  "autor": "NASA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:NASA_satellite_view_of_Southern_Ocean_phytoplankton_bloom.jpg",
+  "w": 875,
+  "h": 1280
+ },
+ "6.4-molina": {
+  "alt": "Retrato de Mario Molina",
+  "autor": "Janwikifoto",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mario_Molina_1c389_8387_(cropped).jpg",
+  "w": 870,
+  "h": 1280
+ },
+ "d6-isla": {
+  "alt": "Isla baja con palmeras en medio del océano",
+  "autor": "mrlins",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/68467272@N00/304273866",
+  "w": 1023,
+  "h": 643
+ },
+ "7.1-abeja": {
+  "alt": "Abeja sobre una flor",
+  "autor": "John Severns (Severnjc)",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:European_honey_bee_extracts_nectar.jpg",
+  "w": 1280,
+  "h": 1011
+ },
+ "7.1-uluru": {
+  "alt": "Uluru, una gran roca rojiza en Australia",
+  "autor": "Dietmar Rabich",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3636.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "7.1-castano": {
+  "alt": "Árbol de castaña de la Amazonía",
+  "autor": "Richard N Horne",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_brazil_nut_tree_near_Manus_Brazil.jpg",
+  "w": 973,
+  "h": 1280
+ },
+ "7.1-selva": {
+  "alt": "Selva de Tambopata",
+  "autor": "Frans-Banja Mulder",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tambopata_-_panoramio_-_Frans-Banja_Mulder_(6).jpg",
+  "w": 900,
+  "h": 506
+ },
+ "7.1-juncos": {
+  "alt": "Lecho de juncos junto al agua",
+  "autor": "Dominicus Johannes Bergsma.",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Langweerderwielen_(Langwarder_Wielen)_in_de_mist._01-04-2026._(d.j.b.)_08.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.1-turba": {
+  "alt": "Bloques de turba apilados para secarse",
+  "autor": "Michal Klajban",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_peat_bog_below_the_top_of_Doune_Hill,_Luss_Hills,_Scotland.jpg",
+  "w": 1280,
+  "h": 795,
+  "pie": "Turba puesta a secar."
+ },
+ "7.1-fuji": {
+  "alt": "Monte Fuji con nieve en la cima",
+  "autor": "Stjepko Krehula",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_2023-03-07.jpg",
+  "w": 1280,
+  "h": 721
+ },
+ "7.1-litio": {
+  "alt": "Pozas de litio en el salar de Atacama",
+  "autor": "Francesco Mocellin",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "7.1-plastico": {
+  "alt": "Residuos plásticos en la orilla",
+  "autor": "Ivan Radic",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Plastic_bottles_polluting_the_river_(51172162326).jpg",
+  "w": 1280,
+  "h": 959
+ },
+ "7.1-haiti": {
+  "alt": "Frontera entre Haití, casi sin bosque, y la República Dominicana, vista desde el espacio",
+  "autor": "NASA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Haiti_deforestation.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.1-mineria2": {
+  "alt": "Minería de oro en un río",
+  "autor": "Forest Service Alaska Region, USDA",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/58184989@N07/8183089237",
+  "w": 1024,
+  "h": 683
+ },
+ "7.2-eolica": {
+  "alt": "Turbinas eólicas en el mar",
+  "autor": "Original:  Andy Dingley; Edit:  Muhammad",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barrow_Offshore_wind_turbines_NR.jpg",
+  "w": 1280,
+  "h": 944
+ },
+ "7.2-geotermia": {
+  "alt": "Central geotérmica con columnas de vapor",
+  "autor": "QFSE Media",
+  "licencia": "CC BY-SA 3.0 nz",
+  "url": "https://commons.wikimedia.org/wiki/File:Wairakei_Geothermal_Power_Station-5833.jpg",
+  "w": 600,
+  "h": 900
+ },
+ "7.2-carbon": {
+  "alt": "Mina de carbón a cielo abierto",
+  "autor": "Petar Milošević",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Komatsu_bulldozer_pushing_coal_in_Power_plant_Ljubljana_(winter_2017).jpg",
+  "w": 1280,
+  "h": 701
+ },
+ "7.2-tierras_raras": {
+  "alt": "Mina de tierras raras vista desde el espacio",
+  "autor": "NASA Earth Observatory",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Baiyunebo_ast_2006181.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "7.2-gasoducto": {
+  "alt": "Tubería de gas",
+  "autor": "Vuo",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Nord_Stream_pipe_in_Kotka.jpg",
+  "w": 1280,
+  "h": 876
+ },
+ "7.2-bombeo": {
+  "alt": "Embalse alto de una central de bombeo",
+  "autor": "Z22",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bath_County_Pumped_Storage_Station.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.2-led": {
+  "alt": "Calle iluminada con luces LED",
+  "autor": "John Goldsmith",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Odd_one_out,_LED_streetlight_-_geograph.org.uk_-_2707148.jpg",
+  "w": 1280,
+  "h": 961
+ },
+ "7.2-texas": {
+  "alt": "Imagen nocturna de Texas durante el apagón de 2021",
+  "autor": "NOAA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:NOAA-20_Views_Power_Outages_across_Texas_(NESDIS_2021-02-17).gif",
+  "w": 884,
+  "h": 524
+ },
+ "7.3-reciclaje": {
+  "alt": "Contenedores de colores para separar residuos",
+  "autor": "CEphoto, Uwe Aranas",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Singapore_Recycling-bins-01.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "7.3-electronica": {
+  "alt": "Montón de aparatos electrónicos desechados",
+  "autor": "Reconrabbit",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Keyboards_and_mice_in_pile_of_ewaste.jpg",
+  "w": 1280,
+  "h": 964
+ },
+ "7.3-vertedero": {
+  "alt": "Planta donde se separan residuos",
+  "autor": "Igor123121",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Garbage_dump_Barycz,_sorting_plant,_Barycz,_Krak%C3%B3w,_Poland.jpg",
+  "w": 1280,
+  "h": 732
+ },
+ "7.3-comida": {
+  "alt": "Alimentos tirados en el contenedor de un supermercado",
+  "autor": "KVDP (talk)",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Supermarket_dumpster.jpg",
+  "w": 1231,
+  "h": 1280
+ },
+ "7.3-mbeubeuss": {
+  "alt": "Botadero de Mbeubeuss, en Senegal",
+  "autor": "Alweaver2",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mbeubeusse,_trash_dump_Dakar,_Senegal.JPG",
+  "w": 1280,
+  "h": 960
+ },
+ "7.3-bolsas": {
+  "alt": "Bolsas de plástico",
+  "autor": "TooHotToHandle at English Wikipedia",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_reusable_shopping_bag.JPG",
+  "w": 1084,
+  "h": 1280
+ },
+ "7.3-rio": {
+  "alt": "Río Kissimmee, restaurado con sus curvas",
+  "autor": "JaxStrong",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kissimmee_River_Restoration_4.jpg",
+  "w": 1022,
+  "h": 753
+ },
+ "7.3-incinerador": {
+  "alt": "Planta de Copenhague que quema residuos para producir energía",
+  "autor": "kallerna",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_Copenhagen_1.jpg",
+  "w": 1280,
+  "h": 903,
+  "pie": "Planta de residuos para energía, Copenhague."
+ },
+ "7.3-botellas": {
+  "alt": "Máquina que recibe botellas usadas",
+  "autor": "Ka23 13",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Reverse_vending_machine_20241013_181021.jpg",
+  "w": 1280,
+  "h": 1280
+ },
+ "7.3-compost": {
+  "alt": "Restos orgánicos convertidos en compost",
+  "autor": "Quadell",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Worm_composting_2.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.3-agbogbloshie": {
+  "alt": "Zona de residuos electrónicos en Agbogbloshie",
+  "autor": "Muntaka Chasant",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Agbogbloshie,_Ghana_2019.jpg",
+  "w": 1280,
+  "h": 740
+ },
+ "d7-solar": {
+  "alt": "Paneles solares al aire libre",
+  "autor": "Σ64",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Solar_Sharing_Power_Plant_in_Kamisu,_Ibaraki_01.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.1-multitud": {
+  "alt": "Calle llena de personas",
+  "autor": "McKay Savage from London, UK",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:India_-_Sights_%26_Culture_-_002_-_crowd_shopping_(342046315).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.1-bebe": {
+  "alt": "Bebé recién nacido",
+  "autor": "Ernest F",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:HumanNewborn.JPG",
+  "w": 1280,
+  "h": 871
+ },
+ "8.1-ancianos": {
+  "alt": "Personas mayores",
+  "autor": "Jules Verne Times Two",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sleeping_elderly_man_sitting_on_a_park_bench_under_an_umbrella,_Alameda_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg",
+  "w": 1183,
+  "h": 1280
+ },
+ "8.1-censo": {
+  "alt": "Una persona responde al censo",
+  "autor": "Vugon kumar",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Digital_Census_Bangladesh_2022_Enumerator_Self_Portrait.jpg",
+  "w": 957,
+  "h": 1280
+ },
+ "8.1-aeropuerto": {
+  "alt": "Viajeros en un aeropuerto",
+  "autor": "HuangWending18072009",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:International_Arrivals_Hall,_Islamabad_Airport,_Pakistan.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "8.1-escuela": {
+  "alt": "Estudiantes en clase",
+  "autor": "Amuzujoe",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:School_Girl_Ghana.jpg",
+  "w": 1280,
+  "h": 855
+ },
+ "8.1-ninos": {
+  "alt": "Niños en las dunas de Níger",
+  "autor": "Vincent van Zeijst",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Niger,_Niamey,_Dunes_(16),_children.jpg",
+  "w": 1280,
+  "h": 850
+ },
+ "8.1-vacunacion": {
+  "alt": "Vacunación en un centro de salud",
+  "autor": "CDC Global",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_young_child_receives_oral_polio_vaccine_dose_(34692992936).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.1-japon": {
+  "alt": "Persona mayor en Japón",
+  "autor": "Adam Jones from Kelowna, BC, Canada",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Elderly_Woman_in_Street_-_Sapporo_-_Hokkaido_-_Japan_(47971119516).jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "8.2-paris": {
+  "alt": "París vista desde arriba",
+  "autor": "Figure",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rue_Scribe_-_Haussmann_Boulevard_from_Lafayette_top_-_panoramio.jpg",
+  "w": 768,
+  "h": 1024
+ },
+ "8.2-zorro": {
+  "alt": "Zorro en una ciudad",
+  "autor": "Alexis Lours",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Fox_drinking_from_a_lake_in_Gennevilliers,_France.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.2-barcelona": {
+  "alt": "Manzanas del Eixample de Barcelona vistas desde el aire",
+  "autor": "Ron Cogswell",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/22711505@N05/54221466543",
+  "w": 1023,
+  "h": 564
+ },
+ "8.2-shenzhen": {
+  "alt": "Rascacielos de Shenzhen",
+  "autor": "Fumikas Sagisavas",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Skyline_in_Shenzhen_(20250327).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.2-barriada": {
+  "alt": "Viviendas en una ladera de la ciudad",
+  "autor": "Alex Proimos from Sydney, Australia",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Living_on_the_Hill_(6930302381).jpg",
+  "w": 1024,
+  "h": 555
+ },
+ "8.2-suburbios": {
+  "alt": "Suburbio de casas bajas visto desde el aire",
+  "autor": "Michael Coghlan from Adelaide, Australia",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Suburban_Sprawl_(12845587073).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.2-atasco": {
+  "alt": "Autos detenidos en un atasco",
+  "autor": "Jim.henderson",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Congestion_pricing_cameras_9th_Av_2023_jeh.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.2-brasilia": {
+  "alt": "Brasilia, capital planificada",
+  "autor": "Mariordo (Mario Roberto Duran Ortiz)",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:BSB_02_2013_Eixo_Monumental_5884.JPG",
+  "w": 1280,
+  "h": 386
+ },
+ "8.2-copenhague": {
+  "alt": "Ciclistas en Copenhague",
+  "autor": "Tony Webster from Brooklyn, New York",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Cyclists_(19200075809).jpg",
+  "w": 1280,
+  "h": 595
+ },
+ "8.2-techo_verde": {
+  "alt": "Techo cubierto de plantas",
+  "autor": "Skasnl - groendakmaterialen.nl",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_roof_tray.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.2-pelicanos": {
+  "alt": "Pelícanos en la costa",
+  "autor": "Diego Delso",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pel%C3%ADcano_peruano_(Pelecanus_thagus),_puerto_de_Paracas,_Per%C3%BA,_2015-07-29,_DD_05.JPG",
+  "w": 1280,
+  "h": 897
+ },
+ "8.3-trafico": {
+  "alt": "Tráfico intenso en una avenida",
+  "autor": "citytransportinfo",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/47739225@N08/25211188368",
+  "w": 1024,
+  "h": 576
+ },
+ "8.3-delhi": {
+  "alt": "Delhi cubierta de smog",
+  "autor": "Sumita Roy Dutta",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Low_visibility_due_to_Smog_at_New_Delhi_Railway_station_31st_Dec_2017_after_9AM_DSCN8829_1.jpg",
+  "w": 1280,
+  "h": 875
+ },
+ "8.3-liquen": {
+  "alt": "Líquenes sobre una rama",
+  "autor": "Ranti Anisa",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Usnea_-_The_Beard_Lichens.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.3-bicis": {
+  "alt": "Bicicletas en una ciudad",
+  "autor": "Mikael Colville-Andersen",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/96425387@N00/544382860",
+  "w": 1024,
+  "h": 739
+ },
+ "8.3-central": {
+  "alt": "Central eléctrica con chimeneas",
+  "autor": "Corey Coyle",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Maxi_MD_Range_Crane_and_Charter_Street_plant_Smoke_Stack_-_panoramio.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.3-bosque_acido": {
+  "alt": "Bosque dañado por la lluvia ácida",
+  "autor": "SquareWave",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:MountMitchell.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.3-lago_cal": {
+  "alt": "Aplicación de caliza en un lago",
+  "autor": "Liming Xuu",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lake_reflrction.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "8.3-lima_smog": {
+  "alt": "Lima cubierta por aire gris",
+  "autor": "Serious Cat",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/9567466@N05/8283239369",
+  "w": 1024,
+  "h": 580
+ },
+ "8.3-escape": {
+  "alt": "Tubo de escape de un vehículo",
+  "autor": "Gyre",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Smokestack_in_Detroit.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "d8-lima": {
+  "alt": "Huerto urbano",
+  "autor": "Rhododendrites",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rooftop_farm_at_the_Essex_(65787p).jpg",
+  "w": 952,
+  "h": 1280
+ },
+ "1.2-amazonia": {
+  "alt": "Vista aérea de la selva amazónica atravesada por un río",
+  "autor": "lubasi",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_the_Amazon_Rainforest.jpg",
+  "w": 1000,
+  "h": 614
+ }
+}

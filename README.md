@@ -1,13 +1,28 @@
 # YATUSAS · SAS — sitio de estudio (Nivel Medio)
 
 Sitio web estático para estudiar **Sistemas Ambientales y Sociedades (SAS), Nivel Medio**, temas 1 a 8.
-Funciona sin internet: basta con abrir `sitio/index.html` en el navegador.
+Son 27 misiones con teoría, retos tipo IB, un minijuego y un quiz, y 8 desafíos finales. Funciona sin internet, salvo los videos: basta con abrir `sitio_v2/index.html`.
 
 © YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.
 
 **Sitio en línea:** https://yatusas.github.io/yatusas-sas/
 
-En el repositorio de GitHub (`yatusas/yatusas-sas`), el sitio construido va en `docs/`: es una copia de `sitio/` que publica GitHub Pages.
+## Versión actual (v2, publicada el 29-12-2026)
+
+| Carpeta / archivo | Qué contiene |
+|---|---|
+| `v2/misiones/X.Y.json`, `v2/desafios/N.json` | Retos, minijuego, preguntas tipo IB, insignia y fotos de cada misión y desafío |
+| `v2/plantilla/` | Estilos, juegos, demo «¿Cómo se juega?», progreso |
+| `v2/recursos/` | Fotos con licencia libre y sus créditos (`creditos.json`), letras y logo |
+| `v2/construir.mjs` | Une `contenido/`, `quiz/`, `flashcards/`, `diagramas/`, `videos.csv` y `v2/` → `sitio_v2/` |
+| `herramientas/probar_todo.ps1` | Construye y prueba todo el sitio con Chrome |
+| `herramientas/publicar.mjs <carpeta>` | Prepara la versión pública con sus reglas de seguridad y revisa enlaces |
+| `docs/` | Lo que publica GitHub Pages: el resultado de `publicar.mjs` |
+| `SEGURIDAD.md` | Medidas, privacidad y riesgos que quedan |
+
+Orden para actualizar: `node v2/construir.mjs` → `probar_todo.ps1` → `node herramientas/publicar.mjs <carpeta vacía>` → copiar a `docs/` → subir.
+El contenido se escribe igual que antes (sección 2). La versión anterior está en la rama `respaldo_v1`; las secciones 1, 3 y 4 describen esa versión.
+
 La guía, las separatas y los guiones no se suben porque son fuentes de terceros o material privado; quedan solo en el disco local.
 
 ---

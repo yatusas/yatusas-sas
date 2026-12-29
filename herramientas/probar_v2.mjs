@@ -6,8 +6,8 @@ const { chromium } = createRequire("D:/PROYECTOS CLAUDE/_herramientas/playwright
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url))), SITIO = path.join(RAIZ, "sitio_v2"), CAP = path.join(RAIZ, "capturas_v2");
 fs.mkdirSync(CAP, { recursive: true });
 const J = (...f) => JSON.parse(fs.readFileSync(path.join(RAIZ, ...f), "utf8").replace(/^\uFEFF/, "")), MIS = fs.readdirSync(path.join(RAIZ, "v2/misiones")).map((f) => f.replace(".json", ""));
-const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".woff": "font/woff", ".mp4": "video/mp4" };
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".woff": "font/woff" };
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const srv = http.createServer((q, r) => {
   const f = path.join(SITIO, decodeURIComponent(q.url.split("?")[0]));
   if (!f.startsWith(SITIO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
@@ -93,22 +93,16 @@ async function demos(w, h, lista = MIS, foto = false) {
   for (const id of ["#reto-1", "#reto-2", "#reto-3"]) { await p.goto(`${B}mision-1-2.html${id}`); const b = p.locator(`${id} .demo-ver`); await b.click(); while (await p.locator("dialog.demo[open]").count()) { n++; await revisa(p, `${w} demo ${id}`); if (foto) await cap(p, `demo${id.slice(1)}-${await p.locator("dialog.demo[open]").getAttribute("data-paso")}-${w}`); await p.locator(".demo-globo .boton").first().click(); } }
   await p.context().close(); return n;
 }
-// portadas 3D: la foto entera (3:2, sin recorte), se mueve de verdad, se detiene con el botón y queda quieta con «reducir movimiento»
+// portadas: la foto entera, con su proporción real, fija y sin video
 async function portadas(w, h) {
-  let n = 0; for (const mov of ["no-preference", "reduce"]) {
-    const p = await abrir(w, h, { reducedMotion: mov });
-    for (const u of ["index", ...(mov === "reduce" ? [3] : [1, 2, 3, 4, 5, 6, 7, 8]).map((i) => "tema-" + i)]) {
-      await p.goto(`${B}${u}.html`); n++; const c = p.locator("[data-p3d]").first(); await c.scrollIntoViewIfNeeded();
-      const r = await c.evaluate((e) => { const b = e.getBoundingClientRect(), i = e.querySelector("img"); return { k: b.width / b.height, img: i.naturalWidth / i.naturalHeight, W: b.width }; }); if (Math.abs(r.k - 1.5) > .02 || Math.abs(r.img - 1.5) > .01) mal(`${w} ${u}: la portada se recorta (${r.k.toFixed(2)})`);
-      const t = () => c.locator("video").evaluate((v) => v.currentTime);
-      if (mov === "reduce") { await p.waitForTimeout(500); dice((await t()) === 0 && (await p.locator("[data-mov]").textContent()) === "Ver en movimiento", `${u} a ${w} px: quieta si el equipo pide menos movimiento`); }
-      else { await p.waitForFunction(() => document.querySelector("[data-p3d] video").currentTime > .2, null, { timeout: 6000 }).catch(() => mal(`${w} ${u}: la portada no se mueve`)); await p.locator("[data-mov]").click(); const a = await t(); await p.waitForTimeout(250); if ((await t()) !== a) mal(`${w} ${u}: el botón no detiene el movimiento`); }
-      await revisa(p, `${w} ${u}`); if (mov !== "reduce" && ["index", "tema-1", "tema-3", "tema-8"].includes(u)) { await p.evaluate(() => scrollTo(0, 0)); await cap(p, `portada-${u}-${w}`); }
-    }
-    for (const u of mov === "reduce" ? [] : ["mision-1-2", "mision-3-1", "desafio-2"]) { await p.goto(`${B}${u}.html`); n++; await p.waitForTimeout(300); const k = await p.locator(".portada-mision img").evaluate((i) => Math.abs(i.offsetWidth / i.offsetHeight - i.naturalWidth / i.naturalHeight)); if (k > .03) mal(`${w} ${u}: portada recortada`); await revisa(p, `${w} ${u}`); await cap(p, `portada-${u}-${w}`); }
-    await p.context().close();
+  const p = await abrir(w, h, { reducedMotion: "no-preference" }); let n = 0;
+  for (const u of ["index", ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => "tema-" + i), ...MIS.map((m) => "mision-" + m.replace(".", "-")), ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => "desafio-" + i)]) {
+    await p.goto(`${B}${u}.html`); n++;
+    for (const x of await p.evaluate(async () => { const L = [...document.querySelectorAll(".carta img,.tema-cab img,.portada-mision img")], o = []; if (!L.length) o.push("sin portada"); if (document.querySelector("main video")) o.push("hay video"); for (const i of L) { i.loading = "eager"; await i.decode(); const s = getComputedStyle(i), m = i.parentElement.getBoundingClientRect(), b = i.getBoundingClientRect(); if (s.objectFit !== "contain" && Math.abs(b.width / b.height - i.naturalWidth / i.naturalHeight) > .03) o.push("recortada"); if (b.width > m.width + 1 || b.height > m.height + 1) o.push("tapada por el marco"); if (b.width < 200) o.push("muy chica"); if (s.transform !== "none" || i.parentElement.getAnimations({ subtree: true }).length) o.push("con movimiento"); } return o; })) mal(`${w} ${u}: portada ${x}`);
+    if (/^(index|tema-.|mision-3-1|desafio-2)$/.test(u)) { await p.waitForTimeout(400); await revisa(p, `${w} ${u}`); await cap(p, `portada-${u}-${w}`); }
   }
-  notas.push(`✓ portadas completas y en movimiento a ${w} px`); return n;
+  if (w > 1000) { await p.goto(B + "index.html"); await p.locator(".riel").screenshot({ path: path.join(CAP, `riel-${w}-a.jpg`), type: "jpeg", quality: 80 }); await p.locator(".riel").evaluate((r) => { r.style.scrollBehavior = "auto"; r.scrollLeft = r.scrollWidth; }); await p.waitForTimeout(500); await p.locator(".riel").screenshot({ path: path.join(CAP, `riel-${w}-b.jpg`), type: "jpeg", quality: 80 }); }
+  await p.context().close(); notas.push(`✓ ${n} portadas completas y fijas a ${w} px`); return n;
 }
 async function jugar(w, h, modo) {
   const p = await abrir(w, h, modo === "tactil" ? { hasTouch: true, isMobile: true } : {}); await p.goto(B + "mision-1-2.html#juego");
