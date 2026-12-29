@@ -1,0 +1,153 @@
+{
+  "lema": "Cuenta animales que se esconden y descubre qué sostiene a un ecosistema.",
+  "portada": "2.1-elefantes",
+  "fotoCaso": ["2.1-aguti", "2.1-renos"],
+  "fotos": {
+    "2.1.1": "2.1-mula",
+    "2.1.3": "2.1-museo_insectos",
+    "2.1.5": "2.1-disco_secchi",
+    "2.1.8": "2.1-reinita",
+    "2.1.9": "2.1-coral",
+    "2.1.10": "2.1-langostas",
+    "2.1.13": "2.1-multitud",
+    "2.1.15": "2.1-cuadrante",
+    "2.1.18": "2.1-serengeti",
+    "2.1.22": "2.1-pisaster"
+  },
+  "diagramas": { "2.1.10": "2.1-curvas", "2.1.18": "2.1-niveles" },
+  "retos": {
+    "2.1.1": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué el caballo y el burro son especies distintas.",
+      "cadena": ["El caballo y el burro se cruzan", "Nace una mula, que es estéril", "Como su descendencia no es fértil, son dos especies"],
+      "trampas": [
+        {"t": "Viven en lugares diferentes", "por": "El lugar no define a la especie. Lo que cuenta es si tienen descendencia fértil."}
+      ],
+      "modelo": "El caballo y el burro pueden cruzarse, y nace una mula. Pero la mula es estéril. Como una especie es un grupo de organismos que producen descendencia fértil, el caballo y el burro son dos especies distintas."
+    },
+    "2.1.3": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica cuál es el nombre científico bien escrito.",
+      "opciones": [
+        {"t": "panthera Uncia", "por": "El género lleva mayúscula y la especie, minúscula."},
+        {"t": "Panthera uncia", "ok": 1},
+        {"t": "Panthera Uncia", "por": "La segunda palabra, la especie, va en minúscula."}
+      ],
+      "explicacion": "El género lleva mayúscula y la especie, minúscula. Además, va en cursiva, o subrayado si lo escribes a mano."
+    },
+    "2.1.5": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica tres factores abióticos de un ecosistema de agua dulce.",
+      "opciones": [
+        {"t": "El oxígeno disuelto", "ok": 1},
+        {"t": "Un pez depredador", "por": "Está vivo: es un factor biótico."},
+        {"t": "El pH del agua", "ok": 1},
+        {"t": "La temperatura del agua", "ok": 1},
+        {"t": "Un hongo que enferma a los peces", "por": "Es un patógeno, un ser vivo: factor biótico."}
+      ],
+      "explicacion": "Los tres son factores físicos o químicos, no vivos, y se pueden medir con sondas."
+    },
+    "2.1.8": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada dato habla solo del hábitat o ya describe el nicho.",
+      "grupos": ["Hábitat", "Nicho"],
+      "items": [
+        {"t": "«Vive en la sabana»", "g": 0, "por": "Solo dice dónde vive: su «dirección»."},
+        {"t": "«Caza gacelas e impalas»", "g": 1, "por": "Dice cómo obtiene su alimento: su «profesión»."},
+        {"t": "«Se reproduce en pinares de 6 a 20 años»", "g": 1, "por": "Dice dónde, cuándo y en qué condiciones se reproduce."},
+        {"t": "«Está en zonas secas»", "g": 0, "por": "Solo nombra el lugar."}
+      ]
+    },
+    "2.1.9": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica qué ocurre si dos especies con nichos muy parecidos viven juntas.",
+      "cadena": ["Las dos necesitan los mismos recursos limitados", "Compiten por ellos", "La competidora más débil desaparece del lugar"],
+      "trampas": [
+        {"t": "Las dos especies se benefician", "por": "Eso es mutualismo. En la competencia, las dos pierden."}
+      ],
+      "modelo": "Como sus nichos se parecen, las dos especies necesitan los mismos recursos, que son limitados. Por eso compiten, y la competidora más débil termina desapareciendo del lugar. Es el principio de exclusión competitiva."
+    },
+    "2.1.10": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué una población con curva en S se estabiliza alrededor de su capacidad de carga.",
+      "cadena": ["La población crece y se vuelve más densa", "Aumentan la competencia, la depredación y las enfermedades", "Sobreviven y se reproducen menos individuos", "La población deja de crecer y se mantiene alrededor de K"],
+      "trampas": [
+        {"t": "Una sequía mantiene a la población alrededor de K", "por": "La sequía no depende de la densidad: puede matar a muchos, pero no regula la población."}
+      ],
+      "modelo": "Cuando la población crece, se vuelve más densa. Entonces aumentan la competencia, la depredación y las enfermedades, que son factores dependientes de la densidad. Por eso sobreviven y se reproducen menos individuos, y la población se mantiene alrededor de K. Es retroalimentación negativa."
+    },
+    "2.1.13": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos razones por las que es difícil calcular la capacidad de carga humana.",
+      "opciones": [
+        {"t": "Podemos sustituir un recurso por otro", "ok": 1},
+        {"t": "Los humanos no necesitamos recursos", "por": "Usamos muchos recursos distintos."},
+        {"t": "Todas las personas consumen lo mismo", "por": "Al contrario: el estilo de vida cambia cuánto necesita cada persona."},
+        {"t": "Podemos importar recursos de otros lugares", "ok": 1}
+      ],
+      "explicacion": "También cambian la tecnología y el estilo de vida. Por eso, toda estimación vale solo para el presente."
+    },
+    "2.1.15": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa el uso de cuadrantes para estudiar los organismos de una costa.",
+      "favor": ["Permiten hacer una estimación sin contar a cada organismo", "Sirven para calcular la densidad, la cobertura y la frecuencia"],
+      "contra": ["No sirven para los animales que se mueven", "La cobertura y la frecuencia no dan el tamaño real de la población"],
+      "veredictos": [
+        {"t": "Son adecuados para organismos inmóviles, como percebes o plantas", "ok": 1},
+        {"t": "Son adecuados para cualquier organismo, también para los peces", "por": "Olvida lo que está en contra: para animales móviles se usa la captura-recaptura."},
+        {"t": "No son adecuados, porque no cuentan a todos los organismos", "por": "Casi nunca se puede contar a todos: por eso se toman muestras."}
+      ],
+      "modelo": "A favor, los cuadrantes permiten estimar sin contar a cada organismo y dan datos de densidad, cobertura y frecuencia. En contra, no sirven para animales que se mueven, y la cobertura y la frecuencia no dan el tamaño real de la población. En conclusión, son adecuados para organismos inmóviles; para los móviles conviene la captura-recaptura."
+    },
+    "2.1.22": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué la estrella de mar ocre es una especie clave.",
+      "cadena": ["Si la estrella desaparece, nadie controla a los mejillones", "Los mejillones invaden la roca", "Muchas otras especies pierden su espacio"],
+      "trampas": [
+        {"t": "Los mejillones también desaparecen", "por": "Al contrario: la estrella se los come. Sin ella, aumentan."}
+      ],
+      "modelo": "La estrella de mar ocre se come a los mejillones. Si desaparece, nadie los controla e invaden la roca; por eso, muchas otras especies pierden su espacio. Su efecto en la comunidad es enorme en relación con su abundancia: es una especie clave."
+    }
+  },
+  "juego": {
+    "plantilla": "recaptura",
+    "titulo": "¿Cuántos escarabajos hay?",
+    "ayuda": "Están escondidos entre las hojas. No puedes verlos a todos, pero sí puedes estimar cuántos son.",
+    "titulo_fin": "¡Población estimada!",
+    "boton_fin": "Terminar",
+    "poblacion": 60,
+    "redes": 5,
+    "animal": ["escarabajo", "escarabajos"],
+    "preguntas": [
+      {
+        "pregunta": "Entre las dos capturas llegaron muchos escarabajos de otro bosque. Explica qué le pasa a tu estimación.",
+        "opciones": ["No cambia, porque las marcas no se borran", "Pierde exactitud, porque el método supone que no hay migración", "Mejora, porque ahora hay más animales que capturar"],
+        "correcta": 1,
+        "explicacion": "El método supone una población cerrada: sin migración, nacimientos ni muertes entre las dos capturas."
+      },
+      {
+        "pregunta": "La marca es muy brillante y las aves se comen a los marcados. Explica el efecto en tu resultado.",
+        "opciones": ["R baja; por eso la población parece más grande de lo que es", "R sube; por eso la población parece más pequeña", "R no cambia; por eso el resultado es el mismo"],
+        "correcta": 0,
+        "explicacion": "Al dividir entre una R más pequeña, el resultado crece. Por eso la marca no debe hacer al animal más visible."
+      }
+    ],
+    "cierre": "Nadie contó a todos los escarabajos: bastaron dos capturas y una división. Así se estima una población móvil con el índice de Lincoln."
+  },
+  "ib": {
+    "termino": "evalua",
+    "pregunta": "Evalúa el método de captura-marcado-liberación-recaptura para estimar una población.",
+    "pauta": [["A favor:", "permite estimar animales que se mueven sin contarlos a todos."], ["A favor:", "con dos capturas y el índice de Lincoln se obtiene un número."], ["En contra:", "supone que no hay migración, nacimientos ni muertes entre las capturas."], ["En contra:", "la marca puede dañar al animal o hacerlo más visible para sus depredadores."], ["Conclusión:", "una postura que se apoya en los argumentos anteriores."]],
+    "modelo": "A favor, el método permite estimar poblaciones de animales que se mueven sin contarlos a todos: bastan dos capturas y el índice de Lincoln. En contra, supone que no hay migración, nacimientos ni muertes entre las capturas, y la marca puede hacer al animal más visible para sus depredadores. En conclusión, es útil para poblaciones cerradas y en poco tiempo, si la marca no afecta al animal."
+  },
+  "insignia": { "nombre": "Ojo de campo", "texto": "Sabes estimar una población que no puedes ver completa." }
+}

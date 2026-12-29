@@ -18,60 +18,94 @@
   "diagramas": { "1.2.10": "1.2-retro" },
   "retos": {
     "1.2.1": {
-      "tipo": "elige",
-      "pregunta": "Un equipo estudia un manglar. ¿Cuál de estas preguntas usa el enfoque sistémico?",
-      "opciones": ["¿Cuánto mide una hoja de mangle?", "¿Cómo cambia todo el manglar si llega menos agua dulce?", "¿Qué forma tiene la raíz de un mangle?"],
-      "correcta": 1,
-      "explicacion": "El enfoque sistémico mira el conjunto y las interacciones: un cambio en una parte afecta al resto. Las otras preguntas estudian una sola parte."
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa el enfoque sistémico para estudiar un manglar.",
+      "favor": ["Muestra cómo un cambio en una parte afecta al resto", "Toma en cuenta las interacciones entre las partes"],
+      "contra": ["Puede ser muy complejo de medir", "Da menos detalle sobre cada parte por separado"],
+      "veredictos": [
+        {"t": "Conviene para entender el conjunto, y se completa estudiando sus partes", "ok": 1},
+        {"t": "Es el único enfoque válido, porque estudiar una parte nunca aporta nada", "por": "Olvida lo que está en contra: el enfoque reduccionista permite ver cada parte con detalle."},
+        {"t": "No conviene, porque un sistema tan complejo no se puede estudiar", "por": "Es complejo, pero se puede. Además, muestra relaciones que el estudio por partes no ve."}
+      ],
+      "modelo": "A favor, el enfoque sistémico mira el manglar completo: muestra las interacciones y cómo un cambio en una parte, por ejemplo menos agua dulce, afecta al resto. En contra, es complejo de medir y da menos detalle de cada parte. En conclusión, es el más adecuado para entender el conjunto, y se completa con estudios reduccionistas de sus partes."
     },
     "1.2.4": {
+      "termino": "indica",
       "tipo": "clasifica",
-      "pregunta": "¿La sustancia solo se movió o se convirtió en otra cosa?",
+      "pregunta": "Indica si cada flujo es una transferencia o una transformación.",
       "grupos": ["Transferencia", "Transformación"],
       "items": [
-        { "t": "Las hojas caen al suelo", "g": 0, "por": "Siguen siendo hojas: solo cambió su lugar." },
-        { "t": "Fotosíntesis", "g": 1, "por": "La energía de la luz pasa a energía química." },
-        { "t": "El agua corre por un río", "g": 0, "por": "Es la misma agua en otro lugar." },
-        { "t": "Evaporación", "g": 1, "por": "El agua cambia de estado: de líquido a gas." },
-        { "t": "Respiración", "g": 1, "por": "La biomasa se convierte en CO₂ y agua." }
+        {"t": "Las hojas caen al suelo", "g": 0, "por": "Siguen siendo hojas: solo cambió su lugar."},
+        {"t": "Fotosíntesis", "g": 1, "por": "La energía de la luz pasa a energía química."},
+        {"t": "El agua corre por un río", "g": 0, "por": "Es la misma agua en otro lugar."},
+        {"t": "Evaporación", "g": 1, "por": "El agua cambia de estado: de líquido a gas."}
       ]
     },
     "1.2.5": {
+      "termino": "indica",
       "tipo": "clasifica",
-      "pregunta": "¿Intercambia materia con su entorno?",
+      "pregunta": "Indica si cada sistema es abierto o cerrado.",
       "grupos": ["Abierto", "Cerrado"],
       "items": [
-        { "t": "Un lago", "g": 0, "por": "Entran y salen agua, nutrientes y energía." },
-        { "t": "Biosfera 2", "g": 1, "por": "Se selló para que la materia no entrara ni saliera." },
-        { "t": "Una persona", "g": 0, "por": "Come, respira y elimina desechos: intercambia materia y energía." },
-        { "t": "El ciclo global del agua", "g": 1, "por": "El agua circula dentro del planeta." }
+        {"t": "Un lago", "g": 0, "por": "Entran y salen agua, nutrientes y energía."},
+        {"t": "Biosfera 2", "g": 1, "por": "Se selló para que la materia no entrara ni saliera."},
+        {"t": "Una persona", "g": 0, "por": "Come, respira y elimina desechos: intercambia materia y energía."},
+        {"t": "El ciclo global del agua", "g": 1, "por": "El agua circula dentro del planeta."}
       ]
     },
     "1.2.8": {
-      "tipo": "ordena",
-      "pregunta": "Tu temperatura sube. Toca los pasos en el orden en que el cuerpo la corrige.",
-      "pasos": ["Sube la temperatura del cuerpo", "Empiezas a sudar", "El sudor se evapora", "El cuerpo se enfría", "La temperatura vuelve a su nivel normal"],
-      "explicacion": "La salida frena el cambio inicial: es retroalimentación negativa, y estabiliza."
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo tu cuerpo corrige una subida de temperatura.",
+      "cadena": ["Sube la temperatura del cuerpo", "Empiezas a sudar", "El sudor se evapora", "El cuerpo se enfría y vuelve a su nivel normal"],
+      "trampas": [
+        {"t": "El calor aumenta cada vez más", "por": "Eso sería retroalimentación positiva. Aquí la respuesta frena el cambio."}
+      ],
+      "modelo": "Cuando sube la temperatura del cuerpo, empiezas a sudar. El sudor se evapora y, por eso, el cuerpo se enfría y vuelve a su nivel normal. Es retroalimentación negativa: la respuesta frena el cambio inicial y estabiliza el sistema."
     },
     "1.2.10": {
-      "tipo": "ordena",
-      "pregunta": "Arma el bucle del hielo: toca los pasos en orden.",
-      "pasos": ["Sube la temperatura", "Se derrite el hielo", "Baja el albedo", "La superficie absorbe más energía", "La temperatura sube todavía más"],
-      "explicacion": "El cambio se amplifica en cada vuelta: es retroalimentación positiva. «Positiva» no quiere decir «buena»."
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo el deshielo puede acelerar el calentamiento global.",
+      "cadena": ["El calentamiento derrite el hielo", "Baja el albedo", "La superficie absorbe más energía", "La temperatura sube todavía más"],
+      "trampas": [
+        {"t": "La superficie refleja más luz", "por": "Al revés: el hielo refleja mucha luz. Sin hielo, la superficie refleja menos."}
+      ],
+      "modelo": "El calentamiento derrite el hielo y baja el albedo: la superficie refleja menos luz. Entonces absorbe más energía y la temperatura sube todavía más, lo que derrite más hielo. Es retroalimentación positiva, porque el cambio se amplifica en cada vuelta."
     },
     "1.2.12": {
-      "tipo": "elige",
-      "pregunta": "Un lago recibe un poco más de fertilizante y, de golpe, se vuelve turbio y ya no se recupera. ¿Qué pasó?",
-      "opciones": ["Llegó a un equilibrio de estado estacionario", "Se convirtió en un sistema cerrado", "Cruzó un punto de inflexión"],
-      "correcta": 2,
-      "explicacion": "Un cambio pequeño produjo una respuesta muy grande y el lago pasó a un nuevo estado estable."
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué un lago puede volverse turbio de golpe y no recuperarse.",
+      "cadena": ["El lago recibe un poco más de fertilizante", "Cruza un punto de inflexión", "Pasa a un nuevo estado, turbio y difícil de revertir"],
+      "trampas": [
+        {"t": "El lago se convierte en un sistema cerrado", "por": "Sigue recibiendo agua, nutrientes y energía: es un sistema abierto."}
+      ],
+      "modelo": "El lago recibe un poco más de fertilizante, y ese cambio pequeño lo hace cruzar un punto de inflexión. Como consecuencia, responde de forma desproporcionada y pasa a un nuevo estado estable, turbio y muy difícil de revertir."
+    },
+    "1.2.13": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa el uso de modelos para predecir el cambio climático.",
+      "favor": ["Permiten cambiar una entrada y ver el resultado sin esperar años", "Ayudan a anticipar puntos de inflexión"],
+      "contra": ["Es imposible incluir todas las variables", "Cuanto más lejos predicen, más inciertos son"],
+      "veredictos": [
+        {"t": "Son muy útiles para anticiparse, si se usan buenos datos y se admite su incertidumbre", "ok": 1},
+        {"t": "Son exactos, porque una computadora no se equivoca al hacer los cálculos", "por": "Un modelo es tan bueno como sus datos. Al simplificar, siempre pierde exactitud."},
+        {"t": "Son inútiles, porque ningún modelo puede incluir toda la realidad", "por": "Simplificar es justamente lo que permite entender y predecir un sistema complejo."}
+      ],
+      "modelo": "A favor, los modelos simplifican un sistema muy complejo, permiten probar cambios sin esperar años y ayudan a anticipar puntos de inflexión. En contra, no pueden incluir todas las variables, dependen de la calidad de los datos y son más inciertos cuanto más lejos predicen. En conclusión, son muy útiles para tomar decisiones, siempre que se reconozca su incertidumbre."
     },
     "1.2.16": {
-      "tipo": "elige",
-      "pregunta": "Llega una sequía larga. ¿Cuál resiste mejor?",
-      "opciones": ["Un lago grande", "Un charco", "Los dos resisten igual"],
-      "correcta": 0,
-      "explicacion": "Un almacenamiento grande hace más resiliente al sistema. El charco se seca en poco tiempo."
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué un monocultivo de trigo es menos resiliente que una pradera nativa.",
+      "cadena": ["En el monocultivo hay una sola especie", "Hay menos formas de responder ante un cambio", "Una plaga o un incendio causa más daño y cuesta recuperarse"],
+      "trampas": [
+        {"t": "El monocultivo guarda más nutrientes en sus raíces", "por": "Eso lo hacen las praderas de pastos altos: guardan muchos nutrientes bajo tierra."}
+      ],
+      "modelo": "En el monocultivo hay una sola especie, así que hay menos formas de responder ante un cambio. Por eso, una plaga o un incendio causa más daño y al sistema le cuesta recuperarse. La pradera tiene más diversidad y guarda nutrientes en sus raíces: es más resiliente."
     }
   },
   "juego": {
@@ -80,7 +114,19 @@
     "titulo_fin": "¡Bosque armado!",
     "boton_fin": "Ver el bosque completo",
     "ayuda": "Arrastra cada pieza a su lugar. También puedes tocar una pieza y luego su casilla.",
-    "fuera": ["Atmósfera", "Ríos y aguas subterráneas"],
+    "mapa": {
+      "bandas": [{ "t": "Atmósfera", "y": 0, "h": 54, "c": "aire" }, { "t": "Ríos y aguas subterráneas", "y": 500, "h": 40, "c": "agua" }],
+      "limite": [6, 96, 348, 350],
+      "caja": [140, 68],
+      "flechas": {
+        "fotosintesis": "M56 62V184", "respiracion": "M142 184V62", "lluvia": "M324 62V284", "caida": "M166 222H232Q262 222 262 284",
+        "descomposicion": "M286 352V360Q286 392 256 392H166", "absorcion": "M90 352V260", "lixiviacion": "M90 424V494"
+      },
+      "puntos": {
+        "biomasa": [90, 222], "hojarasca": [281, 318], "nutrientes": [90, 388],
+        "fotosintesis": [59, 116], "respiracion": [148, 154], "lluvia": [313, 124], "caida": [238, 222], "descomposicion": [252, 392], "absorcion": [90, 305], "lixiviacion": [90, 459]
+      }
+    },
     "rondas": [
       {
         "titulo": "Primero, los almacenamientos",
@@ -107,6 +153,12 @@
     ],
     "cierre": "Falta la energía: entra como luz solar y sale como calor. No se recicla, fluye. Tócala en el diagrama completo.",
     "diagrama": "1.2-bosque"
+  },
+  "ib": {
+    "termino": "explica",
+    "pregunta": "Explica cómo la deforestación puede llevar a la selva amazónica a un punto de inflexión.",
+    "pauta": [["Causa:", "hay menos árboles y, por eso, menos transpiración."], ["Proceso:", "llueve menos y el clima local se vuelve más seco."], ["Proceso:", "hay más incendios y mueren más árboles: es retroalimentación positiva."], ["Efecto:", "la selva pasa a un nuevo estado, más seco y muy difícil de revertir."]],
+    "modelo": "Al talar la selva quedan menos árboles que transpiren, y por eso llueve menos. Con un clima más seco hay más incendios y mueren más árboles, lo que reduce otra vez la lluvia: es un bucle de retroalimentación positiva. Si el cambio cruza el punto de inflexión, partes de la selva pasan a un nuevo estado estable, más seco y parecido a una sabana, muy difícil de revertir."
   },
   "insignia": { "nombre": "Arquitecto de sistemas", "texto": "Sabes armar un ecosistema con almacenamientos y flujos." }
 }

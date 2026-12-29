@@ -7,98 +7,122 @@
       "de": "1.1",
       "texto": "En la asamblea hablan tres vecinos.",
       "reto": {
+        "termino": "indica",
         "tipo": "clasifica",
-        "pregunta": "¿Qué postura tiene cada uno?",
+        "pregunta": "Indica la postura de cada vecino.",
         "grupos": ["Ecocéntrica", "Antropocéntrica", "Tecnocéntrica"],
         "items": [
-          { "t": "«Con una buena ley y multas podemos usarla sin dañarla»", "g": 1, "por": "Propone gestionar la laguna con reglas." },
-          { "t": "«La laguna vale por sí misma: hay que dejarla en paz»", "g": 0, "por": "Da valor propio a la naturaleza." },
-          { "t": "«No se preocupen: una máquina nueva limpiará el agua»", "g": 2, "por": "Confía en que la tecnología lo resolverá." }
+          {"t": "«Con una buena ley y multas podemos usarla sin dañarla»", "g": 1, "por": "Propone gestionar la laguna con reglas."},
+          {"t": "«La laguna vale por sí misma: hay que dejarla en paz»", "g": 0, "por": "Da valor propio a la naturaleza."},
+          {"t": "«No se preocupen: una máquina nueva limpiará el agua»", "g": 2, "por": "Confía en que la tecnología lo resolverá."}
         ]
       }
     },
     {
       "de": "1.1",
-      "texto": "La alcaldía quiere saber qué valora todo el pueblo.",
+      "texto": "La alcaldía prepara una encuesta para saber qué valora el pueblo.",
       "reto": {
-        "tipo": "elige",
-        "pregunta": "¿A quién le haces la encuesta?",
-        "opciones": ["A quienes trabajan en la empresa", "A quienes protestan en la plaza", "A una muestra que represente a todo el pueblo"],
-        "correcta": 2,
-        "explicacion": "La muestra debe ser suficiente y representativa, con las mismas preguntas para todos."
+        "termino": "explica",
+        "tipo": "cadena",
+        "pregunta": "Explica por qué la muestra debe ser representativa.",
+        "cadena": ["En el pueblo hay personas con valores distintos", "Una muestra representativa incluye a todos esos grupos", "El resultado refleja lo que valora el pueblo entero"],
+        "trampas": [
+          {"t": "Basta con preguntar a quienes protestan en la plaza", "por": "Solo recogería una parte de las opiniones: el resultado engañaría."}
+        ],
+        "modelo": "En el pueblo hay personas con valores distintos. Una muestra representativa incluye a todos esos grupos y les hace las mismas preguntas. Por eso, el resultado refleja lo que valora el pueblo entero y no solo una parte."
       }
     },
     {
       "de": "1.2",
       "texto": "Dibujas la laguna como un sistema.",
       "reto": {
+        "termino": "indica",
         "tipo": "clasifica",
-        "pregunta": "¿Es un almacenamiento o un flujo?",
+        "pregunta": "Indica si cada parte es un almacenamiento o un flujo.",
         "grupos": ["Almacenamiento", "Flujo"],
         "items": [
-          { "t": "El agua de la laguna", "g": 0, "por": "Es materia acumulada: una caja." },
-          { "t": "La lluvia que cae", "g": 1, "por": "Lleva agua hacia la laguna: una flecha." },
-          { "t": "El río que sale", "g": 1, "por": "Se lleva agua: es una salida." },
-          { "t": "Los peces", "g": 0, "por": "Son biomasa: materia y energía acumuladas." }
+          {"t": "El agua de la laguna", "g": 0, "por": "Es materia acumulada: una caja."},
+          {"t": "La lluvia que cae", "g": 1, "por": "Lleva agua hacia la laguna: una flecha."},
+          {"t": "El río que sale", "g": 1, "por": "Se lleva agua: es una salida."},
+          {"t": "Los peces", "g": 0, "por": "Son biomasa: materia y energía acumuladas."}
         ]
-      }
-    },
-    {
-      "de": "1.2",
-      "texto": "La laguna recibe luz, agua y nutrientes; y pierde agua y calor.",
-      "reto": {
-        "tipo": "elige",
-        "pregunta": "¿Qué tipo de sistema es?",
-        "opciones": ["Abierto", "Cerrado", "No es un sistema"],
-        "correcta": 0,
-        "explicacion": "Intercambia materia y energía con su entorno. Por eso, lo que pase en la orilla la afecta."
       }
     },
     {
       "de": "1.2",
       "texto": "Imaginas qué pasaría si sacan la arena de la orilla.",
       "reto": {
-        "tipo": "ordena",
-        "pregunta": "Toca los pasos en orden.",
-        "inicio": "Todo empieza en la orilla.",
-        "pasos": ["Se arrancan las plantas de la orilla", "La tierra suelta cae al agua", "El agua se enturbia", "Llega menos luz al fondo", "Mueren todavía más plantas"],
-        "explicacion": "Cada vuelta empeora la anterior: es retroalimentación positiva, y puede llevar a un punto de inflexión."
+        "termino": "explica",
+        "tipo": "cadena",
+        "pregunta": "Explica cómo sacar la arena puede dañar cada vez más la laguna.",
+        "cadena": ["Se arrancan las plantas de la orilla", "La tierra suelta cae al agua y la enturbia", "Llega menos luz al fondo", "Mueren todavía más plantas"],
+        "trampas": [
+          {"t": "El agua queda más clara, porque hay menos plantas", "por": "Sin plantas que sujeten la orilla, la tierra cae y el agua se enturbia."}
+        ],
+        "modelo": "Al sacar la arena se arrancan las plantas de la orilla. La tierra queda suelta, cae al agua y la enturbia. Entonces llega menos luz al fondo y mueren todavía más plantas. Es retroalimentación positiva: el daño se amplifica y puede llevar a un punto de inflexión."
       }
     },
     {
       "de": "1.2",
-      "texto": "La alcaldía pide un plan para que la laguna aguante los cambios.",
+      "texto": "Un vecino propone llenar la laguna con un solo pez: el que mejor se vende.",
       "reto": {
-        "tipo": "elige",
-        "pregunta": "¿Qué plan la hace más resiliente?",
-        "opciones": ["Criar solo el pez que mejor se vende", "Proteger muchas especies y conservar su nivel de agua", "Sacar agua hasta dejarla a la mitad"],
-        "correcta": 1,
-        "explicacion": "La resiliencia aumenta con la diversidad y con el tamaño de los almacenamientos."
+        "termino": "evalua",
+        "tipo": "balance",
+        "pregunta": "Evalúa la propuesta de criar una sola especie de pez.",
+        "favor": ["Daría ingresos a los pescadores", "Crearía empleos en el pueblo"],
+        "contra": ["Con una sola especie, la laguna sería menos resiliente", "Una enfermedad podría acabar con toda la cría"],
+        "veredictos": [
+          {"t": "Da ingresos, pero es más seguro proteger muchas especies y el nivel del agua", "ok": 1},
+          {"t": "Conviene, porque los ingresos son lo único que cuenta en un pueblo", "por": "Olvida los argumentos en contra: sin peces tampoco habrá ingresos."},
+          {"t": "No conviene, porque pescar siempre destruye una laguna", "por": "No siempre: se puede pescar de forma sostenible si se usa solo la renta natural."}
+        ],
+        "modelo": "A favor, daría ingresos a los pescadores y empleos al pueblo. En contra, con una sola especie la laguna pierde diversidad y resiliencia, y una enfermedad podría acabar con toda la cría. En conclusión, conviene más proteger muchas especies y conservar el nivel del agua: así habrá pesca por más tiempo."
       }
     },
     {
       "de": "1.3",
-      "texto": "Ya hay un acuerdo. Revisas sus medidas.",
+      "texto": "El pueblo discute un acuerdo y revisas sus medidas.",
       "reto": {
+        "termino": "indica",
         "tipo": "clasifica",
-        "pregunta": "¿Qué pilar de la sostenibilidad cuida cada una?",
+        "pregunta": "Indica qué pilar de la sostenibilidad cuida cada medida.",
         "grupos": ["Ambiental", "Social", "Económico"],
         "items": [
-          { "t": "Una zona sin extracción, para que vuelvan las plantas", "g": 0, "por": "Permite que el ecosistema se regenere." },
-          { "t": "Mantener la fiesta tradicional en la orilla", "g": 1, "por": "Protege la cultura y la comunidad." },
-          { "t": "Empleos de turismo que duren muchos años", "g": 2, "por": "Cubre las necesidades de hoy y también las del futuro." }
+          {"t": "Una zona sin extracción, para que vuelvan las plantas", "g": 0, "por": "Permite que el ecosistema se regenere."},
+          {"t": "Mantener la fiesta tradicional en la orilla", "g": 1, "por": "Protege la cultura y la comunidad."},
+          {"t": "Empleos de turismo que duren muchos años", "g": 2, "por": "Cubre las necesidades de hoy y también las del futuro."}
         ]
       }
     },
     {
       "de": "1.3",
-      "texto": "Último dato: la huella ecológica del pueblo es de 2,1 hectáreas globales por persona, y su biocapacidad, de 2,6.",
+      "texto": "Llega un dato: la huella ecológica del pueblo es de 2,1 hectáreas globales por persona, y su biocapacidad, de 2,6.",
       "reto": {
-        "tipo": "elige",
-        "pregunta": "¿Qué informas a la alcaldía?",
-        "opciones": ["El pueblo ya no es sostenible", "Falta conocer el PIB para saberlo", "El pueblo consume menos de lo que su territorio puede reponer"],
-        "correcta": 2,
-        "explicacion": "La huella es menor que la biocapacidad. Si algún día la supera, dejará de ser sostenible."
+        "termino": "explica",
+        "tipo": "cadena",
+        "pregunta": "Explica por qué hoy el consumo del pueblo es sostenible.",
+        "cadena": ["Cada persona consume lo que producen 2,1 hectáreas globales", "Es menos que las 2,6 que el territorio puede ofrecer por persona", "Los recursos alcanzan a reponerse"],
+        "trampas": [
+          {"t": "El PIB del pueblo es alto", "por": "El PIB no dice nada sobre la sostenibilidad. Hay que comparar la huella con la biocapacidad."}
+        ],
+        "modelo": "La huella ecológica es de 2,1 hectáreas globales por persona, menor que la biocapacidad, de 2,6. Es decir, el pueblo consume menos de lo que su territorio puede ofrecer, y los recursos alcanzan a reponerse. Si algún día la huella supera a la biocapacidad, dejará de ser sostenible."
+      }
+    },
+    {
+      "de": "1.3",
+      "texto": "Llegó el momento de responder a la empresa.",
+      "reto": {
+        "termino": "evalua",
+        "tipo": "balance",
+        "pregunta": "Evalúa la propuesta de sacar arena de la orilla de la laguna Azul.",
+        "favor": ["Daría trabajo a algunas familias", "La venta de la arena dejaría dinero al pueblo"],
+        "contra": ["Destruiría las plantas que protegen la orilla", "Podría llevar a la laguna a un punto de inflexión"],
+        "veredictos": [
+          {"t": "No conviene: el dinero duraría poco y el daño podría ser irreversible", "ok": 1},
+          {"t": "Conviene, porque el dinero de la arena puede comprar otra laguna", "por": "Es la idea del modelo débil: el dinero no reemplaza un ecosistema perdido."},
+          {"t": "No conviene, y no hace falta dar razones para decidirlo", "por": "Evaluar es pesar los argumentos y sustentar la conclusión."}
+        ],
+        "modelo": "A favor, la extracción daría trabajo a algunas familias y dinero al pueblo. En contra, destruiría las plantas de la orilla y podría llevar a la laguna a un punto de inflexión. En conclusión, no conviene: el beneficio duraría poco y el daño podría ser irreversible. El turismo da empleo y, a la vez, necesita que la laguna siga viva."
       }
     }
   ],

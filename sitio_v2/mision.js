@@ -29,11 +29,11 @@
   $$("[data-ir]").forEach(function (b) { b.addEventListener("click", function () { siguiente(b.dataset.ir === "sig" ? 1 : -1); }); });
   $$("[data-paso-ir]").forEach(function (b) { b.addEventListener("click", function () { ir(pant.findIndex(function (p) { return p.dataset.paso === b.dataset.pasoIr; }), true); }); });
   document.addEventListener("keydown", function (ev) {
-    if (ev.altKey || ev.ctrlKey || ev.metaKey || $("dialog[open]") || ev.target.closest("input, .diagrama-marco, .tablero, .bandeja, .cestos")) return;
+    if (ev.altKey || ev.ctrlKey || ev.metaKey || $("dialog[open]") || ev.target.closest("input, textarea, .diagrama-marco, .tablero, .bandeja, .cestos")) return;
     if (ev.key === "ArrowRight") siguiente(1); else if (ev.key === "ArrowLeft") siguiente(-1);
   });
   var tx = null, ty = 0;
-  $(".mision").addEventListener("touchstart", function (ev) { tx = ev.target.closest(".diagrama-marco, .juego, table") ? null : ev.touches[0].clientX; ty = ev.touches[0].clientY; }, { passive: true });
+  $(".mision").addEventListener("touchstart", function (ev) { tx = ev.target.closest(".diagrama-marco, .juego, table, textarea") ? null : ev.touches[0].clientX; ty = ev.touches[0].clientY; }, { passive: true });
   $(".mision").addEventListener("touchend", function (ev) { if (tx === null) return; var dx = ev.changedTouches[0].clientX - tx, dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) siguiente(dx < 0 ? 1 : -1); }, { passive: true });
 
   // ---------------------------------------------------------------- glosario: globo y panel
@@ -58,6 +58,9 @@
 
   // ---------------------------------------------------------------- retos entre tarjetas
   $$("[data-reto]").forEach(function (c) { var i = +c.dataset.reto; Z.reto(P.retos[i], c, function (limpio) { sumar("reto" + i, limpio ? 10 : 5); }); });
+
+  // ---------------------------------------------------------------- pregunta tipo IB, después del minijuego
+  Z.abierta(P.ib, $("[data-ib]"), function () { sumar("ib", 10); });
 
   // ---------------------------------------------------------------- tarjetas de memoria: las que no sabe vuelven al final de la pila
   (function () {

@@ -23,78 +23,101 @@
   "diagramas": { "1.3.1": "1.3-modelos" },
   "retos": {
     "1.3.1": {
-      "tipo": "elige",
-      "pregunta": "En un bosque crecen 100 árboles nuevos cada año. ¿Cuántos puedes cortar al año sin gastar el capital natural?",
-      "opciones": ["150, si la madera se vende bien", "Hasta 100", "Todos, porque el bosque es renovable"],
-      "correcta": 1,
-      "explicacion": "Los 100 árboles nuevos son la renta natural. Si cortas más, empiezas a gastar el capital: el bosque mismo."
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "En un bosque crecen 100 árboles nuevos al año y se cortan 150. Explica por qué se agota.",
+      "cadena": ["Se corta más de lo que crece cada año", "Se gasta el capital natural, no solo la renta", "Cada año quedan menos árboles, hasta que el bosque se agota"],
+      "trampas": [
+        {"t": "El bosque repone 150 árboles porque es un recurso renovable", "por": "Es renovable, pero a su propio ritmo: aquí, 100 árboles al año."}
+      ],
+      "modelo": "Se cortan 150 árboles, pero solo crecen 100. Los 50 que faltan salen del capital natural, no de la renta. Por eso cada año quedan menos árboles y el bosque termina agotándose."
     },
     "1.3.3": {
-      "tipo": "ordena",
-      "pregunta": "Ordena estos recursos: del que se repone más rápido al más lento.",
-      "inicio": "¿Cuál se renueva en meses?",
-      "pasos": ["Un cultivo", "Un bosque", "El petróleo"],
-      "explicacion": "Meses, décadas y millones de años. Cada recurso tiene su propio ritmo de reposición."
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos recursos que pueden reponerse durante la vida de una persona.",
+      "opciones": [
+        {"t": "El petróleo", "por": "Tarda millones de años en formarse."},
+        {"t": "Un cultivo", "ok": 1},
+        {"t": "Un bosque", "ok": 1},
+        {"t": "El carbón", "por": "Es un combustible fósil: tarda millones de años en formarse."}
+      ],
+      "explicacion": "Un cultivo se renueva en meses y un bosque, en décadas. Cada recurso tiene su propio ritmo de reposición."
     },
     "1.3.8": {
-      "tipo": "clasifica",
-      "pregunta": "¿Qué ve el PIB y qué no?",
-      "grupos": ["Hace subir el PIB", "El PIB no lo cuenta"],
-      "items": [
-        { "t": "Se vende la madera de un bosque talado", "g": 0, "por": "Es una venta: suma valor monetario." },
-        { "t": "Desaparece una especie", "g": 1, "por": "No tiene precio de venta. El PIB verde sí restaría esa pérdida." },
-        { "t": "Un río queda contaminado", "g": 1, "por": "El daño ambiental no se descuenta del PIB." },
-        { "t": "Una fábrica vende más autos", "g": 0, "por": "Son bienes vendidos: el PIB crece." }
-      ]
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué guiarse solo por el PIB puede llevar a un desarrollo no sostenible.",
+      "cadena": ["El PIB solo mide valor monetario", "Talar un bosque lo hace subir, y la pérdida de agua, suelo y especies no se cuenta", "El país parece mejorar mientras destruye su naturaleza"],
+      "trampas": [
+        {"t": "El PIB resta los costos ambientales", "por": "Eso lo hace el PIB verde, no el PIB."}
+      ],
+      "modelo": "El PIB solo mide el valor monetario de lo que se produce. Si se tala un bosque, la venta de madera lo hace subir, pero la pérdida de agua limpia, suelo y biodiversidad no se cuenta. Por eso un país puede parecer más próspero mientras destruye la naturaleza de la que depende."
     },
     "1.3.9": {
-      "tipo": "elige",
-      "pregunta": "¿Cuál de estos casos es una injusticia ambiental?",
-      "opciones": ["Una ciudad planta árboles en todos sus parques", "Un grupo mide la calidad del agua de un lago", "Ponen un vertedero tóxico junto al barrio más pobre"],
-      "correcta": 2,
-      "explicacion": "Todas las personas tienen derecho a un ambiente sin contaminación, sin importar sus ingresos. En Warren, en 1982, la gente protestó por un caso así."
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos casos de injusticia ambiental.",
+      "opciones": [
+        {"t": "Ponen un vertedero tóxico junto al barrio más pobre", "ok": 1},
+        {"t": "Una ciudad planta árboles en todos sus parques", "por": "Beneficia a todos los barrios por igual."},
+        {"t": "Un grupo mide la calidad del agua de un lago", "por": "Es ciencia ciudadana, no una injusticia."},
+        {"t": "Un país rico envía sus residuos plásticos a otro en desarrollo", "ok": 1}
+      ],
+      "explicacion": "En los dos casos, quienes sufren la contaminación tienen menos recursos o no la causaron. Todas las personas tienen derecho a un ambiente sano."
     },
     "1.3.13": {
+      "termino": "indica",
       "tipo": "clasifica",
-      "pregunta": "¿Qué huella es?",
+      "pregunta": "Indica qué huella mide cada caso.",
       "grupos": ["Ecológica", "De carbono", "Hídrica"],
       "items": [
-        { "t": "El agua que se usa para producir carne de res", "g": 2, "por": "Mide agua, en m³ por año." },
-        { "t": "Los gases de efecto invernadero de una fábrica", "g": 1, "por": "Se mide en toneladas de CO₂ equivalente." },
-        { "t": "La tierra y el agua que hacen falta para abastecer a una ciudad", "g": 0, "por": "Es una superficie: se mide en hectáreas globales y se compara con la biocapacidad." }
+        {"t": "El agua que se usa para producir carne de res", "g": 2, "por": "Mide agua, en m³ por año."},
+        {"t": "Los gases de efecto invernadero de una fábrica", "g": 1, "por": "Se mide en toneladas de CO₂ equivalente."},
+        {"t": "La tierra y el agua que hacen falta para abastecer a una ciudad", "g": 0, "por": "Es una superficie: se mide en hectáreas globales y se compara con la biocapacidad."}
       ]
     },
     "1.3.17": {
-      "tipo": "elige",
-      "pregunta": "Una alcaldesa dice: «Los ODS no me aclaran qué hacer en mi distrito». ¿Qué limitación señala?",
-      "opciones": ["Tienden a ignorar los contextos locales", "Solo sirven para países ricos", "Ningún país los aprobó"],
-      "correcta": 0,
-      "explicacion": "Son metas globales que van de arriba hacia abajo. Las otras dos frases son falsas: los adoptaron todos los países de la ONU y valen para todos."
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa los ODS como guía para la sostenibilidad de un distrito.",
+      "favor": ["Dan una base común para crear políticas", "Se aplican a países desarrollados y en desarrollo"],
+      "contra": ["Tienden a ignorar los contextos locales", "Les faltan datos"],
+      "veredictos": [
+        {"t": "Son un buen punto de partida, pero el distrito debe adaptarlos a su realidad", "ok": 1},
+        {"t": "Son la guía perfecta, porque los adoptaron todos los países de la ONU", "por": "Que todos los adoptaran no elimina sus límites: son metas globales, de arriba hacia abajo."},
+        {"t": "No le sirven a un distrito, porque solo son para los países más pobres", "por": "Es falso: se aplican a todos los países, desarrollados y en desarrollo."}
+      ],
+      "modelo": "A favor, los ODS dan una base común para crear políticas y valen para todo tipo de países. En contra, son metas de arriba hacia abajo que tienden a ignorar los contextos locales, y les faltan datos. En conclusión, sirven como punto de partida, siempre que el distrito los adapte a sus propios problemas."
     },
     "1.3.19": {
-      "tipo": "elige",
-      "pregunta": "¿Qué pasa cuando se cruza un límite planetario?",
-      "opciones": ["Nada, hasta que se crucen los nueve", "Aumenta el riesgo de cambios abruptos e irreversibles", "El daño se queda en un solo país"],
-      "correcta": 1,
-      "explicacion": "El modelo habla de riesgo: mientras más lejos del límite, menos estable es el sistema Tierra."
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa el modelo de los límites planetarios como guía para la acción local.",
+      "favor": ["Fija límites basados en la ciencia", "Alerta al público y a los gobiernos"],
+      "contra": ["No toma en cuenta la dimensión humana ni la justicia", "Un límite global orienta poco lo que debe hacer una ciudad"],
+      "veredictos": [
+        {"t": "Sirve para alertar, pero una ciudad necesita además metas locales y justas", "ok": 1},
+        {"t": "Basta por sí solo, porque sus límites son científicos y nunca cambian", "por": "Es un trabajo en curso: los límites cambian con datos nuevos. Además, no incluye lo social."},
+        {"t": "No vale la pena, porque solo habla del cambio climático", "por": "Es falso: describe nueve procesos, entre ellos el agua dulce y la biodiversidad."}
+      ],
+      "modelo": "A favor, el modelo fija límites basados en la ciencia, alerta a la gente y a los gobiernos, y muestra que hay problemas además del cambio climático. En contra, no considera la justicia ni las necesidades humanas, y sus límites globales orientan poco la acción local. En conclusión, es útil para alertar, pero una ciudad debe completarlo con metas propias."
     },
     "1.3.21": {
-      "tipo": "clasifica",
-      "pregunta": "¿Economía circular o lineal?",
-      "grupos": ["Circular", "Lineal"],
-      "items": [
-        { "t": "Reparar una mochila rota", "g": 0, "por": "Alarga la vida del producto: ciclo técnico." },
-        { "t": "Usar un vaso una vez y botarlo", "g": 1, "por": "Extraer, producir y desechar." },
-        { "t": "Convertir cáscaras en compost", "g": 0, "por": "La materia vuelve a la tierra: ciclo biológico." },
-        { "t": "Tirar un celular que todavía funciona", "g": 1, "por": "Se pierden materiales que podían seguir en uso." },
-        { "t": "Diseñar un envase que no deja residuos", "g": 0, "por": "Elimina los residuos desde el diseño." }
-      ]
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo reparar una mochila rota ayuda a reducir los residuos.",
+      "cadena": ["La mochila se repara en vez de botarse", "Se usa durante más tiempo y sus materiales siguen circulando", "Hay menos residuos y se extraen menos recursos nuevos"],
+      "trampas": [
+        {"t": "La mochila se produce, se usa y se desecha", "por": "Esa es la economía lineal: extraer, producir y desechar."}
+      ],
+      "modelo": "Al repararla en vez de botarla, la mochila se usa durante más tiempo y sus materiales siguen circulando. Por eso se generan menos residuos y hace falta extraer menos recursos para fabricar otra. Es el ciclo técnico de la economía circular."
     }
   },
   "juego": {
     "plantilla": "decide",
     "titulo": "Lleva la ciudad a la rosquilla",
-    "ayuda": "La ciudad es inventada, pero sus problemas son reales. Decide y mira qué pasa con las personas y con la naturaleza.",
+    "ayuda": "La ciudad es inventada, pero sus problemas son reales. Evalúa cada opción: qué ganan o pierden las personas y la naturaleza.",
     "titulo_fin": "¡Ciudad en equilibrio!",
     "boton_fin": "Ver la rosquilla completa",
     "sectores": [
@@ -146,6 +169,12 @@
     ],
     "cierre": "Sin rojo adentro, a nadie le falta lo básico. Sin rojo afuera, la naturaleza puede reponerse. Toca la rosquilla de Kate Raworth para conocer sus partes.",
     "diagrama": "1.3-rosquilla"
+  },
+  "ib": {
+    "termino": "evalua",
+    "pregunta": "Evalúa la economía rosquilla como guía para que una ciudad sea sostenible.",
+    "pauta": [["A favor:", "une lo ecológico y lo social, y apoya la justicia ambiental."], ["A favor:", "se puede aplicar a varias escalas; Ámsterdam la adoptó en 2020."], ["En contra:", "da principios generales, pero no propone políticas concretas."], ["En contra:", "todavía es un trabajo en curso."], ["Conclusión:", "una postura que se apoya en los argumentos anteriores."]],
+    "modelo": "A favor, la economía rosquilla une la base social y el techo ecológico, así que apoya la justicia ambiental; además, se aplica a varias escalas y Ámsterdam la adoptó en 2020. En contra, da principios generales, pero no propone políticas concretas, y todavía es un trabajo en curso. En conclusión, es una buena brújula para una ciudad, siempre que la acompañe con medidas propias, como cuotas de pesca o tarifas justas de energía."
   },
   "insignia": { "nombre": "Equilibrio justo", "texto": "Sabes decidir pensando en las personas y en la naturaleza a la vez." }
 }

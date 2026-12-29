@@ -1,0 +1,121 @@
+{
+  "lema": "Mueve la temperatura y la lluvia, y mira qué bioma aparece.",
+  "portada": "2.4-tundra",
+  "fotoCaso": "2.4-nevado",
+  "fotos": {
+    "2.4.1": "2.4-tormenta",
+    "2.4.2": "2.4-selva",
+    "2.4.4": "2.4-saguaro",
+    "2.4.5": "2.4-itcz",
+    "2.4.6": "2.4-humboldt",
+    "2.4.7": "2.4-linea_arboles"
+  },
+  "diagramas": { "2.4.5": "2.4-tricelular" },
+  "retos": {
+    "2.4.1": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada frase habla del tiempo meteorológico o del clima.",
+      "grupos": ["Tiempo", "Clima"],
+      "items": [
+        {"t": "«Mañana habrá viento fuerte»", "g": 0, "por": "Describe un momento corto."},
+        {"t": "«En esta sierra llueve sobre todo en verano»", "g": 1, "por": "Describe lo que pasa año tras año."},
+        {"t": "«Hoy estamos a 31 °C»", "g": 0, "por": "Un día caluroso es tiempo, no clima."},
+        {"t": "«El promedio de 30 años es de 12 °C»", "g": 1, "por": "El clima es el promedio de unos 30 años."}
+      ]
+    },
+    "2.4.2": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué se parecen las selvas del Amazonas y del Congo.",
+      "cadena": ["Las dos están entre los trópicos, con calor y mucha lluvia", "Ese clima permite mucha fotosíntesis todo el año", "En ambas se desarrolla el mismo bioma: la selva tropical"],
+      "trampas": [
+        {"t": "En las dos viven exactamente las mismas especies", "por": "Un bioma reúne ecosistemas parecidos por su clima, no por tener las mismas especies."}
+      ],
+      "modelo": "Las dos selvas están entre los trópicos, donde hace calor y llueve mucho. Ese clima permite mucha fotosíntesis durante todo el año. Por eso en ambas se desarrolla el mismo bioma, la selva tropical, aunque estén en continentes distintos."
+    },
+    "2.4.4": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa la idea de talar una selva tropical para sembrar en su suelo.",
+      "favor": ["Hay calor y lluvia durante todo el año", "La venta de la madera daría dinero"],
+      "contra": ["El suelo es pobre: casi todos los nutrientes están en los árboles", "Sin árboles, la lluvia erosiona el suelo"],
+      "veredictos": [
+        {"t": "No conviene: el clima ayuda, pero el suelo se empobrece muy pronto", "ok": 1},
+        {"t": "Conviene: si crecen árboles tan grandes, el suelo tiene que ser fértil", "por": "Es un error común: los nutrientes están en la vegetación, no en el suelo."},
+        {"t": "No conviene: en la selva casi no llueve y los cultivos se secarían", "por": "La conclusión va bien, pero la razón es falsa: llueven más de 2500 mm al año."}
+      ],
+      "modelo": "A favor, la selva tiene calor y lluvia todo el año, y la madera daría dinero. En contra, el suelo es pobre, porque casi todos los nutrientes están en los árboles, y sin ellos la lluvia lo erosiona. En conclusión, no conviene: el beneficio duraría poco y la selva tardaría muchísimo en recuperarse."
+    },
+    "2.4.5": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué se forman desiertos cerca de los 30° de latitud.",
+      "cadena": ["El aire caliente sube en el ecuador", "Se enfría y deja su humedad en forma de lluvia", "Viaja en altura hacia los 30° y allí baja seco", "Hay alta presión y casi no llueve"],
+      "trampas": [
+        {"t": "Cerca de los 30°, el aire húmedo sube y forma nubes", "por": "Eso ocurre en el ecuador y cerca de los 60°. A los 30°, el aire baja seco."}
+      ],
+      "modelo": "En el ecuador, el aire caliente sube, se enfría y deja su humedad en forma de lluvia. Luego viaja en altura hacia los 30°, donde baja seco. Allí hay alta presión, el cielo está despejado y casi no llueve: por eso se forman desiertos. Es la célula de Hadley."
+    },
+    "2.4.6": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada corriente es cálida o fría.",
+      "grupos": ["Cálida", "Fría"],
+      "items": [
+        {"t": "La corriente del Golfo", "g": 0, "por": "Suaviza el clima del noroeste de Europa."},
+        {"t": "La corriente de Humboldt", "g": 1, "por": "Enfría la costa peruana y la hace rica en pesca."},
+        {"t": "Lleva agua del ecuador hacia los polos", "g": 0, "por": "Reparte calor hacia zonas frías."}
+      ]
+    },
+    "2.4.7": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué el calentamiento amenaza más a la tundra de una cumbre que a un bosque de valle.",
+      "cadena": ["Sube la temperatura", "Los biomas se desplazan ladera arriba", "La tundra de la cumbre ya no tiene adónde subir"],
+      "trampas": [
+        {"t": "La tundra baja hacia el valle", "por": "En el valle hace más calor: allí no se puede formar una tundra."}
+      ],
+      "modelo": "Al subir la temperatura, cambia el lugar donde se puede formar cada bioma y todos se desplazan ladera arriba. El bosque del valle todavía puede subir. En cambio, la tundra de la cumbre ya no tiene adónde ir y puede desaparecer."
+    }
+  },
+  "juego": {
+    "plantilla": "bioma",
+    "titulo": "Fabrica un bioma",
+    "ayuda": "Mueve los dos controles y prueba el clima. El gráfico es un esquema simplificado.",
+    "titulo_fin": "¡Mapa de biomas completo!",
+    "boton_fin": "Ver el climograma completo",
+    "biomas": [
+      { "id": "tundra", "t": "Tundra", "c": "#BFDBFE", "zonas": [[-15, -5, 0, 1000]] },
+      { "id": "taiga", "t": "Taiga", "c": "#A7F3D0", "zonas": [[-5, 5, 400, 2190]] },
+      { "id": "templado", "t": "Bosque templado", "c": "#86EFAC", "zonas": [[5, 20, 790, 2980]] },
+      { "id": "pradera", "t": "Pradera", "c": "#FDE68A", "zonas": [[5, 20, 240, 790]] },
+      { "id": "desierto", "t": "Desierto", "c": "#FED7AA", "zonas": [[20, 30, 0, 500], [5, 20, 0, 240]] },
+      { "id": "sabana", "t": "Sabana", "c": "#FEF08A", "zonas": [[20, 30, 500, 1790]] },
+      { "id": "selva", "t": "Selva tropical", "c": "#4ADE80", "zonas": [[20, 30, 1790, 4480]] }
+    ],
+    "encargos": [
+      { "id": "selva", "por": "Calor y lluvia todo el año: la productividad y la biodiversidad más altas." },
+      { "id": "desierto", "por": "Casi no llueve: el agua limita la fotosíntesis y la productividad es muy baja." },
+      { "id": "tundra", "por": "Hace tanto frío que las plantas crecen pocas semanas al año." },
+      { "id": "templado", "por": "Temperatura media y lluvia suficiente: la segunda productividad más alta." },
+      { "id": "pradera", "por": "Llueve poco para un bosque, pero más que en un desierto: dominan los pastos." }
+    ],
+    "calentamiento": {
+      "t": -6, "p": 700, "sube": 4,
+      "pregunta": "Este lugar es tundra: −6 °C y 700 mm. Indica para qué bioma será su clima si la temperatura sube 4 °C.",
+      "opciones": ["Seguirá siendo tundra", "Taiga", "Desierto"],
+      "correcta": 1,
+      "explicacion": "Con −2 °C el clima ya es de taiga. Por eso los biomas se desplazan hacia los polos y hacia las cumbres."
+    },
+    "cierre": "Dos datos, temperatura y lluvia, bastan para predecir qué bioma se forma. Toca cada zona del climograma para repasarla.",
+    "diagrama": "2.4-climograma"
+  },
+  "ib": {
+    "termino": "explica",
+    "pregunta": "Explica cómo la temperatura y la precipitación determinan qué bioma se forma en un lugar.",
+    "pauta": [["Causa:", "la temperatura cambia la velocidad de la fotosíntesis: con frío es más lenta."], ["Causa:", "el agua de la lluvia es necesaria para la fotosíntesis."], ["Proceso:", "juntas controlan la productividad de las plantas."], ["Efecto:", "a cada combinación le corresponde un bioma; por ejemplo, calor y mucha lluvia forman selva tropical."]],
+    "modelo": "La temperatura controla la velocidad de la fotosíntesis, que con frío va más lenta, y la lluvia aporta el agua que las plantas necesitan. Juntas determinan cuánta biomasa pueden producir. Por eso, a cada combinación le corresponde un bioma: con calor y mucha lluvia se forma la selva tropical; con calor y casi sin lluvia, el desierto; y con mucho frío, la tundra."
+  },
+  "insignia": { "nombre": "Brújula de biomas", "texto": "Sabes predecir un bioma a partir de su clima." }
+}

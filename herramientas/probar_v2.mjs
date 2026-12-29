@@ -16,7 +16,7 @@ const srv = http.createServer((q, r) => {
 await new Promise((r) => srv.on("listening", r));
 const B = `http://127.0.0.1:${srv.address().port}/`, t0 = Date.now(), fallos = [], notas = [];
 const mal = (m) => fallos.push(m), dice = (ok, m) => (ok ? notas.push("✓ " + m) : mal(m));
-const nav = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-proxy-server"] });
+const nav = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-proxy-server", "--disable-gpu-vsync", "--disable-frame-rate-limit"] });
 async function abrir(w, h, extra = {}) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", ...extra }), p = await c.newPage();
   p.setDefaultTimeout(8000);
@@ -39,6 +39,8 @@ const REVISA = () => {
     const enScroll = e.closest(".riel,.diagrama-marco,.panel,.mochila");
     if (!enScroll && (r.right > W + 1 || r.left < -1)) o.push("fuera de pantalla " + id);
     if (/^H\d$/.test(e.tagName) || /-tit|carta-/.test(e.className)) if (e.scrollWidth > e.clientWidth + 1 || s.textOverflow === "ellipsis") o.push("título cortado " + id);
+    // ninguna palabra de un título debe quedar partida en dos renglones
+    if (/^H\d$/.test(e.tagName) || /-tit/.test(e.className)) for (const n of e.childNodes) if (n.nodeType === 3) for (const m of n.data.matchAll(/[^\s\-–—/]{5,}/g)) { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); if (new Set([...g.getClientRects()].map((q) => Math.round(q.top))).size > 1) o.push(`palabra partida «${m[0]}» en ${id}`); }
     if (+s.fontWeight >= 600 && !s.fontFamily.includes("TitulosYT")) o.push("negrita en texto " + id);
     const it = e.closest("button,summary,input"); if (it && !it.matches(".termino")) { const q = it.getBoundingClientRect(); if (q.width < 24 || q.height < 24) o.push("objetivo táctil menor de 24 px " + id); }
     if (e.closest(":disabled")) continue;
@@ -53,10 +55,10 @@ const listas = (p) => p.waitForFunction(() => [...document.images].every((i) => 
 const cap = async (p, n, op = {}) => (await listas(p), p.screenshot({ path: path.join(CAP, n + ".jpg"), type: "jpeg", quality: 78, ...op }));
 
 // 1 · todas las páginas y todas las pantallas de la misión en los 5 anchos
-async function anchos(w, h) {
+async function anchos(w, h, parte = 0) { // parte 1: páginas y tema 1; parte 2: los demás temas; 0: todo
   const p = await abrir(w, h); let n = 0;
-  for (const u of fs.readdirSync(SITIO).filter((f) => f.endsWith(".html") && !f.startsWith("mision"))) { await p.goto(B + u); await p.evaluate(() => document.fonts.ready); await revisa(p, `${w} ${u}`); n++; if (u === "index.html") await cap(p, `inicio-${w}`); if (u === "tema-1.html" && (w === 390 || w === 1440)) await cap(p, `tema-${w}`); }
-  for (const m of MIS) {
+  if (parte !== 2) for (const u of fs.readdirSync(SITIO).filter((f) => f.endsWith(".html") && !f.startsWith("mision"))) { await p.goto(B + u); await p.evaluate(() => document.fonts.ready); await revisa(p, `${w} ${u}`); n++; if (u === "index.html") await cap(p, `inicio-${w}`); if (u === "tema-1.html" && (w === 390 || w === 1440)) await cap(p, `tema-${w}`); }
+  for (const m of MIS.filter((m) => !parte || (parte === 1) === m.startsWith("1."))) {
     await p.goto(`${B}mision-${m.replace(".", "-")}.html`); const ids = await p.$$eval(".pantalla", (x) => x.map((e) => e.id));
     // todas las pantallas en un solo viaje al navegador; las capturas van después
     const res = await p.evaluate(`(async (ids) => { const REVISA = ${REVISA}, cuadro = () => new Promise(requestAnimationFrame), o = [];
@@ -68,7 +70,8 @@ async function anchos(w, h) {
   await p.context().close(); return n;
 }
 // 2 · recorrido completo: jugar arrastrando, tocar, teclado, quiz, recompensa
-const CAPS = ["1.1#d-1-1-sva", "1.1#t-1-1-10-el-desarrollo-del-movimiento-ambientalista", "1.3#t-1-3-6-desarrollo-sostenible", "1.3#d-1-3-modelos", "1.3#reto-5"];
+const CAPS = ["1.1#d-1-1-sva", "1.1#t-1-1-10-el-desarrollo-del-movimiento-ambientalista", "1.3#t-1-3-6-desarrollo-sostenible", "1.3#d-1-3-modelos", "1.3#reto-5",
+  "2.1#caso", "2.1#caso2", "2.1#d-2-1-curvas", "2.1#d-2-1-niveles", "2.2#caso2", "2.2#d-2-2-flujo", "2.3#d-2-3-carbono", "2.4#d-2-4-tricelular", "2.5#caso2", "2.5#d-2-5-cometa"];
 const LUGAR = "biomasa hojarasca nutrientes fotosintesis respiracion lluvia caida descomposicion absorcion lixiviacion".split(" ");
 async function jugar(w, h, modo) {
   const p = await abrir(w, h, modo === "tactil" ? { hasTouch: true, isMobile: true } : {}); await p.goto(B + "mision-1-2.html#juego");
@@ -117,18 +120,26 @@ async function resto() {
   await p.goto(B + "index.html"); await p.keyboard.press("/"); await p.keyboard.type("<img src=x onerror=alert(1)>"); dice((await p.locator(".panel img").count()) === 0, "la búsqueda no inserta código escrito por el usuario");
   dice((await p.locator('input[type="search"]').count()) === 1, "una sola barra de búsqueda");
   let i = 0; for (const [k, R] of Object.entries(M.retos)) { i++; await p.goto(`${B}mision-1-2.html#reto-${i}`); const c = p.locator(`#reto-${i}`);
-    if (R.tipo === "elige") await c.getByRole("button", { name: R.opciones[R.correcta], exact: true }).click(); else if (R.tipo === "ordena") for (const x of R.pasos) await c.getByRole("button", { name: x, exact: true }).click(); else for (const it of R.items) await c.getByRole("group", { name: it.t, exact: true }).getByRole("button", { name: R.grupos[it.g], exact: true }).click();
+    await resuelve(p, c, R, true);
     if (!(await c.locator(".resultado.bien").count())) mal(`reto ${k} no se completó`); await revisa(p, `reto ${i} resuelto`); }
   dice((await p.locator("[data-xp]").textContent()).includes(`${i * 10} XP`), `${i} retos resueltos: ${await p.locator("[data-xp]").textContent()}`);
   const memo = JSON.parse(fs.readFileSync(path.join(RAIZ, "flashcards", "1.2.json"), "utf8").replace(/^\uFEFF/, "")); await p.goto(B + "mision-1-2.html#tarjetas"); for (let k = 0; k <= memo.length; k++) { await p.locator(".naipe").click(); if (!k) { await revisa(p, "tarjeta girada"); await cap(p, "memoria"); } await p.locator("#tarjetas").getByRole("button", { name: k ? "La sabía" : "Repasar después" }).click(); }
   dice((await p.locator("#tarjetas .resultado").textContent()).includes("12 tarjetas"), "tarjetas de memoria: 12 vistas y una repetida"); await revisa(p, "fin de tarjetas");
   await p.goto(B + "mision-1-2.html#resumen"); await p.locator("#resumen .termino").first().click(); dice(await p.locator(".globo").isVisible(), "tocar un término muestra su definición"); await revisa(p, "globo"); await cap(p, "termino"); await p.keyboard.press("Escape"); await p.keyboard.press("ArrowRight"); dice(await p.locator("#t-1-2-1-1-2-2-sistemas-y-enfoque-sistemico").isVisible(), "la flecha del teclado pasa de tarjeta");
   await p.locator("[data-mochila]").click(); await revisa(p, "glosario"); await p.keyboard.press("Escape"); dice(!(await p.locator(".mochila").isVisible()), "el glosario se cierra con Escape");
+  await p.context().close();
+}
+async function quieto() { // el cursor en el borde inferior de un botón no lo hace temblar
+  const p = await abrir(1440, 900);
+  const quietos = []; for (const [u, sels] of [["index.html", [".num", ".riel a"]], ["mision-2-4.html#juego", [".bioma-rejilla .boton", ".pasos button"]], ["mision-2-1.html#juego", [".zona"]], ["mision-1-2.html#reto-1", ["#reto-1 .opcion"]], ["mision-1-2.html#tarjetas", [".naipe"]], ["mision-1-1.html#juego", [".carta-juego", ".cesto"]]]) { await p.goto(B + u); for (const s of sels) { const e = p.locator(s).first(); await e.scrollIntoViewIfNeeded(); await p.mouse.move(2, 2); await p.waitForTimeout(50); const b = await e.boundingBox(); await p.mouse.move(b.x + b.width / 2, b.y + b.height - 1); await p.waitForTimeout(60); const v = await e.evaluate(async (x) => { const o = new Set(); for (let i = 0; i < 15; i++) { await new Promise(requestAnimationFrame); o.add(Math.round(x.getBoundingClientRect().bottom * 2)); } return o.size; }); if (v > 1) quietos.push(s); } }
+  dice(!quietos.length, "nada tiembla con el cursor en el borde" + (quietos.length ? " → " + quietos.join(", ") : ""));
   // tabulador: el foco siempre se ve y no queda tapado
   await p.goto(B + "index.html"); let tapados = 0; for (let k = 0; k < 40; k++) { await p.keyboard.press("Tab"); if (await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return false; const s = getComputedStyle(e); return s.outlineStyle === "none" && s.boxShadow === "none"; })) tapados++; } dice(!tapados, "el foco del teclado siempre se ve (40 tabulaciones)");
-  // WCAG 2.4.11: el elemento con foco no queda tapado por las barras fijas
-  let ocultos = []; for (const [w, h] of [[1440, 900], [390, 844]]) { await p.setViewportSize({ width: w, height: h }); for (const id of ["t-1-2-3-diagramas-de-sistemas", "reto-2", "juego", "quiz", "recompensa"]) { await p.goto(`${B}mision-1-2.html#${id}`); await p.reload(); await p.evaluate(() => scrollTo(0, 0)); for (let k = 0; k < 34; k++) { await p.keyboard.press("Tab"); const t = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); for (const [a, b] of [[.5, .5], [.1, .5], [.9, .5], [.5, .15], [.5, .85]]) { const x = document.elementFromPoint(r.left + r.width * a, r.top + r.height * b); if (x && (e.contains(x) || x.contains(e) && x !== document.body && !x.matches("html,main"))) return null; } return e.tagName + "." + e.className + " " + e.textContent.trim().slice(0, 20); }); if (t) ocultos.push(`${w} ${id}: ${t}`); } } }
-  dice(!ocultos.length, "el foco no queda tapado en la misión" + (ocultos.length ? " → " + [...new Set(ocultos)].slice(0, 6).join(" | ") : ""));
+  await p.context().close();
+}
+async function foco(w, h) { // WCAG 2.4.11: el elemento con foco no queda tapado por las barras fijas
+  const p = await abrir(w, h), ocultos = []; { for (const id of ["t-1-2-3-diagramas-de-sistemas", "reto-2", "juego", "quiz", "recompensa"]) { await p.goto(`${B}mision-1-2.html#${id}`); await p.reload(); await p.evaluate(() => scrollTo(0, 0)); for (let k = 0; k < 34; k++) { await p.keyboard.press("Tab"); const t = await p.evaluate(() => { const e = document.activeElement; if (!e || e === document.body) return null; const r = e.getBoundingClientRect(); for (const [a, b] of [[.5, .5], [.1, .5], [.9, .5], [.5, .15], [.5, .85]]) { const x = document.elementFromPoint(r.left + r.width * a, r.top + r.height * b); if (x && (e.contains(x) || x.contains(e) && x !== document.body && !x.matches("html,main"))) return null; } return e.tagName + "." + e.className + " " + e.textContent.trim().slice(0, 20); }); if (t) ocultos.push(`${w} ${id}: ${t}`); } } }
+  dice(!ocultos.length, `el foco no queda tapado en la misión a ${w} px` + (ocultos.length ? " → " + [...new Set(ocultos)].slice(0, 6).join(" | ") : ""));
   await p.context().close();
 }
 // 4 · minijuegos «clasifica» y «decide», desafío final, progreso y glosario
@@ -161,22 +172,76 @@ async function decide(w, h) {
   await p.getByRole("button", { name: G.boton_fin }).click(); await revisa(p, `${w} 1.3 fin`); await p.context().close();
 }
 async function resuelve(p, c, R, limpio) {
-  if (R.tipo === "elige") { if (!limpio) await c.getByRole("button", { name: R.opciones[(R.correcta + 1) % R.opciones.length], exact: true }).click(); await c.getByRole("button", { name: R.opciones[R.correcta], exact: true }).click(); }
-  else if (R.tipo === "ordena") { if (!limpio) await c.getByRole("button", { name: R.pasos.at(-1), exact: true }).click(); for (const x of R.pasos) await c.getByRole("button", { name: x, exact: true }).click(); }
-  else for (const [i, it] of R.items.entries()) { const g = c.getByRole("group", { name: it.t, exact: true }); if (!limpio && !i) await g.getByRole("button", { name: R.grupos[(it.g + 1) % R.grupos.length], exact: true }).click(); await g.getByRole("button", { name: R.grupos[it.g], exact: true }).click(); }
+  const da = (n) => c.getByRole("button", { name: n, exact: true }).click(), fila = async (t, ok, no) => { const g = c.getByRole("group", { name: t, exact: true }); if (no) await g.getByRole("button", { name: no, exact: true }).click(); await g.getByRole("button", { name: ok, exact: true }).click(); };
+  if (R.tipo === "marca") { if (!limpio) await da(R.opciones.find((o) => !o.ok).t); for (const o of R.opciones.filter((o) => o.ok)) await da(o.t); }
+  else if (R.tipo === "cadena") { if (!limpio) { await da(R.cadena.at(-1)); if (!(await c.locator(".resultado.mal").textContent()).includes("Eso pasa después")) mal("cadena: no avisa que ese paso va después"); await da(R.trampas[0].t); } for (const x of R.cadena) await da(x); }
+  else if (R.tipo === "balance") { for (const [l, g] of [[R.favor, 0], [R.contra, 1]]) for (const [i, t] of l.entries()) await fila(t, ["A favor", "En contra"][g], !limpio && !i && !g ? "En contra" : null); if (!limpio) await da(R.veredictos.find((v) => !v.ok).t); await da(R.veredictos.find((v) => v.ok).t); }
+  else for (const [i, it] of R.items.entries()) await fila(it.t, R.grupos[it.g], !limpio && !i ? R.grupos[(it.g + 1) % R.grupos.length] : null);
+  if (R.modelo && !(await c.locator(".resultado").textContent()).includes(R.modelo)) mal(`«${R.pregunta}»: no muestra la respuesta modelo`);
 }
-async function desafio(w, h) {
-  const p = await abrir(w, h), D = J("v2/desafios/1.json"); await p.goto(B + "tema-1.html"); await p.locator(".cam-final").click(); await p.locator("[data-empezar]").click();
+async function preguntaIB(p, m, w) {
+  const Q = J("v2/misiones", m + ".json").ib, c = p.locator("[data-ib]"); await p.goto(`${B}mision-${m.replace(".", "-")}.html#pregunta-ib`); await c.locator("textarea").waitFor(); await revisa(p, `${w} ${m} pregunta IB`);
+  await c.locator("textarea").fill("No sé"); await c.getByRole("button", { name: "Comparar con la pauta" }).click(); if (await c.locator(".pauta").count()) mal(`${m}: la pauta se ve sin haber respondido`);
+  await c.locator("textarea").fill(""); await c.locator("textarea").pressSequentially("Respuesta de prueba / con una barra y flechas"); await p.keyboard.press("ArrowRight"); if (!(await c.isVisible())) mal(`${m}: las flechas sacan de la pregunta mientras se escribe`);
+  await c.getByRole("button", { name: "Comparar con la pauta" }).click(); for (const x of await c.locator(".pauta input").all()) await x.check(); dice((await c.locator(".llevas").textContent()).includes(`${Q.pauta.length} de ${Q.pauta.length} puntos. ¡Completa!`), `${m}: la pregunta tipo IB muestra su pauta y suma los puntos`); await revisa(p, `${w} ${m} pauta`); if (["1.1", "1.3", "2.1"].includes(m)) await cap(p, `ib-${m}-${w}`, { fullPage: true });
+}
+async function desafio(w, h, n = 1) {
+  const p = await abrir(w, h), D = J(`v2/desafios/${n}.json`); await p.goto(`${B}tema-${n}.html`); await p.locator(".cam-final").click(); await p.locator("[data-empezar]").click();
   for (let i = 0; i < 3; i++) { await resuelve(p, p.locator("[data-desafio]"), D.escenas[i].reto, false); if (i === 2) await revisa(p, "desafío con errores"); await p.locator("[data-desafio] .boton").click(); }
   dice((await p.locator("[data-desafio] h2").textContent()).includes("cayeron"), "desafío: con 3 errores se acaban las hojas y se puede reintentar"); await revisa(p, `${w} desafío perdido`); await p.getByRole("button", { name: "Intentar otra vez" }).click();
-  for (const [i, E] of D.escenas.entries()) { await revisa(p, `${w} desafío escena ${i + 1}`); if (i === 0 || i === 4) await cap(p, `desafio-${i + 1}-${w}`); await resuelve(p, p.locator("[data-desafio]"), E.reto, true); await p.locator("[data-desafio] .fila .boton").click(); }
-  dice((await p.locator("[data-desafio] .premio h2").textContent()).includes("Raíces firmes") && (await p.locator("[data-xp]").textContent()).includes("200 XP"), `desafío completo: 200 XP e insignia a ${w} px`); await revisa(p, `${w} desafío fin`); await cap(p, `desafio-fin-${w}`);
-  await p.goto(B + "tema-1.html"); dice((await p.locator(".cam-final .cam-est").textContent()) === "200 XP ★", "la página del tema muestra el desafío ganado"); await p.context().close();
+  for (const [i, E] of D.escenas.entries()) { await revisa(p, `${w} desafío escena ${i + 1}`); if (i === 0 || i === 4) await cap(p, `desafio${n}-${i + 1}-${w}`); await resuelve(p, p.locator("[data-desafio]"), E.reto, true); await p.locator("[data-desafio] .fila .boton").click(); }
+  dice((await p.locator("[data-desafio] .premio h2").textContent()).includes(D.insignia.nombre) && (await p.locator("[data-xp]").textContent()).includes("200 XP"), `desafío ${n} completo: 200 XP e insignia a ${w} px`); await revisa(p, `${w} desafío fin`); await cap(p, `desafio${n}-fin-${w}`);
+  await p.goto(`${B}tema-${n}.html`); dice((await p.locator(".cam-final .cam-est").textContent()) === "200 XP ★", "la página del tema muestra el desafío ganado"); await p.context().close();
 }
-async function retosDe(m) {
-  const p = await abrir(1024, 768), M = J("v2/misiones", m + ".json"), Q = J("quiz", m + ".json"); let i = 0; for (const R of Object.values(M.retos)) { i++; await p.goto(`${B}mision-${m.replace(".", "-")}.html#reto-${i}`); await resuelve(p, p.locator(`#reto-${i}`), R, true); if (!(await p.locator(`#reto-${i} .resultado.bien`).count())) mal(`${m} reto ${i} no se completó`); await revisa(p, `${m} reto ${i}`); }
-  dice((await p.locator("[data-xp]").textContent()).includes(`${i * 10} XP`), `${m}: ${i} retos resueltos`);
+async function retosDe(m, w = 1024, h = 768, limpio = true) {
+  const p = await abrir(w, h), M = J("v2/misiones", m + ".json"), Q = J("quiz", m + ".json"); let i = 0; for (const R of Object.values(M.retos)) { i++; await p.goto(`${B}mision-${m.replace(".", "-")}.html#reto-${i}`); await resuelve(p, p.locator(`#reto-${i}`), R, limpio); if (!(await p.locator(`#reto-${i} .resultado.bien`).count())) mal(`${m} reto ${i} no se completó`); await revisa(p, `${w} ${m} reto ${i}`); if (!limpio && ["cadena", "balance"].includes(R.tipo)) await cap(p, `reto-${m}-${i}-${w}`, { fullPage: true }); }
+  await preguntaIB(p, m, w); if (!limpio) { await p.context().close(); return; }
+  dice((await p.locator("[data-xp]").textContent()).includes(`${i * 10 + 10} XP`), `${m}: ${i} retos y su pregunta IB suman ${i * 10 + 10} XP`);
   await p.locator('[data-paso-ir="4"]').click(); for (const q of Q) { await p.locator("[data-quiz] .opcion").nth(q.correcta).click(); await p.locator("[data-quiz] .boton").last().click(); } await p.getByRole("button", { name: "Ver mi recompensa" }).click(); dice((await p.locator("[data-premio] h2").textContent()).includes(M.insignia.nombre), `${m}: quiz e insignia «${M.insignia.nombre}»`); await p.context().close();
+}
+// 5 · minijuegos del tema 2
+const fin = async (p, w, m, G) => { await revisa(p, `${w} ${m} antes del fin`); await p.getByRole("button", { name: G.boton_fin, exact: true }).click(); await p.locator(".juego-fin").waitFor(); await revisa(p, `${w} ${m} fin`); await cap(p, `${m}-fin-${w}`); await p.context().close(); };
+const abreJuego = async (m, w, h, modo) => { const p = await abrir(w, h, modo === "tactil" ? { hasTouch: true, isMobile: true } : {}); await p.goto(`${B}mision-${m.replace(".", "-")}.html#juego`); await p.locator("[data-juego]").waitFor(); return [p, J("v2/misiones", m + ".json").juego]; };
+async function recaptura(w, h, modo) {
+  const [p, G] = await abreJuego("2.1", w, h, modo), tit = p.locator(".recaptura h3").first(), lee = async (k) => +(await p.locator(`[data-dato="${k}"] dd`).textContent());
+  const lanza = async () => { const t = await tit.textContent(); let n = 0; while ((await tit.textContent()) === t && n < 12) { const z = p.locator(".zona:not(:disabled)").first(); if (modo === "teclado") { await z.focus(); await p.keyboard.press("Enter"); } else if (modo === "tactil") await z.tap(); else await z.click(); n++; if (n === 2) await cap(p, `2.1-red-${t.slice(0, 7)}-${w}`); } return n; };
+  if ((await lanza()) < G.redes) mal("2.1: la primera salida terminó antes de usar todas las redes"); const M = await lee("M"); await revisa(p, `${w} 2.1 marcados`); await p.getByRole("button", { name: "Esperar unos días" }).click(); await lanza(); const N = await lee("N"), r = await lee("R");
+  if ((await p.locator(".zona .con-marca").count()) !== r) mal(`2.1: se ven ${await p.locator(".zona .con-marca").count()} marcados y R = ${r}`);
+  dice(M > 0 && r > 0 && r <= M && r <= N, `2.1 ${modo} a ${w} px: M=${M}, N=${N}, R=${r} son coherentes`); await revisa(p, `${w} 2.1 cálculo`); await cap(p, `2.1-calculo-${w}`);
+  if (modo === "raton") { await p.locator(".recaptura .opcion", { hasText: "M + N" }).click(); dice((await p.locator(".recaptura .resultado.mal").count()) === 1, "2.1: un cálculo equivocado da una pista"); await revisa(p, `${w} 2.1 error`); }
+  await p.locator(".recaptura .opcion", { hasText: "(M × N)" }).click(); dice((await p.locator(".recaptura .resultado h3").textContent()).includes(`unos ${Math.round(M * N / r)} `), "2.1: la estimación usa el índice de Lincoln"); await p.locator(".recaptura .boton").last().click();
+  for (const [i, q] of G.preguntas.entries()) { await p.getByRole("button", { name: q.opciones[q.correcta], exact: true }).click(); await revisa(p, `${w} 2.1 pregunta`); if (!i) await p.locator(".recaptura .boton").last().click(); }
+  dice((await tit.textContent()).includes(modo === "raton" ? "+80 XP" : "+100 XP"), `2.1: minijuego completo a ${w} px`); await fin(p, w, "2.1", G);
+}
+async function piramide(w, h, modo) {
+  const [p, G] = await abreJuego("2.2", w, h, modo), n = G.niveles.length; if (modo === "arrastre") { await suelta(p, p.locator('[data-pieza="0"]'), p.locator('[data-nivel="3"]')); dice((await p.locator(".resultado.mal").count()) === 1, "2.2: un nivel equivocado da una pista"); }
+  for (let v = 0; v < n; v++) { const f = p.locator(".bandeja .ficha").first(), k = await f.getAttribute("data-pieza"), d = p.locator(`[data-nivel="${k}"]`); if (modo === "arrastre") await suelta(p, f, d); else if (modo === "tactil") { await f.tap(); await d.tap(); } else { await f.focus(); await p.keyboard.press("Enter"); await d.focus(); await p.keyboard.press("Enter"); } if (!(await d.getAttribute("class")).includes("puesto")) mal(`2.2 ${modo} ${w}: nivel ${k} no encajó`); }
+  await revisa(p, `${w} 2.2 cadena`); for (const L of G.niveles.slice(1)) { await p.getByRole("button", { name: String(L.energia).replace(/\B(?=(\d{3})+$)/g, "\u00a0"), exact: true }).click(); await revisa(p, `${w} 2.2 energía`); await p.getByRole("button", { name: "Seguir" }).click(); }
+  await p.waitForTimeout(100); await cap(p, `2.2-energia-${w}`); const anc = await p.$$eval(".barra-energia", (l) => l.map((e) => e.getBoundingClientRect().width)); dice(Math.abs(anc[3] / anc[2] - 10) < .6 && Math.abs(anc[2] / anc[1] - 10) < 2, `2.2: las barras están a escala (${anc.reverse().map((x) => x.toFixed(0)).join(" / ")} px)`);
+  await p.locator('[data-nivel="0"]').click(); dice((await p.locator(".resultado.mal").count()) === 1, "2.2: elegir la base para el mercurio da una pista"); await p.locator(`[data-nivel="${n - 1}"]`).click(); await revisa(p, `${w} 2.2 mercurio`); await cap(p, `2.2-mercurio-${w}`);
+  await p.getByRole("button", { name: G.pregunta.opciones[G.pregunta.correcta], exact: true }).click(); dice((await p.locator(".piramide-rejilla h3").first().textContent()).includes(modo === "arrastre" ? "+88 XP" : "+93 XP"), `2.2: minijuego completo por ${modo} a ${w} px`); await fin(p, w, "2.2", G);
+}
+async function ciclo(w, h, modo) {
+  const [p, G] = await abreJuego("2.3", w, h, modo), tot = G.rondas.flatMap((r) => r.piezas);
+  for (let v = 0; v < tot.length; v++) { const f = p.locator(".bandeja .ficha").first(), k = await f.getAttribute("data-pieza"), c = p.locator(`.casilla.c-${k}`); if (modo === "arrastre") await suelta(p, f, c); else { await f.tap(); await c.tap(); } if (!(await c.getAttribute("class")).includes("puesta")) mal(`2.3 ${modo} ${w}: ${k} no encajó`); }
+  const choque = await p.evaluate(() => { const t = document.querySelector(".tablero").getBoundingClientRect(), r = [...document.querySelectorAll(".casilla,.tb-fijo,.tb-rot")].map((e) => [e.textContent, e.getBoundingClientRect(), e.matches(".tb-rot")]), o = []; r.forEach(([a, x, z], i) => { if (!z && (x.right > t.right + 2 || x.left < t.left - 2 || x.bottom > t.bottom + 2)) o.push(a + " sale del tablero"); r.slice(i + 1).forEach(([b, y]) => { if (x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) o.push(a + "/" + b); }); }); return o; });
+  if (choque.length) mal(`${w} 2.3 etiquetas encimadas: ${choque.join(", ")}`); await cap(p, `2.3-completo-${w}`); dice((await p.locator(".juego-lado > h3").textContent()).includes(`+${tot.length * 10} XP`), `2.3: ciclo completo por ${modo} a ${w} px`); await fin(p, w, "2.3", G);
+}
+async function bioma(w, h) {
+  const [p, G] = await abreJuego("2.4", w, h); const pon = async (id, v) => { const i = p.locator(id); await i.focus(); await i.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); };
+  await p.locator("#c-temp").focus(); await p.keyboard.press("ArrowRight"); dice((await p.locator("#c-temp").inputValue()) === "11" && (await p.locator(".control output").first().textContent()) === "11 °C", "2.4: los controles se mueven con el teclado");
+  await pon("#c-temp", -15); await pon("#c-lluvia", 4400); await p.getByRole("button", { name: "Probar este clima" }).click(); dice((await p.locator(".bioma-rejilla .resultado").textContent()).includes("más calor"), "2.4: un clima equivocado dice qué falta"); await revisa(p, `${w} 2.4 error`); await cap(p, `2.4-error-${w}`);
+  for (const [i, e] of G.encargos.entries()) { const z = G.biomas.find((b) => b.id === e.id).zonas[0]; await pon("#c-temp", Math.round((z[0] + z[1]) / 2)); await pon("#c-lluvia", Math.round((z[2] + z[3]) / 200) * 100); await p.getByRole("button", { name: "Probar este clima" }).click(); await revisa(p, `${w} 2.4 ${e.id}`); if (i === 3) await cap(p, `2.4-templado-${w}`); await p.locator(".bioma-rejilla .boton").last().click(); }
+  const C = G.calentamiento; await p.getByRole("button", { name: C.opciones[C.correcta], exact: true }).click(); await cap(p, `2.4-calor-${w}`); dice((await p.locator(".bioma-rejilla .ayuda").textContent()).includes("+92 XP"), `2.4: minijuego completo a ${w} px (un error: 92 XP)`); await fin(p, w, "2.4", G);
+}
+async function sucesion(w, h, modo) {
+  const [p, G] = await abreJuego("2.5", w, h, modo);
+  for (const [i, e] of G.etapas.entries()) {
+    if (!i) { await cap(p, `2.5-roca-${w}`); await p.getByRole("button", { name: e.opciones.find((o) => !o.ok).t, exact: true }).click(); dice((await p.locator(".sucesion-rejilla .resultado h3").textContent()) === "No prospera", "2.5: una mala elección explica por qué falla"); }
+    if (i === 5) { dice((await p.locator(".escena").getAttribute("aria-label")).includes("quemado"), "2.5: tras el incendio la escena muestra el bosque quemado"); await cap(p, `2.5-incendio-${w}`); }
+    const b = p.getByRole("button", { name: e.opciones.find((o) => o.ok).t, exact: true }); if (modo === "tactil") await b.tap(); else { await b.focus(); await p.keyboard.press("Enter"); } await revisa(p, `${w} 2.5 etapa ${i + 1}`); await cap(p, `2.5-etapa${i + 1}-${w}`); if (i < 5) await p.getByRole("button", { name: "Seguir" }).click();
+  }
+  dice((await p.locator(".sucesion-rejilla .resultado h3").textContent()).includes("+92 XP"), `2.5: minijuego completo a ${w} px (un error: 92 XP)`); await fin(p, w, "2.5", G);
 }
 async function progreso() {
   const p = await abrir(1440, 900); await p.goto(B + "progreso.html"); dice((await p.locator(".progreso").textContent()).includes("primera misión"), "progreso vacío invita a empezar"); await revisa(p, "progreso vacío");
@@ -198,20 +263,23 @@ async function glosario() {
 }
 // grupos independientes: se lanzan a la vez en procesos distintos (ver probar_v2.ps1)
 const GRUPOS = {
-  a: [() => anchos(360, 780), () => anchos(390, 844)], b: [() => anchos(768, 1024), () => anchos(1024, 768)], c: [() => anchos(1440, 900), resto, glosario],
-  d: [() => jugar(1440, 900, "arrastre"), () => jugar(390, 844, "tactil"), () => jugar(1024, 768, "teclado"), () => jugar(360, 780, "tactil")],
-  e: [() => clasifica(1440, 900, "arrastre"), () => clasifica(390, 844, "tactil"), () => clasifica(1024, 768, "teclado"), () => decide(1440, 900), () => decide(390, 844), () => desafio(1440, 900), () => desafio(390, 844), () => retosDe("1.1"), () => retosDe("1.3"), progreso],
+  a: [() => anchos(360, 780, 1), () => anchos(360, 780, 2)], i: [() => anchos(390, 844, 1), () => anchos(390, 844, 2)], j: [() => anchos(768, 1024, 1), () => anchos(768, 1024, 2)], b: [resto, () => anchos(1024, 768, 1), () => anchos(1024, 768, 2)], c: [() => anchos(1440, 900, 1), () => anchos(1440, 900, 2)],
+  f: [() => recaptura(1440, 900, "raton"), () => recaptura(390, 844, "tactil"), () => recaptura(1024, 768, "teclado"), () => piramide(1440, 900, "arrastre"), () => piramide(360, 780, "tactil"), () => piramide(1024, 768, "teclado"), () => ciclo(1440, 900, "arrastre"), () => ciclo(390, 844, "tactil"), () => ciclo(360, 780, "tactil"), () => bioma(1440, 900), () => bioma(390, 844), () => bioma(360, 780), () => sucesion(1440, 900, "teclado"), () => sucesion(390, 844, "tactil")],
+  g: [() => desafio(1440, 900, 2), () => desafio(390, 844, 2), ...["2.1", "2.2", "2.3", "2.4", "2.5"].map((m) => () => retosDe(m))],
+  h: MIS.map((m) => () => retosDe(m, 360, 780, false)),
+  d: [() => jugar(1440, 900, "arrastre"), () => jugar(390, 844, "tactil"), () => jugar(1024, 768, "teclado"), () => jugar(360, 780, "tactil"), quieto, () => foco(1440, 900), () => foco(390, 844), glosario],
+  e: [() => clasifica(1440, 900, "arrastre"), () => clasifica(390, 844, "tactil"), () => clasifica(1024, 768, "teclado"), () => decide(1440, 900), () => decide(390, 844), () => desafio(1440, 900), () => desafio(390, 844), () => retosDe("1.1"), () => retosDe("1.2"), () => retosDe("1.3"), progreso],
 };
 const g = process.argv[2], tareas = g ? GRUPOS[g] : Object.values(GRUPOS).flat(), R = [];
 // como mucho 3 pestañas a la vez por grupo; si se acaba el tiempo, informa lo hecho y lo que faltó
 const LIMITE = +(process.argv[3] ?? 55) * 1000; let sig = 0;
 const trabaja = async () => { while (sig < tareas.length) { const i = sig++, t = Date.now(); try { R[i] = { status: "fulfilled", value: await tareas[i]() }; } catch (e) { R[i] = { status: "rejected", reason: e }; } R[i].s = Math.round((Date.now() - t) / 1000); } };
 await Promise.race([Promise.all([1, 2, 3].map(trabaja)), new Promise((r) => setTimeout(r, LIMITE - (Date.now() - t0)))]);
-tareas.forEach((f, i) => { if (!R[i]) { mal(`SIN TERMINAR: ${String(f).slice(6)}`); R[i] = {}; } });
-R.forEach((x, i) => { if (x.status === "rejected") mal(`${String(tareas[i]).slice(6)} interrumpida: ${String(x.reason.message).slice(0, 400)}`); });
+tareas.forEach((f, i) => { if (!R[i]) { mal(`SIN TERMINAR: ${f.name || String(f).slice(6)}`); R[i] = {}; } });
+R.forEach((x, i) => { if (x.status === "rejected") mal(`${tareas[i].name || String(tareas[i]).slice(6)} interrumpida: ${String(x.reason.message).slice(0, 400)}`); });
 await nav.close(); srv.close();
 // agrupa los avisos iguales de distintos anchos
 const m = new Map(); for (const f of new Set(fallos)) { const [, w, k] = f.match(/^(\d+)?\s*(.*)$/s), t = k.replace(/^[^:]+: /, ""); const e = m.get(t) ?? { n: 0, w: new Set(), ej: k.split(": ")[0] }; e.n++; if (w) e.w.add(w); m.set(t, e); }
-console.log(`[grupo ${g ?? "todos"}] vistas: ${R.reduce((a, x) => a + (x.value ?? 0), 0)} · ${((Date.now() - t0) / 1000).toFixed(0)} s · ${m.size} problemas`); console.log("tiempos: " + tareas.map((f, i) => `${String(f).replace(/^\(\) => /, "").split("(")[0].slice(0, 14)} ${R[i].s ?? "—"}`).join(" · ")); console.log(notas.join("\n"));
+console.log(`[grupo ${g ?? "todos"}] vistas: ${R.reduce((a, x) => a + (x.value ?? 0), 0)} · ${((Date.now() - t0) / 1000).toFixed(0)} s · ${m.size} problemas`); console.log("tiempos: " + tareas.map((f, i) => `${f.name || String(f).slice(6).split("(")[0]} ${R[i].s ?? "—"}`).join(" · ")); console.log(notas.join("\n"));
 for (const [t, e] of [...m].slice(0, 40)) console.log(`✗ ${t}  [${e.n}× ${[...e.w].join(",")} · ${e.ej}]`);
 process.exit(m.size ? 1 : 0);

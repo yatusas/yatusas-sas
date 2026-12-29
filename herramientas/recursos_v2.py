@@ -66,17 +66,47 @@ for n, (t, orig, alt) in {
 }.items():
     SEL[n] = (t, orig, alt)
 
+T2 = {
+    "2.1": ("2-1", {"elefantes": "Tres elefantes, uno de ellos cría, en la sabana", "mula": "Una mula mira a la cámara desde su corral", "museo_insectos": "Caja de museo con escarabajos ordenados por especie",
+        "disco_secchi": "Una científica mide el agua desde un bote", "reinita": "Reinita de Kirtland, de pecho amarillo, posada en una rama", "coral": "Pólipos de coral que brillan de color verde", "langostas": "Langostas del desierto vuelan sobre una carretera",
+        "multitud": "Calle del centro de Lima llena de gente", "cuadrante": "Dos personas con traje de buceo muestrean dentro del agua", "serengeti": "Cebras y ñus en una pradera africana", "pisaster": "Estrella de mar ocre sobre rocas con algas",
+        "aguti": "Un agutí come sentado en el suelo del bosque", "renos": "Un grupo de renos corre por una pradera"}),
+    "2.2": ("2-2", {"hongos": "Hongos anaranjados que crecen sobre un tronco caído", "hoja_luz": "Luz que atraviesa una hoja verde", "termografia": "Imagen térmica de un animal: las zonas calientes brillan más",
+        "lombriz": "Lombriz de tierra sobre el suelo", "oveja": "Rebaño de ovejas en una ladera verde", "arenques": "Muchos arenques recién pescados", "balanza": "Balanza de laboratorio con una muestra", "microplasticos": "Fragmentos de microplástico de muchos colores",
+        "central": "Central eléctrica con una columna de humo al atardecer", "aguila_calva": "Águila calva de perfil"}),
+    "2.3": ("2-3", {"bosque_maduro": "Bosque maduro de árboles muy altos", "hojarasca": "Hojas secas en el suelo de un bosque", "carbon_mina": "Mina de carbón a cielo abierto", "oceano": "Olas del mar en una orilla", "bosque_quemado": "Bosque con el suelo cubierto de ceniza tras un incendio",
+        "cultivo_cobertura": "Campo cubierto de plantas bajas que protegen el suelo", "arrecife": "Arrecife de coral con peces pequeños", "plantar": "Una bióloga planta un árbol en el bosque", "amazonia_humo": "Humo de incendios sobre la Amazonía visto desde el espacio"}),
+    "2.4": ("2-4", {"tundra": "Tundra cubierta de algodón ártico", "tormenta": "Nube de tormenta que crece detrás de unas colinas", "saguaro": "Cactus saguaro con la punta en forma de abanico", "itcz": "América y sus nubes vistas desde el espacio",
+        "humboldt": "Pelícanos peruanos y un pingüino de Humboldt sobre las rocas", "linea_arboles": "Bosque que termina a media ladera en los Alpes", "nevado": "Nevado Huascarán, en la Cordillera Blanca"}),
+    "2.5": ("2-5", {"musgo": "Rocas cubiertas de musgo dentro de un bosque", "costa_rocosa": "Costa rocosa con vegetación en la parte alta", "transecto_costa": "Dos científicas registran datos junto a una cinta sobre las rocas", "liquen": "Líquenes de colores sobre una roca",
+        "morrena": "Glaciares y montañas nevadas vistos desde el aire", "roble": "Bosque en otoño con el suelo cubierto de hojas", "sabana_fuego": "Fuego en un pastizal con arbustos", "volcan": "El volcán Anak Krakatau echa humo sobre el mar", "campo_abandonado": "Campo abandonado con piedras en fila junto al mar"}),
+}
+for sub, (t, d) in T2.items():
+    for n, alt in d.items():
+        SEL[f"{sub}-{n}"] = (t, n, alt)
+SEL["2.2-sol_bosque"] = ("2-4", "templado", "La luz del sol entra entre las copas de un bosque")
+SEL["2.4-selva"] = ("2-1", "selva", "Selva amazónica cerca de Puerto Maldonado")
+SEL["2.2-mineria"] = ("7-1", "mineria", "Imagen satelital de la minería de oro ilegal junto a un río de Madre de Dios")
+SEL["d2-humedal"] = ("2-5", "pantanos", "Carrizos secos alrededor de un humedal")
+# pie visible cuando la foto no es del lugar del que habla el texto
+PIE = {"2.1-renos": "Renos en Islandia.", "2.1-cuadrante": "Muestreo de arrecifes de ostras en Alabama.", "2.5-campo_abandonado": "Campo abandonado en Irlanda.", "2.2-mineria": "Madre de Dios desde el espacio.", "2.5-volcan": "Anak Krakatau.", "2.4-nevado": "Huascarán."}
+
+VIEJOS = json.loads((DEST / "creditos.json").read_text(encoding="utf8")) if (DEST / "creditos.json").exists() else {}
 def foto(kv):
     k, (t, n, alt) = kv
     base = FOTOS / f"tema-{t}"
     c = json.loads((base / "creditos.json").read_text(encoding="utf8"))[n]
     if not c.get("autor") or not c.get("licencia"):
         raise SystemExit(f"{k}: crédito incompleto")
-    im = Image.open(next((base / "fotos").glob(n + ".*"))).convert("RGB")
-    for w in (1280, 640):
-        a = im.copy(); a.thumbnail((w, w)); a.save(DEST / "img" / f"{k}-{w}.webp", quality=74, method=5)
-        if w == 1280: tam = a.size
-    return k, {"alt": alt, "autor": html.unescape(c["autor"]).split("\n")[0].strip(), "licencia": c["licencia"].replace("Public domain", "dominio público"), "url": c["url_pagina"], "w": tam[0], "h": tam[1]}
+    orig, salidas = next((base / "fotos").glob(n + ".*")), [DEST / "img" / f"{k}-{w}.webp" for w in (1280, 640)]
+    if all(s.exists() and s.stat().st_mtime > orig.stat().st_mtime for s in salidas) and VIEJOS.get(k, {}).get("url") == c["url_pagina"]:
+        tam = Image.open(salidas[0]).size  # ya estaba convertida
+    else:
+        im = Image.open(orig).convert("RGB")
+        for w, s in zip((1280, 640), salidas):
+            a = im.copy(); a.thumbnail((w, w)); a.save(s, quality=74, method=5)
+            if w == 1280: tam = a.size
+    return k, {"alt": alt, "autor": html.unescape(c["autor"]).split("\n")[0].strip(), "licencia": c["licencia"].replace("Public domain", "dominio público"), "url": c["url_pagina"], "w": tam[0], "h": tam[1], **({"pie": PIE[k]} if k in PIE else {})}
 
 with ThreadPoolExecutor(6) as p:
     print("\n".join(p.map(fuente, ("SourceSerif4-Semibold", "SourceSans3-Regular", "SourceSans3-It"))))

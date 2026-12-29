@@ -23,40 +23,85 @@
     return caja;
   }
 
-  // un reto (elige, clasifica u ordena). alTerminar(limpio); alFallar() solo la primera vez
+  // términos de instrucción del IB: qué pide cada uno (según las separatas del curso)
+  var TERMINO = { indica: ["Indica", "Respuesta breve, sin explicar."], explica: ["Explica", "Da las causas y sus efectos, en orden."], evalua: ["Evalúa", "Pesa lo que está a favor y en contra, y concluye."] };
+  function puntosDe(R) { return R.tipo === "marca" ? R.opciones.filter(function (o) { return o.ok; }).length : R.tipo === "clasifica" ? R.items.length : R.tipo === "cadena" ? R.cadena.length : R.tipo === "balance" ? R.favor.length + R.contra.length + 1 : R.pauta.length; }
+  function consigna(R) { var T = TERMINO[R.termino], n = puntosDe(R); return h("p", { class: "consigna" }, h("span", { class: "instr instr-" + R.termino }, T[0]), h("span", {}, T[1]), h("span", { class: "valor" }, "[" + n + (n === 1 ? " punto]" : " puntos]"))); }
+  function modelo(titulo, texto) { return h("div", { class: "resultado bien", role: "status" }, h("h3", {}, titulo), h("p", { class: "modelo-rot" }, "Respuesta modelo"), h("p", {}, texto)); }
+
+  // pregunta abierta: el estudiante escribe, compara con la pauta y marca los puntos que sí incluyó. El texto no se guarda.
+  function abierta(R, c, alTerminar) {
+    var t = h("textarea", { id: "respuesta-ib", rows: "6", spellcheck: "true" }), aviso = h("div", { "aria-live": "polite" }), pie = h("div", {});
+    var b = boton("Comparar con la pauta", function () {
+      if (t.value.trim().length < 30) { aviso.replaceChildren(resultado(false, "Escribe un poco más", "Primero responde con tus palabras; después verás la pauta.")); t.focus(); return; }
+      aviso.replaceChildren(); b.remove(); t.readOnly = true;
+      var va = h("p", { class: "llevas", role: "status" }, "Marca los puntos que sí están en tu respuesta."), cajas = R.pauta.map(function (p, i) {
+        var x = h("input", { type: "checkbox", id: "pauta-" + i }); x.addEventListener("change", function () { var n = $$("input:checked", pie).length; va.textContent = "Tu respuesta suma " + n + " de " + R.pauta.length + (n === 1 ? " punto." : " puntos.") + (n === R.pauta.length ? " ¡Completa!" : " Mira qué te faltó."); });
+        return h("li", {}, x, h("label", { for: "pauta-" + i }, h("span", { class: "rotulo" }, p[0]), " " + p[1]));
+      });
+      pie.replaceChildren(h("h3", { tabindex: "-1" }, "Pauta de corrección"), h("ul", { class: "pauta" }, cajas), va, modelo("Así puede quedar", R.modelo));
+      $("h3", pie).focus({ preventScroll: true }); mostrar($("h3", pie)); alTerminar();
+    });
+    c.append(consigna(R), h("h2", {}, R.pregunta), h("label", { for: "respuesta-ib", class: "ayuda" }, "Escribe tu respuesta. No se guarda ni se envía."), t, aviso, h("div", { class: "fila" }, b), pie);
+  }
+
+  // un reto (marca, clasifica, cadena o balance). alTerminar(limpio); alFallar() solo la primera vez
   function reto(R, c, alTerminar, alFallar) {
     var salida = h("div", {}), limpio = true;
     function falla() { if (limpio) { limpio = false; if (alFallar) alFallar(); } }
-    c.append(h("h2", {}, R.pregunta));
-    if (R.tipo === "elige") {
-      c.append(elegir(R.opciones, R.correcta, function (ok, fallos, caja) {
-        if (ok) { $$("button", caja).forEach(function (b) { b.disabled = true; }); salida.replaceChildren(resultado(true, "¡Correcto!", R.explicacion)); alTerminar(limpio); }
-        else { falla(); salida.replaceChildren(resultado(false, "Todavía no", "Mira de nuevo y prueba con otra opción.")); }
-      }));
-    } else if (R.tipo === "clasifica") {
-      var faltan = R.items.length;
-      c.append(h("ul", { class: "clasifica" + (R.grupos.length > 2 ? " de-tres" : "") }, R.items.map(function (it) {
+    function clasificar(items, grupos, alCompletar) { // filas con un botón por grupo
+      var faltan = items.length;
+      c.append(h("ul", { class: "clasifica" + (grupos.length > 2 ? " de-tres" : "") }, items.map(function (it) {
         var nota = h("p", { class: "nota", role: "status" });
-        var fila = h("li", {}, h("p", {}, it.t), h("div", { class: "grupos", role: "group", "aria-label": it.t }, R.grupos.map(function (g, k) {
+        var fila = h("li", {}, h("p", {}, it.t), h("div", { class: "grupos", role: "group", "aria-label": it.t }, grupos.map(function (g, k) {
           return h("button", { type: "button", class: "opcion", clic: function (ev) {
             if (k === it.g) {
-              $$("button", fila).forEach(function (b) { b.disabled = true; }); ev.currentTarget.classList.add("bien"); nota.textContent = it.por;
-              if (!--faltan) { salida.replaceChildren(resultado(true, "¡Todo en su lugar!")); alTerminar(limpio); }
-            } else { falla(); ev.currentTarget.classList.add("mal"); ev.currentTarget.disabled = true; nota.textContent = "No es esa. " + it.por; }
+              $$("button", fila).forEach(function (b) { b.disabled = true; }); ev.currentTarget.classList.add("bien"); nota.textContent = it.por || "";
+              if (!--faltan) alCompletar();
+            } else { falla(); ev.currentTarget.classList.add("mal"); ev.currentTarget.disabled = true; nota.textContent = "No es esa. " + (it.por || "Piensa si ayuda o perjudica."); }
           } }, g);
         })), nota);
         return fila;
       })));
-    } else {
-      var va = 0, lista = h("ol", { class: "ordenados" }), pila = h("div", { class: "opciones" });
-      mezclar(R.pasos).forEach(function (t) {
+    }
+    c.append(consigna(R), h("h2", {}, R.pregunta));
+    if (R.contexto) c.append(h("p", {}, R.contexto));
+    if (R.tipo === "marca") {
+      var quedan = puntosDe(R), op = h("div", { class: "opciones" });
+      mezclar(R.opciones).forEach(function (o) {
+        op.append(h("button", { type: "button", class: "opcion", clic: function (ev) {
+          ev.currentTarget.classList.add(o.ok ? "bien" : "mal"); ev.currentTarget.disabled = true;
+          if (!o.ok) { falla(); salida.replaceChildren(resultado(false, "Esa no", o.por)); return; }
+          if (--quedan) { salida.replaceChildren(resultado(true, "¡Bien!", "Te falta" + (quedan === 1 ? " 1." : "n " + quedan + "."))); return; }
+          $$("button", op).forEach(function (b) { b.disabled = true; }); salida.replaceChildren(resultado(true, "¡Correcto!", R.explicacion)); alTerminar(limpio);
+        } }, o.t));
+      });
+      c.append(op);
+    } else if (R.tipo === "clasifica") {
+      clasificar(R.items, R.grupos, function () { salida.replaceChildren(resultado(true, "¡Todo en su lugar!")); alTerminar(limpio); });
+    } else if (R.tipo === "balance") {
+      var concl = h("div", {});
+      clasificar(mezclar(R.favor.map(function (t) { return { t: t, g: 0 }; }).concat(R.contra.map(function (t) { return { t: t, g: 1 }; }))), ["A favor", "En contra"], function () {
+        var V = mezclar(R.veredictos), tit = h("h3", { tabindex: "-1" }, "Ahora, la conclusión mejor sustentada");
+        concl.append(tit, elegir(V.map(function (v) { return v.t; }), V.findIndex(function (v) { return v.ok; }), function (ok, f, caja, j) {
+          if (!ok) { falla(); salida.replaceChildren(resultado(false, "Esa conclusión no", V[j].por)); return; }
+          $$("button", caja).forEach(function (b) { b.disabled = true; }); salida.replaceChildren(modelo("¡Buena evaluación!", R.modelo)); alTerminar(limpio);
+        })); tit.focus({ preventScroll: true }); mostrar(concl);
+      });
+      c.append(concl);
+    } else { // cadena: causa → proceso → efecto
+      var va = 0, N = R.cadena.length, pila = h("div", { class: "opciones" });
+      var huecos = R.cadena.map(function (t, i) { return h("li", {}, h("span", { class: "eslabon" }, i === 0 ? "Causa" : i === N - 1 ? "Efecto" : "Proceso"), h("span", { class: "frase" }, "…")); }), lista = h("ol", { class: "cadena" }, huecos);
+      huecos[0].classList.add("toca");
+      mezclar(R.cadena.map(function (t) { return { t: t }; }).concat(R.trampas)).forEach(function (o) {
         pila.append(h("button", { type: "button", class: "opcion", clic: function (ev) {
           var b = ev.currentTarget;
-          if (t !== R.pasos[va]) { falla(); tiembla(b); salida.replaceChildren(resultado(false, "Ese paso va después", va ? "¿Qué sigue justo después de «" + R.pasos[va - 1] + "»?" : R.inicio || "Busca el cambio que inicia todo.")); return; }
-          lista.append(h("li", {}, t)); b.remove(); va++; salida.replaceChildren();
-          if (va === R.pasos.length) { salida.replaceChildren(resultado(true, "¡Orden correcto!", R.explicacion)); alTerminar(limpio); }
-          else $("button", pila).focus({ preventScroll: true });
-        } }, t));
+          if (o.por) { falla(); b.classList.add("mal"); b.disabled = true; salida.replaceChildren(resultado(false, "Esa frase no es parte de la explicación", o.por)); return; }
+          if (o.t !== R.cadena[va]) { falla(); tiembla(b); salida.replaceChildren(resultado(false, "Eso pasa después", va ? "¿Qué provoca directamente «" + R.cadena[va - 1] + "»?" : "Busca primero la causa que inicia todo.")); return; }
+          $(".frase", huecos[va]).textContent = o.t; huecos[va].classList.remove("toca"); huecos[va].classList.add("puesto"); b.remove(); va++; salida.replaceChildren();
+          if (va === N) { pila.remove(); salida.replaceChildren(modelo("¡Explicación completa!", R.modelo)); alTerminar(limpio); }
+          else { huecos[va].classList.add("toca"); $("button:not(:disabled)", pila).focus({ preventScroll: true }); }
+        } }, o.t));
       });
       c.append(lista, pila);
     }
@@ -98,5 +143,6 @@
     f.addEventListener("pointerup", fin); f.addEventListener("pointercancel", fin);
   }
 
-  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, elegir: elegir, reto: reto, hojas: hojas, arrastrable: arrastrable };
+  window.JUEGOS = {}; // cada plantilla de minijuego (juego-*.js) se registra aquí
+  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, elegir: elegir, reto: reto, abierta: abierta, hojas: hojas, arrastrable: arrastrable };
 })();
