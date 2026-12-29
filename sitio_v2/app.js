@@ -27,8 +27,9 @@
     if (!a || !/^[\w-]{11}$/.test(a.dataset.video) || ev.ctrlKey || ev.metaKey || ev.shiftKey || location.protocol === "file:") return; // YouTube no se deja insertar en archivos abiertos con doble clic: se abre en otra pestaña
     ev.preventDefault(); cierraVideo();
     var f = reproductor(a);
-    if (a.hasAttribute("data-corto")) {
-      var d = h("dialog", { class: "video-corto", "aria-label": a.dataset.titulo }, h("div", { class: "video-corto-cab" }, h("p", {}, a.dataset.titulo), h("button", { type: "button", class: "boton sec", clic: function () { d.close(); } }, "Cerrar")), h("div", { class: "video-alto" }, f), h("a", { href: a.href, target: "_blank", rel: "noopener" }, "Abrir en YouTube"));
+    if (a.hasAttribute("data-corto") || a.hasAttribute("data-ventana")) {
+      var ancho = a.hasAttribute("data-ventana");
+      var d = h("dialog", { class: "video-corto" + (ancho ? " ancho" : ""), "aria-label": a.dataset.titulo }, h("div", { class: "video-corto-cab" }, h("p", {}, a.dataset.titulo), h("button", { type: "button", class: "boton sec", clic: function () { d.close(); } }, "Cerrar")), h("div", { class: ancho ? "video-marco" : "video-alto" }, f), h("p", { class: "video-ir" }, a.dataset.mision ? h("a", { class: "boton", href: a.dataset.mision }, "Ir a la misión " + a.dataset.cod) : null, h("a", { href: a.href, target: "_blank", rel: "noopener" }, "Abrir en YouTube")));
       d.addEventListener("close", function () { d.remove(); a.focus({ preventScroll: true }); });
       d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
       D.body.append(d); d.showModal();
@@ -138,6 +139,30 @@
     addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; riel.classList.remove("arrastrando"); });
     riel.addEventListener("click", function (ev) { if (arrastro) { ev.preventDefault(); arrastro = false; } }, true);
     marcar();
+
+    // la tarjeta se eleva y sigue al cursor (máximo 8°), muestra su pregunta y atenúa a las demás. En pantallas táctiles, el primer toque muestra la pregunta y el segundo entra.
+    var puntero = "mouse", viva = null;
+    var vive = function (li) { if (li === viva) return; if (viva) { viva.classList.remove("viva"); ["--rx", "--ry"].forEach(function (v) { viva.style.removeProperty(v); }); } viva = li; if (li) li.classList.add("viva"); riel.classList.toggle("con-viva", !!li); };
+    addEventListener("pointerdown", function (ev) { puntero = ev.pointerType; if (viva && !viva.contains(ev.target)) vive(null); }, true);
+    cartas.forEach(function (li) {
+      li.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse" && x0 === null) vive(li); });
+      li.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse" && viva === li) vive(null); });
+      li.addEventListener("pointermove", function (ev) {
+        if (ev.pointerType !== "mouse" || viva !== li) return; if (arrastro) { vive(null); return; }
+        var r = li.getBoundingClientRect(), a = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), b = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        li.style.setProperty("--mx", a * 100 + "%"); li.style.setProperty("--my", b * 100 + "%"); if (reducir) return;
+        li.style.setProperty("--ry", ((a - .5) * 16).toFixed(2) + "deg"); li.style.setProperty("--rx", ((.5 - b) * 12).toFixed(2) + "deg");
+      });
+      li.addEventListener("focusin", function () { if ($("a", li).matches(":focus-visible")) vive(li); });
+      li.addEventListener("focusout", function () { if (viva === li) vive(null); });
+      li.addEventListener("click", function (ev) { if (puntero === "touch" && ev.detail && viva !== li) { ev.preventDefault(); vive(li); } });
+    });
+    // entran una tras otra y un reflejo las recorre; se repite al mover el carrusel
+    if (!reducir && "IntersectionObserver" in window) {
+      cartas.forEach(function (li, i) { li.style.setProperty("--n", i % 3); });
+      var ve = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio >= .3) e.target.classList.add("llega"); else if (!e.isIntersecting) e.target.classList.remove("llega"); }); }, { threshold: [0, .3] });
+      riel.classList.add("animado"); cartas.forEach(function (li) { ve.observe(li); });
+    }
   }
 
   // ---- diagramas: se dibujan al entrar en pantalla y se pueden tocar

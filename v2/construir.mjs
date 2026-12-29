@@ -47,7 +47,11 @@ const VIDEOS = leer(RAIZ, "videos.csv").split(/\r?\n/).slice(1).filter(Boolean).
 });
 const dura = (s) => (s < 100 ? `${s} s` : `${Math.round(s / 60)} min`);
 const enlaceVideo = (v, clase, dentro) => `<a class="${clase}" data-video="${v.id}" data-titulo="${esc(v.titulo)}"${v.tipo === "corto" ? " data-corto" : ""} href="https://www.youtube.com/${v.tipo === "corto" ? "shorts/" : "watch?v="}${v.id}" target="_blank" rel="noopener">${dentro}</a>`;
-const videoGrande = (v, clave) => `<figure class="video"><div class="video-marco">${enlaceVideo(v, "video-tapa", `${clave ? `<img src="recursos/img/${clave}-1280.webp" alt="" loading="lazy" width="1280" height="720">` : ""}<span class="video-boton">${ico("ver")}<span>${clave ? "Ver la clase" : esc(v.titulo)} · ${dura(v.seg)}</span></span>`)}</div><figcaption>Video de YATUSAS en YouTube. Se carga solo cuando lo tocas. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Abrir en YouTube</a></figcaption></figure>`;
+// miniatura oficial del canal, guardada en el sitio por herramientas/miniaturas.py (YouTube no se entera hasta que se toca)
+const mini = (v, alt = "") => { const f = `recursos/img/v/${v.id}.webp`; if (!fs.existsSync(path.join(V2, f))) throw new Error(`falta la miniatura de ${v.titulo}: corre herramientas/miniaturas.py`); return `<img src="${f}" alt="${esc(alt)}" loading="lazy" ${v.tipo === "corto" ? 'width="360" height="640"' : 'width="960" height="540"'}>`; };
+const jugar = `<span class="vt-play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8.5 5.6v12.8L18.8 12z"/></svg></span>`;
+const tarjetaVideo = (v) => { const T = TEMAS.find((t) => t.num === +v.sub[0]), u = MISIONES[v.sub]?.url; return `<li${T ? ` class="t${T.num}" data-tema="${T.num}"` : ""}><a class="vtarj${v.tipo === "corto" ? " alta" : ""}" data-video="${v.id}" data-titulo="${esc(v.titulo)}"${v.tipo === "corto" ? " data-corto" : " data-ventana"}${u ? ` data-mision="${u}" data-cod="${v.sub}"` : ""} href="https://www.youtube.com/${v.tipo === "corto" ? "shorts/" : "watch?v="}${v.id}" target="_blank" rel="noopener"><span class="vt-foto">${mini(v)}${jugar}<span class="vt-dura">${dura(v.seg)}</span></span><span class="vt-tit">${v.tipo === "clase" ? v.sub + " " : ""}${esc(v.titulo)}</span>${T ? `<span class="vt-tema">Tema ${T.num} · ${esc(T.titulo)}</span>` : ""}</a></li>`; };
+const videoGrande = (v, clave) => `<figure class="video"><div class="video-marco">${enlaceVideo(v, "video-tapa", `${mini(v, `Ver el video: ${v.titulo}`)}${jugar}<span class="vt-dura">${dura(v.seg)}</span>`)}</div><figcaption>Video de YATUSAS en YouTube. Se carga solo cuando lo tocas. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Abrir en YouTube</a></figcaption></figure>`;
 const enRango = (tit, ap) => { const m = tit.match(/^(\d\.\d)\.(\d+)(?:–\d\.\d\.(\d+))?/), [, b, n] = ap.match(/^(\d\.\d)\.(\d+)$/); return m && m[1] === b && +n >= +m[2] && +n <= +(m[3] ?? m[2]); };
 
 // ------------------------------------------------------------------ Markdown -> bloques
@@ -242,7 +246,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
     INDICE.push({ t: limpio(a.titulo), c: `Misión ${cod}`, u: `${url}#${id}`, x: sinMarcas(a.texto).replace(/[|:#>-]+/g, " ").replace(/\s+/g, " ").slice(0, 500) });
     const vs = cortos.filter((v) => enRango(a.titulo, v.apartado)); vs.forEach((v) => puestos.add(v));
     ts.forEach((h, i) => {
-      if (vs.length && i === ts.length - 1) h += `<p class="cortos">${vs.map((v) => enlaceVideo(v, "corto", `${ico("ver")}<span>${esc(v.titulo)} · ${dura(v.seg)}</span>`)).join("")}</p>`;
+      if (vs.length && i === ts.length - 1) h += `<p class="cortos">${vs.map((v) => enlaceVideo(v, "corto", `<span class="vt-foto">${mini(v)}${jugar}</span><span>${esc(v.titulo)}<small>${dura(v.seg)}</small></span>`)).join("")}</p>`;
       const kf = M.fotos[`${k}:${i + 1}`] ?? (i === 0 && M.fotos[k]), conFoto = kf; if (M.fotos[`${k}:${i + 1}`]) usadasM.add(`${k}:${i + 1}`);
       pon(k, `<div class="tarjeta${conFoto ? " con-foto" : ""}"><div class="tarjeta-txt"><p class="ruta">${esc((a.titulo.match(/^[\d.–]+/) ?? [""])[0])}${ts.length > 1 && !tramos ? ` · ${i + 1} de ${ts.length}` : ""}</p><h2>${esc(limpio(a.titulo))}</h2>${h}</div>${conFoto ? foto(kf) : ""}</div>`, i ? `${id}-${i + 1}` : id); nT++;
     });
@@ -301,8 +305,10 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
 
 // ------------------------------------------------------------------ inicio, temas y página de aviso
 const pagSub = (s) => MISIONES[s.codigo]?.url;
+// pregunta que aparece al pasar por la tarjeta de cada tema; cada dato está en contenido/ (3.2, 4.1, 5.1, 6.1, 7.1, 8.2)
+const GANCHOS = ["Una mina: ¿progreso o despojo? Depende de quién mira.","¿Por qué el 90 % de la energía se pierde en cada paso?","El lince ibérico casi desaparece y hoy hay más de 2400. ¿Cómo volvió?","Ríos y lagos: apenas el 0,02 % del agua. ¿Alcanza para todos?","En el siglo XIX, el Perú vivió de vender guano. ¿Por qué valía tanto?","Sin efecto invernadero, la Tierra estaría a −18 °C. ¿Entonces cuál es el problema?","Solo el 9 % de los residuos plásticos se recicla. ¿Y el resto?","Las ciudades ocupan el 3 % de la tierra y emiten el 75 % del carbono. ¿Cómo?"];
 const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria-labelledby="h-temas"><div class="carrusel-cab"><h2 id="h-temas">Elige tu tema</h2><p data-car-pos aria-live="polite">Tema 1 de 8</p><div class="flechas"><button type="button" data-car="-1" aria-label="Temas anteriores">${ico("ant")}</button><button type="button" data-car="1" aria-label="Temas siguientes">${ico("sig")}</button></div></div>
-<ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false"><span class="carta-foto"><img src="recursos/img/tema-${t.num}-640.webp" srcset="recursos/img/tema-${t.num}-640.webp 640w, recursos/img/tema-${t.num}-1280.webp 1280w" sizes="(min-width:700px) 40vw, 82vw" width="${CRED[`tema-${t.num}`].w}" height="${CRED[`tema-${t.num}`].h}" alt="" draggable="false"${t.num < 4 ? "" : ' loading="lazy"'}></span><span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
+<ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false"><span class="carta-foto"><img src="recursos/img/tema-${t.num}-640.webp" srcset="recursos/img/tema-${t.num}-640.webp 640w, recursos/img/tema-${t.num}-1280.webp 1280w" sizes="(min-width:700px) 40vw, 82vw" width="${CRED[`tema-${t.num}`].w}" height="${CRED[`tema-${t.num}`].h}" alt="" draggable="false"${t.num < 4 ? "" : ' loading="lazy"'}><span class="carta-gancho">${GANCHOS[t.num - 1]}<small class="solo-tacto" aria-hidden="true">Toca otra vez para entrar</small></span></span><span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
 <div class="riel-pos" aria-hidden="true"><span></span></div></section>`;
 fs.writeFileSync(path.join(SALIDA, "index.html"), pagina({
   titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio", antes: "intro-antes", guiones: ["intro"],
@@ -332,6 +338,14 @@ for (const [n, D] of Object.entries(DESAFIOS)) {
 }
 
 // ------------------------------------------------------------------ glosario general: los términos de los 27 subtemas
+// «En contexto»: una frase de la separata que usa el término (no se inventa ninguna; si no hay, la tarjeta va sin ella)
+const FRASES = {};
+function contexto(cod, nombre) {
+  const F = FRASES[cod] ??= leer(RAIZ, "contenido", `T${cod[0]}`, `${cod}.md`).replace(/\r/g, "").split(/^## Glosario\s*$/m)[0].split("\n").filter((l) => !/^\s*(\||#|:::|::|>|\[)|https?:/.test(l)).flatMap((l) => l.replace(/\*\*|`|\*/g, "").replace(/^\s*(-|\d+\.)\s+/, "").split(/(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚ¿«])/)).map((x) => x.trim())
+    .filter((x) => /^[A-ZÁÉÍÓÚ«¿]/.test(x) && /[.!?]$/.test(x) && x.length >= 45 && x.length <= 210 && !/^(Defina|Describa|Distinga|Explique|Indique|Enumere|Resuma|Compare|Evalúe|Discuta|Creer|Confundir|Pensar|Decir|Error|Olvidar|Clave:)/.test(x));
+  const b = norm(nombre.replace(/\s*\(.*?\)/g, "")).trim(), re = new RegExp("(^|[^a-z])" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(s|es)?($|[^a-z])");
+  return F.filter((x) => re.test(norm(x)) && !norm(x).startsWith(b + ":")).sort((x, y) => /ejemplo/.test(y) - /ejemplo/.test(x))[0];
+}
 const TERM = new Map();
 for (const t of TEMAS) for (const s of t.subtemas) {
   const g = (leer(RAIZ, "contenido", `T${t.num}`, `${s.codigo}.md`).replace(/\r/g, "").split(/^## Glosario\s*$/m)[1] ?? "").split(/^## /m)[0];
@@ -346,15 +360,18 @@ const inicial = (t) => (norm(t.n).match(/[a-z]/) ?? ["#"])[0].toUpperCase(), LET
 terminos.forEach((t) => INDICE.push({ t: t.n, c: "Glosario", u: `glosario.html#g-${t.k}`, x: t.defs[0].d }));
 fs.writeFileSync(path.join(SALIDA, "glosario.html"), pagina({
   titulo: "Glosario · YATUSAS", desc: `${terminos.length} términos de los 8 temas de Sistemas Ambientales y Sociedades.`, clase: "p-glosario", guiones: ["glosario"],
-  cuerpo: `<main id="contenido" class="glosario"><h1>Glosario</h1><div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-glo="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-glo="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}<p data-glo-cuenta aria-live="polite">${terminos.length} términos</p></div>
+  datos: Object.fromEntries(terminos.map((t) => [t.k, t.defs.map((d) => d.s.map((c) => contexto(c, t.n)).find(Boolean) ?? "")]).filter(([, v]) => v.some(Boolean))),
+  cuerpo: `<main id="contenido" class="glosario"><h1>Glosario</h1><section class="repaso" data-repaso aria-labelledby="h-repaso"><h2 id="h-repaso">Repasa con tarjetas</h2><noscript><p>Activa JavaScript para usar las tarjetas.</p></noscript></section><h2>Todos los términos</h2><div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-glo="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-glo="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}<p data-glo-cuenta aria-live="polite">${terminos.length} términos</p></div>
 <nav class="letras" aria-label="Letras">${LETRAS.map((l) => `<a href="#letra-${l}">${l}</a>`).join("")}</nav>
 ${LETRAS.map((l) => `<section class="letra" id="letra-${l}"><h2>${l}</h2><dl>${terminos.filter((t) => inicial(t) === l).map((t) => { const cs = [...new Set(t.defs.flatMap((d) => d.s))]; return `<div id="g-${t.k}" data-temas="${[...new Set(cs.map((c) => c[0]))].join(" ")}"><dt>${esc(t.n)}</dt>${t.defs.map((d) => `<dd>${esc(d.d)} ${d.s.map((c) => `<a class="glo-cod t${c[0]}" href="${MISIONES[c]?.url ?? `tema-${c[0]}.html`}" aria-label="Ir a ${c}">${c}</a>`).join(" ")}</dd>`).join("")}</div>`; }).join("")}</dl></section>`).join("\n")}</main>`,
 }));
 fs.writeFileSync(path.join(SALIDA, "videos.html"), pagina({
-  titulo: "Videos · YATUSAS", desc: "Las 27 clases en video del canal YATUSAS y cómo resolver las pruebas 1 y 2.", clase: "p-videos",
-  cuerpo: `<main id="contenido" class="videos"><h1>Videos</h1><p>Una clase por misión, del canal YATUSAS. Toca una para verla dentro de su misión.</p>
-${TEMAS.map((t) => `<section class="t${t.num}"><h2>${t.num}. ${esc(t.titulo)}</h2><ul class="video-lista">${t.subtemas.map((s) => [s, VIDEOS.find((v) => v.sub === s.codigo && v.tipo === "clase")]).filter(([, v]) => v).map(([s, v]) => `<li><a href="${MISIONES[s.codigo].url}#video">${ico("ver")}<span>${s.codigo} ${esc(s.titulo)}</span><small>${dura(v.seg)}</small></a></li>`).join("")}</ul></section>`).join("\n")}
-<section><h2>Prepárate para las pruebas</h2><div class="video-par">${VIDEOS.filter((v) => v.tipo === "evaluacion").map((v) => videoGrande(v)).join("")}</div></section>
+  titulo: "Videos · YATUSAS", desc: "Las 27 clases en video del canal YATUSAS y cómo resolver las pruebas 1 y 2.", clase: "p-videos", guiones: ["videos"],
+  cuerpo: `<main id="contenido" class="videos"><h1>Videos</h1><p>Las clases del canal YATUSAS. Toca una para verla aquí mismo.</p>
+<div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-vid="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-vid="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}<p data-vid-cuenta aria-live="polite">${VIDEOS.length} videos</p></div>
+<section><h2>Clases</h2><ul class="vgrupo">${VIDEOS.filter((v) => v.tipo === "clase").map(tarjetaVideo).join("")}</ul></section>
+<section><h2>Una idea en un minuto</h2><ul class="vgrupo altos">${VIDEOS.filter((v) => v.tipo === "corto").map(tarjetaVideo).join("")}</ul></section>
+<section><h2>Prepárate para las pruebas</h2><ul class="vgrupo">${VIDEOS.filter((v) => v.tipo === "evaluacion").map(tarjetaVideo).join("")}</ul></section>
 <p><a class="boton sec" href="https://www.youtube.com/@yatusas" target="_blank" rel="noopener">Ir al canal YATUSAS</a></p></main>`,
 }));
 fs.writeFileSync(path.join(SALIDA, "progreso.html"), pagina({

@@ -1,5 +1,5 @@
 "use strict";
-// Intro de YATUSAS (7 s): energía → sistema → destello → logo pieza por pieza → Inicio. Solo en la página de inicio, una vez por sesión.
+// Intro de YATUSAS (7 s): energía → figuras de los 8 temas → destello → logo pieza por pieza → Inicio. Solo en la página de inicio, una vez por sesión.
 // %LOGO% lo pone construir.mjs: es logo-trazos.svg, el logo original separado en piezas.
 (function () {
   var D = document, raiz = D.documentElement, LOGO = "%LOGO%", arranque = performance.now(); if (!raiz.classList.contains("intro")) return;
@@ -43,7 +43,7 @@
 
   var nivel = performance.now() - arranque > 60 ? 2 : 0; // preparar esto toma unos 10 ms; si tomó mucho más, el equipo es lento y va la versión liviana
   if (nivel) { r = Math.min(r, .8); mide(); }
-  // ---- el sistema: los 8 temas, cada uno con sus figuras del logo y su número, en óvalo alrededor del centro
+  // ---- los 8 temas, cada uno con sus figuras del logo y su número, en óvalo alrededor del centro
   var ES = L / 800, alto = H > ancho, TH = alto ? Math.min(ancho * .22, 120) : Math.min(H * .15, 140), TW = alto ? TH : TH * 1.4, NODOS = [];
   for (var i = 0; i < 8; i++) { var an0 = i * Math.PI / 4 - Math.PI / 2, R0 = .385 * L; NODOS.push([cx + Math.cos(an0) * R0 * (alto ? 1 : 1.55), cy + Math.sin(an0) * R0 * (alto ? 1.4 : 1)]); }
   function en800(p) { return [(p[0] - cx + L / 2) / ES, (p[1] - cy + L / 2) / ES]; }
@@ -74,7 +74,8 @@
   function logo(t) {
     if (t >= 1.55) porta.classList.add("ve");
     pz.forEach(function (q) {
-      if (q.t === "tema") { var ki = tramo(t, q.i, q.i + q.d), kv = tramo(t, q.v, q.v + .85); if (ki + kv === q.k) return; q.k = ki + kv; var c = donde(q, suave(kv)); q.g.setAttribute("opacity", Math.min(1, ki * 2.4)); q.g.setAttribute("transform", "translate(" + c[0] + " " + c[1] + ") rotate(" + q.giro * suave(kv) + ") scale(" + Math.max(0, rebote(ki)) * mezcla(q.s, 1, suave(kv)) + ") translate(" + -q.x + " " + -q.y + ")"); return; }
+      if (q.t === "tema") { var ki = tramo(t, q.i, q.i + q.d), kv = tramo(t, q.v, q.v + .85); if (ki + kv === q.k && (nivel || !ki || kv)) return; q.k = ki + kv; var c = donde(q, suave(kv)); if (!nivel && ki === 1) c[1] += Math.sin(t * 2.6 + q.v * 20) * 5 * (1 - kv); // flotan un poco
+        q.g.setAttribute("opacity", Math.min(1, ki * 2.4)); q.g.setAttribute("transform", "translate(" + c[0] + " " + c[1] + ") rotate(" + q.giro * suave(kv) + ") scale(" + Math.max(0, rebote(ki)) * mezcla(q.s, 1, suave(kv)) + ") translate(" + -q.x + " " + -q.y + ")"); return; }
       var k = tramo(t, q.i, q.i + q.d); if (k === q.k) return; q.k = k; var s = 1, f = 1 - sale(k);
       if (q.t === "crece") s = mezcla(.2, 1, rebote(k)); else if (q.t === "salta") s = Math.max(0, rebote(k)); else s = mezcla(2.6, 1, 1 - f);
       q.g.setAttribute("opacity", Math.min(1, k * 2.4)); if (k === 1) q.g.removeAttribute("transform"); else q.g.setAttribute("transform", "translate(" + q.x + " " + q.y + ") scale(" + s + ") translate(" + -q.x + " " + -q.y + ")");
@@ -84,13 +85,8 @@
   function donde(q, k) { var c = Math.sin(k * Math.PI) * .22; return [mezcla(q.de[0], q.a[0], k) - (q.a[1] - q.de[1]) * c, mezcla(q.de[1], q.a[1], k) + (q.a[0] - q.de[0]) * c]; } // viaje en curva, del esquema al logo
   function vuelo(k) { return [mezcla(cx, META[0], k), mezcla(cy, META[1], k) - Math.sin(k * Math.PI) * H * .05, mezcla(L, META[2], k), k]; }
 
-  // ---- los flujos que unen los 8 temas
-  var LAZOS = []; for (var i = 0; i < 8; i++) LAZOS.push([i, (i + 1) % 8, 1]); [[0, 3], [2, 5], [4, 7], [6, 1]].forEach(function (z) { LAZOS.push([z[0], z[1], 0]); });
-  function curva(z, N) { var a = N[z[0]], b = N[z[1]], mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2; return [a, z[2] ? [mx + (mx - cx) * .256, my + (my - cy) * .256] : [mx + (cx - mx) * .6, my + (cy - my) * .6], b]; }
-  function enCurva(c, k) { var q = 1 - k; return [q * q * c[0][0] + 2 * q * k * c[1][0] + k * k * c[2][0], q * q * c[0][1] + 2 * q * k * c[1][1] + k * k * c[2][1]]; }
-  function corte(c, m) { var a = 0, b = 1; function dentro(p, n) { return Math.abs(p[0] - n[0]) < m[0] / 2 + 8 && Math.abs(p[1] - n[1]) < m[1] / 2 + 8; } while (a < .45 && dentro(enCurva(c, a), c[0])) a += .02; while (b > .55 && dentro(enCurva(c, b), c[2])) b -= .02; return [a, b - .015]; }
-  var P = []; (function () { var z = azar(7); for (var i = 0; i < (movil ? 520 : 1200); i++) P.push({ c: z() * 2 - 1, f: z(), v: .1 + z() * .1, m: (.6 + z() * z() * 2.6) * (movil ? .8 : 1), z: Math.floor(z() * 12), k: z(), e: (z() - .5) * 9 * U, col: CHISPA[[.16, .5, .62, 1].findIndex(function (l) { return this < l; }, z())] }); })();
-  var M0 = [TW + 10, TH + 22], C = LAZOS.map(function (z) { return curva(z, NODOS); }), CO = C.map(function (c) { return corte(c, M0); });
+  var P = []; (function () { var z = azar(7); for (var i = 0; i < (movil ? 520 : 1200); i++) P.push({ c: z() * 2 - 1, f: z(), v: .1 + z() * .1, m: (.6 + z() * z() * 2.6) * (movil ? .8 : 1), col: CHISPA[[.16, .5, .62, 1].findIndex(function (l) { return this < l; }, z())] }); })();
+
 
   // nivel sube también a mitad de camino si los cuadros se atrasan: menos partículas y menos definición
   function cuadro(t) {
@@ -101,18 +97,18 @@
     // suelo de partículas en perspectiva
     var su = suave(tramo(t, 3.4, 4.2)) * va; if (su) for (var f = 0, hz = H * .8, colu = nivel ? 26 : movil ? 44 : 84; f < 24; f += nivel ? 2 : 1) { var pr = Math.pow((f + (t * .6 % 1)) / 24, 2.1), py = hz + pr * H * .23, tam = .8 + pr * 2.6; for (var q = 0; q < colu; q++) { var u = (q / (colu - 1) - .5) * 2, px = cx + u * ancho * (.62 + pr * 1.25); if (px < -5 || px > ancho + 5) continue; x.globalAlpha = su * (.16 + .75 * pr) * (1 - Math.abs(u) * .55); x.fillStyle = (q + f) % 9 ? "#38C6D9" : "#FFD23F"; x.fillRect(px, py + Math.sin(u * 7 + t * 2 + f * .5) * (3 + pr * 16) * U, tam, tam); } }
 
-    // un río de energía que después corre por los flujos del sistema
-    var i, junta = suave(tramo(t, 1.35, 2.2)), apaga = 1 - tramo(t, 3.4, 3.8);
+    // un río de energía; se apaga cuando aparecen las figuras de los temas
+    var i, apaga = 1 - tramo(t, 1.35, 2.05);
     if (apaga) for (i = 0; i < P.length; i += 1 + nivel) {
       var p = P[i], k = (p.f + p.v * t) % 1.2 - .1, ang = k * 5.2 + t * .5 + p.c * 1.15, fa = k * 4.4 + t * .55, an = H * (movil ? .15 : .24), pro = Math.cos(ang); px = k * ancho; py = cy + Math.sin(fa) * H * .13 + Math.sin(ang) * an * (.35 + .65 * Math.abs(p.c)); var dx = ancho * .018, dy = (Math.cos(fa) * 4.4 * H * .13 + pro * 5.2 * an * .5) * .018;
-      if (junta) { var kk = (p.k + t * .42) % 1, b = enCurva(C[p.z], kk), b2 = enCurva(C[p.z], Math.min(1, kk + .02)); px = mezcla(px, b[0] + p.e, junta); py = mezcla(py, b[1] + p.e, junta); dx = mezcla(dx, b2[0] - b[0], junta); dy = mezcla(dy, b2[1] - b[1], junta); }
-      var al = lim(t / .5) * apaga * mezcla(.28 + .25 * (pro + 1), .55, junta); tam = p.m * mezcla(.55 + .3 * (pro + 1), .75, junta); x.globalAlpha = al; x.strokeStyle = p.col; x.lineWidth = tam; x.beginPath(); x.moveTo(px, py); x.lineTo(px - dx * .7, py - dy * .7); x.stroke(); if (tam > 2) brillo(px, py, tam * 5, p.col, al * .45);
-    }
-    if (junta < 1) brillo(cx, cy, H * .55, "#17B3B0", .3 * (1 - junta) * lim(t / .4));
 
-    // flujos entre los temas y un halo del color de cada uno
-    var sis = tramo(t, 1.6, 2) * (1 - tramo(t, 3.5, 3.85)); if (sis) {
-      x.lineWidth = 2.4; C.forEach(function (c, i) { var k = tramo(t, 1.85 + i * .035, 2.3 + i * .035); if (!k) return; var co = CO[i]; x.globalAlpha = sis * .8; x.strokeStyle = x.fillStyle = COL[LAZOS[i][0]]; x.beginPath(); for (var j = 0; j <= 20; j++) { var b = enCurva(c, co[0] + j / 20 * (co[1] - co[0]) * k); x[j ? "lineTo" : "moveTo"](b[0], b[1]); } x.stroke(); if (k < 1) return; var f = enCurva(c, co[1]), g = enCurva(c, co[1] - .04), a = Math.atan2(f[1] - g[1], f[0] - g[0]), l = 13 * Math.max(.8, U); x.beginPath(); x.moveTo(f[0] + Math.cos(a) * l * .5, f[1] + Math.sin(a) * l * .5); x.lineTo(f[0] + Math.cos(a + 2.5) * l, f[1] + Math.sin(a + 2.5) * l); x.lineTo(f[0] + Math.cos(a - 2.5) * l, f[1] + Math.sin(a - 2.5) * l); x.fill(); });
+      var al = lim(t / .5) * apaga * (.28 + .25 * (pro + 1)); tam = p.m * (.55 + .3 * (pro + 1)); x.globalAlpha = al; x.strokeStyle = p.col; x.lineWidth = tam; x.beginPath(); x.moveTo(px, py); x.lineTo(px - dx * .7, py - dy * .7); x.stroke(); if (tam > 2) brillo(px, py, tam * 5, p.col, al * .45);
+    }
+    if (apaga) brillo(cx, cy, H * .55, "#17B3B0", .3 * apaga * lim(t / .4));
+    var nace = suave(tramo(t, 2.1, 3.7)) * (1 - tramo(t, 3.8, 4)); if (nace) brillo(cx, cy, L * (.12 + .3 * nace), "#5ACDE6", nace * .75); // en el centro se reúne la luz de la que nacerá el logo
+
+    // un halo del color de cada tema
+    var sis = tramo(t, 1.6, 2) * (1 - tramo(t, 3.6, 4)); if (sis) {
       N.forEach(function (n, i) { brillo(n[0], n[1], TH * 1.15 * rebote(tramo(t, 1.6 + i * .07, 2 + i * .07)), COL[i], sis * .5); });
     }
 

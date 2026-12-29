@@ -3,7 +3,7 @@
 // No guarda datos personales.
 (function () {
   var CLAVE = "yts2", DEMO = "yts2-demo", SON = "yts2-sonido", memoria = null;
-  function base() { return { xp: {}, insignias: {}, quiz: {}, tiempo: {}, ultimo: null, dias: [], pos: {}, fiesta: {} }; }
+  function base() { return { xp: {}, insignias: {}, quiz: {}, tiempo: {}, ultimo: null, dias: [], pos: {}, fiesta: {}, cartas: {} }; }
   function leer() {
     if (memoria) return memoria;
     try { memoria = Object.assign(base(), JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) { memoria = base(); }
@@ -45,6 +45,12 @@
     // celebración pendiente de una insignia recién ganada: (c, true) la deja lista; (c, false) la da por vista
     fiesta: function (codigo, si) { var a = leer(); if (si !== undefined) { if (si) a.fiesta[codigo] = 1; else delete a.fiesta[codigo]; guardar(); } return !!a.fiesta[codigo]; },
     sonido: function (si) { try { if (si !== undefined) localStorage.setItem(SON, si ? "1" : "0"); return localStorage.getItem(SON) === "1"; } catch (e) { return false; } }, // apagado por defecto
+    // tarjetas del glosario: [veces seguidas que la supo, día en que vuelve a tocar]. La que no se sabe vuelve hoy mismo; las demás, cada vez más tarde.
+    carta: function (k, sabe) {
+      var a = leer(), c = a.cartas[k];
+      if (sabe !== undefined) { var n = sabe ? Math.min(5, (c ? c[0] : 0) + 1) : 0; c = a.cartas[k] = [n, hoy(haceDias(-[0, 1, 3, 7, 16, 30][n]))]; estudio(a); guardar(); }
+      return c ? { sabe: c[0] > 0, toca: c[1] <= hoy() } : null;
+    },
     racha: function () {
       var d = new Date(), dias = leer().dias, n = 0;
       if (dias.indexOf(hoy(d)) < 0) d.setDate(d.getDate() - 1);
