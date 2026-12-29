@@ -181,3 +181,10 @@
   - `v2/intro/logo-trazos.svg`: el logo en 42 piezas, con las letras en trazos sacados de la fuente original (se comparó con el logo: igual a la vista). Lo genera `herramientas/logo_piezas.mjs`.
   - `v2/intro/boceto.js`: dibuja el instante t (0 a 7 s). Para el sitio falta: quitar estilos en línea que choquen con la CSP, medir fluidez en celular (el desenfoque de los rayos es lo más pesado), Esc/clic/Saltar, una vez por sesión, movimiento reducido (logo fijo 1 s) y no bloquear la carga.
   - Se hizo sin el video de referencia: `referencia/intro_referencia.mp4` no está. En Descargas hay dos videos de WhatsApp del 29-12 (1:49 y 2:27 p. m.) que no se abrieron; preguntar si es uno de ellos.
+- **29-12-2026, «APROBADO STORYBOARD» recibido.** La intro ya está en `sitio_v2/index.html` (sin publicar):
+  - `v2/intro/intro-antes.js` (en la cabecera; tapa Inicio antes de pintar y se rinde a los 3 s si la intro no carga) y `v2/intro/intro.js` (la animación; `construir.mjs` le mete `logo-trazos.svg`). Estilos en `estilos.css`, clases `.intro-*`. `boceto.js` es solo el storyboard.
+  - 7 s de tiempo real como máximo; se salta con el botón, Esc o clic; una vez por sesión (`yts2-intro` en sessionStorage); sin sonido; con movimiento reducido, logo fijo 1 s; con ahorro de datos no sale. Un equipo lento recibe una versión liviana (`data-nivel`).
+  - El logo grande de Inicio se tapa con `.intro-tapa` (su mismo cielo). No ocultarlo con opacidad: el navegador contaría la carga recién a los 7 s.
+  - Pruebas: grupos `w1` a `w5` (uno por ancho; el navegador va SIN `--disable-frame-rate-limit`, que congela la animación). `herramientas/medir_intro.mjs` mide fluidez y carga; `herramientas/grabar_intro.mjs <ffmpeg>` deja `revision/intro.mp4` e `intro.gif`.
+  - Falta: Lighthouse sobre el sitio publicado (FASE 5) y el video de referencia, si el usuario lo da.
+  - Revisión completa del sitio con la intro puesta: 35 grupos, 0 problemas. **Siguiente:** esperar «APROBADO MISIÓN» para la FASE 2 (bloques y retos en todas las misiones, un tema por vez).

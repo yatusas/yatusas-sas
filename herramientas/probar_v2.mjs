@@ -16,10 +16,11 @@ const srv = http.createServer((q, r) => {
 await new Promise((r) => srv.on("listening", r));
 const B = `http://127.0.0.1:${srv.address().port}/`, t0 = Date.now(), fallos = [], notas = [];
 const mal = (m) => fallos.push(m), dice = (ok, m) => (ok ? notas.push("✓ " + m) : mal(m));
-const nav = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-proxy-server", "--disable-gpu-vsync", "--disable-frame-rate-limit"] });
-async function abrir(w, h, extra = {}, conDemo = false) {
+const nav = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-proxy-server", ...(/^w\d/.test(process.argv[2] ?? "") ? [] : ["--disable-gpu-vsync", "--disable-frame-rate-limit"])] });
+async function abrir(w, h, extra = {}, conDemo = false, conIntro = false) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", ...extra }), p = await c.newPage();
   if (!conDemo) await c.addInitScript((L) => localStorage.setItem("yts2-demo", L), JSON.stringify(MIS)); // la demo que se abre sola tiene su propia prueba
+  if (!conIntro) await c.addInitScript(() => { try { sessionStorage.setItem("yts2-intro", "1"); } catch { /* marcos ajenos */ } }); // la intro tiene su propia prueba
   p.setDefaultTimeout(20000);
   p.on("console", (m) => { if (m.type() === "error" || /Content Security/.test(m.text())) mal(`${w} consola: ${m.text().slice(0, 200)}`); });
   p.on("pageerror", (e) => mal(`${w} error: ${e.message}`)); p.on("response", (r) => { if (r.status() >= 400) mal(`${w} ${r.status()} ${r.url()}`); });
@@ -410,6 +411,17 @@ async function celebra(w, h, m = "1.2") {
   await p.reload(); await p.locator(".medalla .ganada").waitFor(); await p.waitForTimeout(800); dice(!(await p.locator("canvas.confeti, .voltea").count()), `${w}: se celebra una sola vez`); await p.context().close(); return 1;
 }
 // navegación: cada enlace interno lleva a donde dice
+async function intro(w, h) {
+  const nuevo = (extra) => abrir(w, h, { reducedMotion: "no-preference", ...extra }, false, true), listo = (p) => p.waitForFunction(() => !document.querySelector(".intro-capa") && !document.documentElement.classList.contains("intro"), null, { timeout: 12000 }), va = (p) => p.locator(".intro-capa").waitFor({ timeout: 4000 });
+  let p = await nuevo(); await p.goto(B + "index.html"); await va(p); const t0 = Date.now(), caja = await p.locator(".intro-saltar").boundingBox();
+  dice(await p.getByRole("button", { name: "Saltar intro" }).isVisible() && await p.evaluate(() => document.querySelector(".intro-capa").contains(document.activeElement) && document.querySelector("main").inert), `intro ${w}: «Saltar intro» se ve desde el inicio`);
+  const b = caja; if (!b || b.x < 0 || b.x + b.width > w || b.y + b.height > h || b.height < 44) mal(`intro ${w}: el botón no cabe`); await listo(p); const dura = (Date.now() - t0) / 1000;
+  dice(dura < 8.2, `intro ${w}: termina sola en ${dura.toFixed(1)} s`); dice(await p.evaluate(() => !document.querySelector("main").inert && getComputedStyle(document.querySelector(".marca img")).visibility === "visible" && getComputedStyle(document.querySelector(".logo-grande")).opacity === "1" && document.querySelector('meta[name="theme-color"]').content === "#ffffff"), `intro ${w}: Inicio queda completo`);
+  await p.reload(); await p.waitForTimeout(300); dice(await p.locator(".intro-capa").count() === 0, `intro ${w}: sale una sola vez por sesión`); await p.locator("[data-continuar]").click(); await p.waitForURL(/mision-1-1/); dice(true, `intro ${w}: Empezar lleva a la 1.1`); await p.context().close();
+  for (const [n, f] of [["el botón", (p) => p.locator(".intro-saltar").click()], ["Esc", (p) => p.keyboard.press("Escape")], ["un clic", (p) => p.mouse.click(40, h / 2)], ["Tab y Enter", async (p) => { await p.keyboard.press("Tab"); if (await p.evaluate(() => document.activeElement.className) !== "intro-saltar") mal("intro: Tab no llega a «Saltar intro»"); await p.keyboard.press("Enter"); }]]) { p = await nuevo(); await p.goto(B + "index.html"); await va(p); await p.waitForTimeout(500); await f(p); const t = Date.now(); await listo(p); const s = Date.now() - t; dice(s < 1500 && p.url().endsWith("index.html"), `intro ${w}: ${n} la salta`); await p.context().close(); }
+  p = await nuevo({ reducedMotion: "reduce" }); await p.goto(B + "index.html"); await va(p); const t1 = Date.now(), quieto = await p.locator(".intro-lienzo").count() === 0 && await p.locator(".intro-logo.ve").count() === 1; await cap(p, `intro-reducida-${w}`); await listo(p); dice(quieto && Date.now() - t1 < 2500, `intro ${w}: con movimiento reducido, logo fijo 1 s`); await p.context().close();
+  p = await nuevo(); await p.route(/\/intro\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "" })); await p.goto(B + "index.html"); await p.waitForTimeout(3300); dice(!(await p.evaluate(() => document.documentElement.classList.contains("intro"))), `intro ${w}: si no carga, Inicio aparece igual`); await p.context().close();
+}
 async function enlaces() {
   const p = await abrir(1280, 800); let n = 0; const ids = {}, vistos = new Set();
   for (const u of fs.readdirSync(SITIO).filter((f) => f.endsWith(".html"))) { const t = fs.readFileSync(path.join(SITIO, u), "utf8"); ids[u] = new Set([...t.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1])); }
@@ -423,6 +435,7 @@ async function enlaces() {
 }
 // grupos independientes: se lanzan a la vez en procesos distintos (ver probar_v2.ps1)
 const GRUPOS = {
+  w1: [() => intro(1440, 900)], w2: [() => intro(390, 844)], w3: [() => intro(360, 640)], w4: [() => intro(768, 1024)], w5: [() => intro(1024, 768)], // uno por grupo: la intro mide tiempo real
   x: [() => mision(1440, 900), () => mision(390, 844), () => mision(1024, 768)], y: [() => mision(360, 640), () => mision(768, 1024), ], z: [() => celebra(1440, 900), () => celebra(390, 844), enlaces],
   l: [() => demos(1440, 900), () => demos(390, 844)], m: [() => demos(360, 640), () => demos(768, 1024), () => demos(1024, 768)],
   n: [() => portadas(1440, 900), () => portadas(390, 844)], o: [() => portadas(360, 780), () => portadas(768, 1024), () => portadas(1024, 768)],

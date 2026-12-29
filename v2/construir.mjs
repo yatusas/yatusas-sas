@@ -152,7 +152,7 @@ function diagrama(id) {
 }
 const PIE = "© YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.";
 const numeros = (act) => `<nav class="numeros" aria-label="Temas del 1 al 8"><ol>${TEMAS.map((t) => `<li><a class="num t${t.num}" href="tema-${t.num}.html"${t.num === act ? ' aria-current="true"' : ""} aria-label="Tema ${t.num}: ${esc(t.titulo)}">${t.num}<span class="num-nombre" aria-hidden="true">${esc(t.titulo)}</span></a></li>`).join("")}</ol></nav>`;
-function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [] }) {
+function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [], antes = "" }) {
   return `<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -164,7 +164,7 @@ function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [] }) 
 <link rel="icon" href="recursos/marca/favicon-64.png">
 <link rel="preload" href="recursos/fonts/SourceSerif4-Semibold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="recursos/fonts/SourceSans3-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=${V}">
+${antes ? `<script src="${antes}.js?v=${V}"></script>\n` : ""}<link rel="stylesheet" href="estilos.css?v=${V}">
 </head>
 <body class="${clase}${tema ? ` t${tema}` : ""}"${tema ? ` data-tema="${tema}"` : ""}>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -305,7 +305,7 @@ const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria
 <ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false"><span class="carta-foto"><img src="recursos/img/tema-${t.num}-640.webp" srcset="recursos/img/tema-${t.num}-640.webp 640w, recursos/img/tema-${t.num}-1280.webp 1280w" sizes="(min-width:700px) 40vw, 82vw" width="${CRED[`tema-${t.num}`].w}" height="${CRED[`tema-${t.num}`].h}" alt="" draggable="false"${t.num < 4 ? "" : ' loading="lazy"'}></span><span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
 <div class="riel-pos" aria-hidden="true"><span></span></div></section>`;
 fs.writeFileSync(path.join(SALIDA, "index.html"), pagina({
-  titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio",
+  titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio", antes: "intro-antes", guiones: ["intro"],
   cuerpo: `<main id="contenido"><section class="bienvenida"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high"><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-1.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
 <details class="creditos"><summary>Créditos de las fotos</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${credito(`tema-${t.num}`)}</li>`).join("")}</ul></details></main>`,
 }));
@@ -365,6 +365,11 @@ console.log(`Glosario: ${terminos.length} términos · Desafíos: ${Object.keys(
 
 fs.writeFileSync(path.join(SALIDA, "indice.js"), `"use strict";\nwindow.YTS_INDICE=${JSON.stringify(INDICE)};\nwindow.YTS_MISIONES=${JSON.stringify(INDICE_MISIONES)};\nwindow.YTS_TEMAS=${JSON.stringify(TEMAS.map((t) => ({ n: t.num, t: t.titulo, c: t.subtemas.map((s) => s.codigo), d: DESAFIOS[t.num]?.insignia.nombre })))};\n`);
 for (const f of fs.readdirSync(path.join(V2, "plantilla"))) fs.copyFileSync(path.join(V2, "plantilla", f), path.join(SALIDA, f));
+fs.copyFileSync(path.join(V2, "intro", "intro-antes.js"), path.join(SALIDA, "intro-antes.js"));
+{ // la intro lleva dentro el logo separado en piezas
+  const logo = leer(V2, "intro", "logo-trazos.svg").replace(/"(suelo|disco)"/g, '"intro-$1"').replace(/url\(#(suelo|disco)\)/g, "url(#intro-$1)").replace(/>\s+</g, "><"), js = leer(V2, "intro", "intro.js"); if (js.split('"%LOGO%"').length !== 2) throw new Error("intro.js: falta el lugar del logo");
+  fs.writeFileSync(path.join(SALIDA, "intro.js"), js.replace('"%LOGO%"', () => JSON.stringify(logo)));
+}
 fs.cpSync(path.join(V2, "recursos"), path.join(SALIDA, "recursos"), { recursive: true });
 fs.copyFileSync(path.join(RAIZ, "recursos", "marca", "favicon-64.png"), path.join(SALIDA, "recursos", "marca", "favicon-64.png"));
 
