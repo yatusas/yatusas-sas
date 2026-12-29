@@ -196,3 +196,5 @@
   - Carrusel: la tarjeta se eleva, se inclina hasta 8° hacia el cursor, acerca la foto, brilla con el color del tema y muestra una pregunta (`GANCHOS` en construir.mjs, datos de `contenido/`); las demás se atenúan. Entran una tras otra con un reflejo. Celular: primer toque = pregunta, segundo = entrar. Teclado y movimiento reducido: sin inclinación.
   - Pruebas: grupos `n1` a `n5`. `herramientas/grabar_carrusel.mjs <ffmpeg>` deja `revision/carrusel.gif` y `.mp4`.
   - **Falta de la FASE 3:** cambio 5 (mapa de misiones). Sigue pendiente «APROBADO MISIÓN» para la FASE 2.
+- **29-12-2026, «APROBADO MISIÓN» recibido.** FASE 2 en curso: bloques, retos e insignia en las otras 26 misiones, un tema por vez. Avance por misión aquí abajo. La FASE 2 no se publica sin que el usuario lo pida.
+  - El usuario apaga la laptop y pide seguir en la nube: instrucciones en `NUBE.md`. Al 29-12-2026 ninguna de las 26 misiones está pasada todavía. Al volver a la laptop: traer los cambios del repositorio (`v2/`, `herramientas/`, `ESTADO.md`) a `D:\PROYECTOS CLAUDE\VIDEO IB\yatusas-sas` ANTES de correr `guardar.ps1`, que copia en el otro sentido y los pisaría.

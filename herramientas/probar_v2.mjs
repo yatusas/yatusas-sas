@@ -2,7 +2,7 @@
 // Sirve el sitio con una CSP estricta y lo recorre con el Chrome instalado, sin ventana.
 import http from "node:http"; import fs from "node:fs"; import path from "node:path";
 import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
-const { chromium } = createRequire("D:/PROYECTOS CLAUDE/_herramientas/playwright/package.json")("playwright-core");
+const { chromium } = createRequire(process.env.PLAYWRIGHT ?? "D:/PROYECTOS CLAUDE/_herramientas/playwright/package.json")("playwright-core");
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url))), SITIO = path.join(RAIZ, "sitio_v2"), CAP = path.join(RAIZ, "capturas_v2");
 fs.mkdirSync(CAP, { recursive: true });
 const J = (...f) => JSON.parse(fs.readFileSync(path.join(RAIZ, ...f), "utf8").replace(/^\uFEFF/, "")), MIS = fs.readdirSync(path.join(RAIZ, "v2/misiones")).map((f) => f.replace(".json", ""));
@@ -16,7 +16,7 @@ const srv = http.createServer((q, r) => {
 await new Promise((r) => srv.on("listening", r));
 const B = `http://127.0.0.1:${srv.address().port}/`, t0 = Date.now(), fallos = [], notas = [];
 const mal = (m) => fallos.push(m), dice = (ok, m) => (ok ? notas.push("✓ " + m) : mal(m));
-const nav = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-proxy-server", ...(/^w\d/.test(process.argv[2] ?? "") ? [] : ["--disable-gpu-vsync", "--disable-frame-rate-limit"])] });
+const nav = await chromium.launch({ ...(process.env.NAVEGADOR ? { executablePath: process.env.NAVEGADOR } : { channel: "chrome" }), headless: true, args: ["--no-proxy-server", ...(/^w\d/.test(process.argv[2] ?? "") ? [] : ["--disable-gpu-vsync", "--disable-frame-rate-limit"])] });
 async function abrir(w, h, extra = {}, conDemo = false, conIntro = false) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", ...extra }), p = await c.newPage();
   if (!conDemo) await c.addInitScript((L) => localStorage.setItem("yts2-demo", L), JSON.stringify(MIS)); // la demo que se abre sola tiene su propia prueba
