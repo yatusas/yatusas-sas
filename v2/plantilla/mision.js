@@ -1,8 +1,8 @@
 "use strict";
-// Recorrido de una misión: pasos, retos, tarjetas de memoria, minijuego, quiz con hojas (vidas) y recompensa.
+// Recorrido de una misión: pasos, retos, tarjetas de memoria, minijuego, quiz con 3 intentos (hojas) y recompensa.
 (function () {
   var $ = UI.$, $$ = UI.$$, h = UI.h, Z = Piezas, P = JSON.parse($("#datos").textContent), COD = P.codigo;
-  var pant = $$(".pantalla"), act = 0;
+  var pant = $$(".pantalla"), act = 0, espera = 0;
   function sumar(parte, puntos) { UI.pintarXP(Almacen.xp(COD, parte, puntos)); }
 
   // ---------------------------------------------------------------- recorrido horizontal
@@ -19,6 +19,7 @@
     $("[data-cuenta]").textContent = del.length > 1 ? (del.indexOf(pant[i]) + 1) + " de " + del.length : "";
     $$(".mandos [data-ir]").forEach(function (b) { b.disabled = b.dataset.ir === "ant" ? i === 0 : i === pant.length - 1; });
     if (paso === 5) premio();
+    clearTimeout(espera); if (pant[i].id === "juego" && !$("[data-juego]").hidden && !Almacen.demo(COD)) espera = setTimeout(function () { if ($("dialog[open]")) return; Almacen.demo(COD, true); Demo.ver($("[data-juego]"), P.juego.plantilla); }, 700);
     history.replaceState(null, "", "#" + pant[i].id);
     Almacen.ultimo({ url: P.url + "#" + pant[i].id, titulo: COD + " " + P.titulo });
     globo.hidden = true;
@@ -81,34 +82,36 @@
 
   // ---------------------------------------------------------------- minijuego
   (function () {
-    var caja = $("[data-juego]");
+    var caja = $("[data-juego]"); $(".ayuda", caja).after(Demo.boton(caja, P.juego.plantilla));
     JUEGOS[P.juego.plantilla](P.juego, caja, function (puntos) {
       sumar("juego", puntos);
       return Z.boton(P.juego.boton_fin, function () { caja.hidden = true; var f = $(".juego-fin"); f.hidden = false; scrollTo(0, 0); $("h2", f).setAttribute("tabindex", "-1"); $("h2", f).focus(); });
     });
   })();
 
-  // ---------------------------------------------------------------- quiz con 3 hojas
-  function quiz() {
+  // ---------------------------------------------------------------- quiz con 3 intentos: cada error gasta uno. Sin intentos, se vuelve al inicio de la misión y el quiz empieza de nuevo
+  function quiz(otra) {
+    var L = otra ? Z.mezclar(P.quiz) : P.quiz; // al repetir cambia el orden de las preguntas
     var c = $("[data-quiz]"), tit = $("h2", c), vidas = 3, n = 0, buenas = 0, zona = h("div", {});
     c.replaceChildren(tit, zona);
+    function marcador() { return h("div", { class: "intentos" }, h("p", {}, vidas === 1 ? "Te queda 1 intento" : "Te quedan " + vidas + " intentos"), Z.hojas(vidas)); }
     function pregunta() {
-      var Q = P.quiz[n], salida = h("div", {});
-      zona.replaceChildren(h("div", { class: "quiz-cab" }, h("p", {}, "Pregunta " + (n + 1) + " de " + P.quiz.length), Z.hojas(vidas)), h("h3", { tabindex: "-1" }, Q.pregunta),
+      var Q = L[n], salida = h("div", {});
+      zona.replaceChildren(h("div", { class: "quiz-cab" }, h("p", {}, "Pregunta " + (n + 1) + " de " + L.length), marcador()), h("h3", { tabindex: "-1" }, Q.pregunta),
         Z.elegir(Q.opciones, Q.correcta, function (ok, f, caja) {
           $$("button", caja).forEach(function (b, j) { b.disabled = true; if (j === Q.correcta) b.classList.add("bien"); });
-          if (ok) buenas++; else { vidas--; $(".hojas", zona).replaceWith(Z.hojas(vidas)); }
+          if (ok) buenas++; else { vidas--; $(".intentos", zona).replaceWith(marcador()); }
           var ultima = n === P.quiz.length - 1, b = Z.boton(!vidas || ultima ? "Ver resultado" : "Siguiente pregunta", function () { n++; if (!vidas || ultima) fin(); else { pregunta(); $("h3", zona).focus({ preventScroll: true }); } });
-          salida.append(Z.resultado(ok, ok ? "¡Correcto!" : "Perdiste una hoja", Q.explicacion), b); b.focus({ preventScroll: true }); Z.mostrar(b);
+          salida.append(Z.resultado(ok, ok ? "¡Correcto!" : (vidas ? "No es esa: gastaste un intento" : "No es esa: era tu último intento"), Q.explicacion), b); b.focus({ preventScroll: true }); Z.mostrar(b);
         }), salida);
     }
     function fin() {
       sumar("quiz", buenas * 20); Almacen.quiz(COD, Math.round(buenas / P.quiz.length * 100));
       var paso = vidas > 0; if (paso) Almacen.insignia(COD, P.insignia.nombre);
-      zona.replaceChildren(h("div", { class: "quiz-fin" }, Z.hojas(vidas), h("h3", { tabindex: "-1" }, paso ? buenas + " de " + P.quiz.length + " correctas" : "Se cayeron tus 3 hojas"),
-        h("p", {}, paso ? "Ganaste la insignia de la misión." : "Tranquilo: vuelven a brotar. Repasa la teoría o inténtalo otra vez; nada queda bloqueado."),
-        h("div", { class: "fila" }, Z.boton(paso ? "Ver mi recompensa" : "Intentar otra vez", function () { if (paso) siguiente(1); else quiz(); }),
-          Z.boton(paso ? "Repetir el quiz" : "Repasar la teoría", function () { if (paso) quiz(); else $("[data-paso-ir='2']").click(); }, true))));
+      zona.replaceChildren(h("div", { class: "quiz-fin" }, Z.hojas(vidas), h("h3", { tabindex: "-1" }, paso ? buenas + " de " + P.quiz.length + " correctas" : "Se acabaron tus 3 intentos"),
+        h("p", {}, paso ? "Ganaste la insignia de la misión." : "Vuelve al inicio de la misión, repasa y haz el quiz otra vez desde la primera pregunta. Tendrás 3 intentos nuevos."),
+        h("div", { class: "fila" }, paso ? [Z.boton("Ver mi recompensa", function () { siguiente(1); }), Z.boton("Repetir el quiz", function () { quiz(true); $("h3", c).focus({ preventScroll: true }); }, true)]
+          : Z.boton("Volver al inicio de la misión", function () { quiz(true); ir(0, true); }))));
       $("h3", zona).focus({ preventScroll: true });
     }
     pregunta();
@@ -116,7 +119,7 @@
   quiz();
 
   // ---------------------------------------------------------------- recompensa
-  function premio() { UI.premio($("[data-premio]"), { codigo: COD, insignia: P.insignia, rotulo: "En esta misión", falta: "Termina el quiz con al menos una hoja para ganarla.", boton: ["tema-" + P.tema + ".html", "Volver al tema " + P.tema] }); }
+  function premio() { UI.premio($("[data-premio]"), { codigo: COD, insignia: P.insignia, rotulo: "En esta misión", falta: "Termina el quiz sin gastar tus 3 intentos para ganarla.", boton: ["tema-" + P.tema + ".html", "Volver al tema " + P.tema] }); }
 
   // ---------------------------------------------------------------- entrada por enlace (#ancla)
   function desdeAncla() { var id = decodeURIComponent(location.hash.slice(1)), i = pant.findIndex(function (p) { return p.id === id; }); ir(i < 0 ? act : i, i > 0); }

@@ -147,3 +147,10 @@
   - Seguridad: youtube-nocookie.com, nada se pide a YouTube antes de tocar, se quita al salir. Con doble clic (`file://`) YouTube no permite insertarse: el video se abre en otra pestaña. Al publicar, usar `Referrer-Policy: strict-origin-when-cross-origin` (con `no-referrer` YouTube da error).
   - Prueba nueva: grupo `k` (reproduce videos de verdad; necesita internet). Prueba completa: `herramientas/probar_todo.ps1`.
 - **Siguiente:** revisión del usuario de los 8 temas; con su visto bueno, FASE 3 (control y publicación sin cuentas, con cabeceras de seguridad).
+
+## Portadas 3D, demo de los juegos y quiz de 3 intentos (pedido del usuario, 29-12-2026)
+- **Portadas de los 8 temas:** foto real completa (3:2, sin recorte) y con movimiento 3D, en el inicio y dentro del tema. Se generan con `herramientas/portadas_3d.py` (mapa de profundidad propio de cada foto; la Tierra gira sobre una esfera; el colibrí se separa del fondo) → `v2/recursos/portadas/tema-N.webp` y `.mp4` (3 MB en total). Se mueven solo al verse; botón «Detener el movimiento»; quietas si el equipo pide menos movimiento. Crédito con «Adaptada: movimiento 3D de YATUSAS» (temas 3 y 7: misma licencia CC BY-SA).
+- **Portadas de misiones y desafíos:** foto completa, con inclinación 3D al entrar y al pasar el cursor.
+- **Demo de cada juego:** `v2/plantilla/demo.js`. Trabaja sobre el juego real: oscurece el resto, una flecha señala y una mano muestra el gesto. Se abre sola la primera vez en cada misión; después, botón «¿Cómo se juega?». Los retos y desafíos tienen el botón. Un juego nuevo necesita sus pasos en `PASOS`.
+- **Quiz:** 3 intentos (cada error gasta uno). Sin intentos, la única salida es «Volver al inicio de la misión»; el quiz empieza otra vez desde la pregunta 1, con las preguntas en otro orden (las opciones no se mezclan: hay explicaciones que dicen «la primera opción»). El desafío final conserva sus 3 hojas.
+- Pruebas nuevas en `probar_v2.mjs`: grupos `l`, `m` (demos) y `n`, `o` (portadas). Al publicar, la CSP necesita `media-src 'self'`.

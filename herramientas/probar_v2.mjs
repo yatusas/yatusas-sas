@@ -6,8 +6,8 @@ const { chromium } = createRequire("D:/PROYECTOS CLAUDE/_herramientas/playwright
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url))), SITIO = path.join(RAIZ, "sitio_v2"), CAP = path.join(RAIZ, "capturas_v2");
 fs.mkdirSync(CAP, { recursive: true });
 const J = (...f) => JSON.parse(fs.readFileSync(path.join(RAIZ, ...f), "utf8").replace(/^\uFEFF/, "")), MIS = fs.readdirSync(path.join(RAIZ, "v2/misiones")).map((f) => f.replace(".json", ""));
-const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".woff": "font/woff" };
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".woff": "font/woff", ".mp4": "video/mp4" };
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const srv = http.createServer((q, r) => {
   const f = path.join(SITIO, decodeURIComponent(q.url.split("?")[0]));
   if (!f.startsWith(SITIO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
@@ -17,8 +17,9 @@ await new Promise((r) => srv.on("listening", r));
 const B = `http://127.0.0.1:${srv.address().port}/`, t0 = Date.now(), fallos = [], notas = [];
 const mal = (m) => fallos.push(m), dice = (ok, m) => (ok ? notas.push("✓ " + m) : mal(m));
 const nav = await chromium.launch({ channel: "chrome", headless: true, args: ["--no-proxy-server", "--disable-gpu-vsync", "--disable-frame-rate-limit"] });
-async function abrir(w, h, extra = {}) {
+async function abrir(w, h, extra = {}, conDemo = false) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", ...extra }), p = await c.newPage();
+  if (!conDemo) await c.addInitScript((L) => localStorage.setItem("yts2-demo", L), JSON.stringify(MIS)); // la demo que se abre sola tiene su propia prueba
   p.setDefaultTimeout(8000);
   p.on("console", (m) => { if (m.type() === "error" || /Content Security/.test(m.text())) mal(`${w} consola: ${m.text().slice(0, 200)}`); });
   p.on("pageerror", (e) => mal(`${w} error: ${e.message}`)); p.on("response", (r) => { if (r.status() >= 400) mal(`${w} ${r.status()} ${r.url()}`); });
@@ -73,6 +74,42 @@ async function anchos(w, h, parte = 0) { // parte 1: páginas y tema 1; parte 2:
 const CAPS = ["1.1#d-1-1-sva", "1.1#t-1-1-10-el-desarrollo-del-movimiento-ambientalista", "1.3#t-1-3-6-desarrollo-sostenible", "1.3#d-1-3-modelos", "1.3#reto-5",
   "2.1#caso", "2.1#caso2", "2.1#d-2-1-curvas", "2.1#d-2-1-niveles", "2.2#caso2", "2.2#d-2-2-flujo", "2.3#d-2-3-carbono", "2.4#d-2-4-tricelular", "2.5#caso2", "2.5#d-2-5-cometa"];
 const LUGAR = "biomasa hojarasca nutrientes fotosintesis respiracion lluvia caida descomposicion absorcion lixiviacion".split(" ");
+// responde bien todas las preguntas, vengan en el orden que vengan
+async function respondeQuiz(p, Q) { for (let i = 0; i < Q.length; i++) { const t = await p.locator("[data-quiz] h3").first().textContent(), limpia = (s) => s.replace(/\*/g, '').replace(/\s+/g, ' ').trim(), q = Q.find((x) => limpia(x.pregunta) === limpia(t)); if (!q) throw new Error('pregunta desconocida: ' + t); await p.locator("[data-quiz] .opcion").nth(q.correcta).click(); await p.locator("[data-quiz] .boton").last().click(); } }
+// demo de los juegos: se abre sola la primera vez, cada paso señala algo visible sin taparlo y se puede cerrar
+async function demos(w, h, lista = MIS, foto = false) {
+  const p = await abrir(w, h, w < 700 ? { hasTouch: true, isMobile: true } : {}, true); let n = 0;
+  for (const m of lista) {
+    await p.goto(`${B}mision-${m.replace(".", "-")}.html#juego`); await p.locator("dialog.demo[open]").waitFor();
+    for (let k = 1, fin = false; !fin; k++) {
+      n++; const x = await p.evaluate(() => { const g = document.querySelector(".demo-globo").getBoundingClientRect(), W = innerWidth, H = innerHeight, b = document.querySelector(".demo-borde").getBBox(), fl = document.querySelector(".demo-flecha").getAttribute("d"), q = document.createElementNS("http://www.w3.org/2000/svg", "path"); q.setAttribute("d", document.querySelector(".demo-borde").getAttribute("d").split("z")[0] + "z"); document.querySelector(".demo-velo").append(q); const a = q.getBBox(); q.remove(); const ox = Math.min(g.right, a.x + a.width) - Math.max(g.left, a.x), oy = Math.min(g.bottom, a.y + a.height) - Math.max(g.top, a.y); return { fuera: g.left < 0 || g.top < 0 || g.right > W + 1 || g.bottom > H + 1, tapa: ox > 0 && oy > 0 ? Math.round(ox * oy / (a.width * a.height) * 100) : 0, flecha: !!fl, vacio: b.width < 20 || b.height < 14, ultimo: /jugar/.test(document.querySelector(".demo-globo .boton").textContent), t: document.querySelector(".demo-texto").textContent.slice(0, 40) }; });
+      if (x.fuera) mal(`${w} demo ${m} paso ${k}: el globo se sale`); if (x.tapa > 0 || !x.flecha) mal(`${w} demo ${m} paso ${k}: tapa ${x.tapa} % de lo que señala, flecha ${x.flecha} «${x.t}»`); if (x.vacio) mal(`${w} demo ${m} paso ${k}: no se ve lo señalado`);
+      if (foto) await cap(p, `demo-${m}-${k}-${w}`); await revisa(p, `${w} demo ${m} paso ${k}`); fin = x.ultimo; await p.locator(".demo-globo .boton").first().click();
+    }
+    if (await p.locator("dialog.demo[open]").count()) mal(`${w} demo ${m}: no se cierra`);
+  }
+  await p.reload(); await p.waitForTimeout(1100); dice(!(await p.locator("dialog.demo[open]").count()), `demo a ${w} px: solo se abre sola la primera vez`);
+  await p.locator("[data-juego] .demo-ver").click(); await p.locator("dialog.demo[open]").waitFor(); await p.keyboard.press("Escape"); dice(!(await p.locator("dialog.demo[open]").count()) && (await p.evaluate(() => document.activeElement.className)) === "demo-ver", `demo a ${w} px: se repite con el botón, Escape la cierra y el foco vuelve`);
+  for (const id of ["#reto-1", "#reto-2", "#reto-3"]) { await p.goto(`${B}mision-1-2.html${id}`); const b = p.locator(`${id} .demo-ver`); await b.click(); while (await p.locator("dialog.demo[open]").count()) { n++; await revisa(p, `${w} demo ${id}`); if (foto) await cap(p, `demo${id.slice(1)}-${await p.locator("dialog.demo[open]").getAttribute("data-paso")}-${w}`); await p.locator(".demo-globo .boton").first().click(); } }
+  await p.context().close(); return n;
+}
+// portadas 3D: la foto entera (3:2, sin recorte), se mueve de verdad, se detiene con el botón y queda quieta con «reducir movimiento»
+async function portadas(w, h) {
+  let n = 0; for (const mov of ["no-preference", "reduce"]) {
+    const p = await abrir(w, h, { reducedMotion: mov });
+    for (const u of ["index", ...(mov === "reduce" ? [3] : [1, 2, 3, 4, 5, 6, 7, 8]).map((i) => "tema-" + i)]) {
+      await p.goto(`${B}${u}.html`); n++; const c = p.locator("[data-p3d]").first(); await c.scrollIntoViewIfNeeded();
+      const r = await c.evaluate((e) => { const b = e.getBoundingClientRect(), i = e.querySelector("img"); return { k: b.width / b.height, img: i.naturalWidth / i.naturalHeight, W: b.width }; }); if (Math.abs(r.k - 1.5) > .02 || Math.abs(r.img - 1.5) > .01) mal(`${w} ${u}: la portada se recorta (${r.k.toFixed(2)})`);
+      const t = () => c.locator("video").evaluate((v) => v.currentTime);
+      if (mov === "reduce") { await p.waitForTimeout(500); dice((await t()) === 0 && (await p.locator("[data-mov]").textContent()) === "Ver en movimiento", `${u} a ${w} px: quieta si el equipo pide menos movimiento`); }
+      else { await p.waitForFunction(() => document.querySelector("[data-p3d] video").currentTime > .2, null, { timeout: 6000 }).catch(() => mal(`${w} ${u}: la portada no se mueve`)); await p.locator("[data-mov]").click(); const a = await t(); await p.waitForTimeout(250); if ((await t()) !== a) mal(`${w} ${u}: el botón no detiene el movimiento`); }
+      await revisa(p, `${w} ${u}`); if (mov !== "reduce" && ["index", "tema-1", "tema-3", "tema-8"].includes(u)) { await p.evaluate(() => scrollTo(0, 0)); await cap(p, `portada-${u}-${w}`); }
+    }
+    for (const u of mov === "reduce" ? [] : ["mision-1-2", "mision-3-1", "desafio-2"]) { await p.goto(`${B}${u}.html`); n++; await p.waitForTimeout(300); const k = await p.locator(".portada-mision img").evaluate((i) => Math.abs(i.offsetWidth / i.offsetHeight - i.naturalWidth / i.naturalHeight)); if (k > .03) mal(`${w} ${u}: portada recortada`); await revisa(p, `${w} ${u}`); await cap(p, `portada-${u}-${w}`); }
+    await p.context().close();
+  }
+  notas.push(`✓ portadas completas y en movimiento a ${w} px`); return n;
+}
 async function jugar(w, h, modo) {
   const p = await abrir(w, h, modo === "tactil" ? { hasTouch: true, isMobile: true } : {}); await p.goto(B + "mision-1-2.html#juego");
   if (modo === "arrastre") { // primero un error a propósito
@@ -98,11 +135,13 @@ async function jugar(w, h, modo) {
   const quiz = JSON.parse(fs.readFileSync(path.join(RAIZ, "quiz", "1.2.json"), "utf8")); await p.locator('[data-paso-ir="4"]').click();
   if (modo === "teclado") {
     for (let i = 0; i < 3; i++) { await p.locator("[data-quiz] .opcion").nth((quiz[i].correcta + 1) % 4).click(); if (!i) await cap(p, `quiz-error-${w}`); await p.locator("[data-quiz] .boton").last().click(); }
-    dice((await p.locator(".quiz-fin h3").textContent()).includes("cayeron"), "con 3 errores se acaban las hojas y se puede reintentar"); await revisa(p, "quiz perdido"); await p.getByRole("button", { name: "Intentar otra vez" }).click();
+    dice((await p.locator(".quiz-fin h3").textContent()).includes("Se acabaron tus 3 intentos") && (await p.locator("[data-quiz] .boton").count()) === 1, "quiz: con 3 errores se acaban los intentos y la única salida es volver al inicio"); await revisa(p, "quiz perdido"); await cap(p, `quiz-sin-intentos-${w}`);
+    await p.getByRole("button", { name: "Volver al inicio de la misión" }).click(); dice(await p.locator("#intro").isVisible(), "quiz: sin intentos regresa al inicio de la misión"); await p.locator('[data-paso-ir="4"]').click();
+    dice((await p.locator("[data-quiz]").textContent()).includes("Pregunta 1 de") && (await p.locator("[data-quiz]").textContent()).includes("Te quedan 3 intentos"), "quiz: empieza de nuevo desde la pregunta 1 con 3 intentos");
   }
-  for (const q of quiz) { await p.locator("[data-quiz] .opcion").nth(q.correcta).click(); await p.locator("[data-quiz] .boton").last().click(); }
+  await respondeQuiz(p, quiz);
   await p.getByRole("button", { name: "Ver mi recompensa" }).click(); dice((await p.locator("[data-premio] h2").textContent()).includes("Arquitecto de sistemas"), `quiz e insignia a ${w} px`); await p.waitForTimeout(100); await revisa(p, `${w} recompensa`); await cap(p, `recompensa-${w}`);
-  const xp1 = await p.locator("[data-xp]").textContent(); await p.locator('[data-paso-ir="4"]').click(); await p.getByRole("button", { name: "Repetir el quiz" }).click(); for (const q of quiz) { await p.locator("[data-quiz] .opcion").nth(q.correcta).click(); await p.locator("[data-quiz] .boton").last().click(); }
+  const xp1 = await p.locator("[data-xp]").textContent(); await p.locator('[data-paso-ir="4"]').click(); await p.getByRole("button", { name: "Repetir el quiz" }).click(); await respondeQuiz(p, quiz);
   dice(xp1 === (await p.locator("[data-xp]").textContent()), "repetir el quiz no infla el XP");
   await p.goto(B + "index.html"); dice((await p.locator("[data-continuar]").textContent()).includes("Continuar"), "el inicio ofrece continuar"); await p.context().close();
 }
@@ -320,6 +359,9 @@ async function videos(w, h, m, corto) {
 }
 // grupos independientes: se lanzan a la vez en procesos distintos (ver probar_v2.ps1)
 const GRUPOS = {
+  l: [() => demos(1440, 900), () => demos(390, 844)], m: [() => demos(360, 640), () => demos(768, 1024), () => demos(1024, 768)],
+  n: [() => portadas(1440, 900), () => portadas(390, 844)], o: [() => portadas(360, 780), () => portadas(768, 1024), () => portadas(1024, 768)],
+  fotos: [() => demos(1440, 900, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.4", "2.5", "3.1", "4.2", "4.3"], true), () => demos(390, 844, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.4", "2.5", "3.1", "4.2", "4.3"], true)],
   a: [() => anchos(360, 780, 1), () => anchos(360, 780, 2)], i: [() => anchos(390, 844, 1), () => anchos(390, 844, 2)], j: [() => anchos(768, 1024, 1), () => anchos(768, 1024, 2)], b: [resto, () => anchos(1024, 768, 1), () => anchos(1024, 768, 2)], c: [() => anchos(1440, 900, 1), () => anchos(1440, 900, 2)],
   f: [() => recaptura(1440, 900, "raton"), () => recaptura(390, 844, "tactil"), () => recaptura(1024, 768, "teclado"), () => piramide(1440, 900, "arrastre"), () => piramide(360, 780, "tactil"), () => piramide(1024, 768, "teclado"), () => ciclo(1440, 900, "arrastre"), () => ciclo(390, 844, "tactil"), () => ciclo(360, 780, "tactil"), () => bioma(1440, 900), () => bioma(390, 844), () => bioma(360, 780), () => sucesion(1440, 900, "teclado"), () => sucesion(390, 844, "tactil")],
   k: [() => videos(1440, 900, "1.1", true), () => videos(390, 844, "2.1", true), () => videos(360, 640, "1.2", true), () => videos(1024, 768, "8.3")],

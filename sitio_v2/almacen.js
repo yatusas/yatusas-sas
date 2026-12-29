@@ -2,7 +2,7 @@
 // Único lugar que sabe dónde se guarda el progreso. Hoy: el navegador. En la fase de cuentas: la base de datos.
 // No guarda datos personales.
 (function () {
-  var CLAVE = "yts2", memoria = null;
+  var CLAVE = "yts2", DEMO = "yts2-demo", memoria = null;
   function base() { return { xp: {}, insignias: {}, quiz: {}, tiempo: {}, ultimo: null, dias: [] }; }
   function leer() {
     if (memoria) return memoria;
@@ -58,7 +58,12 @@
       return r;
     },
     tiempoTotal: function (tema) { var t = leer().tiempo, s = 0; Object.keys(t).forEach(function (f) { Object.keys(t[f]).forEach(function (k) { if (tema === undefined || +k === tema) s += t[f][k]; }); }); return s; },
+    // demos de juegos ya vistas: la primera vez se abren solas
+    demo: function (codigo, vista) {
+      var L; try { L = JSON.parse(localStorage.getItem(DEMO) || "[]"); if (!Array.isArray(L)) L = []; if (vista && L.indexOf(codigo) < 0) localStorage.setItem(DEMO, JSON.stringify(L.concat(codigo))); } catch (e) { L = []; }
+      return L.indexOf(codigo) >= 0;
+    },
     datos: function () { return JSON.stringify(leer(), null, 1); },
-    borrar: function () { memoria = base(); try { localStorage.removeItem(CLAVE); } catch (e) { /* nada que borrar */ } }
+    borrar: function () { memoria = base(); try { localStorage.removeItem(CLAVE); localStorage.removeItem(DEMO); } catch (e) { /* nada que borrar */ } }
   };
 })();

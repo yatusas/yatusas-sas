@@ -64,7 +64,7 @@
         return fila;
       })));
     }
-    c.append(consigna(R), h("h2", {}, R.pregunta));
+    c.append(consigna(R), h("h2", {}, R.pregunta), Demo.boton(c, R.tipo === "clasifica" ? "agrupa" : R.tipo));
     if (R.contexto) c.append(h("p", {}, R.contexto));
     if (R.tipo === "marca") {
       var quedan = puntosDe(R), op = h("div", { class: "opciones" });

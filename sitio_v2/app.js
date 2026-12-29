@@ -143,12 +143,21 @@
     marcar();
   }
 
-  // ---- paralaje suave en las fotos de cabecera
-  var par = $$(".paralaje img");
-  if (par.length && !reducir) {
-    var mueve = function () { par.forEach(function (i) { var r = i.parentNode.getBoundingClientRect(); if (r.height && r.bottom > 0) i.style.setProperty("transform", "translateY(" + Math.max(-1, Math.min(1, -r.top / innerHeight)) * 6 + "%) scale(1.14)"); }); };
-    addEventListener("scroll", function () { requestAnimationFrame(mueve); }, { passive: true }); mueve();
-  }
+  // ---- portadas 3D: se mueven solo mientras se ven; el botón las detiene. Con «reducir movimiento» empiezan quietas
+  (function () {
+    var p3 = $$("[data-p3d]"), b = $("[data-mov]"), con = navigator.connection, mueve = !reducir && !(con && con.saveData); if (!p3.length) return;
+    function aplica(p) { var v = $("video", p); if (mueve && p.dataset.ve) { var q = v.play(); if (q) q.catch(function () { /* el navegador no lo permite: queda la foto */ }); } else v.pause(); }
+    function rotula() { b.hidden = false; b.textContent = mueve ? "Detener el movimiento" : "Ver en movimiento"; }
+    p3.forEach(function (p) { var v = $("video", p); v.muted = true; v.addEventListener("playing", function () { p.classList.add("viva"); }); });
+    if (b) { rotula(); b.addEventListener("click", function () { mueve = !mueve; rotula(); p3.forEach(aplica); }); }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.dataset.ve = "1"; else delete e.target.dataset.ve; aplica(e.target); }); }, { threshold: .4 });
+    p3.forEach(function (p) { io.observe(p); });
+  })();
+  // ---- portadas de misión: la foto entera se inclina en 3D al entrar y sigue al cursor
+  if (!reducir) $$(".vaiven .foto-marco").forEach(function (m) {
+    m.addEventListener("pointermove", function (ev) { if (ev.pointerType !== "mouse") return; var r = m.parentNode.getBoundingClientRect(); m.classList.add("sigue"); m.style.setProperty("--gy", ((ev.clientX - r.left) / r.width - .5) * 12 + "deg"); m.style.setProperty("--gx", (.5 - (ev.clientY - r.top) / r.height) * 9 + "deg"); });
+    m.addEventListener("pointerleave", function () { m.style.setProperty("--gy", "0deg"); m.style.setProperty("--gx", "0deg"); });
+  });
 
   // ---- diagramas: se dibujan al entrar en pantalla y se pueden tocar
   $$("[data-diagrama]").forEach(function (f) {

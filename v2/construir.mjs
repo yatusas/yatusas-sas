@@ -141,6 +141,10 @@ const foto = (k, { clase = "", sizes = "(min-width:900px) 440px, 100vw", pronto 
   return `<figure class="foto ${clase}"><div class="foto-marco"><img src="recursos/img/${k}-1280.webp" srcset="recursos/img/${k}-640.webp 640w, recursos/img/${k}-1280.webp 1280w" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}"${pronto ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div><figcaption>${credito(k)}</figcaption></figure>`;
 };
 const credito = (k) => `${CRED[k].pie ? esc(CRED[k].pie) + " " : ""}Foto: <a href="${esc(CRED[k].url)}" target="_blank" rel="noopener noreferrer">${esc(CRED[k].autor)}</a>, ${esc(CRED[k].licencia)}`;
+// portada 3D de un tema: la foto entera y, encima, su video de movimiento (herramientas/portadas_3d.py)
+const portada3d = (n, { alt = "", perezosa = false } = {}) => `<span class="p3d" data-p3d><img src="recursos/portadas/tema-${n}.webp" width="960" height="640" alt="${esc(alt)}" draggable="false"${perezosa ? ' loading="lazy"' : ""}><video src="recursos/portadas/tema-${n}.mp4" width="960" height="640" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></span>`;
+const credito3d = (n) => `${credito(`tema-${n}`)}. Adaptada: movimiento 3D de YATUSAS${/BY-SA/.test(CRED[`tema-${n}`].licencia) ? ", con la misma licencia" : ""}`;
+const MOV = `<button type="button" class="mov" data-mov hidden></button>`;
 const LEY = {}; // leyenda original de cada diagrama (contenido/*.md)
 function diagrama(id) {
   let s = leer(RAIZ, "diagramas", `${id}.svg`).replace(/<\?xml[^>]*>\s*/, "");
@@ -225,7 +229,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
 
   // 1 · intro
   const min = [...sec["en-1-minuto"].matchAll(/^-\s+(.+)$/gm)].map((m) => m[1]);
-  add(1, `<div class="portada-mision">${foto(M.portada, { clase: "paralaje", sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Misión ${cod} · Tema ${tema.num} ${esc(tema.titulo)}</p><h1>${esc(fm.titulo)}</h1><p class="lema">${esc(M.lema)}</p><p class="guia">${esc(fm.pregunta_guia)}</p><button type="button" class="boton" data-ir="sig">Empezar la misión ${ico("sig")}</button></div></div>`, "intro", "ancha");
+  add(1, `<div class="portada-mision">${foto(M.portada, { clase: "vaiven", sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Misión ${cod} · Tema ${tema.num} ${esc(tema.titulo)}</p><h1>${esc(fm.titulo)}</h1><p class="lema">${esc(M.lema)}</p><p class="guia">${esc(fm.pregunta_guia)}</p><button type="button" class="boton" data-ir="sig">Empezar la misión ${ico("sig")}</button></div></div>`, "intro", "ancha");
   add(1, `<h2>La misión en 1 minuto</h2><ol class="minuto">${min.map((x) => `<li>${R.enLinea(x)}</li>`).join("")}</ol>`, "resumen");
   const clase = VIDEOS.find((v) => v.sub === cod && v.tipo === "clase"), cortos = VIDEOS.filter((v) => v.sub === cod && v.tipo === "corto"), puestos = new Set();
   if (clase) { add(1, `<h2>La clase en video</h2>${videoGrande(clase, M.portada)}`, "video"); INDICE.push({ t: `Video: ${clase.titulo}`, c: `Misión ${cod}`, u: `${url}#video`, x: `Clase en video de ${fm.titulo}` }); }
@@ -255,7 +259,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   add(3, `<div class="juego" data-juego><h2>${esc(M.juego.titulo)}</h2><p class="ayuda">${esc(M.juego.ayuda)}</p></div><div class="juego-fin" hidden><h2>${esc(M.juego.titulo_fin)}</h2><p>${esc(M.juego.cierre)}</p>${M.juego.diagrama ? diagrama(M.juego.diagrama) : `<button type="button" class="boton" data-ir="sig">Siguiente ${ico("sig")}</button>`}</div>`, "juego");
   add(3, `<div class="reto" data-ib><p class="ruta">Pregunta tipo IB</p></div>`, "pregunta-ib");
   revisaJuego(cod, M.juego); Object.entries(M.retos).forEach(([k, r]) => revisaReto(`${cod} ${k}`, r)); if (!M.ib?.modelo || !["indica", "explica", "evalua"].includes(M.ib.termino)) throw new Error(`${cod}: falta la pregunta tipo IB`);
-  add(4, `<div data-quiz><h2>Quiz: cuida tus 3 hojas</h2></div>`, "quiz");
+  add(4, `<div data-quiz><h2>Quiz: tienes 3 intentos</h2></div>`, "quiz");
   const con = [...sec.conexiones.matchAll(/^-\s+\[(\d\.\d)\]\s*(.+)$/gm)];
   add(5, `<div class="premio" data-premio></div><div class="extra"><details><summary>Errores frecuentes</summary>${R.html(sec["errores-frecuentes"])}</details><details><summary>Términos de instrucción</summary>${R.html(sec["terminos-de-instruccion"])}</details><details><summary>Se relaciona con</summary><ul>${con.map((m) => `<li><span class="rotulo">${m[1]}</span> ${R.enLinea(m[2])}</li>`).join("")}</ul></details><details><summary>Fuentes</summary>${R.html(sec.fuentes)}</details></div>`, "recompensa");
 
@@ -270,7 +274,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const PASOS = [["intro", "Intro"], ["teoria", "Teoría"], ["juego", "Juego"], ["quiz", "Quiz"], ["premio", "Recompensa"]];
   fs.mkdirSync(SALIDA, { recursive: true });
   fs.writeFileSync(path.join(SALIDA, url), pagina({
-    titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", `juego-${M.juego.plantilla}`, "mision"],
+    titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", "demo", `juego-${M.juego.plantilla}`, "mision"],
     cuerpo: `<div class="pasos"><ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol><div class="avance"><span data-avance></span></div></div>
 <main id="contenido" class="mision">${pant.join("\n")}</main>
 <div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Glosario</span></button><p class="cuenta" data-cuenta aria-live="polite"></p><button type="button" class="boton" data-ir="sig"><span>Siguiente</span>${ico("sig")}</button></div>
@@ -283,20 +287,20 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
 
 // ------------------------------------------------------------------ inicio, temas y página de aviso
 const pagSub = (s) => MISIONES[s.codigo]?.url;
-const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria-labelledby="h-temas"><div class="carrusel-cab"><h2 id="h-temas">Elige tu tema</h2><p data-car-pos aria-live="polite">Tema 1 de 8</p><div class="flechas"><button type="button" data-car="-1" aria-label="Temas anteriores">${ico("ant")}</button><button type="button" data-car="1" aria-label="Temas siguientes">${ico("sig")}</button></div></div>
-<ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false"><span class="carta-foto"><img src="recursos/img/tema-${t.num}-640.webp" srcset="recursos/img/tema-${t.num}-640.webp 640w, recursos/img/tema-${t.num}-1280.webp 1280w" sizes="(min-width:700px) 40vw, 82vw" width="640" height="427" alt="" draggable="false"${t.num < 4 ? "" : ' loading="lazy"'}></span><span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
+const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria-labelledby="h-temas"><div class="carrusel-cab"><h2 id="h-temas">Elige tu tema</h2><p data-car-pos aria-live="polite">Tema 1 de 8</p>${MOV}<div class="flechas"><button type="button" data-car="-1" aria-label="Temas anteriores">${ico("ant")}</button><button type="button" data-car="1" aria-label="Temas siguientes">${ico("sig")}</button></div></div>
+<ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false">${portada3d(t.num, { perezosa: t.num > 3 })}<span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
 <div class="riel-pos" aria-hidden="true"><span></span></div></section>`;
 fs.writeFileSync(path.join(SALIDA, "index.html"), pagina({
   titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio",
   cuerpo: `<main id="contenido"><section class="bienvenida"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high"><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-2.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
-<details class="creditos"><summary>Créditos de las fotos</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${credito(`tema-${t.num}`)}</li>`).join("")}</ul></details></main>`,
+<details class="creditos"><summary>Créditos de las fotos</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${credito3d(t.num)}</li>`).join("")}</ul></details></main>`,
 }));
 for (const t of TEMAS) {
   INDICE.push({ t: `Tema ${t.num}: ${t.titulo}`, c: "Tema", u: `tema-${t.num}.html`, x: t.subtemas.map((s) => s.titulo).join(" ") });
   t.subtemas.forEach((s) => INDICE.push({ t: `${s.codigo} ${s.titulo}`, c: `Tema ${t.num}`, u: pagSub(s) ?? `tema-${t.num}.html`, x: "" }));
   fs.writeFileSync(path.join(SALIDA, `tema-${t.num}.html`), pagina({
     titulo: `Tema ${t.num}: ${t.titulo} · YATUSAS`, desc: `Misiones del tema ${t.num}: ${t.titulo}.`, clase: "p-tema", tema: t.num,
-    cuerpo: `<main id="contenido"><section class="tema-cab">${foto(`tema-${t.num}`, { clase: "paralaje", sizes: "100vw", pronto: true })}<div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
+    cuerpo: `<main id="contenido"><section class="tema-cab"><figure class="foto">${portada3d(t.num, { alt: CRED[`tema-${t.num}`].alt })}<figcaption>${credito3d(t.num)}. ${MOV}</figcaption></figure><div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
 <ol class="camino">${t.subtemas.map((s) => { const u = pagSub(s), d = `<span class="cam-cod">${s.codigo}</span><span class="cam-tit">${esc(s.titulo)}</span>`; return `<li>${u ? `<a href="${u}" data-sub="${s.codigo}">${d}<span class="cam-est">Jugar</span></a>` : `<div class="cam-off">${d}<span class="cam-est">En construcción</span></div>`}</li>`; }).join("")}<li>${DESAFIOS[t.num] ? `<a class="cam-final" href="desafio-${t.num}.html" data-sub="D${t.num}">${ico("premio")}<span class="cam-tit">Desafío final: ${esc(DESAFIOS[t.num].titulo)}</span><span class="cam-est">Jugar</span></a>` : `<div class="cam-off cam-final">${ico("premio")}<span class="cam-tit">Desafío final del tema ${t.num}</span><span class="cam-est">En construcción</span></div>`}</li></ol></main>`,
   }));
 }
@@ -307,8 +311,8 @@ for (const [n, D] of Object.entries(DESAFIOS)) {
   const t = TEMAS.find((x) => x.num === +n);
   INDICE.push({ t: `Desafío final: ${D.titulo}`, c: `Tema ${n}`, u: `desafio-${n}.html`, x: D.intro });
   fs.writeFileSync(path.join(SALIDA, `desafio-${n}.html`), pagina({
-    titulo: `Desafío final del tema ${n}: ${D.titulo} · YATUSAS`, desc: D.intro, clase: "p-desafio", tema: t.num, guiones: ["piezas", "desafio"],
-    cuerpo: `<main id="contenido" class="mision"><div class="portada-mision" data-intro>${foto(D.portada, { clase: "paralaje", sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Desafío final · Tema ${n} ${esc(t.titulo)}</p><h1>${esc(D.titulo)}</h1><p class="lema">${esc(D.intro)}</p><p class="guia">${D.escenas.length} escenas y 3 hojas. Cada escena con errores te cuesta una hoja.</p><button type="button" class="boton" data-empezar>Aceptar el desafío ${ico("sig")}</button></div></div><div class="desafio" data-desafio hidden></div></main>`,
+    titulo: `Desafío final del tema ${n}: ${D.titulo} · YATUSAS`, desc: D.intro, clase: "p-desafio", tema: t.num, guiones: ["piezas", "demo", "desafio"],
+    cuerpo: `<main id="contenido" class="mision"><div class="portada-mision" data-intro>${foto(D.portada, { clase: "vaiven", sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Desafío final · Tema ${n} ${esc(t.titulo)}</p><h1>${esc(D.titulo)}</h1><p class="lema">${esc(D.intro)}</p><p class="guia">${D.escenas.length} escenas y 3 hojas. Cada escena con errores te cuesta una hoja.</p><button type="button" class="boton" data-empezar>Aceptar el desafío ${ico("sig")}</button></div></div><div class="desafio" data-desafio hidden></div></main>`,
     datos: { tema: t.num, escenas: D.escenas, cierre: D.cierre, insignia: D.insignia },
   }));
 }
