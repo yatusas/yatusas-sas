@@ -57,8 +57,8 @@ const cap = async (p, n, op = {}) => (await listas(p), p.screenshot({ path: path
 // 1 · todas las páginas y todas las pantallas de la misión en los 5 anchos
 async function anchos(w, h, parte = 0) { // parte 1: páginas y tema 1; parte 2: los demás temas; 0: todo
   const p = await abrir(w, h); let n = 0;
-  if (parte !== 2) for (const u of fs.readdirSync(SITIO).filter((f) => f.endsWith(".html") && !f.startsWith("mision"))) { await p.goto(B + u); await p.evaluate(() => document.fonts.ready); await revisa(p, `${w} ${u}`); n++; if (u === "index.html") await cap(p, `inicio-${w}`); if (u === "tema-1.html" && (w === 390 || w === 1440)) await cap(p, `tema-${w}`); }
-  for (const m of MIS.filter((m) => !parte || (parte === 1) === m.startsWith("1."))) {
+  if (parte < 2) for (const u of fs.readdirSync(SITIO).filter((f) => f.endsWith(".html") && !f.startsWith("mision"))) { await p.goto(B + u); await p.evaluate(() => document.fonts.ready); await revisa(p, `${w} ${u}`); n++; if (u === "index.html") await cap(p, `inicio-${w}`); if (u === "tema-1.html" && (w === 390 || w === 1440)) await cap(p, `tema-${w}`); }
+  for (const m of MIS.filter((m) => !parte || (parte < 3 ? (parte === 1) === m.startsWith("1.") && m < "3" : m[0] === String(parte)))) {
     await p.goto(`${B}mision-${m.replace(".", "-")}.html`); const ids = await p.$$eval(".pantalla", (x) => x.map((e) => e.id));
     // todas las pantallas en un solo viaje al navegador; las capturas van después
     const res = await p.evaluate(`(async (ids) => { const REVISA = ${REVISA}, cuadro = () => new Promise(requestAnimationFrame), o = [];
@@ -243,6 +243,47 @@ async function sucesion(w, h, modo) {
   }
   dice((await p.locator(".sucesion-rejilla .resultado h3").textContent()).includes("+92 XP"), `2.5: minijuego completo a ${w} px (un error: 92 XP)`); await fin(p, w, "2.5", G);
 }
+// 6 · minijuegos de los temas 3 a 8: se resuelven a partir de los datos de la misión, con un error a propósito
+async function juega(m, w, h, modo = "raton") {
+  const [p, G] = await abreJuego(m, w, h, modo), caja = p.locator("[data-juego]"), xp = async () => (await caja.locator("h3").allTextContents()).find((t) => t.includes("¡Completo!"));
+  const pulsa = async (l) => { if (modo === "tactil") await l.tap(); else if (modo === "teclado") { await l.focus(); await p.keyboard.press("Enter"); } else await l.click(); }, da = (t) => pulsa(caja.getByRole("button", { name: t, exact: true }));
+  const preguntas = async (L, malo) => { for (const [i, q] of L.entries()) { await caja.getByRole("heading", { name: q.pregunta, exact: true }).waitFor(); if (malo && !i) { await da(q.opciones.find((o) => !o.ok).t); if (!(await caja.locator(".resultado.mal").count())) mal(`${m}: el error no da pista`); } await da(q.opciones.find((o) => o.ok).t); await revisa(p, `${w} ${m} pregunta`); if (i < L.length - 1) await da("Siguiente"); } };
+  await cap(p, `${m}-inicio-${w}`);
+  if (G.plantilla === "etapas") for (const [i, e] of G.etapas.entries()) {
+    if (!i) { await da(e.opciones.find((o) => !o.ok).t); if ((await caja.locator(".resultado h3").textContent()) !== "Todavía no") mal(`${m}: un error no avisa`); await revisa(p, `${w} ${m} error`); }
+    if (e.antes) await cap(p, `${m}-antes${i + 1}-${w}`); await da(e.opciones.find((o) => o.ok).t); await revisa(p, `${w} ${m} etapa ${i + 1}`); await p.evaluate(() => scrollTo(0, 0)); await cap(p, `${m}-etapa${i + 1}-${w}`); if (i < G.etapas.length - 1) await da("Seguir");
+  }
+  else if (G.plantilla === "plan") {
+    await da("Probar el plan"); if (!(await caja.locator(".resultado.mal").count())) mal(`${m}: un plan vacío no avisa`); await revisa(p, `${w} ${m} plan vacío`);
+    const n = G.opciones.length; let sol = null; for (let k = 0; k < 2 ** n && !sol; k++) { const u = [...Array(n).keys()].filter((i) => k >> i & 1); if (u.reduce((s, i) => s + G.opciones[i].costo, 0) <= G.monedas && G.indicadores.every((x, j) => { const v = Math.max(0, Math.min(100, u.reduce((s, i) => s + G.opciones[i].efecto[j], x.inicio))); return x.sentido === "baja" ? v <= x.meta : v >= x.meta; })) sol = u; }
+    for (const i of sol) await pulsa(caja.locator(".plan-carta").nth(i)); await revisa(p, `${w} ${m} plan`); await cap(p, `${m}-plan-${w}`, { fullPage: true }); await da("Probar el plan"); await revisa(p, `${w} ${m} plan logrado`); await da("Siguiente"); await preguntas(G.preguntas);
+  }
+  else if (G.plantilla === "pesca") {
+    const pon = async (v) => { const i = p.locator("#c-cuota"); await i.evaluate((e, x) => { e.value = x; e.dispatchEvent(new Event("input", { bubbles: true })); }, v); }, B1 = caja.getByRole("button", { name: "Pescar esta temporada" });
+    await pon(G.maxima); for (let i = 0; i < 10 && (await B1.isVisible()); i++) await pulsa(B1); dice((await caja.locator(".resultado h3").textContent()).includes("colapsó"), `${m}: pescar al máximo colapsa la pesquería`); await revisa(p, `${w} ${m} colapso`); await cap(p, `${m}-colapso-${w}`);
+    await da("Intentar otra vez"); await pon(Math.round(G.r * G.K / 4 / 10) * 10); for (let i = 0; i < 10; i++) await pulsa(B1); dice((await caja.locator(".resultado h3").textContent()) === "¡Pesca sostenible!", `${m}: con la cuota sostenible se logra la meta`); await revisa(p, `${w} ${m} logrado`); await cap(p, `${m}-logrado-${w}`); await da("Siguiente"); await preguntas(G.preguntas);
+  }
+  else if (G.plantilla === "seleccion") {
+    for (const [i, q] of G.preguntas.entries()) {
+      if (!i) { await pulsa(caja.locator(".oscuro").first()); if (!(await caja.locator(".resultado.mal").count())) mal(`${m}: cazar a uno oculto no avisa`); await cap(p, `${m}-caza-${w}`); }
+      for (let k = 0; k < 4; k++) await pulsa(caja.locator(".claro:not(:disabled)").first()); await revisa(p, `${w} ${m} generación ${i + 1}`); await da("Que se reproduzcan"); await preguntas([q]); if (i < G.preguntas.length - 1) await da("Siguiente generación");
+    }
+    dice((await caja.locator(".sel-graf li").last().textContent()).includes("75"), `${m}: los oscuros pasan de 25 % a 75 %`); await cap(p, `${m}-final-${w}`);
+  }
+  else if (G.plantilla === "clasifica") for (const R of G.rondas) {
+    for (let i = 0; i < R.items.length; i++) { const it = R.items.find((x) => x.t === ""), t = await p.locator(".carta-juego").textContent(), e = R.items.find((x) => x.t === t); const pon = async (g) => { const c = p.locator(`.cesto[data-g="${g}"]`); if (modo === "raton") await suelta(p, p.locator(".carta-juego"), c); else await pulsa(c.locator("button")); }; if (!i && R === G.rondas[0]) await pon((e.g + 1) % R.grupos.length); await pon(e.g); if (!(await p.locator(`.cesto[data-g="${e.g}"] li`).allTextContents()).includes(t)) mal(`${m} ${w}: «${t}» no se guardó`); }
+    await revisa(p, `${w} ${m} ronda`); await cap(p, `${m}-ronda${G.rondas.indexOf(R) + 1}-${w}`); if (R !== G.rondas.at(-1)) await da("Siguiente ronda");
+  }
+  else if (G.plantilla === "decide") for (const [i, s] of G.sectores.entries()) { await caja.getByRole("heading", { name: `${s.t}: ${s.situacion}`, exact: true }).waitFor(); if (!i) { await da(s.opciones.find((o) => !o.e).t); await revisa(p, `${w} ${m} mala`); } await da(s.opciones.find((o) => o.s && o.e).t); await revisa(p, `${w} ${m} decisión`); if (i < G.sectores.length - 1) await da("Siguiente decisión"); else await cap(p, `${m}-final-${w}`); }
+  else if (G.plantilla === "arma-el-sistema") {
+    const tot = G.rondas.flatMap((r) => r.piezas);
+    for (let v = 0; v < tot.length; v++) { const f = p.locator(".bandeja .ficha").first(), k = await f.getAttribute("data-pieza"), c = p.locator(`.casilla.c-${k}`); if (modo === "raton") await suelta(p, f, c); else { await pulsa(f); await pulsa(c); } if (!(await c.getAttribute("class")).includes("puesta")) mal(`${m} ${modo} ${w}: ${k} no encajó`); }
+    const choque = await p.evaluate(() => { const t = document.querySelector(".tablero").getBoundingClientRect(), r = [...document.querySelectorAll(".casilla,.tb-fijo")].map((e) => [e.textContent, e.getBoundingClientRect()]), o = []; r.forEach(([a, x], i) => { if (x.right > t.right + 2 || x.left < t.left - 2 || x.bottom > t.bottom + 2 || x.top < t.top - 2) o.push(a + " sale del tablero"); r.slice(i + 1).forEach(([b, y]) => { if (x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) o.push(a + "/" + b); }); }); return o; });
+    if (choque.length) mal(`${w} ${m} etiquetas encimadas: ${choque.join(", ")}`); await cap(p, `${m}-completo-${w}`);
+  }
+  else throw new Error("sin prueba para " + G.plantilla);
+  const t = await xp(), n = +(t?.match(/\+(\d+) XP/) ?? [])[1]; dice(n >= 75 && n <= 100, `${m}: ${G.plantilla} por ${modo} a ${w} px → ${t}`); await fin(p, w, m, G);
+}
 async function progreso() {
   const p = await abrir(1440, 900); await p.goto(B + "progreso.html"); dice((await p.locator(".progreso").textContent()).includes("primera misión"), "progreso vacío invita a empezar"); await revisa(p, "progreso vacío");
   // 25 s de estudio reales simulados con el reloj de la página
@@ -266,10 +307,16 @@ const GRUPOS = {
   a: [() => anchos(360, 780, 1), () => anchos(360, 780, 2)], i: [() => anchos(390, 844, 1), () => anchos(390, 844, 2)], j: [() => anchos(768, 1024, 1), () => anchos(768, 1024, 2)], b: [resto, () => anchos(1024, 768, 1), () => anchos(1024, 768, 2)], c: [() => anchos(1440, 900, 1), () => anchos(1440, 900, 2)],
   f: [() => recaptura(1440, 900, "raton"), () => recaptura(390, 844, "tactil"), () => recaptura(1024, 768, "teclado"), () => piramide(1440, 900, "arrastre"), () => piramide(360, 780, "tactil"), () => piramide(1024, 768, "teclado"), () => ciclo(1440, 900, "arrastre"), () => ciclo(390, 844, "tactil"), () => ciclo(360, 780, "tactil"), () => bioma(1440, 900), () => bioma(390, 844), () => bioma(360, 780), () => sucesion(1440, 900, "teclado"), () => sucesion(390, 844, "tactil")],
   g: [() => desafio(1440, 900, 2), () => desafio(390, 844, 2), ...["2.1", "2.2", "2.3", "2.4", "2.5"].map((m) => () => retosDe(m))],
-  h: MIS.map((m) => () => retosDe(m, 360, 780, false)),
+  h: MIS.filter((m) => m < "3").map((m) => () => retosDe(m, 360, 780, false)),
+  // por tema (3 a 8): t3 = retos con errores a 360 px y limpios a 1024, minijuegos en tres modos y desafío en dos anchos
+  ...Object.fromEntries("345678".split("").map((t) => { const L = MIS.filter((m) => m[0] === t); return ["t" + t, [...L.flatMap((m) => [() => retosDe(m, 360, 780, false), () => retosDe(m)]), ...L.flatMap((m) => [() => juega(m, 1440, 900), () => juega(m, 360, 780, "tactil"), () => juega(m, 1024, 768, "teclado")]), ...(fs.existsSync(path.join(RAIZ, `v2/desafios/${t}.json`)) ? [() => desafio(1440, 900, +t), () => desafio(390, 844, +t)] : [])]]; })),
+  // las pantallas nuevas de un tema en los cinco anchos: v3, v4…
+  ...Object.fromEntries("345678".split("").map((t) => ["v" + t, [[360, 780], [390, 844], [768, 1024], [1024, 768], [1440, 900]].map(([w, h]) => () => anchos(w, h, +t))])),
   d: [() => jugar(1440, 900, "arrastre"), () => jugar(390, 844, "tactil"), () => jugar(1024, 768, "teclado"), () => jugar(360, 780, "tactil"), quieto, () => foco(1440, 900), () => foco(390, 844), glosario],
   e: [() => clasifica(1440, 900, "arrastre"), () => clasifica(390, 844, "tactil"), () => clasifica(1024, 768, "teclado"), () => decide(1440, 900), () => decide(390, 844), () => desafio(1440, 900), () => desafio(390, 844), () => retosDe("1.1"), () => retosDe("1.2"), () => retosDe("1.3"), progreso],
 };
+// un solo minijuego: probar_v2.mjs juego=4.1
+if (/^juego=/.test(process.argv[2] ?? "")) { const m = process.argv[2].slice(6); GRUPOS[process.argv[2]] = [() => juega(m, 1440, 900), () => juega(m, 360, 780, "tactil"), () => juega(m, 1024, 768, "teclado")]; }
 const g = process.argv[2], tareas = g ? GRUPOS[g] : Object.values(GRUPOS).flat(), R = [];
 // como mucho 3 pestañas a la vez por grupo; si se acaba el tiempo, informa lo hecho y lo que faltó
 const LIMITE = +(process.argv[3] ?? 55) * 1000; let sig = 0;

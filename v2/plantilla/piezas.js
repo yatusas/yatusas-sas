@@ -109,6 +109,19 @@
     new MutationObserver(function () { if (salida.firstChild) mostrar(salida); }).observe(salida, { childList: true });
   }
 
+  // preguntas seguidas al final de un minijuego: [{pregunta, opciones: [{t, ok, por}], xp}]. alFin(puntos) devuelve el botón que cierra
+  function preguntas(L, zona, alFin) {
+    var k = 0, puntos = 0;
+    (function una() {
+      var Q = L[k], op = mezclar(Q.opciones), res = h("div", { "aria-live": "polite" }), t = h("h3", { tabindex: "-1" }, Q.pregunta), xp = Q.xp || 20;
+      zona.replaceChildren(t, elegir(op.map(function (o) { return o.t; }), op.findIndex(function (o) { return o.ok; }), function (ok, f, cj, j) {
+        res.replaceChildren(resultado(ok, ok ? "¡Correcto!" : "Todavía no", op[j].por)); if (!ok) { mostrar(res); return; }
+        puntos += f ? xp / 2 : xp; $$("button", cj).forEach(function (b) { b.disabled = true; });
+        var b = k + 1 < L.length ? boton("Siguiente", function () { k++; una(); }) : alFin(puntos); res.append(b); b.focus({ preventScroll: true }); mostrar(b);
+      }), res); t.focus({ preventScroll: true }); mostrar(t);
+    })();
+  }
+
   function hojas(n) {
     var r = h("p", { class: "hojas", role: "img", "aria-label": n + " de 3 hojas" });
     for (var i = 0; i < 3; i++) svg("path", { d: "M5 19C4 10 10 4 20 4c0 10-6 16-15 15z" }, svg("svg", { viewBox: "0 0 24 24", class: i < n ? "viva" : "caida" }, r));
@@ -144,5 +157,5 @@
   }
 
   window.JUEGOS = {}; // cada plantilla de minijuego (juego-*.js) se registra aquí
-  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, elegir: elegir, reto: reto, abierta: abierta, hojas: hojas, arrastrable: arrastrable };
+  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, elegir: elegir, reto: reto, abierta: abierta, preguntas: preguntas, hojas: hojas, arrastrable: arrastrable };
 })();

@@ -1,0 +1,280 @@
+{
+ "lema": "Fija la cuota de pesca: gana hoy sin quedarte sin peces mañana.",
+ "portada": "4.3-jaulas",
+ "fotoCaso": [
+  "4.3-bacalao",
+  "4.3-coral_danado"
+ ],
+ "fotos": {
+  "4.3.1": "4.3-diatomeas",
+  "4.3.2": "4.3-mercado",
+  "4.3.3": "4.3-atun",
+  "4.3.4": "4.3-red_fantasma",
+  "4.3.5": "4.3-arrastre",
+  "4.3.6": "4.3-anchoveta",
+  "4.3.7": "4.3-blanqueamiento",
+  "4.3.8": "4.3-pescadores",
+  "4.3.9": "4.3-paracas",
+  "4.3.10": "4.3-salmon"
+ },
+ "diagramas": {
+  "4.3.9": "4.3-amp"
+ },
+ "retos": {
+  "4.3.1": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica qué es cada organismo del agua.",
+   "grupos": [
+    "Fitoplancton",
+    "Zooplancton",
+    "Macrófito"
+   ],
+   "items": [
+    {
+     "t": "Una diatomea que hace fotosíntesis",
+     "g": 0,
+     "por": "Es microscópica y productora."
+    },
+    {
+     "t": "La totora del Titicaca",
+     "g": 2,
+     "por": "Es una planta acuática que se ve a simple vista."
+    },
+    {
+     "t": "Un animal diminuto que come algas",
+     "g": 1,
+     "por": "Es heterótrofo: se alimenta de otros."
+    }
+   ]
+  },
+  "4.3.4": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica por qué una red perdida sigue matando durante décadas.",
+   "cadena": [
+    "La red se pierde en el mar",
+    "Es de plástico y casi no se degrada",
+    "Atrapa peces, que mueren en ella",
+    "Los animales muertos atraen a otros, que también quedan atrapados"
+   ],
+   "trampas": [
+    {
+     "t": "La red se disuelve en pocos meses",
+     "por": "El plástico dura décadas: por eso el problema continúa."
+    }
+   ],
+   "modelo": "Las redes modernas son de plástico, así que, cuando se pierden, casi no se degradan. Siguen atrapando peces, tortugas y cangrejos. Los animales muertos atraen a otros, que también quedan atrapados. Por eso la pesca fantasma continúa durante décadas sin que nadie aproveche la captura."
+  },
+  "4.3.6": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Una población tiene una capacidad de carga de 8000 t. Indica con cuántas toneladas crece más rápido.",
+   "opciones": [
+    {
+     "t": "8000 t",
+     "por": "En su máximo casi no crece: hay mucha competencia."
+    },
+    {
+     "t": "4000 t",
+     "ok": 1
+    },
+    {
+     "t": "400 t",
+     "por": "Con tan pocos adultos nacen pocas crías."
+    }
+   ],
+   "explicacion": "Crece más rápido cerca de la mitad de su capacidad de carga: 8000 ÷ 2 = 4000. Ahí está el RMS."
+  },
+  "4.3.7": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica si cada efecto se debe sobre todo al calor o a la acidificación.",
+   "grupos": [
+    "Calentamiento",
+    "Acidificación"
+   ],
+   "items": [
+    {
+     "t": "El coral expulsa sus algas y queda blanco",
+     "g": 0,
+     "por": "Es el blanqueamiento."
+    },
+    {
+     "t": "A los mejillones les cuesta formar su concha",
+     "g": 1,
+     "por": "Con un pH más bajo es más difícil depositar carbonato de calcio."
+    },
+    {
+     "t": "El plancton con concha crece peor",
+     "g": 1,
+     "por": "También necesita carbonato de calcio."
+    }
+   ]
+  },
+  "4.3.8": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica cómo una malla más grande ayuda a conservar una población de peces.",
+   "cadena": [
+    "La red tiene agujeros más grandes",
+    "Los peces jóvenes escapan",
+    "Crecen y se reproducen",
+    "La población se repone"
+   ],
+   "trampas": [
+    {
+     "t": "Se capturan más peces jóvenes",
+     "por": "Al revés: los pequeños pasan por la malla."
+    }
+   ],
+   "modelo": "Una malla con agujeros más grandes deja escapar a los peces jóvenes. Esos peces siguen creciendo y llegan a reproducirse. Como nacen más crías, la población se repone y la pesca puede continuar en el tiempo."
+  },
+  "4.3.9": {
+   "termino": "evalua",
+   "tipo": "balance",
+   "pregunta": "Evalúa la creación de un área marina protegida frente a un pueblo de pescadores.",
+   "favor": [
+    "Los peces crecen y se reproducen más dentro de ella",
+    "El efecto de desborde lleva peces a las zonas vecinas"
+   ],
+   "contra": [
+    "Al principio, los pescadores pierden parte de su zona",
+    "Es difícil vigilar el mar contra la pesca ilegal"
+   ],
+   "veredictos": [
+    {
+     "t": "Conviene si se acuerda con los pescadores y se vigila bien",
+     "ok": 1
+    },
+    {
+     "t": "Conviene siempre: basta con dibujarla en el mapa",
+     "por": "Sin vigilancia ni acuerdo, la pesca ilegal continúa."
+    },
+    {
+     "t": "No conviene, porque los peces protegidos nunca salen del área",
+     "por": "Es falso: larvas y adultos salen hacia las zonas vecinas."
+    }
+   ],
+   "modelo": "A favor, dentro del área los peces viven más, crecen y se reproducen, y luego se desbordan hacia las zonas vecinas, donde se pescan más. En contra, al principio los pescadores pierden parte de su zona, y vigilar el mar es difícil. En conclusión, conviene si se acuerda con ellos, se les apoya al inicio y se vigila bien."
+  },
+  "4.3.10": {
+   "termino": "evalua",
+   "tipo": "balance",
+   "pregunta": "Evalúa la acuicultura como respuesta a la demanda de pescado.",
+   "favor": [
+    "Da mucha proteína en poco espacio",
+    "Puede reducir la presión sobre los peces silvestres"
+   ],
+   "contra": [
+    "El alimento sobrante y las heces contaminan el agua",
+    "Los peces carnívoros comen harina de peces silvestres"
+   ],
+   "veredictos": [
+    {
+     "t": "Ayuda, si se crían especies no carnívoras y se controla la contaminación",
+     "ok": 1
+    },
+    {
+     "t": "Resuelve todo: ya no hace falta cuidar el mar",
+     "por": "Los peces carnívoros de cultivo se alimentan de anchoveta y otros silvestres."
+    },
+    {
+     "t": "No sirve: aporta muy poco pescado",
+     "por": "Es falso: aporta más de la mitad de los animales acuáticos que comemos."
+    }
+   ],
+   "modelo": "A favor, la acuicultura da mucha proteína en poco espacio, crea empleo y puede aliviar a los peces silvestres. En contra, el alimento sobrante y las heces contaminan el agua, hay escapes y enfermedades, y los carnívoros como el salmón comen harina de peces silvestres. En conclusión, ayuda si se eligen especies no carnívoras, se baja la densidad y se vigila el agua."
+  }
+ },
+ "juego": {
+  "plantilla": "pesca",
+  "titulo": "Capitanía de la pesca",
+  "ayuda": "Una pesquería inventada. Tú decides la cuota de cada temporada.",
+  "titulo_fin": "¡Mar con futuro!",
+  "boton_fin": "Ver la curva del RMS",
+  "K": 10000,
+  "r": 0.4,
+  "stock": 5000,
+  "critico": 1000,
+  "maxima": 2500,
+  "cuota": 1600,
+  "captura": 9000,
+  "minimo": 3800,
+  "evento": {
+   "temporada": 5,
+   "factor": 0.35,
+   "texto": "Llegó El Niño y nacieron menos peces."
+  },
+  "meta": "Tu meta: pescar al menos 9000 t en diez temporadas y dejar 3800 t o más en el mar.",
+  "preguntas": [
+   {
+    "pregunta": "Indica con qué tamaño de población nacen más peces cada año.",
+    "opciones": [
+     {
+      "t": "Con la mitad de la capacidad de carga",
+      "ok": 1,
+      "por": "Hay muchos adultos y todavía poca competencia. Ahí se logra el RMS."
+     },
+     {
+      "t": "Con el mar lleno de peces",
+      "por": "Con tanta competencia casi no crece."
+     },
+     {
+      "t": "Con muy pocos peces",
+      "por": "Hay pocos adultos para reproducirse."
+     }
+    ],
+    "xp": 20
+   },
+   {
+    "pregunta": "Explica por qué conviene fijar la cuota un poco por debajo del RMS.",
+    "opciones": [
+     {
+      "t": "Porque el clima cambia y los cálculos pueden fallar",
+      "ok": 1,
+      "por": "En El Niño nacieron menos peces: una cuota prudente deja margen."
+     },
+     {
+      "t": "Porque así los peces nunca mueren",
+      "por": "La mortalidad natural continúa."
+     },
+     {
+      "t": "Porque el RMS solo sirve en lagos",
+      "por": "Se usa en cualquier pesquería."
+     }
+    ],
+    "xp": 20
+   }
+  ],
+  "cierre": "Más barcos no siempre significan más pescado: pasado el RMS, la captura baja. Recorre la curva.",
+  "diagrama": "4.3-rms"
+ },
+ "ib": {
+  "termino": "explica",
+  "pregunta": "Explica cómo la sobreexplotación causó el colapso del bacalao de Terranova.",
+  "pauta": [
+   [
+    "Causa:",
+    "llegaron arrastreros-factoría con radar y sonar que hallaban bancos enteros."
+   ],
+   [
+    "Proceso:",
+    "se capturó más de lo que la población reponía, por encima del RMS."
+   ],
+   [
+    "Proceso:",
+    "también se pescó mucho capelán, su alimento."
+   ],
+   [
+    "Efecto:",
+    "en 1992 quedaba cerca del 1 % y la población ya no se recuperó."
+   ]
+  ],
+  "modelo": "Desde los años cincuenta y sesenta llegaron arrastreros-factoría con radar y sonar que encontraban bancos enteros. Se capturó mucho más de lo que la población podía reponer, es decir, por encima del RMS, y además se pescó el capelán, su alimento. Como quedaban cada vez menos adultos, nacían menos crías. En 1992 quedaba cerca del 1 % y Canadá tuvo que prohibir la pesca."
+ },
+ "insignia": {
+  "nombre": "Marea responsable",
+  "texto": "Sabes fijar una cuota que el mar puede sostener."
+ }
+}

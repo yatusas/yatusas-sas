@@ -130,7 +130,7 @@ const credito = (k) => `${CRED[k].pie ? esc(CRED[k].pie) + " " : ""}Foto: <a hre
 const LEY = {}; // leyenda original de cada diagrama (contenido/*.md)
 function diagrama(id) {
   let s = leer(RAIZ, "diagramas", `${id}.svg`).replace(/<\?xml[^>]*>\s*/, "");
-  s = s.replace(/\sstyle="--d:\s*([\d.]+)s"/g, ' data-d="$1"').replace(/\sfont-weight="\d+"/g, "").replace("<svg", '<svg role="group"').replace(/data-info="([^"]*)"/g, (_, x) => `data-info="${x.replace(/\*\*/g, "")}"`);
+  s = s.replace(/--len:\d+;?/g, "").replace(/\sstyle=""/g, "").replace(/\sstyle="--d:\s*([\d.]+)s"/g, ' data-d="$1"').replace(/\sfont-weight="\d+"/g, "").replace("<svg", '<svg role="group"').replace(/data-info="([^"]*)"/g, (_, x) => `data-info="${x.replace(/\*\*/g, "")}"`);
   if (/\sstyle="/.test(s)) throw new Error(`${id}: quedan estilos en línea`);
   const t = (s.match(/<title>([\s\S]*?)<\/title>/) ?? [])[1];
   return `<figure class="diagrama" data-diagrama><div class="diagrama-marco" tabindex="0" role="region" aria-label="${esc(t)}">${s}</div><p class="diagrama-info" aria-live="polite">Toca una parte del diagrama para ver qué hace.<span class="solo-movil"> Desliza para verlo completo.</span></p><figcaption>${LEY[id] ? esc(LEY[id]) + " " : ""}Diagrama propio de YATUSAS.</figcaption></figure>`;
@@ -180,6 +180,19 @@ function revisaReto(d, r) {
   if (r.tipo === "cadena" && (r.cadena.length < 3 || !r.trampas?.length || r.trampas.some((o) => !o.por) || !r.modelo)) e("cadena");
   if (r.tipo === "balance" && (r.favor.length < 2 || r.contra.length < 2 || r.veredictos.filter((v) => v.ok).length !== 1 || r.veredictos.some((v) => !v.ok && !v.por) || !r.modelo)) e("balance");
 }
+// los minijuegos con datos se revisan antes de publicar: una sola respuesta correcta, explicación en cada opción y planes que se pueden lograr
+function revisaJuego(cod, J) {
+  const e = (m) => { throw new Error(`juego ${cod}: ${m}`); }, op = (o, d) => { if (o.filter((x) => x.ok).length !== 1 || o.some((x) => !x.por)) e(`opciones de «${d}»`); };
+  for (const k of ["plantilla", "titulo", "ayuda", "titulo_fin", "boton_fin", "cierre"]) if (!J[k]) e("falta " + k);
+  if (["seleccion", "pesca", "plan"].includes(J.plantilla)) J.preguntas.forEach((q) => op(q.opciones, q.pregunta));
+  if (J.plantilla === "etapas") { let x = 0; J.etapas.forEach((t) => { op(t.opciones, t.situacion); x += t.xp; for (const s of [t.escena, t.antes]) if (s && s.medidas.length !== J.medidas.length) e("medidas de " + t.situacion); }); if (x !== 100) e(`XP ${x}`); }
+  if (J.plantilla === "clasifica") J.rondas.forEach((r) => r.items.forEach((i) => { if (!(i.g < r.grupos.length) || !i.por || !i.pista) e(i.t); }));
+  if (J.plantilla === "decide") J.sectores.forEach((s) => { if (s.opciones.filter((o) => o.s && o.e).length !== 1 || !s.opciones.some((o) => !o.e)) e(s.t); });
+  if (J.plantilla === "plan") {
+    const n = J.opciones.length, sol = []; for (let m = 0; m < 2 ** n; m++) { const u = J.opciones.filter((_, i) => m >> i & 1); if (u.reduce((s, o) => s + o.costo, 0) > J.monedas) continue; if (J.indicadores.every((x, k) => { const v = Math.max(0, Math.min(100, u.reduce((s, o) => s + o.efecto[k], x.inicio))); return x.sentido === "baja" ? v <= x.meta : v >= x.meta; })) sol.push(u.map((o) => o.t).join(" + ")); }
+    if (!sol.length) e("ningún plan llega a las metas"); console.log(`  ${cod}: ${sol.length} planes posibles: ${sol.slice(0, 4).join(" | ")}`);
+  }
+}
 const MISIONES = {};
 const INDICE = [], INDICE_MISIONES = {};
 for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWith(".json"))) {
@@ -222,7 +235,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   // 3 · minijuego, 4 · quiz, 5 · recompensa
   add(3, `<div class="juego" data-juego><h2>${esc(M.juego.titulo)}</h2><p class="ayuda">${esc(M.juego.ayuda)}</p></div><div class="juego-fin" hidden><h2>${esc(M.juego.titulo_fin)}</h2><p>${esc(M.juego.cierre)}</p>${M.juego.diagrama ? diagrama(M.juego.diagrama) : `<button type="button" class="boton" data-ir="sig">Siguiente ${ico("sig")}</button>`}</div>`, "juego");
   add(3, `<div class="reto" data-ib><p class="ruta">Pregunta tipo IB</p></div>`, "pregunta-ib");
-  Object.entries(M.retos).forEach(([k, r]) => revisaReto(`${cod} ${k}`, r)); if (!M.ib?.modelo || !["indica", "explica", "evalua"].includes(M.ib.termino)) throw new Error(`${cod}: falta la pregunta tipo IB`);
+  revisaJuego(cod, M.juego); Object.entries(M.retos).forEach(([k, r]) => revisaReto(`${cod} ${k}`, r)); if (!M.ib?.modelo || !["indica", "explica", "evalua"].includes(M.ib.termino)) throw new Error(`${cod}: falta la pregunta tipo IB`);
   add(4, `<div data-quiz><h2>Quiz: cuida tus 3 hojas</h2></div>`, "quiz");
   const con = [...sec.conexiones.matchAll(/^-\s+\[(\d\.\d)\]\s*(.+)$/gm)];
   add(5, `<div class="premio" data-premio></div><div class="extra"><details><summary>Errores frecuentes</summary>${R.html(sec["errores-frecuentes"])}</details><details><summary>Términos de instrucción</summary>${R.html(sec["terminos-de-instruccion"])}</details><details><summary>Se relaciona con</summary><ul>${con.map((m) => `<li><span class="rotulo">${m[1]}</span> ${R.enLinea(m[2])}</li>`).join("")}</ul></details><details><summary>Fuentes</summary>${R.html(sec.fuentes)}</details></div>`, "recompensa");

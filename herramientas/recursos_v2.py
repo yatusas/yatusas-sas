@@ -91,6 +91,11 @@ SEL["d2-humedal"] = ("2-5", "pantanos", "Carrizos secos alrededor de un humedal"
 # pie visible cuando la foto no es del lugar del que habla el texto
 PIE = {"2.1-renos": "Renos en Islandia.", "2.1-cuadrante": "Muestreo de arrecifes de ostras en Alabama.", "2.5-campo_abandonado": "Campo abandonado en Irlanda.", "2.2-mineria": "Madre de Dios desde el espacio.", "2.5-volcan": "Anak Krakatau.", "2.4-nevado": "Huascarán."}
 
+# temas 3 a 8: fotos_v2.json, que escribe herramientas/autor.py
+for k, v in json.loads((RAIZ / "herramientas/fotos_v2.json").read_text(encoding="utf-8")).items():
+    SEL[k] = tuple(v[:3])
+    if len(v) > 3: PIE[k] = v[3]
+
 VIEJOS = json.loads((DEST / "creditos.json").read_text(encoding="utf8")) if (DEST / "creditos.json").exists() else {}
 def foto(kv):
     k, (t, n, alt) = kv

@@ -1,0 +1,712 @@
+{
+"3.1-tortuga": [
+"3-1",
+"tortuga",
+"Tortuga gigante comiendo hierba"
+],
+"3.1-colibri": [
+"3-1",
+"colibri",
+"Macho de colibrí cola de espátula con sus dos raquetas"
+],
+"3.1-kinabalu": [
+"3-1",
+"kinabalu",
+"Monte Kinabalu entre nubes"
+],
+"3.1-guepardos": [
+"3-1",
+"guepardos",
+"Cría de guepardo"
+],
+"3.1-bosque_nuboso": [
+"3-1",
+"bosque_nuboso",
+"Bosque nuboso con árboles muy altos"
+],
+"3.1-darwin": [
+"3-1",
+"darwin",
+"Retrato de Charles Darwin sentado"
+],
+"3.1-sinsonte": [
+"3-1",
+"sinsonte",
+"Sinsonte sobre una playa de arena rojiza"
+],
+"3.1-perros": [
+"3-1",
+"perros",
+"Tres perros de razas distintas"
+],
+"3.1-alpes": [
+"3-1",
+"alpes",
+"Cordillera nevada con paredes de roca"
+],
+"3.1-selva": [
+"3-1",
+"selva",
+"Dosel de una selva tropical"
+],
+"3.1-escarabajo": [
+"3-1",
+"escarabajo",
+"Escarabajo negro sobre el suelo del bosque"
+],
+"3.1-observadores": [
+"3-1",
+"observadores",
+"Tres personas muestrean insectos con redes junto a un arroyo"
+],
+"3.2-loros": [
+"3-2",
+"loros",
+"Guacamayo rojo posado en una rama"
+],
+"3.2-titicaca": [
+"3-2",
+"titicaca",
+"Balsa de totora en el lago Titicaca"
+],
+"3.2-lince": [
+"3-2",
+"lince",
+"Lince ibérico echado a la sombra"
+],
+"3.2-pangolin": [
+"3-2",
+"pangolin",
+"Pangolín sobre un tronco"
+],
+"3.2-palma": [
+"3-2",
+"palma",
+"Selva junto a un terreno deforestado, vistos desde el aire"
+],
+"3.2-pez_leon": [
+"3-2",
+"pez_leon",
+"Pez león de aletas rayadas"
+],
+"3.2-puya": [
+"3-2",
+"puya",
+"Puyas de Raimondi en una ladera andina"
+],
+"3.2-rinoceronte": [
+"3-2",
+"rinoceronte",
+"Rinoceronte con su cría en la sabana"
+],
+"3.2-aguila": [
+"3-2",
+"aguila",
+"Águila que vuela junto a su nido"
+],
+"3.2-plastico": [
+"3-2",
+"plastico",
+"Plásticos y restos de algas acumulados"
+],
+"3.3-bosque_nativo": [
+"3-3",
+"bosque_nativo",
+"Sendero en un bosque húmedo con helechos"
+],
+"3.3-lobo": [
+"3-3",
+"lobo",
+"Lobos grises descansan junto a unos troncos"
+],
+"3.3-manu": [
+"3-3",
+"manu",
+"Atardecer sobre un río amazónico"
+],
+"3.3-vinca": [
+"3-3",
+"vinca",
+"Flores rosadas de la vinca de Madagascar"
+],
+"3.3-jardin_botanico": [
+"3-3",
+"jardin_botanico",
+"Invernadero de un jardín botánico"
+],
+"3.3-panda": [
+"3-3",
+"panda",
+"Dos pandas gigantes comen bambú"
+],
+"3.3-semillas": [
+"3-3",
+"semillas",
+"Laboratorio de un banco de semillas"
+],
+"3.3-ecoducto": [
+"3-3",
+"ecoducto",
+"Cartel de cruce de fauna junto a una carretera"
+],
+"3.3-castor": [
+"3-3",
+"castor",
+"Dique de castores en un arroyo"
+],
+"3.3-ecoturismo": [
+"3-3",
+"ecoturismo",
+"Visitantes en un puente dentro de un bosque"
+],
+"3.3-wapiti": [
+"3-3",
+"wapiti",
+"Wapití hembra junto a una cerca"
+],
+"d3-valle": [
+"3-1",
+"bosque_nuboso",
+"Bosque nuboso con árboles muy altos"
+],
+"4.1-lago": [
+"4-1",
+"lago",
+"Lago altoandino al pie de cerros nevados"
+],
+"4.1-nubes": [
+"4-1",
+"nubes",
+"Nubes con el borde iluminado por el Sol"
+],
+"4.1-glaciar": [
+"4-1",
+"glaciar",
+"Frente azul de un glaciar"
+],
+"4.1-lluvia": [
+"4-1",
+"lluvia",
+"Lluvia que cae a lo lejos sobre un campo verde"
+],
+"4.1-ciudad": [
+"4-1",
+"ciudad",
+"Ciudad con calles y techos vista desde el aire"
+],
+"4.1-pivote": [
+"4-1",
+"pivote",
+"Círculos verdes de cultivos regados, vistos desde el espacio"
+],
+"4.1-aral": [
+"4-1",
+"aral",
+"Barco oxidado sobre la arena del mar de Aral"
+],
+"4.1-lima": [
+"4-2",
+"lima_cerros",
+"Casas de colores en los cerros de Lima"
+],
+"4.2-represa": [
+"4-2",
+"represa",
+"Muro alto de una represa entre montañas"
+],
+"4.2-grifo": [
+"4-2",
+"grifo",
+"Chorro de agua que sale de un grifo"
+],
+"4.2-cisterna": [
+"4-2",
+"cisterna",
+"Camión cisterna de agua"
+],
+"4.2-industria": [
+"4-2",
+"industria_agua",
+"Torres de enfriamiento que sueltan vapor"
+],
+"4.2-desalinizadora": [
+"4-2",
+"desalinizadora",
+"Tubos azules dentro de una planta desalinizadora"
+],
+"4.2-fila_agua": [
+"4-2",
+"fila_agua",
+"Foto antigua de personas que cargan agua en un lugar árido"
+],
+"4.2-ducha": [
+"4-2",
+"ducha",
+"Ducha en una pared de losetas"
+],
+"4.2-goteo": [
+"4-2",
+"goteo",
+"Manguera de riego que suelta una gota junto a la planta"
+],
+"4.2-singapur": [
+"4-2",
+"singapur",
+"Personas junto al mar en un dique de Singapur"
+],
+"4.2-represa_seca": [
+"4-2",
+"represa_seca",
+"Embalse con poca agua visto desde el espacio",
+"Un embalse en sequía."
+],
+"4.2-lima": [
+"4-2",
+"lima_cerros",
+"Casas de colores en los cerros de Lima"
+],
+"4.3-jaulas": [
+"4-3",
+"jaulas",
+"Jaulas de cría de peces en una bahía"
+],
+"4.3-diatomeas": [
+"4-3",
+"diatomeas",
+"Diatomea vista con microscopio"
+],
+"4.3-mercado": [
+"4-3",
+"mercado",
+"Pescados sobre hielo en un mercado"
+],
+"4.3-atun": [
+"4-3",
+"atun",
+"Atunes en el suelo de un mercado mayorista"
+],
+"4.3-red_fantasma": [
+"4-3",
+"red_fantasma",
+"Cangrejo atrapado en una red amarilla"
+],
+"4.3-arrastre": [
+"4-3",
+"arrastre",
+"Cubierta de un barco pesquero entre la niebla"
+],
+"4.3-anchoveta": [
+"4-3",
+"anchoveta",
+"Anchoveta sobre la arena"
+],
+"4.3-blanqueamiento": [
+"4-3",
+"blanqueamiento",
+"Coral blanqueado en el fondo del mar"
+],
+"4.3-pescadores": [
+"4-3",
+"pescadores",
+"Casas de colores junto a una caleta"
+],
+"4.3-paracas": [
+"4-3",
+"paracas",
+"Pelícanos en el mar de Paracas"
+],
+"4.3-salmon": [
+"4-3",
+"salmon",
+"Salmones bajo el agua"
+],
+"4.3-bacalao": [
+"4-3",
+"bacalao",
+"Bacalao que nada cerca del fondo"
+],
+"4.3-coral_danado": [
+"4-3",
+"coral_danado",
+"Buceador que revisa un arrecife"
+],
+"4.4-lago_limpio": [
+"4-4",
+"lago_limpio",
+"Lago de agua transparente entre montañas"
+],
+"4.4-desague": [
+"4-4",
+"desague",
+"Desagüe con espuma y basura"
+],
+"4.4-albatros": [
+"4-4",
+"albatros",
+"Cría de albatros rodeada de plásticos"
+],
+"4.4-medicion": [
+"4-4",
+"medicion",
+"Estudiantes con botas revisan una muestra de un arroyo"
+],
+"4.4-efemera": [
+"4-4",
+"efemera",
+"Larvas de efímera, un insecto de agua limpia"
+],
+"4.4-erie": [
+"4-4",
+"erie",
+"Franjas verdes de algas en el agua"
+],
+"4.4-peces_muertos": [
+"4-4",
+"peces_muertos",
+"Peces muertos que flotan en el agua"
+],
+"4.4-tratamiento": [
+"4-4",
+"tratamiento",
+"Tanque redondo de una planta de tratamiento"
+],
+"4.4-derrame": [
+"4-4",
+"derrame",
+"Piedras de una playa cubiertas de petróleo",
+"Efectos de otro derrame."
+],
+"4.4-nadar": [
+"4-4",
+"nadar",
+"Grandes Lagos vistos desde el espacio, con manchas verdes"
+],
+"4.4-lenteja": [
+"4-4",
+"lenteja",
+"Superficie cubierta de lenteja de agua entre árboles",
+"Lenteja de agua en un pantano."
+],
+"d4-costa": [
+"4-1",
+"niebla",
+"Costa con cerros y neblina sobre el mar"
+],
+"5.1-lombriz": [
+"5-1",
+"lombriz",
+"Lombriz entre raíces y tierra húmeda"
+],
+"5.1-raices": [
+"5-1",
+"raices",
+"Red de raíces blancas sobre tierra oscura"
+],
+"5.1-hojarasca": [
+"5-1",
+"hojarasca",
+"Hojas rojas caídas sobre el suelo"
+],
+"5.1-perfil": [
+"5-1",
+"perfil",
+"Corte del suelo con capas de distintos colores y una regla"
+],
+"5.1-fertilizante": [
+"5-1",
+"fertilizante",
+"Tractor que esparce abono en un campo"
+],
+"5.1-erosion": [
+"5-1",
+"erosion",
+"Orilla de un arroyo con el suelo arrancado"
+],
+"5.1-salinizacion": [
+"5-1",
+"salinizacion",
+"Terreno con costras blancas de sal y poca vegetación"
+],
+"5.1-riego": [
+"5-1",
+"riego",
+"Riego por aspersión sobre un campo"
+],
+"5.1-pradera": [
+"5-1",
+"pradera",
+"Colinas cubiertas de pasto dorado"
+],
+"5.1-hongos": [
+"5-1",
+"hongos",
+"Hongos en repisa sobre un tronco"
+],
+"5.1-compost": [
+"5-1",
+"compost",
+"Compostera de madera en un jardín"
+],
+"5.1-arcilla": [
+"5-1",
+"arcilla",
+"Suelo arcilloso seco con grietas"
+],
+"5.1-turbera": [
+"5-1",
+"turbera",
+"Turbera con agua y coníferas"
+],
+"5.1-guano": [
+"5-1",
+"guano",
+"Isla rocosa con un muelle y aves marinas"
+],
+"5.1-andenes": [
+"5-1",
+"andenes",
+"Andenes verdes en una ladera andina"
+],
+"5.2-arroz": [
+"5-2",
+"arroz",
+"Arrozal verde con un agricultor a lo lejos"
+],
+"5.2-valle": [
+"5-2",
+"valle",
+"Campos de cultivo frente a montañas nevadas"
+],
+"5.2-mujer": [
+"5-2",
+"mujer",
+"Agricultora frente a su campo de maíz"
+],
+"5.2-mercado": [
+"5-2",
+"mercado",
+"Vendedoras de verduras en un mercado"
+],
+"5.2-trigo": [
+"5-2",
+"trigo",
+"Cosechadora en un campo de trigo"
+],
+"5.2-invernadero": [
+"5-2",
+"invernadero",
+"Persona con lechugas recién cosechadas"
+],
+"5.2-pastores": [
+"5-2",
+"pastores",
+"Pastor con su rebaño en una llanura"
+],
+"5.2-tractor": [
+"5-2",
+"tractor",
+"Tractor que fumiga hileras de cultivo"
+],
+"5.2-agroforesteria": [
+"5-2",
+"agroforesteria",
+"Cultivo entre dos hileras de árboles"
+],
+"5.2-contorno": [
+"5-2",
+"contorno",
+"Foto antigua de un arado con caballos que sigue la curva de la ladera",
+"Arado en contorno."
+],
+"5.2-legumbres": [
+"5-2",
+"legumbres",
+"Tazón de madera con legumbres"
+],
+"5.2-vacas": [
+"5-2",
+"vacas",
+"Vacas en corrales vistas desde arriba"
+],
+"5.2-desperdicio": [
+"5-2",
+"desperdicio",
+"Restos de verduras en un tacho"
+],
+"5.2-jamaica": [
+"5-2",
+"jamaica",
+"Carretera entre colinas verdes de Jamaica"
+],
+"d5-valle": [
+"5-2",
+"roza",
+"Bosque talado y quemado para sembrar"
+],
+"6.1-limbo": [
+"6-1",
+"limbo",
+"Atmósfera de la Tierra vista desde el espacio"
+],
+"6.1-nubes": [
+"6-1",
+"nubes",
+"Nubes sobre una costa"
+],
+"6.1-desierto": [
+"6-1",
+"desierto",
+"Dunas de un desierto"
+],
+"6.1-chimenea": [
+"6-1",
+"chimenea",
+"Central eléctrica con chimeneas junto al agua"
+],
+"6.1-glaciar": [
+"6-1",
+"glaciar",
+"Agua de deshielo que corre sobre un glaciar"
+],
+"6.1-almeria": [
+"6-1",
+"almeria",
+"Invernaderos blancos de Almería vistos desde el espacio"
+],
+"6.2-groenlandia": [
+"6-2",
+"groenlandia",
+"Lagos azules de deshielo sobre el hielo de Groenlandia"
+],
+"6.2-hielo_marino": [
+"6-2",
+"hielo_marino",
+"Científicos sobre el hielo marino junto a un barco"
+],
+"6.2-autos": [
+"6-2",
+"autos",
+"Calle llena de taxis y autos"
+],
+"6.2-nucleo": [
+"6-2",
+"nucleo",
+"Científicos limpian un núcleo de hielo"
+],
+"6.2-ganado": [
+"6-2",
+"ganado",
+"Vacas que pastan en una ladera"
+],
+"6.2-coral": [
+"6-2",
+"coral",
+"Arrecife con corales blanqueados"
+],
+"6.2-mosquito": [
+"6-2",
+"mosquito",
+"Mosquito que pica la piel de una persona"
+],
+"6.2-permafrost": [
+"6-2",
+"permafrost",
+"Suelo de permafrost derrumbado junto al agua"
+],
+"6.2-incendio": [
+"6-2",
+"incendio",
+"Incendio forestal de noche"
+],
+"6.2-protesta": [
+"6-2",
+"protesta",
+"Protesta por el clima en un puente"
+],
+"6.2-pastoruri": [
+"6-2",
+"pastoruri",
+"Roca descubierta por el retroceso del glaciar Pastoruri"
+],
+"6.3-eolica": [
+"6-3",
+"eolica",
+"Turbina eólica entre árboles sin hojas"
+],
+"6.3-paris": [
+"6-3",
+"paris",
+"Sala llena durante la cumbre del clima de París"
+],
+"6.3-electrico": [
+"6-3",
+"electrico",
+"Auto eléctrico conectado a un cargador"
+],
+"6.3-bosque": [
+"6-3",
+"bosque",
+"Manos que plantan un pino pequeño"
+],
+"6.3-dique": [
+"6-3",
+"dique",
+"Barrera móvil contra inundaciones en el Támesis",
+"Barrera del Támesis, Londres."
+],
+"6.3-cultivo": [
+"6-3",
+"cultivo",
+"Espigas de maíz contra el cielo"
+],
+"6.3-tuvalu": [
+"6-3",
+"tuvalu",
+"Isla baja con palmeras en medio del océano"
+],
+"6.4-agujero": [
+"6-4",
+"agujero",
+"Imagen de la capa de ozono sobre la Antártida"
+],
+"6.4-sol": [
+"6-4",
+"sol",
+"Primeros rayos del Sol sobre el borde de la Tierra"
+],
+"6.4-quemadura": [
+"6-4",
+"quemadura",
+"Brazo con una quemadura solar leve"
+],
+"6.4-aerosol": [
+"6-4",
+"aerosol",
+"Lata de aerosol"
+],
+"6.4-punta_arenas": [
+"6-4",
+"punta_arenas",
+"Punta Arenas vista desde el mar"
+],
+"6.4-refris": [
+"6-4",
+"refris",
+"Refrigeradoras antiguas al aire libre"
+],
+"6.4-plancton": [
+"6-4",
+"plancton",
+"Remolinos de fitoplancton vistos desde el espacio"
+],
+"6.4-molina": [
+"6-4",
+"molina",
+"Retrato de Mario Molina"
+],
+"d6-isla": [
+"6-3",
+"tuvalu",
+"Isla baja con palmeras en medio del océano"
+]
+}

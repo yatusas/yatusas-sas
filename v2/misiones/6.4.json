@@ -1,0 +1,930 @@
+{
+ "lema": "Rompe y repara el escudo invisible que nos protege del Sol.",
+ "portada": "6.4-agujero",
+ "fotoCaso": [
+  "6.4-molina"
+ ],
+ "fotos": {
+  "6.4.1": "6.4-sol",
+  "6.4.4": "6.4-quemadura",
+  "6.4.6": "6.4-aerosol",
+  "6.4.7": "6.4-punta_arenas",
+  "6.4.8": "6.4-refris",
+  "6.4.9": "6.4-plancton"
+ },
+ "diagramas": {
+  "6.4.2": "6.4-escudo"
+ },
+ "retos": {
+  "6.4.1": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Indica qué radiación tiene más energía.",
+   "opciones": [
+    {
+     "t": "La ultravioleta",
+     "ok": 1
+    },
+    {
+     "t": "La luz visible",
+     "por": "Su onda es más larga que la ultravioleta."
+    },
+    {
+     "t": "La infrarroja",
+     "por": "Su onda es la más larga de las tres."
+    }
+   ],
+   "explicacion": "Cuanto más corta es la longitud de onda, más energía tiene la radiación."
+  },
+  "6.4.2": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica qué pasa con cada radiación en la capa de ozono.",
+   "grupos": [
+    "Llega casi toda",
+    "Llega una parte",
+    "No llega"
+   ],
+   "items": [
+    {
+     "t": "UVC",
+     "g": 2,
+     "por": "El ozono la absorbe toda."
+    },
+    {
+     "t": "UVA",
+     "g": 0,
+     "por": "Es la de menor energía y casi toda pasa."
+    },
+    {
+     "t": "UVB",
+     "g": 1,
+     "por": "El ozono absorbe la mayoría."
+    }
+   ]
+  },
+  "6.4.4": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica por qué más radiación UV puede afectar a los peces del océano.",
+   "cadena": [
+    "Llega más radiación UV al mar",
+    "El fitoplancton hace menos fotosíntesis",
+    "Hay menos alimento en la base de la red trófica",
+    "Hay menos peces"
+   ],
+   "trampas": [
+    {
+     "t": "El fitoplancton crece más, porque hay más luz",
+     "por": "La UV daña sus células: no es luz útil para la fotosíntesis."
+    }
+   ],
+   "modelo": "Si llega más radiación UV al mar, daña al fitoplancton, que hace menos fotosíntesis. Como el fitoplancton es la base de la red trófica marina, hay menos alimento para el zooplancton y, después, para los peces. Por eso el daño llega a toda la cadena."
+  },
+  "6.4.5": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Indica por qué la cantidad de ozono se mantuvo estable durante mucho tiempo.",
+   "opciones": [
+    {
+     "t": "Se formaba y se destruía al mismo ritmo",
+     "ok": 1
+    },
+    {
+     "t": "Nunca se destruía",
+     "por": "Siempre se destruye al absorber UV, pero también se forma."
+    },
+    {
+     "t": "Los CFC lo reponían",
+     "por": "Los CFC aceleran su destrucción."
+    }
+   ],
+   "explicacion": "Es un equilibrio dinámico: hay cambio continuo, pero la cantidad total no varía."
+  },
+  "6.4.6": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica cómo los CFC destruyen el ozono.",
+   "cadena": [
+    "Los CFC suben hasta la estratosfera, porque son muy estables",
+    "La radiación UV los rompe",
+    "Se libera cloro",
+    "Cada cloro destruye muchísimas moléculas de ozono"
+   ],
+   "trampas": [
+    {
+     "t": "El cloro se gasta con la primera molécula de ozono",
+     "por": "Es un catalizador: actúa una y otra vez sin gastarse."
+    }
+   ],
+   "modelo": "Los CFC son muy estables, así que duran décadas y suben hasta la estratosfera. Allí, la radiación UV los rompe y liberan cloro. Cada átomo de cloro actúa como catalizador: destruye muchísimas moléculas de ozono sin gastarse. Como la destrucción supera a la formación, el ozono disminuye."
+  },
+  "6.4.7": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica si cada frase habla del agujero de ozono o del calentamiento global.",
+   "grupos": [
+    "Agujero de ozono",
+    "Calentamiento global"
+   ],
+   "items": [
+    {
+     "t": "Deja pasar más radiación ultravioleta",
+     "g": 0,
+     "por": "El ozono filtra la UV."
+    },
+    {
+     "t": "Lo causan gases que retienen el infrarrojo",
+     "g": 1,
+     "por": "Son los gases de efecto invernadero."
+    },
+    {
+     "t": "Aparece en la Antártida cada primavera",
+     "g": 0,
+     "por": "Por las SAO y el frío extremo."
+    }
+   ]
+  },
+  "6.4.8": {
+   "termino": "evalua",
+   "tipo": "balance",
+   "pregunta": "Evalúa el Protocolo de Montreal.",
+   "favor": [
+    "Eliminó cerca del 99 % de las sustancias prohibidas",
+    "Participan todos los países, con ayuda para los de menos ingresos"
+   ],
+   "contra": [
+    "La recuperación tarda décadas, porque los CFC duran mucho",
+    "Los HFC que reemplazaron a algunas SAO son potentes gases de efecto invernadero"
+   ],
+   "veredictos": [
+    {
+     "t": "Es un gran éxito que además se fue corrigiendo con el tiempo",
+     "ok": 1
+    },
+    {
+     "t": "Es un éxito total: el agujero ya desapareció",
+     "por": "Todavía aparece cada primavera. La Antártida se recuperaría hacia 2066."
+    },
+    {
+     "t": "Es un fracaso, porque muy pocos países lo firmaron",
+     "por": "Fue el primer tratado ambiental de la ONU con ratificación universal."
+    }
+   ],
+   "modelo": "A favor, el Protocolo eliminó cerca del 99 % de las sustancias prohibidas, y participan todos los países, con plazos distintos y ayuda financiera. En contra, la recuperación tarda décadas y los HFC que se usaron como sustitutos calientan el planeta. En conclusión, es un gran éxito, porque además se fue actualizando: la Enmienda de Kigali reduce los HFC."
+  }
+ },
+ "juego": {
+  "plantilla": "etapas",
+  "titulo": "El escudo invisible",
+  "ayuda": "Un esquema del cielo, sin escala. La franja morada es la capa de ozono.",
+  "titulo_fin": "¡Escudo en reparación!",
+  "boton_fin": "Ver la balanza del ozono",
+  "medidas": [
+   "Ozono",
+   "UV que llega al suelo"
+  ],
+  "fondo": [
+   [
+    "rect",
+    0,
+    0,
+    480,
+    270,
+    "#BFE3F7"
+   ],
+   [
+    "rect",
+    0,
+    0,
+    480,
+    66,
+    "#16325C"
+   ],
+   [
+    "circ",
+    40,
+    30,
+    20,
+    "#FBBF24"
+   ],
+   [
+    "ruta",
+    "M0 222Q240 204 480 222V270H0z",
+    "#EBD9A6"
+   ],
+   [
+    "ruta",
+    "M300 216Q400 210 480 222V270H330z",
+    "#5DB8DE"
+   ]
+  ],
+  "inicio": {
+   "nombre": "la capa de ozono completa y tres radiaciones que llegan del Sol",
+   "medidas": [
+    92,
+    22
+   ],
+   "dibujo": [
+    [
+     "rect",
+     0,
+     66,
+     480,
+     40,
+     "#7C6BD6"
+    ],
+    [
+     "texto",
+     74,
+     93,
+     "Ozono",
+     "#FFFFFF"
+    ],
+    [
+     "ruta",
+     "M170 40L170.0 205.0",
+     "none",
+     "#A78BFA",
+     5
+    ],
+    [
+     "ruta",
+     "M170 214L176.5 202.2L163.5 202.2z",
+     "#A78BFA"
+    ],
+    [
+     "texto",
+     170,
+     32,
+     "UVA",
+     "#E9D5FF"
+    ],
+    [
+     "ruta",
+     "M270 40L270.0 79.0",
+     "none",
+     "#F472B6",
+     5
+    ],
+    [
+     "ruta",
+     "M270 88L276.5 76.2L263.5 76.2z",
+     "#F472B6"
+    ],
+    [
+     "texto",
+     270,
+     32,
+     "UVB",
+     "#FBCFE8"
+    ],
+    [
+     "ruta",
+     "M370 40L370.0 69.0",
+     "none",
+     "#FB7185",
+     5
+    ],
+    [
+     "ruta",
+     "M370 78L376.5 66.2L363.5 66.2z",
+     "#FB7185"
+    ],
+    [
+     "texto",
+     370,
+     32,
+     "UVC",
+     "#FECDD3"
+    ],
+    [
+     "persona",
+     222,
+     240,
+     0.95,
+     "#2563EB"
+    ]
+   ]
+  },
+  "etapas": [
+   {
+    "situacion": "El Sol emite tres tipos de radiación UV. Indica cuál es absorbida por completo por el ozono.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "UVC",
+      "ok": 1,
+      "por": "Es la de mayor energía y no llega a la superficie."
+     },
+     {
+      "t": "UVA",
+      "por": "Es la de menor energía: casi toda llega al suelo."
+     },
+     {
+      "t": "Ninguna",
+      "por": "El ozono absorbe toda la UVC y casi toda la UVB."
+     }
+    ]
+   },
+   {
+    "situacion": "El ozono se forma y se destruye a la vez, al mismo ritmo. Indica cómo se llama ese estado.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "Equilibrio dinámico",
+      "ok": 1,
+      "por": "Hay movimiento, pero la cantidad total no cambia."
+     },
+     {
+      "t": "Punto de inflexión",
+      "por": "Eso es un cambio brusco a otro estado."
+     },
+     {
+      "t": "Retroalimentación positiva",
+      "por": "Alejaría al sistema de su estado, y aquí se mantiene."
+     }
+    ],
+    "escena": {
+     "nombre": "moléculas de ozono que se forman y se destruyen",
+     "medidas": [
+      92,
+      22
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       66,
+       480,
+       40,
+       "#7C6BD6"
+      ],
+      [
+       "texto",
+       74,
+       93,
+       "Ozono",
+       "#FFFFFF"
+      ],
+      [
+       "bola",
+       220,
+       86,
+       12,
+       "3",
+       "#5B4BC4"
+      ],
+      [
+       "bola",
+       300,
+       86,
+       12,
+       "3",
+       "#5B4BC4"
+      ],
+      [
+       "bola",
+       420,
+       86,
+       12,
+       "3",
+       "#5B4BC4"
+      ],
+      [
+       "ruta",
+       "M170 40L170.0 205.0",
+       "none",
+       "#A78BFA",
+       5
+      ],
+      [
+       "ruta",
+       "M170 214L176.5 202.2L163.5 202.2z",
+       "#A78BFA"
+      ],
+      [
+       "texto",
+       170,
+       32,
+       "UVA",
+       "#E9D5FF"
+      ],
+      [
+       "ruta",
+       "M370 40L370.0 69.0",
+       "none",
+       "#FB7185",
+       5
+      ],
+      [
+       "ruta",
+       "M370 78L376.5 66.2L363.5 66.2z",
+       "#FB7185"
+      ],
+      [
+       "texto",
+       370,
+       32,
+       "UVC",
+       "#FECDD3"
+      ],
+      [
+       "persona",
+       222,
+       240,
+       0.95,
+       "#2563EB"
+      ]
+     ]
+    }
+   },
+   {
+    "situacion": "Millones de refrigeradoras y aerosoles sueltan CFC. Explica por qué llegan hasta la estratosfera.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "Porque son muy estables y duran décadas",
+      "ok": 1,
+      "por": "Nada los destruye abajo y suben poco a poco."
+     },
+     {
+      "t": "Porque son atraídos por el ozono",
+      "por": "No hay atracción: suben lentamente con el aire."
+     },
+     {
+      "t": "Porque pesan menos que la luz",
+      "por": "La luz no tiene peso. Lo que importa es que son estables."
+     }
+    ],
+    "escena": {
+     "nombre": "los CFC suben desde las casas hacia el ozono",
+     "medidas": [
+      90,
+      24
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       66,
+       480,
+       40,
+       "#7C6BD6"
+      ],
+      [
+       "texto",
+       74,
+       93,
+       "Ozono",
+       "#FFFFFF"
+      ],
+      [
+       "casa",
+       60,
+       236,
+       1
+      ],
+      [
+       "fabrica",
+       130,
+       234,
+       0.7
+      ],
+      [
+       "circ",
+       70,
+       180,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       100,
+       160,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       140,
+       168,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       120,
+       132,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       170,
+       140,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       210,
+       122,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       250,
+       134,
+       6,
+       "#15803D"
+      ],
+      [
+       "circ",
+       290,
+       118,
+       6,
+       "#15803D"
+      ],
+      [
+       "persona",
+       222,
+       240,
+       0.95,
+       "#2563EB"
+      ]
+     ]
+    }
+   },
+   {
+    "situacion": "La UV rompe los CFC y libera cloro. Explica por qué se pierde tanto ozono.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "Porque cada cloro destruye muchísimas moléculas sin gastarse",
+      "ok": 1,
+      "por": "Es un catalizador: la destrucción supera a la formación."
+     },
+     {
+      "t": "Porque cada cloro destruye una molécula y desaparece",
+      "por": "Si fuera así, el daño sería pequeño."
+     },
+     {
+      "t": "Porque el cloro tapa la luz del Sol",
+      "por": "El cloro no hace sombra: rompe el ozono."
+     }
+    ],
+    "escena": {
+     "nombre": "un hueco en la capa de ozono con átomos de cloro",
+     "medidas": [
+      30,
+      68
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       66,
+       196,
+       40,
+       "#7C6BD6"
+      ],
+      [
+       "rect",
+       344,
+       66,
+       136,
+       40,
+       "#7C6BD6"
+      ],
+      [
+       "rect",
+       196,
+       66,
+       148,
+       40,
+       "#C9C3EF"
+      ],
+      [
+       "texto",
+       74,
+       93,
+       "Ozono",
+       "#FFFFFF"
+      ],
+      [
+       "bola",
+       228,
+       86,
+       13,
+       "Cl",
+       "#15803D"
+      ],
+      [
+       "bola",
+       310,
+       86,
+       13,
+       "Cl",
+       "#15803D"
+      ],
+      [
+       "persona",
+       222,
+       240,
+       0.95,
+       "#2563EB"
+      ]
+     ]
+    }
+   },
+   {
+    "situacion": "La capa quedó muy delgada. Indica qué riesgo corre la persona de la playa.",
+    "xp": 18,
+    "opciones": [
+     {
+      "t": "Más quemaduras, cáncer de piel y cataratas",
+      "ok": 1,
+      "por": "Llega más UVB, que daña el ADN."
+     },
+     {
+      "t": "Pasar frío, porque escapa el calor",
+      "por": "Confundes el ozono con los gases de efecto invernadero."
+     },
+     {
+      "t": "Quedarse sin oxígeno para respirar",
+      "por": "El oxígeno del aire no cambia."
+     }
+    ],
+    "escena": {
+     "nombre": "la radiación UVB atraviesa el hueco y llega a la playa",
+     "medidas": [
+      30,
+      86
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       66,
+       196,
+       40,
+       "#7C6BD6"
+      ],
+      [
+       "rect",
+       344,
+       66,
+       136,
+       40,
+       "#7C6BD6"
+      ],
+      [
+       "rect",
+       196,
+       66,
+       148,
+       40,
+       "#C9C3EF"
+      ],
+      [
+       "texto",
+       74,
+       93,
+       "Ozono",
+       "#FFFFFF"
+      ],
+      [
+       "bola",
+       228,
+       86,
+       13,
+       "Cl",
+       "#15803D"
+      ],
+      [
+       "bola",
+       310,
+       86,
+       13,
+       "Cl",
+       "#15803D"
+      ],
+      [
+       "ruta",
+       "M170 40L170.0 205.0",
+       "none",
+       "#A78BFA",
+       5
+      ],
+      [
+       "ruta",
+       "M170 214L176.5 202.2L163.5 202.2z",
+       "#A78BFA"
+      ],
+      [
+       "texto",
+       170,
+       32,
+       "UVA",
+       "#E9D5FF"
+      ],
+      [
+       "ruta",
+       "M270 40L270.0 203.0",
+       "none",
+       "#F472B6",
+       5
+      ],
+      [
+       "ruta",
+       "M270 212L276.5 200.2L263.5 200.2z",
+       "#F472B6"
+      ],
+      [
+       "texto",
+       270,
+       32,
+       "UVB",
+       "#FBCFE8"
+      ],
+      [
+       "persona",
+       222,
+       240,
+       0.95,
+       "#C2513B"
+      ]
+     ]
+    }
+   },
+   {
+    "situacion": "Es 1987 y la ciencia ya conoce la causa. Evalúa qué respuesta conviene más.",
+    "xp": 18,
+    "opciones": [
+     {
+      "t": "Un tratado con todos los países, sustitutos y ayuda económica",
+      "ok": 1,
+      "por": "Es el Protocolo de Montreal: el ozono se está recuperando."
+     },
+     {
+      "t": "Que cada país decida si quiere dejar los CFC",
+      "por": "El aire es compartido: si algunos siguen, el daño continúa."
+     },
+     {
+      "t": "Vender protector solar a todos",
+      "por": "Protege a las personas, pero no al fitoplancton ni a los cultivos."
+     }
+    ],
+    "escena": {
+     "nombre": "la capa de ozono se rellena poco a poco",
+     "medidas": [
+      74,
+      34
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       66,
+       480,
+       40,
+       "#8F81DD"
+      ],
+      [
+       "texto",
+       74,
+       93,
+       "Ozono",
+       "#FFFFFF"
+      ],
+      [
+       "ruta",
+       "M196 74H344",
+       "none",
+       "#C9C3EF",
+       6,
+       "10 10"
+      ],
+      [
+       "ruta",
+       "M170 40L170.0 205.0",
+       "none",
+       "#A78BFA",
+       5
+      ],
+      [
+       "ruta",
+       "M170 214L176.5 202.2L163.5 202.2z",
+       "#A78BFA"
+      ],
+      [
+       "texto",
+       170,
+       32,
+       "UVA",
+       "#E9D5FF"
+      ],
+      [
+       "ruta",
+       "M270 40L270.0 79.0",
+       "none",
+       "#F472B6",
+       5
+      ],
+      [
+       "ruta",
+       "M270 88L276.5 76.2L263.5 76.2z",
+       "#F472B6"
+      ],
+      [
+       "texto",
+       270,
+       32,
+       "UVB",
+       "#FBCFE8"
+      ],
+      [
+       "ruta",
+       "M370 40L370.0 69.0",
+       "none",
+       "#FB7185",
+       5
+      ],
+      [
+       "ruta",
+       "M370 78L376.5 66.2L363.5 66.2z",
+       "#FB7185"
+      ],
+      [
+       "texto",
+       370,
+       32,
+       "UVC",
+       "#FECDD3"
+      ],
+      [
+       "persona",
+       222,
+       240,
+       0.95,
+       "#2563EB"
+      ],
+      [
+       "varios",
+       "persona",
+       [
+        [
+         196,
+         242,
+         0.85
+        ],
+        [
+         248,
+         242,
+         0.85
+        ]
+       ],
+       0.85,
+       "#0F766E"
+      ]
+     ]
+    }
+   }
+  ],
+  "cierre": "El ozono se recupera, pero despacio: los CFC duran décadas. Toca cada lado de la balanza.",
+  "diagrama": "6.4-equilibrio"
+ },
+ "ib": {
+  "termino": "evalua",
+  "pregunta": "Evalúa si el Protocolo de Montreal sirve de modelo para resolver el cambio climático.",
+  "pauta": [
+   [
+    "A favor:",
+    "muestra que todos los países pueden cooperar cuando la ciencia es clara."
+   ],
+   [
+    "A favor:",
+    "los plazos distintos y la ayuda financiera también servirían para el clima."
+   ],
+   [
+    "En contra:",
+    "había sustitutos de los CFC y los producían pocas industrias."
+   ],
+   [
+    "En contra:",
+    "toda la economía depende de los combustibles fósiles."
+   ],
+   [
+    "Conclusión:",
+    "una postura que se apoya en los argumentos anteriores."
+   ]
+  ],
+  "modelo": "A favor, el Protocolo muestra que todos los países pueden cooperar cuando la ciencia es clara, y sus plazos distintos y su ayuda financiera también servirían para el clima. En contra, los CFC tenían sustitutos y los producían pocas industrias, mientras que toda la economía depende de los combustibles fósiles. En conclusión, es un buen modelo de cooperación, pero el cambio climático es mucho más difícil y necesita además transformar la energía."
+ },
+ "insignia": {
+  "nombre": "Escudo de ozono",
+  "texto": "Sabes explicar cómo se dañó el ozono y cómo se está recuperando."
+ }
+}

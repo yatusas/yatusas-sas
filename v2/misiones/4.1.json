@@ -1,0 +1,344 @@
+{
+ "lema": "Arma el ciclo del agua: de una nube al mar y de vuelta.",
+ "portada": "4.1-lago",
+ "fotoCaso": [
+  "4.1-aral",
+  "4.1-lima"
+ ],
+ "fotos": {
+  "4.1.1": "4.1-nubes",
+  "4.1.2": "4.1-glaciar",
+  "4.1.4": "4.1-lluvia",
+  "4.1.5": "4.1-ciudad",
+  "4.1.6": "4.1-pivote"
+ },
+ "diagramas": {
+  "4.1.5": "4.1-usosuelo"
+ },
+ "retos": {
+  "4.1.1": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica qué «motor» mueve el agua en cada caso.",
+   "grupos": [
+    "Radiación solar",
+    "Gravedad"
+   ],
+   "items": [
+    {
+     "t": "Un charco se seca",
+     "g": 0,
+     "por": "El calor evapora el agua."
+    },
+    {
+     "t": "Un río baja hasta el mar",
+     "g": 1,
+     "por": "La gravedad drena el agua."
+    },
+    {
+     "t": "Una planta libera vapor",
+     "g": 0,
+     "por": "El calor impulsa la evaporación en las hojas."
+    },
+    {
+     "t": "Cae granizo",
+     "g": 1,
+     "por": "La gravedad hace caer la precipitación."
+    }
+   ]
+  },
+  "4.1.2": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Indica en qué reserva está la mayor parte del agua dulce.",
+   "opciones": [
+    {
+     "t": "Ríos y lagos",
+     "por": "Son los más accesibles, pero guardan muy poca agua."
+    },
+    {
+     "t": "Glaciares y acuíferos",
+     "ok": 1
+    },
+    {
+     "t": "La atmósfera",
+     "por": "Guarda muy poca y por pocos días."
+    },
+    {
+     "t": "Los océanos",
+     "por": "Tienen casi toda el agua, pero es salada."
+    }
+   ],
+   "explicacion": "La mayor parte del agua dulce está congelada o bajo tierra. Ríos y lagos guardan apenas el 0,02 % del agua del planeta."
+  },
+  "4.1.4": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica si cada flujo de agua es una transferencia o una transformación.",
+   "grupos": [
+    "Transferencia",
+    "Transformación"
+   ],
+   "items": [
+    {
+     "t": "El viento mueve una nube",
+     "g": 0,
+     "por": "Es advección: el vapor cambia de lugar, no de fase."
+    },
+    {
+     "t": "El hielo pasa a vapor",
+     "g": 1,
+     "por": "Es sublimación: cambia de fase."
+    },
+    {
+     "t": "El agua atraviesa el suelo hacia las rocas",
+     "g": 0,
+     "por": "Es percolación."
+    },
+    {
+     "t": "El vapor forma gotas",
+     "g": 1,
+     "por": "Es condensación: pasa de gas a líquido."
+    }
+   ]
+  },
+  "4.1.5": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica cómo la urbanización aumenta las inundaciones repentinas.",
+   "cadena": [
+    "El asfalto y los techos cubren el suelo",
+    "El agua casi no se infiltra",
+    "Aumenta la escorrentía superficial",
+    "El agua llega muy rápido al río y este se desborda"
+   ],
+   "trampas": [
+    {
+     "t": "Las calles aumentan la infiltración",
+     "por": "La reducen: son superficies impermeables."
+    }
+   ],
+   "modelo": "Al construir una ciudad, el asfalto y los techos cubren el suelo con superficies impermeables. Por eso el agua de lluvia casi no se infiltra y aumenta la escorrentía. Además, los desagües la llevan muy rápido al río, que se desborda: es una inundación repentina."
+  },
+  "4.1.6": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Un lago recibe 80 millones de m³ al año y pierde 55 por evaporación. Indica cuánto se puede extraer como máximo sin que baje.",
+   "opciones": [
+    {
+     "t": "25 millones de m³ al año",
+     "ok": 1
+    },
+    {
+     "t": "55 millones de m³ al año",
+     "por": "Eso es lo que ya se evapora. Resta: 80 − 55."
+    },
+    {
+     "t": "80 millones de m³ al año",
+     "por": "Olvidas la evaporación: las salidas superarían a las entradas."
+    }
+   ],
+   "explicacion": "Entradas menos salidas: 80 − 55 = 25. Así las salidas igualan a las entradas y se mantiene el estado estacionario."
+  }
+ },
+ "juego": {
+  "plantilla": "arma-el-sistema",
+  "titulo": "Arma el ciclo del agua",
+  "ayuda": "Arrastra cada pieza a su lugar. También puedes tocar una pieza y luego su casilla.",
+  "titulo_fin": "¡Ciclo completo!",
+  "boton_fin": "Ver el ciclo completo",
+  "mapa": {
+   "bandas": [
+    {
+     "t": "Atmósfera (vapor y nubes)",
+     "y": 0,
+     "h": 54,
+     "c": "aire"
+    }
+   ],
+   "caja": [
+    130,
+    68
+   ],
+   "flechas": {
+    "sublimacion": "M42 150V62",
+    "precipitacion": "M118 60V150",
+    "fusion": "M80 228V290",
+    "evaporacion": "M324 364V62",
+    "percolacion": "M80 368V430",
+    "caudal": "M149 330H280V360"
+   },
+   "puntos": {
+    "glaciares": [
+     80,
+     190
+    ],
+    "rios": [
+     80,
+     330
+    ],
+    "acuiferos": [
+     80,
+     470
+    ],
+    "oceanos": [
+     280,
+     400
+    ],
+    "sublimacion": [
+     58,
+     88
+    ],
+    "precipitacion": [
+     104,
+     128
+    ],
+    "fusion": [
+     80,
+     258
+    ],
+    "evaporacion": [
+     298,
+     254
+    ],
+    "percolacion": [
+     84,
+     398
+    ],
+    "caudal": [
+     218,
+     306
+    ]
+   },
+   "fijas": [
+    {
+     "t": "Plantas",
+     "x": 226,
+     "y": 190,
+     "caja": true
+    },
+    {
+     "t": "Transpiración",
+     "x": 232,
+     "y": 108,
+     "d": "M232 154V62"
+    },
+    {
+     "t": "Flujo subterráneo",
+     "x": 258,
+     "y": 506,
+     "d": "M149 480H280V440"
+    }
+   ]
+  },
+  "rondas": [
+   {
+    "titulo": "Primero, dónde se guarda",
+    "pista": "Son las cajas: las reservas de agua. Las plantas ya están puestas.",
+    "piezas": [
+     {
+      "id": "glaciares",
+      "t": "Glaciares y casquetes",
+      "por": "Guardan cerca del 1,7 % del agua del planeta, congelada durante cientos o miles de años.",
+      "pista": "Es agua sólida: está arriba y alimenta a los ríos."
+     },
+     {
+      "id": "rios",
+      "t": "Ríos y lagos",
+      "por": "Son el agua dulce más accesible, pero apenas el 0,02 % del total.",
+      "pista": "Reciben el deshielo y desembocan en el mar."
+     },
+     {
+      "id": "acuiferos",
+      "t": "Acuíferos",
+      "por": "Rocas permeables que guardan agua subterránea.",
+      "pista": "Están bajo tierra."
+     },
+     {
+      "id": "oceanos",
+      "t": "Océanos",
+      "por": "Guardan el 96,5 % del agua del planeta. Es salada.",
+      "pista": "Allí terminan los ríos."
+     }
+    ]
+   },
+   {
+    "titulo": "Ahora, cómo se mueve",
+    "pista": "Son las flechas. Fíjate de dónde sale y a dónde llega cada una.",
+    "piezas": [
+     {
+      "id": "sublimacion",
+      "t": "Sublimación",
+      "f": 1,
+      "por": "Transformación: el hielo pasa directamente a vapor.",
+      "pista": "Sube del hielo al aire."
+     },
+     {
+      "id": "precipitacion",
+      "t": "Precipitación",
+      "f": 0,
+      "por": "Transferencia: lluvia, nieve o granizo. También cae sobre los ríos, el suelo y el mar.",
+      "pista": "Baja del aire a la superficie."
+     },
+     {
+      "id": "fusion",
+      "t": "Fusión",
+      "f": 1,
+      "por": "Transformación: el hielo pasa a agua líquida.",
+      "pista": "Va de los glaciares a los ríos."
+     },
+     {
+      "id": "evaporacion",
+      "t": "Evaporación",
+      "f": 1,
+      "por": "Transformación: la radiación solar convierte el agua líquida en vapor.",
+      "pista": "Sube del océano al aire."
+     },
+     {
+      "id": "percolacion",
+      "t": "Percolación",
+      "f": 0,
+      "por": "Transferencia: tras infiltrarse, el agua atraviesa el suelo hacia las rocas.",
+      "pista": "Baja hacia los acuíferos."
+     },
+     {
+      "id": "caudal",
+      "t": "Caudal del río",
+      "f": 0,
+      "por": "Transferencia: la gravedad lleva el agua por un cauce hasta el mar.",
+      "pista": "Va de los ríos al océano."
+     }
+    ]
+   }
+  ],
+  "cierre": "El ciclo global es un sistema cerrado: el agua no se gana ni se pierde, solo cambia de lugar y de fase. Toca cada parte para repasarla.",
+  "diagrama": "4.1-ciclo"
+ },
+ "ib": {
+  "termino": "explica",
+  "pregunta": "Explica por qué el mar de Aral perdió cerca del 90 % de su superficie.",
+  "pauta": [
+   [
+    "Causa:",
+    "se desviaron los ríos Amu Daria y Sir Daria para regar algodón."
+   ],
+   [
+    "Proceso:",
+    "se redujeron mucho las entradas de agua."
+   ],
+   [
+    "Proceso:",
+    "la evaporación, la principal salida, siguió igual."
+   ],
+   [
+    "Efecto:",
+    "las salidas superaron a las entradas: se rompió el estado estacionario y el lago bajó."
+   ]
+  ],
+  "modelo": "Desde los años sesenta se desviaron los ríos Amu Daria y Sir Daria para regar algodón, así que las entradas de agua al lago se redujeron mucho. En cambio, la evaporación del clima desértico siguió igual. Como las salidas superaron a las entradas, se rompió el estado estacionario y el lago perdió cerca del 90 % de su superficie."
+ },
+ "insignia": {
+  "nombre": "Viaje de una gota",
+  "texto": "Sabes seguir el agua por sus reservas y sus flujos."
+ }
+}
