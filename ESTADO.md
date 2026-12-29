@@ -153,3 +153,10 @@
 - **Demo de cada juego:** `v2/plantilla/demo.js`. Trabaja sobre el juego real: oscurece el resto, una flecha señala y una mano muestra el gesto. Se abre sola la primera vez en cada misión; después, botón «¿Cómo se juega?». Los retos y desafíos tienen el botón. Un juego nuevo necesita sus pasos en `PASOS`.
 - **Quiz:** 3 intentos (cada error gasta uno). Sin intentos, la única salida es «Volver al inicio de la misión»; el quiz empieza otra vez desde la pregunta 1, con las preguntas en otro orden (las opciones no se mezclan: hay explicaciones que dicen «la primera opción»). El desafío final conserva sus 3 hojas.
 - Pruebas nuevas en `probar_v2.mjs`: grupos `l`, `m` (demos) y `n`, `o` (portadas completas y fijas).
+
+## FASE 3 de la v2 · Publicada (29-12-2026, «Apruebo la FASE 3, publica la nueva versión»)
+- **En línea:** https://yatusas.github.io/yatusas-sas/ muestra la v2 (commit `a70833e`). La v1 está en la rama `respaldo_v1` y en la carpeta `respaldo_v1`.
+- **Para actualizar:** `v2/construir.mjs` → `herramientas/probar_todo.ps1` → `herramientas/publicar.mjs <carpeta vacía>` (añade la política de seguridad, los saltos de `subtema-X-Y.html` a `mision-X-Y.html` y la página 404, y revisa enlaces) → `herramientas/probar_publico.mjs <carpeta>` → copiar a `docs/` del clon → push → `probar_publico.mjs https://yatusas.github.io/yatusas-sas/`. No copiar `sitio_v2` directo a `docs`.
+- **Control:** 27 grupos de pruebas sin problemas; 3735 enlaces internos sin fallas. Medidas y riesgos en `SEGURIDAD.md`.
+- Correcciones de contenido: 3.3 mostraba un aviso interno `[PENDIENTE]` (quitado; sigue faltando en la separata un ejemplo de hábitat con gestión activa) y 2.5 usa ahora el DOI 10.18271/ria.2018.398 (el enlace de ALICIA dejó de funcionar).
+- **Sigue:** FASE 4 (cuentas, base de datos, panel del docente, privacidad), solo cuando el usuario la pida; necesita otro alojamiento o servicio y la frase «APROBADO PLATAFORMA».
