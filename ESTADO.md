@@ -160,3 +160,20 @@
 - **Control:** 27 grupos de pruebas sin problemas; 3735 enlaces internos sin fallas. Medidas y riesgos en `SEGURIDAD.md`.
 - Correcciones de contenido: 3.3 mostraba un aviso interno `[PENDIENTE]` (quitado; sigue faltando en la separata un ejemplo de hábitat con gestión activa) y 2.5 usa ahora el DOI 10.18271/ria.2018.398 (el enlace de ALICIA dejó de funcionar).
 - **Sigue:** FASE 4 (cuentas, base de datos, panel del docente, privacidad), solo cuando el usuario la pida; necesita otro alojamiento o servicio y la frase «APROBADO PLATAFORMA».
+
+## Observaciones de un revisor: 9 cambios (pedido del 2026-12-29)
+- **La FASE 4 de cuentas queda en pausa** por pedido del usuario («por ahora vamos a dejar en stop la fase 4»). Las fases de abajo son de este pedido y tienen su propia numeración.
+- **Copia de seguridad:** `respaldo_v2/` (v2, sitio_v2 y herramientas) y rama `respaldo_v2` en GitHub. No borrarlas.
+- **Fases:**
+  - [ ] FASE 1 · Piloto en la 1.2: bloques con reto, repetir, Empezar → 1.1, recompensas. **Entregado el 29-12-2026 y probado (30 grupos sin problemas); espera la revisión del usuario.** ⛔ «APROBADO MISIÓN».
+  - [ ] FASE 2 · Bloques y retos en TODAS las misiones, un tema por vez.
+  - [ ] FASE 3 · Mapa de misiones, videos con tarjeta grande, tarjetas de repaso en el glosario, carrusel con vida. ⛔ «APROBADO EXPERIENCIA».
+  - [ ] FASE 4 · Intro animada (máx. 7 s): primero storyboard de 5 fotogramas. ⛔ «APROBADO STORYBOARD». Falta que el usuario ponga `referencia/intro_referencia.mp4`. El logo SVG existe (`logos/yatusas.svg`) con piezas separables; sus letras usan Segoe UI y hay que pasarlas a trazos.
+  - [ ] FASE 5 · Control de calidad (`revision/` con capturas y GIF, Lighthouse ≥ 90) y `CAMBIOS.md`.
+- **No publicar hasta terminar:** el sitio público sigue siendo la versión 2 del 29-12.
+- **Cómo funcionan los bloques** (`v2/misiones/X.Y.json`): `bloques` = lista de `{t, pantallas}`; cada pantalla es el apartado (`1.2.8`), una tarjeta suya (`1.2.15:2`), `diagrama:1.2.10`, `caso`, `caso2` o `reto:clave`. `{"juego": 1}` pone el minijuego en ese punto. El constructor se detiene si un bloque no tiene 3 o 4 pantallas, no termina en un reto, repite o se salta una pantalla. `retosBloque` = retos nuevos (van al final de la numeración para no mover el XP ya guardado). `maximo` = palabras por tarjeta en un apartado, para partir listas largas. `insignia.icono` = dibujo de la insignia. Tipo de reto nuevo: `completa` (diagrama con huecos, arrastrar o tocar).
+- **1.2:** 10 bloques (antes, 34 pantallas seguidas), 2 retos nuevos, minijuego después del bloque 2; las tarjetas de memoria y la pregunta tipo IB van como «Repaso», antes del quiz.
+- **Repetir:** «Reiniciar» durante y «Jugar de nuevo» al final en juegos, retos, pregunta IB, tarjetas, quiz y desafíos. El XP solo sube si mejora la marca. **El quiz no tiene «Reiniciar» a mitad** porque anularía la regla del usuario de 3 intentos y vuelta al inicio.
+- **Niveles:** Pionero I (0), II (100), III (250) → Seral I a V (450 a 1750) → Clímax I a V (2200 a 5200). El máximo del curso es de unos 8700 XP.
+- **Recompensas:** `plantilla/fiesta.js` (insignia a color con anillo y candado, confeti, giro, contador, sonido apagado por defecto). Con movimiento reducido no hay confeti ni giro.
+- **Pruebas nuevas:** grupos `x` e `y` de `herramientas/probar_v2.mjs` (misión completa por bloques en 5 anchos, celebración, enlaces de navegación).

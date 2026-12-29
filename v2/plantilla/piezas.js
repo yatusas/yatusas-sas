@@ -10,6 +10,9 @@
   function tiembla(e) { e.classList.remove("tiembla"); void e.offsetWidth; e.classList.add("tiembla"); }
   function boton(texto, clic, sec) { return h("button", { type: "button", class: "boton" + (sec ? " sec" : ""), clic: clic }, texto); }
 
+  // botón con la flecha circular: volver a jugar sin recargar la página
+  function repite(texto, clic, clase) { var b = h("button", { type: "button", class: clase || "boton sec", clic: clic }), s = svg("svg", { viewBox: "0 0 24 24", class: "ico", "aria-hidden": "true" }, b); svg("path", { d: "M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5" }, s); b.append(h("span", {}, texto)); return b; }
+
   function elegir(op, correcta, alResponder) {
     var caja = h("div", { class: "opciones" }), fallos = 0;
     op.forEach(function (t, j) {
@@ -25,7 +28,7 @@
 
   // términos de instrucción del IB: qué pide cada uno (según las separatas del curso)
   var TERMINO = { indica: ["Indica", "Respuesta breve, sin explicar."], explica: ["Explica", "Da las causas y sus efectos, en orden."], evalua: ["Evalúa", "Pesa lo que está a favor y en contra, y concluye."] };
-  function puntosDe(R) { return R.tipo === "marca" ? R.opciones.filter(function (o) { return o.ok; }).length : R.tipo === "clasifica" ? R.items.length : R.tipo === "cadena" ? R.cadena.length : R.tipo === "balance" ? R.favor.length + R.contra.length + 1 : R.pauta.length; }
+  function puntosDe(R) { return R.tipo === "marca" ? R.opciones.filter(function (o) { return o.ok; }).length : R.tipo === "clasifica" ? R.items.length : R.tipo === "completa" ? R.nodos.filter(function (n) { return n.r; }).length : R.tipo === "cadena" ? R.cadena.length : R.tipo === "balance" ? R.favor.length + R.contra.length + 1 : R.pauta.length; }
   function consigna(R) { var T = TERMINO[R.termino], n = puntosDe(R); return h("p", { class: "consigna" }, h("span", { class: "instr instr-" + R.termino }, T[0]), h("span", {}, T[1]), h("span", { class: "valor" }, "[" + n + (n === 1 ? " punto]" : " puntos]"))); }
   function modelo(titulo, texto) { return h("div", { class: "resultado bien", role: "status" }, h("h3", {}, titulo), h("p", { class: "modelo-rot" }, "Respuesta modelo"), h("p", {}, texto)); }
 
@@ -79,6 +82,25 @@
       c.append(op);
     } else if (R.tipo === "clasifica") {
       clasificar(R.items, R.grupos, function () { salida.replaceChildren(resultado(true, "¡Todo en su lugar!")); alTerminar(limpio); });
+    } else if (R.tipo === "completa") { // diagrama con huecos: cada pieza se arrastra (o se toca) hasta su lugar
+      var libres = puntosDe(R), mano = null, ban = h("div", { class: "bandeja completa", role: "group", "aria-label": "Piezas" }), esq = h("ol", { class: "cadena esquema" }, R.nodos.map(function (n) {
+        if (!n.r) return h("li", { class: "dado" }, h("span", { class: "frase" }, n.t));
+        return h("li", {}, h("span", { class: "eslabon" }, n.t), h("button", { type: "button", class: "hueco", "aria-label": n.t + ": falta una pieza", clic: function (ev) { if (mano) poner(mano, ev.currentTarget); else salida.replaceChildren(resultado(false, "Primero elige una pieza", "Tócala y después toca su lugar.")); } }, "?"));
+      })), huecosC = $$(".hueco", esq);
+      var tomar = function (b) { mano = b; $$(".ficha", ban).forEach(function (f) { f.setAttribute("aria-pressed", f === b ? "true" : "false"); }); esq.classList.toggle("esperando", !!b); };
+      var poner = function (b, hu) {
+        var n = R.nodos.filter(function (x) { return x.r; })[huecosC.indexOf(hu)], o = b.pieza; tomar(null);
+        if (o.t !== n.r) { falla(); tiembla(hu); salida.replaceChildren(resultado(false, "Ahí no va", o.por || n.pista)); return; }
+        hu.textContent = o.t; hu.disabled = true; hu.removeAttribute("aria-label"); hu.parentNode.classList.add("puesto"); b.remove(); salida.replaceChildren();
+        if (--libres) { $(".ficha", ban).focus({ preventScroll: true }); return; }
+        ban.remove(); salida.replaceChildren(resultado(true, "¡Diagrama completo!", R.explicacion)); alTerminar(limpio);
+      };
+      mezclar(R.nodos.filter(function (n) { return n.r; }).map(function (n) { return { t: n.r }; }).concat(R.trampas || [])).forEach(function (o) {
+        var b = h("button", { type: "button", class: "ficha", "aria-pressed": "false" }, o.t); b.pieza = o;
+        b.addEventListener("click", function () { if (!b.dataset.solto) tomar(mano === b ? null : b); });
+        arrastrable(b, { empezar: function () { tomar(b); }, destinos: function () { return huecosC.filter(function (x) { return !x.disabled; }); }, soltar: function (x) { poner(b, x); } }); ban.append(b);
+      });
+      c.append(esq, ban);
     } else if (R.tipo === "balance") {
       var concl = h("div", {});
       clasificar(mezclar(R.favor.map(function (t) { return { t: t, g: 0 }; }).concat(R.contra.map(function (t) { return { t: t, g: 1 }; }))), ["A favor", "En contra"], function () {
@@ -157,5 +179,5 @@
   }
 
   window.JUEGOS = {}; // cada plantilla de minijuego (juego-*.js) se registra aquí
-  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, elegir: elegir, reto: reto, abierta: abierta, preguntas: preguntas, hojas: hojas, arrastrable: arrastrable };
+  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, repite: repite, elegir: elegir, reto: reto, abierta: abierta, preguntas: preguntas, hojas: hojas, arrastrable: arrastrable };
 })();

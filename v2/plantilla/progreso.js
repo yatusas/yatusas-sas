@@ -13,7 +13,7 @@
     function dato(a, b) { return h("div", {}, h("dt", {}, a), h("dd", {}, b)); }
     var r = A.racha(), barra = h("span", {});
     c.append(h("dl", { class: "marcas" }, dato("Nivel", n.nombre), dato("XP", String(n.total)), dato("Racha", r + (r === 1 ? " día" : " días")), dato("Hoy", min(dias[6].seg)), dato("Últimos 7 días", min(semana)), dato("En total", min(A.tiempoTotal()))),
-      h("div", { class: "nivel" }, barra), h("p", { class: "ayuda" }, n.sig ? "Te faltan " + (n.sig[1] - n.total) + " XP para el nivel " + n.sig[0] + "." : "Llegaste a la comunidad clímax."));
+      h("div", { class: "nivel" }, barra), h("p", { class: "ayuda" }, A.cerca()));
     barra.style.setProperty("width", (n.sig ? (n.total - n.desde) / (n.sig[1] - n.desde) * 100 : 100) + "%");
 
     // qué reforzar: último quiz por debajo de 60 %
@@ -40,8 +40,8 @@
     }));
     c.append(parte("Minutos por día", g), parte("Avance por tema", anillos));
 
-    var ins = cods.map(function (k) { return [k, k, M[k].i]; }).concat(T.filter(function (t) { return t.d; }).map(function (t) { return ["D" + t.n, "Tema " + t.n, t.d]; }));
-    c.append(parte("Insignias", h("ul", { class: "insignias" }, ins.map(function (x) { var si = A.insignia(x[0]); return h("li", { class: "t" + x[0].replace("D", "")[0] + (si ? " ganada" : "") }, h("span", { class: "sello", "aria-hidden": "true" }, x[1].replace("Tema ", "")), h("span", {}, si ? x[2] : "Por ganar"), h("small", {}, x[1])); }))));
+    var ins = cods.map(function (k) { return [k, k, M[k].i, M[k].n + 4, M[k].d]; }).concat(T.filter(function (t) { return t.d; }).map(function (t) { return ["D" + t.n, "Desafío " + t.n, t.d, 1]; }));
+    c.append(parte("Insignias", h("ul", { class: "insignias" }, ins.map(function (x) { var si = A.insignia(x[0]); return h("li", { class: "t" + x[0].replace("D", "")[0] + (si ? " ganada" : "") }, Fiesta.insignia({ texto: x[0].replace("D", ""), icono: x[4], prog: A.partes(x[0]) / x[3], ganada: !!si }), h("span", {}, x[2]), h("small", {}, x[1] + (si ? " · Ganada" : " · Por desbloquear"))); }))));
 
     var dlg = h("dialog", { class: "confirma", "aria-labelledby": "h-borrar" }, h("h2", { id: "h-borrar" }, "¿Borrar todo tu progreso?"), h("p", {}, "Se borrarán tu XP, insignias, racha y tiempos de este navegador. No se puede deshacer."),
       h("div", { class: "fila" }, h("button", { type: "button", class: "boton sec", clic: function () { dlg.close(); } }, "Conservarlo"), h("button", { type: "button", class: "boton peligro", clic: function () { dlg.close(); A.borrar(); UI.pintarXP(); pintar(); } }, "Borrar todo")));

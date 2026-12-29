@@ -72,7 +72,7 @@ function lector(glosario) {
     return t.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>').replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
   };
   const pal = (s) => sinMarcas(s).split(/\s+/).filter(Boolean).length;
-  function bloques(texto) {
+  function bloques(texto, suelta) { // suelta: cada elemento de una lista con viñetas puede ir en su propia tarjeta
     const L = texto.replace(/\r/g, "").split("\n"), out = [];
     let i = 0, p = [];
     const cierra = () => { if (p.length) { const x = p.join(" "); out.push({ html: `<p>${enLinea(x)}</p>`, n: pal(x), intro: /:$/.test(x) }); p = []; } };
@@ -101,6 +101,7 @@ function lector(glosario) {
       if (/^(-|\d+\.)\s+/.test(t)) {
         cierra(); const ol = /^\d/.test(t), it = [];
         while (i < L.length && /^(-|\d+\.)\s+/.test(L[i].trim())) it.push(L[i++].trim().replace(/^(-|\d+\.)\s+/, ""));
+        if (suelta && !ol) { it.forEach((x) => out.push({ html: `<ul><li>${enLinea(x)}</li></ul>`, n: pal(x), lista: true })); continue; }
         out.push({ html: `<${ol ? "ol" : "ul"}>${it.map((x) => `<li>${enLinea(x)}</li>`).join("")}</${ol ? "ol" : "ul"}>`, n: pal(it.join(" ")), lista: true });
         continue;
       }
@@ -111,10 +112,10 @@ function lector(glosario) {
     return out;
   }
   // reparte los bloques en tarjetas breves (máx. ~105 palabras; tablas y recuadros largos van solos)
-  function tarjetas(texto, max = 105) {
+  function tarjetas(texto, max = 105, suelta = false) {
     const out = []; let act = [], n = 0;
     const corta = () => { if (act.length) out.push(act.map((x) => x.html).join("\n")); act = []; n = 0; };
-    const bs = bloques(texto);
+    const bs = bloques(texto, suelta);
     bs.forEach((b, k) => {
       const previaEsIntro = act.length === 1 && act[0].intro;
       if (act.length && n + b.n > max && !previaEsIntro) {
@@ -188,9 +189,10 @@ ${datos ? `<script type="application/json" id="datos">${JSON.stringify(datos).re
 // ------------------------------------------------------------------ misiones
 // cada reto lleva un término de instrucción y un formato que le corresponde
 function revisaReto(d, r) {
-  const e = (m) => { throw new Error(`reto ${d}: ${m}`); }, F = { indica: ["marca", "clasifica"], explica: ["cadena"], evalua: ["balance"] };
+  const e = (m) => { throw new Error(`reto ${d}: ${m}`); }, F = { indica: ["marca", "clasifica", "completa"], explica: ["cadena"], evalua: ["balance"] };
   if (!F[r.termino]?.includes(r.tipo)) e("término o tipo"); if (!r.pregunta.includes({ indica: "Indica", explica: "Explica", evalua: "Evalúa" }[r.termino])) e("la pregunta no usa su término");
   if (r.tipo === "marca" && (!r.opciones.some((o) => o.ok) || r.opciones.some((o) => !o.ok && !o.por))) e("opciones");
+  if (r.tipo === "completa") { const n = r.nodos.filter((x) => x.r); if (n.length < 2 || n.some((x) => !x.pista) || new Set(n.map((x) => x.r)).size !== n.length || !r.explicacion || (r.trampas ?? []).some((x) => !x.por)) e("completa"); }
   if (r.tipo === "cadena" && (r.cadena.length < 3 || !r.trampas?.length || r.trampas.some((o) => !o.por) || !r.modelo)) e("cadena");
   if (r.tipo === "balance" && (r.favor.length < 2 || r.contra.length < 2 || r.veredictos.filter((v) => v.ok).length !== 1 || r.veredictos.some((v) => !v.ok && !v.por) || !r.modelo)) e("balance");
 }
@@ -217,44 +219,60 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const glos = [...sec.glosario.matchAll(/^-\s+\*\*(.+?)\*\*\s*:\s*(.+)$/gm)].map((m) => ({ t: m[1], d: sinMarcas(m[2]) }));
   const R = lector(glos), url = `mision-${cod.replace(".", "-")}.html`;
   MISIONES[cod] = { url, lema: M.lema };
-  INDICE_MISIONES[cod] = { t: fm.titulo, u: url, i: M.insignia.nombre };
+  INDICE_MISIONES[cod] = { t: fm.titulo, u: url, i: M.insignia.nombre, n: Object.keys(M.retos).length + Object.keys(M.retosBloque ?? {}).length, d: M.insignia.icono };
   for (const m of (sec.diagrama ?? "").matchAll(/^::diagrama\s+(\S+)\s*\|\s*(.+)$/gm)) LEY[m[1]] = sinMarcas(m[2]).trim();
   const usadasM = new Set();
   const pant = []; // pantallas de la misión: {paso, html, id}
-  const add = (paso, html, id, cl = "") => pant.push(`<section class="pantalla ${cl}" data-paso="${paso}" id="${id}" tabindex="-1">${html}</section>`);
+  const add = (paso, html, id, cl = "", b = -1) => pant.push(`<section class="pantalla ${cl}" data-paso="${paso}"${b < 0 ? "" : ` data-bloque="${b}"`} id="${id}" tabindex="-1">${html}</section>`);
 
   // 1 · intro
   const min = [...sec["en-1-minuto"].matchAll(/^-\s+(.+)$/gm)].map((m) => m[1]);
-  add(1, `<div class="portada-mision">${foto(M.portada, { sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Misión ${cod} · Tema ${tema.num} ${esc(tema.titulo)}</p><h1>${esc(fm.titulo)}</h1><p class="lema">${esc(M.lema)}</p><p class="guia">${esc(fm.pregunta_guia)}</p><button type="button" class="boton" data-ir="sig">Empezar la misión ${ico("sig")}</button></div></div>`, "intro", "ancha");
+  add(1, `<div class="portada-mision">${foto(M.portada, { sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Misión ${cod} · Tema ${tema.num} ${esc(tema.titulo)}</p><h1>${esc(fm.titulo)}</h1><p class="lema">${esc(M.lema)}</p><p class="guia">${esc(fm.pregunta_guia)}</p><div class="gana"><span data-gana></span><p>Gana la insignia <span class="rotulo">${esc(M.insignia.nombre)}</span></p></div><button type="button" class="boton" data-ir="sig">Empezar la misión ${ico("sig")}</button></div></div>`, "intro", "ancha");
   add(1, `<h2>La misión en 1 minuto</h2><ol class="minuto">${min.map((x) => `<li>${R.enLinea(x)}</li>`).join("")}</ol>`, "resumen");
   const clase = VIDEOS.find((v) => v.sub === cod && v.tipo === "clase"), cortos = VIDEOS.filter((v) => v.sub === cod && v.tipo === "corto"), puestos = new Set();
   if (clase) { add(1, `<h2>La clase en video</h2>${videoGrande(clase, M.portada)}`, "video"); INDICE.push({ t: `Video: ${clase.titulo}`, c: `Misión ${cod}`, u: `${url}#video`, x: `Clase en video de ${fm.titulo}` }); }
 
   // 2 · teoría en tarjetas breves, con un reto entre ellas
-  let nT = 0; const retos = [];
+  // con «bloques», la teoría se reparte en tramos de 3 o 4 pantallas que terminan en un reto; sin ellos, va seguida
+  let nT = 0; const retos = [], teo = [], tramos = M.bloques, max = M.maximo ?? {};
+  const pon = (clave, html, id) => teo.push({ clave, html, id }), ponReto = (k, r) => { const n = retos.length; retos.push({ ...r, parte: "reto" + n }); pon("reto:" + k, `<div class="reto" data-reto="${n}"><p class="ruta">Reto</p></div>`, `reto-${n + 1}`); };
   const prefijo = (t) => (t.match(/^\d\.\d\.\d+/) ?? [""])[0], limpio = (t) => t.replace(/^\d\.\d\.\d+(–\d\.\d\.\d+)?\s*/, "");
   for (const a of partir(sec.apuntes, 3)) {
-    const k = prefijo(a.titulo); usadasM.add(k); const ts = R.tarjetas(a.texto), id = `t-${slug(a.titulo)}`;
+    const k = prefijo(a.titulo); usadasM.add(k); const ts = R.tarjetas(a.texto, max[k], !!max[k]), id = `t-${slug(a.titulo)}`;
     INDICE.push({ t: limpio(a.titulo), c: `Misión ${cod}`, u: `${url}#${id}`, x: sinMarcas(a.texto).replace(/[|:#>-]+/g, " ").replace(/\s+/g, " ").slice(0, 500) });
     const vs = cortos.filter((v) => enRango(a.titulo, v.apartado)); vs.forEach((v) => puestos.add(v));
     ts.forEach((h, i) => {
       if (vs.length && i === ts.length - 1) h += `<p class="cortos">${vs.map((v) => enlaceVideo(v, "corto", `${ico("ver")}<span>${esc(v.titulo)} · ${dura(v.seg)}</span>`)).join("")}</p>`;
-      const conFoto = i === 0 && M.fotos[k];
-      add(2, `<div class="tarjeta${conFoto ? " con-foto" : ""}"><div class="tarjeta-txt"><p class="ruta">${esc((a.titulo.match(/^[\d.–]+/) ?? [""])[0])}${ts.length > 1 ? ` · ${i + 1} de ${ts.length}` : ""}</p><h2>${esc(limpio(a.titulo))}</h2>${h}</div>${conFoto ? foto(M.fotos[k]) : ""}</div>`, i ? `${id}-${i + 1}` : id); nT++;
+      const kf = M.fotos[`${k}:${i + 1}`] ?? (i === 0 && M.fotos[k]), conFoto = kf; if (M.fotos[`${k}:${i + 1}`]) usadasM.add(`${k}:${i + 1}`);
+      pon(k, `<div class="tarjeta${conFoto ? " con-foto" : ""}"><div class="tarjeta-txt"><p class="ruta">${esc((a.titulo.match(/^[\d.–]+/) ?? [""])[0])}${ts.length > 1 && !tramos ? ` · ${i + 1} de ${ts.length}` : ""}</p><h2>${esc(limpio(a.titulo))}</h2>${h}</div>${conFoto ? foto(kf) : ""}</div>`, i ? `${id}-${i + 1}` : id); nT++;
     });
-    if (M.diagramas[k]) { add(2, `<h2>Míralo en el diagrama</h2>${diagrama(M.diagramas[k])}`, `d-${slug(M.diagramas[k])}`); }
-    if (M.retos[k]) { add(2, `<div class="reto" data-reto="${retos.length}"><p class="ruta">Reto</p></div>`, `reto-${retos.length + 1}`); retos.push(M.retos[k]); }
+    if (M.diagramas[k]) { pon("diagrama:" + k, `<h2>Míralo en el diagrama</h2>${diagrama(M.diagramas[k])}`, `d-${slug(M.diagramas[k])}`); }
+    if (M.retos[k]) ponReto(k, M.retos[k]);
   }
   for (const v of cortos) if (!puestos.has(v)) throw new Error(`${cod}: el video corto ${v.apartado} no tiene apartado`);
   for (const g of ["fotos", "diagramas", "retos"]) for (const k of Object.keys(M[g])) if (!usadasM.has(k)) throw new Error(`${cod}: ${g} apunta a ${k}, que no existe`);
   const fotosCaso = [M.fotoCaso].flat();
   partir(sec["caso-de-estudio"], 3).forEach((caso, q) => { const partesCaso = R.tarjetas(caso.texto, 130), pre = q ? `caso${q + 1}` : "caso", fc = fotosCaso[q];
-  partesCaso.forEach((h, i) => add(2, `<div class="tarjeta${i || !fc ? "" : " con-foto"}"><div class="tarjeta-txt"><p class="ruta">Caso real${partesCaso.length > 1 ? ` · ${i + 1} de ${partesCaso.length}` : ""}</p><h2>${esc(caso.titulo)}</h2>${h}</div>${i || !fc ? "" : foto(fc)}</div>`, i ? `${pre}-${i + 1}` : pre)); });
-  add(2, `<div class="reto" data-memoria><p class="ruta">Repaso</p><h2>Tarjetas de memoria</h2></div>`, "tarjetas");
+  partesCaso.forEach((h, i) => pon(pre, `<div class="tarjeta${i || !fc ? "" : " con-foto"}"><div class="tarjeta-txt"><p class="ruta">Caso real${partesCaso.length > 1 && !tramos ? ` · ${i + 1} de ${partesCaso.length}` : ""}</p><h2>${esc(caso.titulo)}</h2>${h}</div>${i || !fc ? "" : foto(fc)}</div>`, i ? `${pre}-${i + 1}` : pre)); });
+  for (const [k, r] of Object.entries(M.retosBloque ?? {})) ponReto(k, r); // retos nuevos: van después para no cambiar el número de los que ya tienen XP guardado
   // 3 · minijuego, 4 · quiz, 5 · recompensa
-  add(3, `<div class="juego" data-juego><h2>${esc(M.juego.titulo)}</h2><p class="ayuda">${esc(M.juego.ayuda)}</p></div><div class="juego-fin" hidden><h2>${esc(M.juego.titulo_fin)}</h2><p>${esc(M.juego.cierre)}</p>${M.juego.diagrama ? diagrama(M.juego.diagrama) : `<button type="button" class="boton" data-ir="sig">Siguiente ${ico("sig")}</button>`}</div>`, "juego");
-  add(3, `<div class="reto" data-ib><p class="ruta">Pregunta tipo IB</p></div>`, "pregunta-ib");
-  revisaJuego(cod, M.juego); Object.entries(M.retos).forEach(([k, r]) => revisaReto(`${cod} ${k}`, r)); if (!M.ib?.modelo || !["indica", "explica", "evalua"].includes(M.ib.termino)) throw new Error(`${cod}: falta la pregunta tipo IB`);
+  const ponJuego = (b) => add(3, `<div class="juego" data-juego><h2>${esc(M.juego.titulo)}</h2><p class="ayuda">${esc(M.juego.ayuda)}</p></div><div class="juego-fin" hidden><h2>${esc(M.juego.titulo_fin)}</h2><p>${esc(M.juego.cierre)}</p>${M.juego.diagrama ? diagrama(M.juego.diagrama) : `<button type="button" class="boton" data-ir="sig">Siguiente ${ico("sig")}</button>`}</div>`, "juego", "", b);
+  const ponMemoria = (paso) => add(paso, `<div class="reto" data-memoria><p class="ruta">Repaso</p><h2>Tarjetas de memoria</h2></div>`, "tarjetas"), ponIB = (paso) => add(paso, `<div class="reto" data-ib><p class="ruta">Pregunta tipo IB</p></div>`, "pregunta-ib");
+  let datosBloques;
+  if (tramos) {
+    const mal = (m) => { throw new Error(`${cod}: bloques: ${m}`); }, resto = [...teo]; let ult = -1;
+    datosBloques = tramos.map((b, n) => {
+      if (b.juego) { ponJuego(n); return { juego: 1, t: M.juego.titulo }; }
+      const mias = b.pantallas.flatMap((c) => { const [, base, , i] = c.match(/^((?:reto:|diagrama:)?[^:]+)(:(\d+))?$/), todas = teo.filter((x) => x.clave === base), x = i ? [todas[i - 1]] : todas; if (!x[0]) mal(`no existe ${c}`); return x; });
+      for (const x of mias) { const q = resto.indexOf(x); if (q < 0) mal(`${x.id} está repetida`); resto.splice(q, 1); if (!x.clave.startsWith("reto:")) { const o = teo.indexOf(x); if (o < ult) mal(`${x.id} cambia el orden`); ult = o; } }
+      if (mias.length < 3 || mias.length > 4) mal(`«${b.t}» tiene ${mias.length} pantallas`); if (!mias.at(-1).clave.startsWith("reto:")) mal(`«${b.t}» no termina en un reto`);
+      for (const x of mias) add(2, x.html, x.id, "", n);
+      return { t: b.t, parte: retos[+mias.at(-1).id.slice(5) - 1].parte };
+    });
+    if (resto.length) mal("faltan " + resto.map((x) => x.id).join(", ")); if (tramos.filter((b) => b.juego).length !== 1) mal("debe haber un minijuego");
+    ponMemoria(4); ponIB(4);
+  } else { for (const x of teo) add(2, x.html, x.id); ponMemoria(2); ponJuego(-1); ponIB(3); }
+  revisaJuego(cod, M.juego); Object.entries({ ...M.retos, ...M.retosBloque }).forEach(([k, r]) => revisaReto(`${cod} ${k}`, r)); if (!M.ib?.modelo || !["indica", "explica", "evalua"].includes(M.ib.termino)) throw new Error(`${cod}: falta la pregunta tipo IB`);
   add(4, `<div data-quiz><h2>Quiz: tienes 3 intentos</h2></div>`, "quiz");
   const con = [...sec.conexiones.matchAll(/^-\s+\[(\d\.\d)\]\s*(.+)$/gm)];
   add(5, `<div class="premio" data-premio></div><div class="extra"><details><summary>Errores frecuentes</summary>${R.html(sec["errores-frecuentes"])}</details><details><summary>Términos de instrucción</summary>${R.html(sec["terminos-de-instruccion"])}</details><details><summary>Se relaciona con</summary><ul>${con.map((m) => `<li><span class="rotulo">${m[1]}</span> ${R.enLinea(m[2])}</li>`).join("")}</ul></details><details><summary>Fuentes</summary>${R.html(sec.fuentes)}</details></div>`, "recompensa");
@@ -270,13 +288,13 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const PASOS = [["intro", "Intro"], ["teoria", "Teoría"], ["juego", "Juego"], ["quiz", "Quiz"], ["premio", "Recompensa"]];
   fs.mkdirSync(SALIDA, { recursive: true });
   fs.writeFileSync(path.join(SALIDA, url), pagina({
-    titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", "demo", `juego-${M.juego.plantilla}`, "mision"],
-    cuerpo: `<div class="pasos"><ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol><div class="avance"><span data-avance></span></div></div>
+    titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", "fiesta", "demo", `juego-${M.juego.plantilla}`, "mision"],
+    cuerpo: `<div class="pasos"><ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol>${datosBloques ? `<p class="donde" data-donde aria-live="polite"></p><ol class="segmentos">${(() => { let n = 0; const nb = datosBloques.filter((b) => !b.juego).length; return datosBloques.map((b, k) => { const r = b.juego ? `Minijuego: ${b.t}` : `Bloque ${++n} de ${nb}: ${b.t}`; return `<li${b.juego ? ' class="es-juego"' : ""}><button type="button" data-bloque-ir="${k}" data-rotulo="${esc(r)}" title="${esc(r)}" aria-label="${esc(r)}">${b.juego ? ico("juego") : ""}<span><i></i></span></button></li>`; }).join(""); })()}</ol>` : `<div class="avance"><span data-avance></span></div>`}</div>
 <main id="contenido" class="mision">${pant.join("\n")}</main>
-<div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Glosario</span></button><p class="cuenta" data-cuenta aria-live="polite"></p><button type="button" class="boton" data-ir="sig"><span>Siguiente</span>${ico("sig")}</button></div>
+<div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Glosario</span></button>${datosBloques ? "" : `<p class="cuenta" data-cuenta aria-live="polite"></p>`}<button type="button" class="boton" data-ir="sig"><span>Siguiente</span>${ico("sig")}</button></div>
 <dialog class="mochila" aria-labelledby="h-moch"><div class="mochila-cab"><h2 id="h-moch">Glosario de la misión</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">${ico("cerrar")}</button></div><dl>${glos.map((g, i) => `<div id="glosario-${i}" tabindex="-1"><dt>${esc(g.t)}</dt><dd>${esc(g.d)}</dd></div>`).join("")}</dl></dialog>
 <div class="globo" role="status" hidden></div>`,
-    datos: { codigo: cod, titulo: fm.titulo, url, tema: tema.num, retos, juego: M.juego, ib: M.ib, insignia: M.insignia, glosario: glos, memoria: json(RAIZ, "flashcards", `${cod}.json`).map((c) => ({ f: sinMarcas(c.frente), r: sinMarcas(c.reverso) })), quiz: json(RAIZ, "quiz", `${cod}.json`).map((q) => ({ ...q, pregunta: sinMarcas(q.pregunta), opciones: q.opciones.map(sinMarcas), explicacion: sinMarcas(q.explicacion) })) },
+    datos: { codigo: cod, titulo: fm.titulo, url, tema: tema.num, retos, bloques: datosBloques, juego: M.juego, ib: M.ib, insignia: M.insignia, glosario: glos, memoria: json(RAIZ, "flashcards", `${cod}.json`).map((c) => ({ f: sinMarcas(c.frente), r: sinMarcas(c.reverso) })), quiz: json(RAIZ, "quiz", `${cod}.json`).map((q) => ({ ...q, pregunta: sinMarcas(q.pregunta), opciones: q.opciones.map(sinMarcas), explicacion: sinMarcas(q.explicacion) })) },
   }));
   console.log(`${cod}: ${pant.length} pantallas, ${nT} tarjetas de teoría, ${retos.length} retos, ${glos.length} términos`);
 }
@@ -288,7 +306,7 @@ const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria
 <div class="riel-pos" aria-hidden="true"><span></span></div></section>`;
 fs.writeFileSync(path.join(SALIDA, "index.html"), pagina({
   titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio",
-  cuerpo: `<main id="contenido"><section class="bienvenida"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high"><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-2.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
+  cuerpo: `<main id="contenido"><section class="bienvenida"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high"><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-1.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
 <details class="creditos"><summary>Créditos de las fotos</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${credito(`tema-${t.num}`)}</li>`).join("")}</ul></details></main>`,
 }));
 for (const t of TEMAS) {
@@ -307,7 +325,7 @@ for (const [n, D] of Object.entries(DESAFIOS)) {
   const t = TEMAS.find((x) => x.num === +n);
   INDICE.push({ t: `Desafío final: ${D.titulo}`, c: `Tema ${n}`, u: `desafio-${n}.html`, x: D.intro });
   fs.writeFileSync(path.join(SALIDA, `desafio-${n}.html`), pagina({
-    titulo: `Desafío final del tema ${n}: ${D.titulo} · YATUSAS`, desc: D.intro, clase: "p-desafio", tema: t.num, guiones: ["piezas", "demo", "desafio"],
+    titulo: `Desafío final del tema ${n}: ${D.titulo} · YATUSAS`, desc: D.intro, clase: "p-desafio", tema: t.num, guiones: ["piezas", "fiesta", "demo", "desafio"],
     cuerpo: `<main id="contenido" class="mision"><div class="portada-mision" data-intro>${foto(D.portada, { sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Desafío final · Tema ${n} ${esc(t.titulo)}</p><h1>${esc(D.titulo)}</h1><p class="lema">${esc(D.intro)}</p><p class="guia">${D.escenas.length} escenas y 3 hojas. Cada escena con errores te cuesta una hoja.</p><button type="button" class="boton" data-empezar>Aceptar el desafío ${ico("sig")}</button></div></div><div class="desafio" data-desafio hidden></div></main>`,
     datos: { tema: t.num, escenas: D.escenas, cierre: D.cierre, insignia: D.insignia },
   }));
@@ -340,7 +358,7 @@ ${TEMAS.map((t) => `<section class="t${t.num}"><h2>${t.num}. ${esc(t.titulo)}</h
 <p><a class="boton sec" href="https://www.youtube.com/@yatusas" target="_blank" rel="noopener">Ir al canal YATUSAS</a></p></main>`,
 }));
 fs.writeFileSync(path.join(SALIDA, "progreso.html"), pagina({
-  titulo: "Mi progreso · YATUSAS", desc: "Tu nivel, tu racha, tus insignias y lo que te conviene reforzar.", clase: "p-progreso", guiones: ["piezas", "progreso"],
+  titulo: "Mi progreso · YATUSAS", desc: "Tu nivel, tu racha, tus insignias y lo que te conviene reforzar.", clase: "p-progreso", guiones: ["piezas", "fiesta", "progreso"],
   cuerpo: `<main id="contenido" class="progreso" data-progreso><h1>Mi progreso</h1><noscript><p>Activa JavaScript para ver tu progreso.</p></noscript></main>`,
 }));
 console.log(`Glosario: ${terminos.length} términos · Desafíos: ${Object.keys(DESAFIOS).join(", ")}`);

@@ -14,7 +14,7 @@
     return e;
   }
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, premio: premio, cierraVideo: cierraVideo };
+  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, cierraVideo: cierraVideo };
 
   // ---- videos de YouTube: el reproductor (sin cookies) se crea al tocar y se quita al salir
   var tapas = []; // marcos con el reproductor puesto: [marco, tapa]
@@ -35,28 +35,20 @@
     } else { tapas.push([a.parentNode, a]); a.parentNode.replaceChildren(f); f.focus(); }
   });
 
-  // ---- XP en el encabezado
-  var nivelAntes = null;
+  // ---- XP en el encabezado: el contador sube y el aviso dice la meta más cercana
+  var nivelAntes = null, xpAntes = 0, cuenta = 0;
   function pintarXP(mas) {
-    var n = window.Almacen.nivel(), e = $("[data-xp]"); e.textContent = n.nombre + " · " + n.total + " XP";
+    var A = window.Almacen, n = A.nivel(), e = $("[data-xp]"), de = xpAntes; xpAntes = n.total;
+    function pon(v) { e.textContent = n.nombre + (v ? " · " + v + " XP" : ""); }
+    cancelAnimationFrame(cuenta);
+    if (mas && !reducir) { var t0 = performance.now(); (function sube(t) { var k = Math.min(1, Math.max(0, (t - t0) / 700)); pon(Math.round(de + (n.total - de) * k)); if (k < 1) cuenta = requestAnimationFrame(sube); })(t0); } else pon(n.total);
     if (mas) {
-      var sube = nivelAntes && nivelAntes !== n.nombre, a = h("div", { class: "aviso-xp", role: "status" }, (sube ? "¡Subiste a " + n.nombre + "! " : "") + "+" + mas + " XP");
-      D.body.append(a); setTimeout(function () { a.remove(); }, sube ? 3500 : 1600);
+      var sube = nivelAntes && nivelAntes !== n.nombre, a = h("div", { class: "aviso-xp" + (sube ? " nivel-nuevo" : ""), role: "status" }, h("span", { class: "mas" }, "+" + mas + " XP"), h("span", {}, sube ? "¡Subiste a " + n.nombre + "!" : A.cerca()));
+      $$(".aviso-xp").forEach(function (x) { x.remove(); }); D.body.append(a); setTimeout(function () { a.remove(); }, sube ? 4000 : 2800);
+      if (sube && window.Fiesta) window.Fiesta.nivel();
     }
     nivelAntes = n.nombre;
-  }
-  // tarjeta de recompensa, igual en misiones y desafíos
-  function premio(c, o) {
-    var A = window.Almacen, n = A.nivel(), ins = A.insignia(o.codigo), r = A.racha(), barra = h("span", {}), pct = n.sig ? (n.total - n.desde) / (n.sig[1] - n.desde) * 100 : 100;
-    c.replaceChildren(
-      h("div", { class: "medalla" + (ins ? "" : " apagada"), "aria-hidden": "true" }, h("span", {}, o.sello || o.codigo)),
-      h("div", {}, h("h2", {}, ins ? "Insignia: " + o.insignia.nombre : "Tu insignia te espera"), h("p", {}, ins ? o.insignia.texto : o.falta),
-        h("dl", { class: "marcas" }, h("div", {}, h("dt", {}, o.rotulo), h("dd", {}, A.xpDe(o.codigo) + " XP")), h("div", {}, h("dt", {}, "Nivel"), h("dd", {}, n.nombre)), h("div", {}, h("dt", {}, "Racha"), h("dd", {}, r + (r === 1 ? " día" : " días")))),
-        h("div", { class: "nivel" }, barra), h("p", { class: "ayuda" }, n.sig ? "Te faltan " + (n.sig[1] - n.total) + " XP para el nivel " + n.sig[0] + "." : "Llegaste a la comunidad clímax."),
-        h("a", { class: "boton", href: o.boton[0] }, o.boton[1])));
-    requestAnimationFrame(function () { barra.style.setProperty("width", pct + "%"); });
-  }
-  // tiempo de estudio: cuenta cada 10 s solo si la página está a la vista y hubo actividad en los últimos 2 minutos
+  }  // tiempo de estudio: cuenta cada 10 s solo si la página está a la vista y hubo actividad en los últimos 2 minutos
   var temaPag = +D.body.dataset.tema, ultimaAct = Date.now();
   if (temaPag) {
     ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (t) { addEventListener(t, function () { ultimaAct = Date.now(); }, { passive: true }); });
@@ -64,9 +56,14 @@
   }
   pintarXP();
   $$("[data-sub]").forEach(function (a) { var x = window.Almacen.xpDe(a.dataset.sub), i = window.Almacen.insignia(a.dataset.sub); if (x) $(".cam-est", a).textContent = x + " XP" + (i ? " ★" : ""); });
-  var u = window.Almacen.ultimo(), bc = $("[data-continuar]");
-  if (bc && u && /^mision-\d-\d\.html#[\w-]+$/.test(u.url)) { bc.href = u.url; $("span", bc).textContent = "Continuar donde me quedé"; }
-
+  // ---- botón del inicio: la primera vez, misión 1.1; después, el punto exacto donde se quedó (o la misión que sigue, si ya ganó la insignia)
+  (function () {
+    var bc = $("[data-continuar]"), u = window.Almacen.ultimo(), M = window.YTS_MISIONES || {}, m = u && /^mision-(\d)-(\d)\.html#([\w-]+)$/.exec(u.url);
+    if (!bc || !m || !M[m[1] + "." + m[2]]) return;
+    var cod = m[1] + "." + m[2], todas = Object.keys(M).sort(), sig = todas[todas.indexOf(cod) + 1];
+    if (m[3] === "recompensa" && window.Almacen.insignia(cod) && sig) { bc.href = M[sig].u; $("span", bc).textContent = "Continuar: " + sig + " " + M[sig].t; return; }
+    bc.href = u.url; $("span", bc).textContent = "Continuar: " + cod + " " + M[cod].t + (u.donde ? " · " + u.donde : "");
+  })();
   // ---- búsqueda única
   var q = $("#q"), panel = $("#resultados"), busca = $(".busca"), sel = -1;
   var IDX = (window.YTS_INDICE || []).map(function (e) { return { e: e, t: norm(e.t), x: norm(e.x) }; });

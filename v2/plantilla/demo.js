@@ -62,6 +62,11 @@
       [".consigna", "Mira el número de puntos: es la cantidad de respuestas correctas que debes encontrar."],
       [ELIGE, "Toca una respuesta que creas correcta. Sigue hasta encontrarlas todas.", "toca"]
     ],
+    completa: [
+      [".esquema", "Este diagrama tiene partes que faltan: son las que dicen «?»."],
+      [".bandeja .ficha", "Elige una pieza y arrástrala hasta su lugar. También puedes tocar la pieza y luego el «?». La mano solo muestra el gesto: el lugar lo decides tú.", "arrastra", ".hueco:not(:disabled)"],
+      [".esquema", "Si no va ahí, sale una pista. Terminas cuando no queda ningún «?». Puede sobrar una pieza."]
+    ],
     agrupa: [
       [".clasifica li p", "Lee cada frase."],
       [".clasifica .grupos .opcion", "Toca el grupo que le corresponde. Haz lo mismo con todas las frases.", "toca"]

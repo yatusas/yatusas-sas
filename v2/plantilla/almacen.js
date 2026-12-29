@@ -2,8 +2,8 @@
 // Único lugar que sabe dónde se guarda el progreso. Hoy: el navegador. En la fase de cuentas: la base de datos.
 // No guarda datos personales.
 (function () {
-  var CLAVE = "yts2", DEMO = "yts2-demo", memoria = null;
-  function base() { return { xp: {}, insignias: {}, quiz: {}, tiempo: {}, ultimo: null, dias: [] }; }
+  var CLAVE = "yts2", DEMO = "yts2-demo", SON = "yts2-sonido", memoria = null;
+  function base() { return { xp: {}, insignias: {}, quiz: {}, tiempo: {}, ultimo: null, dias: [], pos: {}, fiesta: {} }; }
   function leer() {
     if (memoria) return memoria;
     try { memoria = Object.assign(base(), JSON.parse(localStorage.getItem(CLAVE) || "{}")); } catch (e) { memoria = base(); }
@@ -14,7 +14,8 @@
   function hoy(d) { d = d || new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function haceDias(n) { var d = new Date(); d.setDate(d.getDate() - n); return d; }
   function estudio(a) { if (a.dias.indexOf(hoy()) < 0) a.dias = a.dias.concat(hoy()).slice(-400); }
-  var NIVELES = [["Pionero", 0], ["Seral", 2000], ["Clímax", 6000]];
+  // niveles: el primero se alcanza dentro de la primera misión y cada paso crece poco a poco
+  var NIVELES = [["Pionero I", 0], ["Pionero II", 100], ["Pionero III", 250], ["Seral I", 450], ["Seral II", 700], ["Seral III", 1000], ["Seral IV", 1350], ["Seral V", 1750], ["Clímax I", 2200], ["Clímax II", 2750], ["Clímax III", 3400], ["Clímax IV", 4200], ["Clímax V", 5200]];
 
   window.Almacen = {
     // guarda solo la mejor marca de cada parte: repetir no infla el puntaje. Devuelve los puntos nuevos.
@@ -26,11 +27,24 @@
     },
     xpDe: function (codigo) { var s = leer().xp[codigo] || {}; return Object.keys(s).reduce(function (t, k) { return t + s[k]; }, 0); },
     total: function () { return Object.keys(leer().xp).reduce(function (t, c) { return t + window.Almacen.xpDe(c); }, 0); },
+    partes: function (codigo) { return Object.keys(leer().xp[codigo] || {}).length; }, // partes de la misión ya hechas
     nivel: function () {
       var t = this.total(), i = 0;
-      while (i < 2 && t >= NIVELES[i + 1][1]) i++;
+      while (i < NIVELES.length - 1 && t >= NIVELES[i + 1][1]) i++;
       return { nombre: NIVELES[i][0], total: t, sig: NIVELES[i + 1] || null, desde: NIVELES[i][1] };
     },
+    // la meta siguiente, siempre dicha de cerca: si falta mucho, se cuenta lo avanzado y no lo que falta
+    cerca: function () {
+      var n = this.nivel(); if (!n.sig) return "¡Llegaste a la comunidad clímax!";
+      var f = n.sig[1] - n.total, pct = Math.round((n.total - n.desde) / (n.sig[1] - n.desde) * 100);
+      return f <= 100 ? "¡Te faltan " + f + " XP para " + n.sig[0] + "!" : pct < 10 ? "Tu próximo nivel es " + n.sig[0] + "." : "Ya llevas el " + pct + " % del camino a " + n.sig[0] + ".";
+    },
+    mejor: function (codigo, parte) { return (leer().xp[codigo] || {})[parte]; }, // mejor puntaje de una parte, o undefined
+    // última pantalla vista en cada misión, para volver al mismo bloque
+    pos: function (codigo, id) { var a = leer(); if (id) { a.pos[codigo] = id; guardar(); } return a.pos[codigo] || null; },
+    // celebración pendiente de una insignia recién ganada: (c, true) la deja lista; (c, false) la da por vista
+    fiesta: function (codigo, si) { var a = leer(); if (si !== undefined) { if (si) a.fiesta[codigo] = 1; else delete a.fiesta[codigo]; guardar(); } return !!a.fiesta[codigo]; },
+    sonido: function (si) { try { if (si !== undefined) localStorage.setItem(SON, si ? "1" : "0"); return localStorage.getItem(SON) === "1"; } catch (e) { return false; } }, // apagado por defecto
     racha: function () {
       var d = new Date(), dias = leer().dias, n = 0;
       if (dias.indexOf(hoy(d)) < 0) d.setDate(d.getDate() - 1);

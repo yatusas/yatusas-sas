@@ -12,10 +12,52 @@
     "1.2.9": "1.2-lago",
     "1.2.10": "1.2-hielo_artico",
     "1.2.12": "1.2-eutrofizacion",
-    "1.2.15": "1.2-lobos",
+    "1.2.15:2": "1.2-lobos",
     "1.2.16": "1.2-pradera"
   },
   "diagramas": { "1.2.10": "1.2-retro" },
+  "maximo": { "1.2.15": 62 },
+  "bloques": [
+    { "t": "Qué es un sistema", "pantallas": ["1.2.1", "reto:1.2.1"] },
+    { "t": "Cajas y flechas", "pantallas": ["1.2.3", "1.2.4", "reto:1.2.4"] },
+    { "juego": 1 },
+    { "t": "La Tierra como sistema", "pantallas": ["1.2.5", "1.2.6", "reto:1.2.5"] },
+    { "t": "Lo que frena el cambio", "pantallas": ["1.2.8", "reto:1.2.8"] },
+    { "t": "Lo que acelera el cambio", "pantallas": ["1.2.9", "1.2.10", "diagrama:1.2.10", "reto:1.2.10"] },
+    { "t": "Puntos de inflexión", "pantallas": ["1.2.12", "reto:1.2.12"] },
+    { "t": "Modelos", "pantallas": ["1.2.13", "reto:1.2.13"] },
+    { "t": "Propiedades emergentes", "pantallas": ["1.2.15", "reto:1.2.15"] },
+    { "t": "Resiliencia", "pantallas": ["1.2.16", "reto:1.2.16"] },
+    { "t": "Caso real: la Amazonía y El Niño", "pantallas": ["caso", "reto:caso"] }
+  ],
+  "retosBloque": {
+    "1.2.15": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica qué ocurre en cada nivel cuando se elimina al lobo.",
+      "nodos": [
+        {"t": "Se elimina al lobo, el depredador superior"},
+        {"t": "Ciervos", "r": "Aumentan sin control", "pista": "Ya no hay un depredador que controle su población."},
+        {"t": "Vegetación", "r": "La comen en exceso", "pista": "Piensa en qué comen los ciervos."},
+        {"t": "Comunidades de plantas y aves", "r": "Se simplifican", "pista": "Con la vegetación dañada, la comunidad pierde variedad."},
+        {"t": "Depredadores pequeños, como el zorro", "r": "Ganan terreno", "pista": "Ocupan el espacio que dejó el lobo."}
+      ],
+      "trampas": [{"t": "No cambia nada", "por": "En una cascada trófica, quitar al depredador superior afecta a los niveles inferiores."}],
+      "explicacion": "Es una cascada trófica: el efecto baja de nivel en nivel. Ninguna especie por separado lo produce; aparece por las interacciones."
+    },
+    "caso": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada afirmación sobre El Niño es verdadera o falsa.",
+      "grupos": ["Verdadera", "Falsa"],
+      "items": [
+        {"t": "Se repite cada 2 a 7 años", "g": 0, "por": "Es el intervalo que da la NOAA."},
+        {"t": "Enfría el agua frente al Perú y Ecuador", "g": 1, "por": "Al revés: durante El Niño esa agua se calienta."},
+        {"t": "Trae lluvias intensas a la costa del Perú", "g": 0, "por": "Llegan lluvias intensas e inundaciones."},
+        {"t": "Solo afecta al Perú y a Ecuador", "g": 1, "por": "Otras regiones, como Australia, Indonesia y la India, sufren sequías."}
+      ]
+    }
+  },
   "retos": {
     "1.2.1": {
       "termino": "evalua",
@@ -160,5 +202,6 @@
     "pauta": [["Causa:", "hay menos árboles y, por eso, menos transpiración."], ["Proceso:", "llueve menos y el clima local se vuelve más seco."], ["Proceso:", "hay más incendios y mueren más árboles: es retroalimentación positiva."], ["Efecto:", "la selva pasa a un nuevo estado, más seco y muy difícil de revertir."]],
     "modelo": "Al talar la selva quedan menos árboles que transpiren, y por eso llueve menos. Con un clima más seco hay más incendios y mueren más árboles, lo que reduce otra vez la lluvia: es un bucle de retroalimentación positiva. Si el cambio cruza el punto de inflexión, partes de la selva pasan a un nuevo estado estable, más seco y parecido a una sabana, muy difícil de revertir."
   },
-  "insignia": { "nombre": "Arquitecto de sistemas", "texto": "Sabes armar un ecosistema con almacenamientos y flujos." }
+  "insignia": { "nombre": "Arquitecto de sistemas", "texto": "Sabes armar un ecosistema con almacenamientos y flujos.",
+    "icono": [["M29 38h6v18h-6z", "tronco"], ["M32 5a15 15 0 0 1 13 22a11 11 0 0 1-9 14h-8a11 11 0 0 1-9-14A15 15 0 0 1 32 5z", "hoja"], ["M8 42V22M3 28l5-7 5 7M56 20v20M51 34l5 7 5-7", "flecha"]] }
 }
