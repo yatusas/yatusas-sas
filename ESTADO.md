@@ -93,3 +93,16 @@
 - **Archivos:** `build.mjs` (función `partirPor` y armado de páginas), `plantilla/app.js` (`iniciarLibro`), `plantilla/estilos.css` (sección «modo libro»).
 - **Fuentes recortadas:** `herramientas/subset_fuentes.py` crea WOFF con solo los caracteres del sitio (1,2 MB → 99 KB); los TTF originales siguen en `recursos/fonts`. Evita el salto de diseño (CLS 0,113 → 0).
 - **Revisado:** 27 subtemas × todas sus páginas a 390 y 1440 px en día y noche (1992 vistas) sin desbordes ni errores; las 135 preguntas del quiz, las tarjetas y los 54 diagramas funcionan dentro de las páginas; paso entre subtemas probado. Lighthouse (PageSpeed Insights): subtema 1.2 en celular 100/100/100/100, 6.2 en escritorio 100/100/100/100, inicio 99/100/100/100.
+
+## REDISEÑO GAMIFICADO (versión 2) · pedido del 2026-12-29
+- **Encargo:** 22 cambios (una búsqueda, logo grande, tema claro único, negrita solo en títulos, Source Serif 4 / Source Sans 3, inicio con carrusel, números 1–8, fotos reales, videos, misiones, minijuegos, XP, cuentas, paneles, seguridad). Texto completo en la conversación del 29-12-2026.
+- **Copia de seguridad:** `respaldo_v1/` (local, 250 archivos verificados) y rama `respaldo_v1` en GitHub. No borrarlas.
+- **Fases y frases de aprobación:**
+  - [ ] FASE 0 · Diagnóstico → `diagnostico.md` entregado el 2026-12-29. ⛔ **ESPERA «APROBADO DIAGNÓSTICO».**
+  - [ ] FASE 1 · UX y diseño (`ux/` + prototipo de inicio y misión 1.2). ⛔ «APROBADO DISEÑO».
+  - [ ] FASE 2 · Cuentas y seguridad, en entorno de prueba. ⛔ «APROBADO PLATAFORMA».
+  - [ ] FASE 3 · Gamificación y contenido, de a un tema por vez.
+  - [ ] FASE 4 · Control y publicación.
+- **Propuestas por defecto (si el usuario no dice otra cosa):** Supabase + Cloudflare Workers (cabeceras `_headers`); se mantiene `build.mjs`; solo NM, sin lentes NS; la misión avanza en horizontal, como el modo libro; se puede estudiar y ganar XP sin cuenta.
+- **Pendiente del usuario:** Supabase o Firebase, videos o URL del canal, permiso para pasar a trazos las letras del logo SVG (usa Segoe UI), dominio, responsable de los datos.
+- **No publicar el rediseño antes de la FASE 4.** El sitio público sigue siendo la versión 1.
