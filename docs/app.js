@@ -14,7 +14,7 @@
     return e;
   }
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, premio: premio, cierraVideo: cierraVideo };
+  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, cierraVideo: cierraVideo };
 
   // ---- videos de YouTube: el reproductor (sin cookies) se crea al tocar y se quita al salir
   var tapas = []; // marcos con el reproductor puesto: [marco, tapa]
@@ -27,36 +27,29 @@
     if (!a || !/^[\w-]{11}$/.test(a.dataset.video) || ev.ctrlKey || ev.metaKey || ev.shiftKey || location.protocol === "file:") return; // YouTube no se deja insertar en archivos abiertos con doble clic: se abre en otra pestaña
     ev.preventDefault(); cierraVideo();
     var f = reproductor(a);
-    if (a.hasAttribute("data-corto")) {
-      var d = h("dialog", { class: "video-corto", "aria-label": a.dataset.titulo }, h("div", { class: "video-corto-cab" }, h("p", {}, a.dataset.titulo), h("button", { type: "button", class: "boton sec", clic: function () { d.close(); } }, "Cerrar")), h("div", { class: "video-alto" }, f), h("a", { href: a.href, target: "_blank", rel: "noopener" }, "Abrir en YouTube"));
+    if (a.hasAttribute("data-corto") || a.hasAttribute("data-ventana")) {
+      var ancho = a.hasAttribute("data-ventana");
+      var d = h("dialog", { class: "video-corto" + (ancho ? " ancho" : ""), "aria-label": a.dataset.titulo }, h("div", { class: "video-corto-cab" }, h("p", {}, a.dataset.titulo), h("button", { type: "button", class: "boton sec", clic: function () { d.close(); } }, "Cerrar")), h("div", { class: ancho ? "video-marco" : "video-alto" }, f), h("p", { class: "video-ir" }, a.dataset.mision ? h("a", { class: "boton", href: a.dataset.mision }, "Ir a la misión " + a.dataset.cod) : null, h("a", { href: a.href, target: "_blank", rel: "noopener" }, "Abrir en YouTube")));
       d.addEventListener("close", function () { d.remove(); a.focus({ preventScroll: true }); });
       d.addEventListener("click", function (e) { if (e.target === d) d.close(); });
       D.body.append(d); d.showModal();
     } else { tapas.push([a.parentNode, a]); a.parentNode.replaceChildren(f); f.focus(); }
   });
 
-  // ---- XP en el encabezado
-  var nivelAntes = null;
+  // ---- XP en el encabezado: el contador sube y el aviso dice la meta más cercana
+  var nivelAntes = null, xpAntes = 0, cuenta = 0;
   function pintarXP(mas) {
-    var n = window.Almacen.nivel(), e = $("[data-xp]"); e.textContent = n.nombre + " · " + n.total + " XP";
+    var A = window.Almacen, n = A.nivel(), e = $("[data-xp]"), de = xpAntes; xpAntes = n.total;
+    function pon(v) { e.textContent = n.nombre + (v ? " · " + v + " XP" : ""); }
+    cancelAnimationFrame(cuenta);
+    if (mas && !reducir) { var t0 = performance.now(); (function sube(t) { var k = Math.min(1, Math.max(0, (t - t0) / 700)); pon(Math.round(de + (n.total - de) * k)); if (k < 1) cuenta = requestAnimationFrame(sube); })(t0); } else pon(n.total);
     if (mas) {
-      var sube = nivelAntes && nivelAntes !== n.nombre, a = h("div", { class: "aviso-xp", role: "status" }, (sube ? "¡Subiste a " + n.nombre + "! " : "") + "+" + mas + " XP");
-      D.body.append(a); setTimeout(function () { a.remove(); }, sube ? 3500 : 1600);
+      var sube = nivelAntes && nivelAntes !== n.nombre, a = h("div", { class: "aviso-xp" + (sube ? " nivel-nuevo" : ""), role: "status" }, h("span", { class: "mas" }, "+" + mas + " XP"), h("span", {}, sube ? "¡Subiste a " + n.nombre + "!" : A.cerca()));
+      $$(".aviso-xp").forEach(function (x) { x.remove(); }); D.body.append(a); setTimeout(function () { a.remove(); }, sube ? 4000 : 2800);
+      if (sube && window.Fiesta) window.Fiesta.nivel();
     }
     nivelAntes = n.nombre;
-  }
-  // tarjeta de recompensa, igual en misiones y desafíos
-  function premio(c, o) {
-    var A = window.Almacen, n = A.nivel(), ins = A.insignia(o.codigo), r = A.racha(), barra = h("span", {}), pct = n.sig ? (n.total - n.desde) / (n.sig[1] - n.desde) * 100 : 100;
-    c.replaceChildren(
-      h("div", { class: "medalla" + (ins ? "" : " apagada"), "aria-hidden": "true" }, h("span", {}, o.sello || o.codigo)),
-      h("div", {}, h("h2", {}, ins ? "Insignia: " + o.insignia.nombre : "Tu insignia te espera"), h("p", {}, ins ? o.insignia.texto : o.falta),
-        h("dl", { class: "marcas" }, h("div", {}, h("dt", {}, o.rotulo), h("dd", {}, A.xpDe(o.codigo) + " XP")), h("div", {}, h("dt", {}, "Nivel"), h("dd", {}, n.nombre)), h("div", {}, h("dt", {}, "Racha"), h("dd", {}, r + (r === 1 ? " día" : " días")))),
-        h("div", { class: "nivel" }, barra), h("p", { class: "ayuda" }, n.sig ? "Te faltan " + (n.sig[1] - n.total) + " XP para el nivel " + n.sig[0] + "." : "Llegaste a la comunidad clímax."),
-        h("a", { class: "boton", href: o.boton[0] }, o.boton[1])));
-    requestAnimationFrame(function () { barra.style.setProperty("width", pct + "%"); });
-  }
-  // tiempo de estudio: cuenta cada 10 s solo si la página está a la vista y hubo actividad en los últimos 2 minutos
+  }  // tiempo de estudio: cuenta cada 10 s solo si la página está a la vista y hubo actividad en los últimos 2 minutos
   var temaPag = +D.body.dataset.tema, ultimaAct = Date.now();
   if (temaPag) {
     ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (t) { addEventListener(t, function () { ultimaAct = Date.now(); }, { passive: true }); });
@@ -64,9 +57,14 @@
   }
   pintarXP();
   $$("[data-sub]").forEach(function (a) { var x = window.Almacen.xpDe(a.dataset.sub), i = window.Almacen.insignia(a.dataset.sub); if (x) $(".cam-est", a).textContent = x + " XP" + (i ? " ★" : ""); });
-  var u = window.Almacen.ultimo(), bc = $("[data-continuar]");
-  if (bc && u && /^mision-\d-\d\.html#[\w-]+$/.test(u.url)) { bc.href = u.url; $("span", bc).textContent = "Continuar donde me quedé"; }
-
+  // ---- botón del inicio: la primera vez, misión 1.1; después, el punto exacto donde se quedó (o la misión que sigue, si ya ganó la insignia)
+  (function () {
+    var bc = $("[data-continuar]"), u = window.Almacen.ultimo(), M = window.YTS_MISIONES || {}, m = u && /^mision-(\d)-(\d)\.html#([\w-]+)$/.exec(u.url);
+    if (!bc || !m || !M[m[1] + "." + m[2]]) return;
+    var cod = m[1] + "." + m[2], todas = Object.keys(M).sort(), sig = todas[todas.indexOf(cod) + 1];
+    if (m[3] === "recompensa" && window.Almacen.insignia(cod) && sig) { bc.href = M[sig].u; $("span", bc).textContent = "Continuar: " + sig + " " + M[sig].t; return; }
+    bc.href = u.url; $("span", bc).textContent = "Continuar: " + cod + " " + M[cod].t + (u.donde ? " · " + u.donde : "");
+  })();
   // ---- búsqueda única
   var q = $("#q"), panel = $("#resultados"), busca = $(".busca"), sel = -1;
   var IDX = (window.YTS_INDICE || []).map(function (e) { return { e: e, t: norm(e.t), x: norm(e.x) }; });
@@ -141,6 +139,30 @@
     addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; riel.classList.remove("arrastrando"); });
     riel.addEventListener("click", function (ev) { if (arrastro) { ev.preventDefault(); arrastro = false; } }, true);
     marcar();
+
+    // la tarjeta se eleva y sigue al cursor (máximo 8°), muestra su pregunta y atenúa a las demás. En pantallas táctiles, el primer toque muestra la pregunta y el segundo entra.
+    var puntero = "mouse", viva = null;
+    var vive = function (li) { if (li === viva) return; if (viva) { viva.classList.remove("viva"); ["--rx", "--ry"].forEach(function (v) { viva.style.removeProperty(v); }); } viva = li; if (li) li.classList.add("viva"); riel.classList.toggle("con-viva", !!li); };
+    addEventListener("pointerdown", function (ev) { puntero = ev.pointerType; if (viva && !viva.contains(ev.target)) vive(null); }, true);
+    cartas.forEach(function (li) {
+      li.addEventListener("pointerenter", function (ev) { if (ev.pointerType === "mouse" && x0 === null) vive(li); });
+      li.addEventListener("pointerleave", function (ev) { if (ev.pointerType === "mouse" && viva === li) vive(null); });
+      li.addEventListener("pointermove", function (ev) {
+        if (ev.pointerType !== "mouse" || viva !== li) return; if (arrastro) { vive(null); return; }
+        var r = li.getBoundingClientRect(), a = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), b = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+        li.style.setProperty("--mx", a * 100 + "%"); li.style.setProperty("--my", b * 100 + "%"); if (reducir) return;
+        li.style.setProperty("--ry", ((a - .5) * 16).toFixed(2) + "deg"); li.style.setProperty("--rx", ((.5 - b) * 12).toFixed(2) + "deg");
+      });
+      li.addEventListener("focusin", function () { if ($("a", li).matches(":focus-visible")) vive(li); });
+      li.addEventListener("focusout", function () { if (viva === li) vive(null); });
+      li.addEventListener("click", function (ev) { if (puntero === "touch" && ev.detail && viva !== li) { ev.preventDefault(); vive(li); } });
+    });
+    // entran una tras otra y un reflejo las recorre; se repite al mover el carrusel
+    if (!reducir && "IntersectionObserver" in window) {
+      cartas.forEach(function (li, i) { li.style.setProperty("--n", i % 3); });
+      var ve = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.intersectionRatio >= .3) e.target.classList.add("llega"); else if (!e.isIntersecting) e.target.classList.remove("llega"); }); }, { threshold: [0, .3] });
+      riel.classList.add("animado"); cartas.forEach(function (li) { ve.observe(li); });
+    }
   }
 
   // ---- diagramas: se dibujan al entrar en pantalla y se pueden tocar

@@ -19,14 +19,14 @@
   }
   function fin() {
     UI.pintarXP(Almacen.xp(COD, "desafio", xp));
-    var paso = vidas > 0; if (paso) Almacen.insignia(COD, P.insignia.nombre);
+    var paso = vidas > 0; if (paso && !Almacen.insignia(COD)) Almacen.fiesta(COD, true); if (paso) Almacen.insignia(COD, P.insignia.nombre);
     var premio = h("div", { class: "premio" });
     if (paso) {
       zona.replaceChildren(h("p", { class: "lema reto" }, P.cierre), premio);
-      UI.premio(premio, { codigo: COD, sello: String(P.tema), insignia: P.insignia, rotulo: "En este desafío", falta: "", boton: ["tema-" + P.tema + ".html", "Volver al tema " + P.tema] });
+      Fiesta.premio(premio, { codigo: COD, sello: String(P.tema), insignia: P.insignia, rotulo: "En este desafío", falta: "", extra: Z.repite("Jugar de nuevo", empezar), boton: ["tema-" + P.tema + ".html", "Volver al tema " + P.tema] });
     } else {
       zona.replaceChildren(h("div", { class: "quiz-fin" }, Z.hojas(0), h("h2", { tabindex: "-1" }, "Se cayeron tus 3 hojas"), h("p", {}, "Llegaste a la escena " + n + " de " + N + " y ganaste " + xp + " XP. Repasa las misiones o inténtalo otra vez."),
-        h("div", { class: "fila" }, Z.boton("Intentar otra vez", empezar), h("a", { class: "boton sec", href: "tema-" + P.tema + ".html" }, "Repasar las misiones"))));
+        h("div", { class: "fila" }, Z.repite("Jugar de nuevo", empezar), h("a", { class: "boton sec", href: "tema-" + P.tema + ".html" }, "Repasar las misiones"))));
     }
     arriba(); var t = $("h2", zona); t.setAttribute("tabindex", "-1"); t.focus({ preventScroll: true });
   }
