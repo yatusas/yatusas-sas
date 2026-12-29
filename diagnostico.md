@@ -2,6 +2,15 @@
 
 Fecha: 29-12-2026. En esta fase no se cambió nada del sitio.
 
+> **Decisión del usuario (29-12-2026): el inicio de sesión se deja para el final**, con una base de datos de usuarios y contraseñas. Orden nuevo de las fases:
+>
+> 1. **Diseño:** carpeta `ux/` y prototipo del inicio y de la misión 1.2.
+> 2. **Misiones y contenido**, de a un tema por vez. El XP, las insignias, la racha, el tiempo de estudio y el panel «Mi progreso» funcionan sin cuenta y se guardan en el navegador de cada estudiante.
+> 3. **Control y publicación** sin cuentas, con las cabeceras de seguridad.
+> 4. **Cuentas (al final):** usuarios y contraseñas, base de datos, panel del docente, aviso de privacidad y pruebas de seguridad de esa parte.
+>
+> Donde este documento diga «fase 2» para Supabase, cuentas o privacidad, léase «fase 4». Las decisiones 1 y 6 de la sección 8 esperan hasta entonces.
+
 ## 1. Lo principal
 
 - El contenido está completo y se conserva: 27 subtemas, 482 términos, 54 diagramas, 135 preguntas y 388 tarjetas. Cambia la forma, no la teoría.

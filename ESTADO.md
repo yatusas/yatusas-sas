@@ -100,9 +100,10 @@
 - **Fases y frases de aprobación:**
   - [ ] FASE 0 · Diagnóstico → `diagnostico.md` entregado el 2026-12-29. ⛔ **ESPERA «APROBADO DIAGNÓSTICO».**
   - [ ] FASE 1 · UX y diseño (`ux/` + prototipo de inicio y misión 1.2). ⛔ «APROBADO DISEÑO».
-  - [ ] FASE 2 · Cuentas y seguridad, en entorno de prueba. ⛔ «APROBADO PLATAFORMA».
-  - [ ] FASE 3 · Gamificación y contenido, de a un tema por vez.
-  - [ ] FASE 4 · Control y publicación.
+  - **Orden cambiado por el usuario (2026-12-29): «el logeo … lo haremos al último», con base de datos de usuarios y contraseñas.**
+  - [ ] FASE 2 (antes 3) · Gamificación y contenido, de a un tema por vez; progreso y «Mi progreso» guardados en el navegador, con el almacenamiento aislado para conectarlo luego a la base de datos.
+  - [ ] FASE 3 (antes 4) · Control y publicación sin cuentas, con cabeceras de seguridad.
+  - [ ] FASE 4 (antes 2) · Cuentas, base de datos, panel del docente, privacidad y su seguridad. ⛔ «APROBADO PLATAFORMA».
 - **Propuestas por defecto (si el usuario no dice otra cosa):** Supabase + Cloudflare Workers (cabeceras `_headers`); se mantiene `build.mjs`; solo NM, sin lentes NS; la misión avanza en horizontal, como el modo libro; se puede estudiar y ganar XP sin cuenta.
 - **Pendiente del usuario:** Supabase o Firebase, videos o URL del canal, permiso para pasar a trazos las letras del logo SVG (usa Segoe UI), dominio, responsable de los datos.
-- **No publicar el rediseño antes de la FASE 4.** El sitio público sigue siendo la versión 1.
+- **No publicar el rediseño antes de la fase de control y publicación (FASE 3 nueva).** El sitio público sigue siendo la versión 1.
