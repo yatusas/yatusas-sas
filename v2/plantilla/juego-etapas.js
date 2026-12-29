@@ -16,7 +16,7 @@
     edificio: function (p) { ruta(p, "M-15 0V-74H15V0z", "#8FA3B0"); for (var i = 0; i < 5; i++) ruta(p, "M-9 " + (-66 + i * 13) + "h6v6h-6zM3 " + (-66 + i * 13) + "h6v6h-6z", "#FFF3C4"); },
     fabrica: function (p) { ruta(p, "M-30 0V-24L-14-34V-24L2-34V-24L18-34V-24H30V0z", "#7C8791"); ruta(p, "M16-24V-62H27V-24z", "#5F6A74"); },
     humo: function (p) { circulos(p, [[0, 0, 9, "#6B7280"], [11, -11, 12, "#838A95"], [27, -21, 15, "#9CA3AF"]]); },
-    nube: function (p) { circulos(p, [[-18, 0, 14, "#fff"], [0, -8, 19, "#fff"], [19, 0, 15, "#fff"]]); ruta(p, "M-26 12H28V2H-26z", "#fff"); },
+    nube: function (p, c) { c = c || "#fff"; circulos(p, [[-18, 0, 14, c], [0, -8, 19, c], [19, 0, 15, c]]); ruta(p, "M-26 12H28V2H-26z", c); },
     lluvia: function (p) { ruta(p, "M-20 0l-5 15M-6 0l-5 15M8 0l-5 15M22 0l-5 15", "none", "#2563EB", 3); },
     pez: function (p) { ruta(p, "M-15 0Q0-13 15 0Q0 13-15 0zM13 0L24-8V8z", "#E07A2F"); circulos(p, [[-8, -2, 2, "#15303D"]]); },
     pezmuerto: function (p) { ruta(p, "M-15 0Q0-12 15 0Q0 12-15 0zM13 0L24-8V8z", "#B8C2C7"); ruta(p, "M-11-4l5 5M-6-4l-5 5", "none", "#15303D", 1.6); },

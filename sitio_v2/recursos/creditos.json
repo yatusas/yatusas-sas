@@ -1938,6 +1938,496 @@
   "w": 1023,
   "h": 643
  },
+ "7.1-abeja": {
+  "alt": "Abeja sobre una flor",
+  "autor": "John Severns (Severnjc)",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:European_honey_bee_extracts_nectar.jpg",
+  "w": 1280,
+  "h": 1011
+ },
+ "7.1-uluru": {
+  "alt": "Uluru, una gran roca rojiza en Australia",
+  "autor": "Dietmar Rabich",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Petermann_Ranges_(AU),_Uluru-Kata_Tjuta_National_Park,_Uluru,_Kuniya_Walk_--_2019_--_3636.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "7.1-castano": {
+  "alt": "Árbol de castaña de la Amazonía",
+  "autor": "Richard N Horne",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_brazil_nut_tree_near_Manus_Brazil.jpg",
+  "w": 973,
+  "h": 1280
+ },
+ "7.1-selva": {
+  "alt": "Selva de Tambopata",
+  "autor": "Frans-Banja Mulder",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Tambopata_-_panoramio_-_Frans-Banja_Mulder_(6).jpg",
+  "w": 900,
+  "h": 506
+ },
+ "7.1-juncos": {
+  "alt": "Lecho de juncos junto al agua",
+  "autor": "Dominicus Johannes Bergsma.",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Langweerderwielen_(Langwarder_Wielen)_in_de_mist._01-04-2026._(d.j.b.)_08.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.1-turba": {
+  "alt": "Bloques de turba apilados para secarse",
+  "autor": "Michal Klajban",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_peat_bog_below_the_top_of_Doune_Hill,_Luss_Hills,_Scotland.jpg",
+  "w": 1280,
+  "h": 795,
+  "pie": "Turba puesta a secar."
+ },
+ "7.1-fuji": {
+  "alt": "Monte Fuji con nieve en la cima",
+  "autor": "Stjepko Krehula",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_2023-03-07.jpg",
+  "w": 1280,
+  "h": 721
+ },
+ "7.1-litio": {
+  "alt": "Pozas de litio en el salar de Atacama",
+  "autor": "Francesco Mocellin",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Salar_de_Atacama.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "7.1-plastico": {
+  "alt": "Residuos plásticos en la orilla",
+  "autor": "Ivan Radic",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Plastic_bottles_polluting_the_river_(51172162326).jpg",
+  "w": 1280,
+  "h": 959
+ },
+ "7.1-haiti": {
+  "alt": "Frontera entre Haití, casi sin bosque, y la República Dominicana, vista desde el espacio",
+  "autor": "NASA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Haiti_deforestation.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.1-mineria2": {
+  "alt": "Minería de oro en un río",
+  "autor": "Forest Service Alaska Region, USDA",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/58184989@N07/8183089237",
+  "w": 1024,
+  "h": 683
+ },
+ "7.2-eolica": {
+  "alt": "Turbinas eólicas en el mar",
+  "autor": "Original:  Andy Dingley; Edit:  Muhammad",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Barrow_Offshore_wind_turbines_NR.jpg",
+  "w": 1280,
+  "h": 944
+ },
+ "7.2-geotermia": {
+  "alt": "Central geotérmica con columnas de vapor",
+  "autor": "QFSE Media",
+  "licencia": "CC BY-SA 3.0 nz",
+  "url": "https://commons.wikimedia.org/wiki/File:Wairakei_Geothermal_Power_Station-5833.jpg",
+  "w": 600,
+  "h": 900
+ },
+ "7.2-carbon": {
+  "alt": "Mina de carbón a cielo abierto",
+  "autor": "Petar Milošević",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Komatsu_bulldozer_pushing_coal_in_Power_plant_Ljubljana_(winter_2017).jpg",
+  "w": 1280,
+  "h": 701
+ },
+ "7.2-tierras_raras": {
+  "alt": "Mina de tierras raras vista desde el espacio",
+  "autor": "NASA Earth Observatory",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Baiyunebo_ast_2006181.jpg",
+  "w": 720,
+  "h": 480
+ },
+ "7.2-gasoducto": {
+  "alt": "Tubería de gas",
+  "autor": "Vuo",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Nord_Stream_pipe_in_Kotka.jpg",
+  "w": 1280,
+  "h": 876
+ },
+ "7.2-bombeo": {
+  "alt": "Embalse alto de una central de bombeo",
+  "autor": "Z22",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Bath_County_Pumped_Storage_Station.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.2-led": {
+  "alt": "Calle iluminada con luces LED",
+  "autor": "John Goldsmith",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Odd_one_out,_LED_streetlight_-_geograph.org.uk_-_2707148.jpg",
+  "w": 1280,
+  "h": 961
+ },
+ "7.2-texas": {
+  "alt": "Imagen nocturna de Texas durante el apagón de 2021",
+  "autor": "NOAA",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:NOAA-20_Views_Power_Outages_across_Texas_(NESDIS_2021-02-17).gif",
+  "w": 884,
+  "h": 524
+ },
+ "7.3-reciclaje": {
+  "alt": "Contenedores de colores para separar residuos",
+  "autor": "CEphoto, Uwe Aranas",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Singapore_Recycling-bins-01.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "7.3-electronica": {
+  "alt": "Montón de aparatos electrónicos desechados",
+  "autor": "Reconrabbit",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Keyboards_and_mice_in_pile_of_ewaste.jpg",
+  "w": 1280,
+  "h": 964
+ },
+ "7.3-vertedero": {
+  "alt": "Planta donde se separan residuos",
+  "autor": "Igor123121",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Garbage_dump_Barycz,_sorting_plant,_Barycz,_Krak%C3%B3w,_Poland.jpg",
+  "w": 1280,
+  "h": 732
+ },
+ "7.3-comida": {
+  "alt": "Alimentos tirados en el contenedor de un supermercado",
+  "autor": "KVDP (talk)",
+  "licencia": "dominio público",
+  "url": "https://commons.wikimedia.org/wiki/File:Supermarket_dumpster.jpg",
+  "w": 1231,
+  "h": 1280
+ },
+ "7.3-mbeubeuss": {
+  "alt": "Botadero de Mbeubeuss, en Senegal",
+  "autor": "Alweaver2",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Mbeubeusse,_trash_dump_Dakar,_Senegal.JPG",
+  "w": 1280,
+  "h": 960
+ },
+ "7.3-bolsas": {
+  "alt": "Bolsas de plástico",
+  "autor": "TooHotToHandle at English Wikipedia",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_reusable_shopping_bag.JPG",
+  "w": 1084,
+  "h": 1280
+ },
+ "7.3-rio": {
+  "alt": "Río Kissimmee, restaurado con sus curvas",
+  "autor": "JaxStrong",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Kissimmee_River_Restoration_4.jpg",
+  "w": 1022,
+  "h": 753
+ },
+ "7.3-incinerador": {
+  "alt": "Planta de Copenhague que quema residuos para producir energía",
+  "autor": "kallerna",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Amager_Bakke_Copenhagen_1.jpg",
+  "w": 1280,
+  "h": 903,
+  "pie": "Planta de residuos para energía, Copenhague."
+ },
+ "7.3-botellas": {
+  "alt": "Máquina que recibe botellas usadas",
+  "autor": "Ka23 13",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Reverse_vending_machine_20241013_181021.jpg",
+  "w": 1280,
+  "h": 1280
+ },
+ "7.3-compost": {
+  "alt": "Restos orgánicos convertidos en compost",
+  "autor": "Quadell",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Worm_composting_2.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "7.3-agbogbloshie": {
+  "alt": "Zona de residuos electrónicos en Agbogbloshie",
+  "autor": "Muntaka Chasant",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Agbogbloshie,_Ghana_2019.jpg",
+  "w": 1280,
+  "h": 740
+ },
+ "d7-solar": {
+  "alt": "Paneles solares al aire libre",
+  "autor": "Σ64",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Solar_Sharing_Power_Plant_in_Kamisu,_Ibaraki_01.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.1-multitud": {
+  "alt": "Calle llena de personas",
+  "autor": "McKay Savage from London, UK",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:India_-_Sights_%26_Culture_-_002_-_crowd_shopping_(342046315).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.1-bebe": {
+  "alt": "Bebé recién nacido",
+  "autor": "Ernest F",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:HumanNewborn.JPG",
+  "w": 1280,
+  "h": 871
+ },
+ "8.1-ancianos": {
+  "alt": "Personas mayores",
+  "autor": "Jules Verne Times Two",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sleeping_elderly_man_sitting_on_a_park_bench_under_an_umbrella,_Alameda_Afonso_Henriques,_Lisbon,_Portugal_julesvernex2.jpg",
+  "w": 1183,
+  "h": 1280
+ },
+ "8.1-censo": {
+  "alt": "Una persona responde al censo",
+  "autor": "Vugon kumar",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Digital_Census_Bangladesh_2022_Enumerator_Self_Portrait.jpg",
+  "w": 957,
+  "h": 1280
+ },
+ "8.1-aeropuerto": {
+  "alt": "Viajeros en un aeropuerto",
+  "autor": "HuangWending18072009",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:International_Arrivals_Hall,_Islamabad_Airport,_Pakistan.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "8.1-escuela": {
+  "alt": "Estudiantes en clase",
+  "autor": "Amuzujoe",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:School_Girl_Ghana.jpg",
+  "w": 1280,
+  "h": 855
+ },
+ "8.1-ninos": {
+  "alt": "Niños en las dunas de Níger",
+  "autor": "Vincent van Zeijst",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Niger,_Niamey,_Dunes_(16),_children.jpg",
+  "w": 1280,
+  "h": 850
+ },
+ "8.1-vacunacion": {
+  "alt": "Vacunación en un centro de salud",
+  "autor": "CDC Global",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:A_young_child_receives_oral_polio_vaccine_dose_(34692992936).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.1-japon": {
+  "alt": "Persona mayor en Japón",
+  "autor": "Adam Jones from Kelowna, BC, Canada",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Elderly_Woman_in_Street_-_Sapporo_-_Hokkaido_-_Japan_(47971119516).jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "8.2-paris": {
+  "alt": "París vista desde arriba",
+  "autor": "Figure",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rue_Scribe_-_Haussmann_Boulevard_from_Lafayette_top_-_panoramio.jpg",
+  "w": 768,
+  "h": 1024
+ },
+ "8.2-zorro": {
+  "alt": "Zorro en una ciudad",
+  "autor": "Alexis Lours",
+  "licencia": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Red_Fox_drinking_from_a_lake_in_Gennevilliers,_France.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.2-barcelona": {
+  "alt": "Manzanas del Eixample de Barcelona vistas desde el aire",
+  "autor": "Ron Cogswell",
+  "licencia": "CC BY 2.0",
+  "url": "https://www.flickr.com/photos/22711505@N05/54221466543",
+  "w": 1023,
+  "h": 564
+ },
+ "8.2-shenzhen": {
+  "alt": "Rascacielos de Shenzhen",
+  "autor": "Fumikas Sagisavas",
+  "licencia": "CC0",
+  "url": "https://commons.wikimedia.org/wiki/File:Skyline_in_Shenzhen_(20250327).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.2-barriada": {
+  "alt": "Viviendas en una ladera de la ciudad",
+  "autor": "Alex Proimos from Sydney, Australia",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Living_on_the_Hill_(6930302381).jpg",
+  "w": 1024,
+  "h": 555
+ },
+ "8.2-suburbios": {
+  "alt": "Suburbio de casas bajas visto desde el aire",
+  "autor": "Michael Coghlan from Adelaide, Australia",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Suburban_Sprawl_(12845587073).jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.2-atasco": {
+  "alt": "Autos detenidos en un atasco",
+  "autor": "Jim.henderson",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Congestion_pricing_cameras_9th_Av_2023_jeh.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.2-brasilia": {
+  "alt": "Brasilia, capital planificada",
+  "autor": "Mariordo (Mario Roberto Duran Ortiz)",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:BSB_02_2013_Eixo_Monumental_5884.JPG",
+  "w": 1280,
+  "h": 386
+ },
+ "8.2-copenhague": {
+  "alt": "Ciclistas en Copenhague",
+  "autor": "Tony Webster from Brooklyn, New York",
+  "licencia": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Copenhagen_Cyclists_(19200075809).jpg",
+  "w": 1280,
+  "h": 595
+ },
+ "8.2-techo_verde": {
+  "alt": "Techo cubierto de plantas",
+  "autor": "Skasnl - groendakmaterialen.nl",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Green_roof_tray.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.2-pelicanos": {
+  "alt": "Pelícanos en la costa",
+  "autor": "Diego Delso",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Pel%C3%ADcano_peruano_(Pelecanus_thagus),_puerto_de_Paracas,_Per%C3%BA,_2015-07-29,_DD_05.JPG",
+  "w": 1280,
+  "h": 897
+ },
+ "8.3-trafico": {
+  "alt": "Tráfico intenso en una avenida",
+  "autor": "citytransportinfo",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/47739225@N08/25211188368",
+  "w": 1024,
+  "h": 576
+ },
+ "8.3-delhi": {
+  "alt": "Delhi cubierta de smog",
+  "autor": "Sumita Roy Dutta",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Low_visibility_due_to_Smog_at_New_Delhi_Railway_station_31st_Dec_2017_after_9AM_DSCN8829_1.jpg",
+  "w": 1280,
+  "h": 875
+ },
+ "8.3-liquen": {
+  "alt": "Líquenes sobre una rama",
+  "autor": "Ranti Anisa",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Usnea_-_The_Beard_Lichens.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.3-bicis": {
+  "alt": "Bicicletas en una ciudad",
+  "autor": "Mikael Colville-Andersen",
+  "licencia": "CC0",
+  "url": "https://www.flickr.com/photos/96425387@N00/544382860",
+  "w": 1024,
+  "h": 739
+ },
+ "8.3-central": {
+  "alt": "Central eléctrica con chimeneas",
+  "autor": "Corey Coyle",
+  "licencia": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Maxi_MD_Range_Crane_and_Charter_Street_plant_Smoke_Stack_-_panoramio.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "8.3-bosque_acido": {
+  "alt": "Bosque dañado por la lluvia ácida",
+  "autor": "SquareWave",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:MountMitchell.jpg",
+  "w": 1280,
+  "h": 853
+ },
+ "8.3-lago_cal": {
+  "alt": "Aplicación de caliza en un lago",
+  "autor": "Liming Xuu",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Lake_reflrction.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ "8.3-lima_smog": {
+  "alt": "Lima cubierta por aire gris",
+  "autor": "Serious Cat",
+  "licencia": "CC BY-SA 2.0",
+  "url": "https://www.flickr.com/photos/9567466@N05/8283239369",
+  "w": 1024,
+  "h": 580
+ },
+ "8.3-escape": {
+  "alt": "Tubo de escape de un vehículo",
+  "autor": "Gyre",
+  "licencia": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Smokestack_in_Detroit.jpg",
+  "w": 1280,
+  "h": 960
+ },
+ "d8-lima": {
+  "alt": "Huerto urbano",
+  "autor": "Rhododendrites",
+  "licencia": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rooftop_farm_at_the_Essex_(65787p).jpg",
+  "w": 952,
+  "h": 1280
+ },
  "1.2-amazonia": {
   "alt": "Vista aérea de la selva amazónica atravesada por un río",
   "autor": "lubasi",

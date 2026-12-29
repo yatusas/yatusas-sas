@@ -101,7 +101,7 @@
   - [x] FASE 0 · Diagnóstico → `diagnostico.md`. «APROBADO DIAGNÓSTICO» recibido el 2026-12-29 (autoriza las descargas gratuitas de su sección 9).
   - [x] FASE 1 · UX y diseño: entregada; «APROBADO DISEÑO» recibido el 2026-12-29. Abrir `ux/index.html` (mapa, flujos, bocetos, sistema de diseño, capturas) y `ux/prototipo/index.html`.
   - **Orden cambiado por el usuario (2026-12-29): «el logeo … lo haremos al último», con base de datos de usuarios y contraseñas.**
-  - [ ] **EN CURSO. Tema 1 aprobado («Aprobado, sigue al 2»). Tema 2 terminado el 2026-12-29, con los retos tipo IB aplicados desde el tema 1; aprobado. El usuario dijo «termina hasta el tema 8» (2026-12-29): seguir con los temas 3–8 de corrido, sin pedir aprobación entre temas.** FASE 2 (antes 3) · Gamificación y contenido, de a un tema por vez; progreso y «Mi progreso» guardados en el navegador, con el almacenamiento aislado para conectarlo luego a la base de datos.
+  - [ ] **TEMAS 1–8 TERMINADOS el 2026-12-29; espera la revisión del usuario para pasar a la FASE 3. Tema 1 aprobado («Aprobado, sigue al 2»). Tema 2 terminado el 2026-12-29, con los retos tipo IB aplicados desde el tema 1; aprobado. El usuario dijo «termina hasta el tema 8» (2026-12-29): seguir con los temas 3–8 de corrido, sin pedir aprobación entre temas.** FASE 2 (antes 3) · Gamificación y contenido, de a un tema por vez; progreso y «Mi progreso» guardados en el navegador, con el almacenamiento aislado para conectarlo luego a la base de datos.
   - [ ] FASE 3 (antes 4) · Control y publicación sin cuentas, con cabeceras de seguridad.
   - [ ] FASE 4 (antes 2) · Cuentas, base de datos, panel del docente, privacidad y su seguridad. ⛔ «APROBADO PLATAFORMA».
 - **Propuestas por defecto (si el usuario no dice otra cosa):** Supabase + Cloudflare Workers (cabeceras `_headers`); se mantiene `build.mjs`; solo NM, sin lentes NS; la misión avanza en horizontal, como el modo libro; se puede estudiar y ganar XP sin cuenta.
@@ -109,7 +109,7 @@
 - **No publicar el rediseño antes de la fase de control y publicación (FASE 3 nueva).** El sitio público sigue siendo la versión 1.
 - **Cómo está hecha la versión 2 (carpeta `v2/`, no toca la versión 1):**
   - `v2/construir.mjs` lee el mismo `contenido/`, `quiz/`, `flashcards/` y `diagramas/`, y genera `sitio_v2/` (abrir `sitio_v2/index.html`). `ux/prototipo/` queda como registro del diseño aprobado. Avisa si falta alguna frase del contenido original, si hay enlaces rotos o código en línea.
-  - `v2/misiones/<código>.json` = lo único que se escribe por subtema: lema, fotos, retos, minijuego, pregunta tipo IB (`ib`) e insignia. Existen 1.1–1.3 y 2.1–2.5. `v2/desafios/<tema>.json` = desafío final (existen 1 y 2).
+  - `v2/misiones/<código>.json` = lo único que se escribe por subtema: lema, fotos, retos, minijuego, pregunta tipo IB (`ib`) e insignia. Existen las 27. `v2/desafios/<tema>.json` = desafío final (existen los 8).
   - `v2/plantilla/`: `estilos.css`, `app.js` (búsqueda, carrusel, diagramas, tiempo de estudio, recompensa), `piezas.js` (retos, arrastrar, hojas), `juego-*.js` (una plantilla por archivo: `arma-el-sistema`, `clasifica`, `decide`, `recaptura`, `piramide`, `bioma`, `sucesion`; cada página carga solo la suya), `mision.js`, `desafio.js`, `progreso.js`, `glosario.js`, `almacen.js` (único archivo que guarda progreso; ahí se conectará la base de datos).
   - `herramientas/recursos_v2.py`: fuentes recortadas, fotos en WebP y `creditos.json`. Repetirlo al agregar fotos o caracteres nuevos.
   - `v2/ux.mjs` genera `ux/index.html`. `herramientas/probar_v2.ps1` construye y prueba todo en 10 grupos, de dos en dos porque más a la vez satura el equipo (corta a los 100 s: correrlo por partes, `-grupos c,a,i`, `-grupos j,b,d` y `-grupos e,f,g,h`; un grupo SIN TERMINAR no cuenta como aprobado, con el Chrome instalado y una política de seguridad estricta).
@@ -129,4 +129,16 @@
   - Temas 1 y 2: 59 retos (24 indica, 25 explica, 10 evalúa), 8 preguntas abiertas y 16 escenas de desafío (6, 6 y 4). El quiz queda como estaba.
 - **Tema 2 (2026-12-29):** 2.1 captura y recaptura de escarabajos (insignia «Ojo de campo»), 2.2 pirámide de energía y mercurio («Rastro de energía»), 2.3 arma el ciclo del carbono («Pulso del carbono»), 2.4 mueve temperatura y lluvia («Brújula de biomas»), 2.5 haz crecer el bosque («Memoria del bosque»). Desafío «El humedal que ardió» (caso inventado, insignia «Ecosistema vivo»).
   - Prueba final: 1475 vistas en 5 anchos, 0 problemas. Se añadió un control de palabras partidas en los títulos (encontrado a ojo en 2.3 y corregido).
-- **Siguiente (tras la aprobación del tema 2):** tema 3, con el mismo formato de retos tipo IB. Los videos esperan los enlaces del usuario.
+- **Temas 3–8 (2026-12-29), de corrido por pedido del usuario.** Cada misión: teoría original, retos tipo IB, minijuego, diagrama, pregunta abierta, quiz e insignia; cada tema, un desafío final de 8 escenas. Todos los lugares de los juegos y desafíos son inventados y lo dicen.
+  - Tema 3: 3.1 «El ave y los escarabajos», 3.2 «Alerta de especies», 3.3 «Diseña la reserva». Desafío «El valle de las aves perdidas».
+  - Tema 4: 4.1 «Arma el ciclo del agua», 4.2 «Agua para Puerto Seco», 4.3 «Capitanía de la pesca», 4.4 «El lago que se volvió verde». Desafío «La bahía de Puerto Arena».
+  - Tema 5: 5.1 «Arma el sistema del suelo», 5.2 «La chacra de Quebrada Honda». Desafío «La última cosecha de Loma Alta».
+  - Tema 6: 6.1 «Ponle atmósfera al planeta», 6.2 «¿Acelera o frena?», 6.3 «Plan climático de Costa Clara», 6.4 «El escudo invisible». Desafío «La cumbre de las islas Nube».
+  - Tema 7: 7.1 «El banco de la naturaleza», 7.2 «Luz para Villa Brisa», 7.3 «El barrio que cambió su basura». Desafío «El valle de las tres decisiones».
+  - Tema 8: 8.1 «Cien años en Valverde», 8.2 «La ciudad de Puerto Olivo», 8.3 «El humo que viaja». Desafío «La alcaldía por un día».
+  - Total de las 27 misiones: 193 retos (97 indica, 62 explica, 34 evalúa), 27 minijuegos, 27 preguntas abiertas y 64 escenas de desafío (30, 18 y 16).
+  - Plantillas de juego nuevas: `etapas` (la escena cambia con cada decisión), `plan` (elegir medidas con un presupuesto; `construir.mjs` comprueba que tenga solución), `pesca` y `seleccion`.
+  - Textos fuente de los temas 3–8: `t3.py`–`t8.py`, que usan `herramientas/autor.py`. Copia en `VIDEO IB\scripts\yatusas-sas\autor_temas`. Se puede editar también el JSON directamente.
+  - `probar_v2.ps1` tiene además los grupos `t3`–`t8` (retos, juegos y desafío) y `v3`–`v8` (vistas en 5 anchos); `probar_v2.mjs juego=8.1` prueba un solo minijuego.
+  - Prueba final: 4645 vistas en 5 anchos (360 a 1440 px) de las páginas y los 8 temas, y los 27 minijuegos y 8 desafíos completos con ratón, teclado y toque: 0 problemas. El grupo `t6` tarda unos 51 s: pasarlo con más margen (`probar_v2.mjs t6 85`). Falta: otros navegadores, lector de pantalla real y estudiantes.
+- **Siguiente:** revisión del usuario de los 8 temas; con su visto bueno, FASE 3 (control y publicación sin cuentas, con cabeceras de seguridad). Los videos esperan los enlaces del usuario.

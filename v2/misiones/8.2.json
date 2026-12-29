@@ -1,0 +1,379 @@
+{
+ "lema": "Rediseña una ciudad para que funcione como un ecosistema.",
+ "portada": "8.2-paris",
+ "fotoCaso": [
+  "8.2-pelicanos"
+ ],
+ "fotos": {
+  "8.2.1": "8.2-zorro",
+  "8.2.2": "8.2-barriada",
+  "8.2.4": "8.2-shenzhen",
+  "8.2.6": "8.2-suburbios",
+  "8.2.7": "8.2-atasco",
+  "8.2.8": "8.2-barcelona",
+  "8.2.9": "8.2-copenhague",
+  "8.2.10": "8.2-techo_verde"
+ },
+ "diagramas": {
+  "8.2.3": "8.2-sistema"
+ },
+ "retos": {
+  "8.2.1": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica por qué las palomas viven tan bien en el centro de una ciudad.",
+   "cadena": [
+    "Los edificios altos se parecen a acantilados",
+    "Tienen lugares para anidar",
+    "Comen casi de todo, también restos",
+    "Su población crece"
+   ],
+   "trampas": [
+    {
+     "t": "Necesitan bosques nativos para vivir",
+     "por": "Son generalistas: se adaptan a muchos lugares."
+    }
+   ],
+   "modelo": "Los edificios altos se parecen a los acantilados donde anidan de forma natural, así que tienen lugares para criar. Además, son generalistas y comen casi de todo, también restos de comida. Con refugio y alimento, su población crece."
+  },
+  "8.2.3": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica si cada elemento es una entrada, un almacén o una salida del sistema urbano.",
+   "grupos": [
+    "Entrada",
+    "Almacén",
+    "Salida"
+   ],
+   "items": [
+    {
+     "t": "Alimentos que llegan del campo",
+     "g": 0,
+     "por": "Entran a la ciudad."
+    },
+    {
+     "t": "Aguas residuales",
+     "g": 2,
+     "por": "Salen del sistema."
+    },
+    {
+     "t": "Edificios y personas",
+     "g": 1,
+     "por": "Permanecen en la ciudad."
+    },
+    {
+     "t": "Electricidad de una central lejana",
+     "g": 0,
+     "por": "Entra energía."
+    }
+   ]
+  },
+  "8.2.4": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Indica cuál de estos datos muestra urbanización.",
+   "opciones": [
+    {
+     "t": "El porcentaje de población urbana pasó de 72 a 79 %",
+     "ok": 1
+    },
+    {
+     "t": "La ciudad tiene un parque nuevo",
+     "por": "Es un cambio en la ciudad, no en la proporción de población."
+    },
+    {
+     "t": "Muchas familias se mudan del centro a un pueblo",
+     "por": "Eso es contraurbanización."
+    }
+   ],
+   "explicacion": "La urbanización es el aumento del porcentaje de población urbana."
+  },
+  "8.2.5": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica si cada motivo es de expulsión o de atracción.",
+   "grupos": [
+    "Expulsión del campo",
+    "Atracción de la ciudad"
+   ],
+   "items": [
+    {
+     "t": "Una sequía arruina la cosecha",
+     "g": 0,
+     "por": "Empuja a irse."
+    },
+    {
+     "t": "Hay universidad y hospital",
+     "g": 1,
+     "por": "Atrae a la gente."
+    },
+    {
+     "t": "No hay tierras para todos",
+     "g": 0,
+     "por": "Empuja a irse."
+    },
+    {
+     "t": "Un primo ya vive y trabaja allí",
+     "g": 1,
+     "por": "Atrae a quien piensa migrar."
+    }
+   ]
+  },
+  "8.2.6": {
+   "termino": "evalua",
+   "tipo": "balance",
+   "pregunta": "Evalúa mudarse a los suburbios desde el punto de vista de la sociedad y el ambiente.",
+   "favor": [
+    "Las casas son más amplias y el suelo es más barato",
+    "Hay jardines y más espacio verde cerca"
+   ],
+   "contra": [
+    "Se depende del auto para casi todo",
+    "La ciudad ocupa campos, bosques y humedales"
+   ],
+   "veredictos": [
+    {
+     "t": "Mejora la vida de algunas familias, pero su costo ambiental es alto si no hay buen transporte público",
+     "ok": 1
+    },
+    {
+     "t": "Siempre es mejor, porque hay más plantas",
+     "por": "Los jardines no compensan el hábitat perdido ni las emisiones de los autos."
+    },
+    {
+     "t": "Nunca tiene ventajas para nadie",
+     "por": "Muchas familias encuentran una vivienda más amplia y barata."
+    }
+   ],
+   "modelo": "A favor, en los suburbios las casas son más amplias, el suelo es más barato y hay más espacio verde cerca. En contra, las familias dependen del auto para casi todo y la ciudad ocupa campos, bosques y humedales. En conclusión, mejora la vida de algunas familias, pero su costo ambiental es alto si no hay buen transporte público ni límites a la expansión."
+  },
+  "8.2.7": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica por qué hay más inundaciones cuando crece una ciudad.",
+   "cadena": [
+    "Se cubre el suelo con cemento y asfalto",
+    "El agua de lluvia no se infiltra",
+    "Llega más rápido al río",
+    "El caudal sube de golpe y el río se desborda"
+   ],
+   "trampas": [
+    {
+     "t": "En las ciudades siempre llueve más",
+     "por": "El problema es que el agua no se infiltra."
+    }
+   ],
+   "modelo": "Al crecer, la ciudad cubre el suelo con cemento y asfalto, que son impermeables. El agua de lluvia ya no se infiltra y corre por las calles hasta el río. Llega más rápido y en mayor cantidad, así que el caudal sube de golpe y el río puede desbordarse."
+  },
+  "8.2.9": {
+   "termino": "evalua",
+   "tipo": "balance",
+   "pregunta": "Evalúa la renovación de París que dirigió Haussmann.",
+   "favor": [
+    "Abrió parques, bulevares, acueductos y alcantarillas",
+    "Mejoró la salud en una ciudad que sufría cólera"
+   ],
+   "contra": [
+    "Derribó barrios enteros",
+    "Expulsó a muchas personas pobres"
+   ],
+   "veredictos": [
+    {
+     "t": "Mejoró la salud, pero con un alto costo social: hoy se debería planificar con los vecinos",
+     "ok": 1
+    },
+    {
+     "t": "Fue perfecta, porque la ciudad quedó más bonita",
+     "por": "La belleza no compensa por sí sola a quienes perdieron su casa."
+    },
+    {
+     "t": "Fue inútil, porque nada mejoró",
+     "por": "Hubo agua, desagüe y menos hacinamiento."
+    }
+   ],
+   "modelo": "A favor, la renovación abrió parques y bulevares y construyó acueductos y alcantarillas, lo que mejoró la salud en una ciudad que sufría cólera. En contra, derribó barrios enteros y expulsó a muchas personas pobres. En conclusión, mejoró la salud con un alto costo social; hoy una planificación sostenible debería contar con los vecinos."
+  },
+  "8.2.10": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "Indica dos efectos de un techo verde.",
+   "opciones": [
+    {
+     "t": "Refresca el edificio",
+     "ok": 1
+    },
+    {
+     "t": "Ofrece hábitat a insectos y aves",
+     "ok": 1
+    },
+    {
+     "t": "No necesita ningún cuidado",
+     "por": "Requiere riego y mantenimiento."
+    }
+   ],
+   "explicacion": "Aísla, refresca y da hábitat, aunque necesita riego y mantenimiento."
+  }
+ },
+ "juego": {
+  "plantilla": "decide",
+  "titulo": "La ciudad de Puerto Olivo",
+  "ayuda": "Una ciudad inventada. Evalúa cada opción: qué ganan o pierden las personas y la naturaleza.",
+  "titulo_fin": "¡Ciudad ecológica!",
+  "boton_fin": "Ver las cuatro ideas",
+  "sectores": [
+   {
+    "t": "Movilidad",
+    "situacion": "Las avenidas están llenas de autos y el aire es gris.",
+    "opciones": [
+     {
+      "t": "Tranvía eléctrico y red de ciclovías",
+      "s": 1,
+      "e": 1,
+      "por": "Se viaja mejor y hay menos emisiones, como en Copenhague."
+     },
+     {
+      "t": "Construir una autopista de ocho carriles",
+      "s": 1,
+      "e": 0,
+      "por": "Alivia un tiempo, pero trae más autos y más contaminación."
+     },
+     {
+      "t": "Prohibir los autos sin dar otra opción",
+      "s": 0,
+      "e": 1,
+      "por": "El aire mejora, pero mucha gente no puede llegar a su trabajo."
+     }
+    ]
+   },
+   {
+    "t": "Agua",
+    "situacion": "Cada lluvia fuerte inunda el barrio bajo.",
+    "opciones": [
+     {
+      "t": "Un parque inundable junto al río",
+      "s": 1,
+      "e": 1,
+      "por": "Es seguro ante el fallo: absorbe la crecida y el resto del año es un parque."
+     },
+     {
+      "t": "Encerrar el río en un canal de cemento",
+      "s": 1,
+      "e": 0,
+      "por": "Reduce las inundaciones, pero elimina los servicios del río."
+     },
+     {
+      "t": "Dejar que se inunde",
+      "s": 0,
+      "e": 0,
+      "por": "Las familias pierden sus cosas y el agua arrastra basura."
+     }
+    ]
+   },
+   {
+    "t": "Terreno vacío",
+    "situacion": "Una antigua fábrica lleva años abandonada.",
+    "opciones": [
+     {
+      "t": "Limpiar el suelo y construir viviendas con huertos",
+      "s": 1,
+      "e": 1,
+      "por": "Reutiliza un terreno abandonado y evita ocupar el campo."
+     },
+     {
+      "t": "Dejarla así y construir sobre el humedal",
+      "s": 1,
+      "e": 0,
+      "por": "Hay casas nuevas, pero se pierde un ecosistema."
+     },
+     {
+      "t": "Cerrarla con un muro",
+      "s": 0,
+      "e": 0,
+      "por": "El suelo sigue contaminado y nadie lo aprovecha."
+     }
+    ]
+   },
+   {
+    "t": "Calor",
+    "situacion": "El centro es mucho más caliente que el campo.",
+    "opciones": [
+     {
+      "t": "Árboles en las calles y techos verdes",
+      "s": 1,
+      "e": 1,
+      "por": "Dan sombra, refrescan y sirven de hábitat."
+     },
+     {
+      "t": "Aire acondicionado en todos los edificios",
+      "s": 1,
+      "e": 0,
+      "por": "Refresca por dentro, pero gasta energía y echa calor a la calle."
+     },
+     {
+      "t": "Pedir a la gente que no salga",
+      "s": 0,
+      "e": 0,
+      "por": "No cambia la temperatura y perjudica a los vecinos."
+     }
+    ]
+   },
+   {
+    "t": "La playa",
+    "situacion": "Las aves ya no descansan en la playa de la ciudad.",
+    "opciones": [
+     {
+      "t": "Zonas de descanso protegidas y horarios",
+      "s": 1,
+      "e": 1,
+      "por": "Hay playa para la gente y hábitat para las aves."
+     },
+     {
+      "t": "Cerrar toda la playa para siempre",
+      "s": 0,
+      "e": 1,
+      "por": "Las aves vuelven, pero los vecinos y vendedores la pierden."
+     },
+     {
+      "t": "Poner más luces y parlantes",
+      "s": 1,
+      "e": 0,
+      "por": "Hay más fiesta y menos aves: el ruido y la luz las espantan."
+     }
+    ]
+   }
+  ],
+  "cierre": "Las buenas soluciones sirven a las personas y a la naturaleza a la vez. Toca cada idea de la planificación ecológica.",
+  "diagrama": "8.2-ecologica"
+ },
+ "ib": {
+  "termino": "evalua",
+  "pregunta": "Evalúa la planificación urbana ecológica como forma de mejorar una ciudad.",
+  "pauta": [
+   [
+    "A favor:",
+    "parques y techos verdes refrescan y mejoran la salud."
+   ],
+   [
+    "A favor:",
+    "la agricultura urbana acorta el viaje de los alimentos."
+   ],
+   [
+    "En contra:",
+    "los techos y muros verdes necesitan riego y mantenimiento."
+   ],
+   [
+    "En contra:",
+    "la agricultura vertical gasta mucha energía."
+   ],
+   [
+    "Conclusión:",
+    "una postura que se apoya en los argumentos anteriores."
+   ]
+  ],
+  "modelo": "A favor, los parques y los techos verdes refrescan la ciudad, dan hábitat y mejoran la salud, y la agricultura urbana acorta el viaje de los alimentos. En contra, los techos y muros verdes necesitan riego y mantenimiento, y la agricultura vertical gasta mucha energía en luces. En conclusión, es una buena estrategia si se eligen soluciones adecuadas al clima y al presupuesto, y si se decide con los vecinos."
+ },
+ "insignia": {
+  "nombre": "Arquitecto verde",
+  "texto": "Sabes evaluar una ciudad como si fuera un ecosistema."
+ }
+}

@@ -1,0 +1,1258 @@
+{
+ "lema": "Sigue el humo de una ciudad hasta un lago lejano.",
+ "portada": "8.3-trafico",
+ "fotoCaso": [
+  "8.3-lima_smog"
+ ],
+ "fotos": {
+  "8.3.1": "8.3-delhi",
+  "8.3.2": "8.3-liquen",
+  "8.3.3": "8.3-escape",
+  "8.3.4": "8.3-bicis",
+  "8.3.5": "8.3-central",
+  "8.3.6": "8.3-bosque_acido",
+  "8.3.7": "8.3-lago_cal"
+ },
+ "diagramas": {
+  "8.3.1": "8.3-particulas"
+ },
+ "retos": {
+  "8.3.1": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica por qué las PM2,5 son más peligrosas que las PM10.",
+   "cadena": [
+    "Son mucho más pequeñas",
+    "Pasan la nariz y los bronquios",
+    "Llegan a los alvéolos y a la sangre",
+    "Causan enfermedades respiratorias y cardíacas"
+   ],
+   "trampas": [
+    {
+     "t": "Pesan más y golpean los pulmones",
+     "por": "Son más livianas: el peligro es que llegan más adentro."
+    }
+   ],
+   "modelo": "Las PM2,5 son mucho más pequeñas que las PM10. Por eso no se quedan en la nariz ni en los bronquios: llegan a los alvéolos y pueden pasar a la sangre. Allí causan enfermedades respiratorias y cardíacas."
+  },
+  "8.3.2": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "En un tronco solo hay líquenes costrosos. Indica qué dice eso del aire.",
+   "opciones": [
+    {
+     "t": "Es probable que haya contaminación por SO₂",
+     "ok": 1
+    },
+    {
+     "t": "El aire es muy limpio",
+     "por": "Si lo fuera, también habría líquenes fruticosos."
+    },
+    {
+     "t": "Hace demasiado frío para los líquenes",
+     "por": "Lo que indican es la calidad del aire."
+    }
+   ],
+   "explicacion": "Los costrosos toleran más SO₂; los fruticosos solo viven con aire limpio."
+  },
+  "8.3.3": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica si cada contaminante es primario o secundario.",
+   "grupos": [
+    "Primario",
+    "Secundario"
+   ],
+   "items": [
+    {
+     "t": "CO de un motor",
+     "g": 0,
+     "por": "Se emite tal cual."
+    },
+    {
+     "t": "Ozono troposférico",
+     "g": 1,
+     "por": "Se forma en el aire con luz solar."
+    },
+    {
+     "t": "SO₂ de una central de carbón",
+     "g": 0,
+     "por": "Sale directamente de la chimenea."
+    },
+    {
+     "t": "Humo negro de un bus",
+     "g": 0,
+     "por": "Son partículas emitidas directamente."
+    }
+   ]
+  },
+  "8.3.4": {
+   "termino": "evalua",
+   "tipo": "balance",
+   "pregunta": "Evalúa limitar el uso del auto según el número de la placa.",
+   "favor": [
+    "Hay menos autos y menos emisiones cada día",
+    "Es rápido y barato de aplicar"
+   ],
+   "contra": [
+    "Algunas familias compran un segundo auto, a menudo más viejo",
+    "Afecta más a quien no tiene buen transporte público"
+   ],
+   "veredictos": [
+    {
+     "t": "Ayuda si a la vez se mejora el transporte público",
+     "ok": 1
+    },
+    {
+     "t": "Basta por sí solo para limpiar el aire",
+     "por": "Muchas familias lo evitan con un segundo auto."
+    },
+    {
+     "t": "No reduce ningún viaje",
+     "por": "Al inicio sí baja el número de autos en la calle."
+    }
+   ],
+   "modelo": "A favor, cada día circulan menos autos y bajan las emisiones, y es una medida rápida y barata. En contra, algunas familias compran un segundo auto, a menudo más viejo y contaminante, y afecta más a quien no tiene buen transporte público. En conclusión, ayuda si a la vez se mejora el transporte público."
+  },
+  "8.3.5": {
+   "termino": "indica",
+   "tipo": "marca",
+   "pregunta": "La lluvia de un lugar tiene pH 4,6. Indica cuánto más ácida es que la lluvia normal, de pH 5,6.",
+   "opciones": [
+    {
+     "t": "10 veces más ácida",
+     "ok": 1
+    },
+    {
+     "t": "1 vez más ácida",
+     "por": "Una unidad de pH no es una vez: multiplica por 10."
+    },
+    {
+     "t": "Es menos ácida",
+     "por": "Un pH menor significa más acidez."
+    }
+   ],
+   "explicacion": "La escala de pH es logarítmica: cada unidad multiplica por 10."
+  },
+  "8.3.6": {
+   "termino": "explica",
+   "tipo": "cadena",
+   "pregunta": "Explica cómo la lluvia ácida debilita a un bosque de coníferas.",
+   "cadena": [
+    "La lluvia ácida cae sobre el suelo",
+    "Lava nutrientes como el calcio y libera aluminio tóxico",
+    "Las raíces se dañan",
+    "Los árboles pierden agujas y resisten menos las plagas y el frío"
+   ],
+   "trampas": [
+    {
+     "t": "Los árboles absorben el ácido y crecen más",
+     "por": "El ácido y el aluminio dañan las hojas y las raíces."
+    }
+   ],
+   "modelo": "La lluvia ácida cae sobre el suelo, lava nutrientes como el calcio y el magnesio y libera aluminio tóxico. El aluminio daña las raíces, y el ácido daña también las agujas. Los árboles quedan débiles y resisten menos las plagas, las heladas y la sequía."
+  },
+  "8.3.7": {
+   "termino": "indica",
+   "tipo": "clasifica",
+   "pregunta": "Indica el nivel de cada medida contra la lluvia ácida.",
+   "grupos": [
+    "Cambiar la actividad",
+    "Controlar la emisión",
+    "Restaurar"
+   ],
+   "items": [
+    {
+     "t": "Usar energía eólica en vez de carbón",
+     "g": 0,
+     "por": "Se evita producir el contaminante."
+    },
+    {
+     "t": "Poner un depurador en la chimenea",
+     "g": 1,
+     "por": "Atrapa el SO₂ antes de que salga."
+    },
+    {
+     "t": "Echar caliza a un lago ácido",
+     "g": 2,
+     "por": "Repara el daño."
+    }
+   ]
+  }
+ },
+ "juego": {
+  "plantilla": "etapas",
+  "titulo": "El humo que viaja",
+  "ayuda": "Una ciudad y un lago inventados, a 300 km de distancia. El dibujo no está a escala.",
+  "titulo_fin": "¡Lago recuperado!",
+  "boton_fin": "Ver cómo se forma la lluvia ácida",
+  "medidas": [
+   "Acidez de la lluvia",
+   "Peces del lago"
+  ],
+  "fondo": [
+   [
+    "rect",
+    0,
+    0,
+    480,
+    270,
+    "#CBE8F7"
+   ],
+   [
+    "ruta",
+    "M0 170Q60 120 130 150T280 128T480 160V270H0z",
+    "#A8CDB2"
+   ],
+   [
+    "rect",
+    0,
+    198,
+    480,
+    72,
+    "#A6CB7C"
+   ],
+   [
+    "texto",
+    78,
+    262,
+    "Ciudad",
+    "#15303D"
+   ],
+   [
+    "texto",
+    386,
+    262,
+    "Lago",
+    "#15303D"
+   ]
+  ],
+  "inicio": {
+   "nombre": "una ciudad con una fábrica y, lejos, un lago con peces y un bosque",
+   "medidas": [
+    20,
+    92
+   ],
+   "dibujo": [
+    [
+     "edificio",
+     40,
+     206,
+     0.8
+    ],
+    [
+     "edificio",
+     82,
+     206,
+     0.9
+    ],
+    [
+     "fabrica",
+     136,
+     208,
+     0.9
+    ],
+    [
+     "elip",
+     386,
+     226,
+     84,
+     20,
+     "#3E9BD1"
+    ],
+    [
+     "varios",
+     "pez",
+     [
+      [
+       348,
+       228,
+       0.55
+      ],
+      [
+       386,
+       222,
+       0.55
+      ],
+      [
+       420,
+       232,
+       0.55
+      ]
+     ],
+     0.55,
+     "#F59E0B"
+    ],
+    [
+     "varios",
+     "arbol",
+     [
+      [
+       258,
+       208,
+       0.8
+      ],
+      [
+       286,
+       204,
+       0.9
+      ],
+      [
+       314,
+       200,
+       0.8
+      ]
+     ],
+     0.9,
+     "#2E7D32"
+    ]
+   ]
+  },
+  "etapas": [
+   {
+    "situacion": "La central de la ciudad empieza a quemar carbón con azufre. Indica qué contaminante primario sale por la chimenea.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "Dióxido de azufre (SO₂)",
+      "ok": 1,
+      "por": "Se emite directamente al quemar combustibles con azufre."
+     },
+     {
+      "t": "Ozono troposférico",
+      "por": "Es secundario: se forma en el aire."
+     },
+     {
+      "t": "Ácido sulfúrico",
+      "por": "Se forma después, cuando el SO₂ reacciona con agua y oxígeno."
+     }
+    ],
+    "antes": {
+     "nombre": "la chimenea de la ciudad echa humo",
+     "medidas": [
+      20,
+      92
+     ],
+     "dibujo": [
+      [
+       "edificio",
+       40,
+       206,
+       0.8
+      ],
+      [
+       "edificio",
+       82,
+       206,
+       0.9
+      ],
+      [
+       "fabrica",
+       136,
+       208,
+       0.9
+      ],
+      [
+       "humo",
+       152,
+       152,
+       0.9
+      ],
+      [
+       "humo",
+       150,
+       118,
+       1.1
+      ],
+      [
+       "elip",
+       386,
+       226,
+       84,
+       20,
+       "#3E9BD1"
+      ],
+      [
+       "varios",
+       "pez",
+       [
+        [
+         348,
+         228,
+         0.55
+        ],
+        [
+         386,
+         222,
+         0.55
+        ],
+        [
+         420,
+         232,
+         0.55
+        ]
+       ],
+       0.55,
+       "#F59E0B"
+      ],
+      [
+       "varios",
+       "arbol",
+       [
+        [
+         258,
+         208,
+         0.8
+        ],
+        [
+         286,
+         204,
+         0.9
+        ],
+        [
+         314,
+         200,
+         0.8
+        ]
+       ],
+       0.9,
+       "#2E7D32"
+      ]
+     ]
+    }
+   },
+   {
+    "situacion": "El SO₂ y los NOx suben a las nubes. Explica por qué la lluvia se vuelve ácida.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "Porque reaccionan con agua y oxígeno y forman ácidos",
+      "ok": 1,
+      "por": "Se forman ácido sulfúrico y ácido nítrico."
+     },
+     {
+      "t": "Porque enfrían el agua de la nube",
+      "por": "La temperatura no cambia el pH de esta forma."
+     },
+     {
+      "t": "Porque el SO₂ se convierte en ozono",
+      "por": "El ozono troposférico se forma a partir del NO₂."
+     }
+    ],
+    "escena": {
+     "nombre": "nubes oscuras sobre la ciudad y el lago",
+     "medidas": [
+      70,
+      88
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       0,
+       480,
+       270,
+       "#B4BCC6"
+      ],
+      [
+       "ruta",
+       "M0 170Q60 120 130 150T280 128T480 160V270H0z",
+       "#A8CDB2"
+      ],
+      [
+       "rect",
+       0,
+       198,
+       480,
+       72,
+       "#A6CB7C"
+      ],
+      [
+       "texto",
+       78,
+       262,
+       "Ciudad",
+       "#15303D"
+      ],
+      [
+       "texto",
+       386,
+       262,
+       "Lago",
+       "#15303D"
+      ],
+      [
+       "edificio",
+       40,
+       206,
+       0.8
+      ],
+      [
+       "edificio",
+       82,
+       206,
+       0.9
+      ],
+      [
+       "fabrica",
+       136,
+       208,
+       0.9
+      ],
+      [
+       "humo",
+       152,
+       152,
+       0.9
+      ],
+      [
+       "humo",
+       150,
+       118,
+       1.1
+      ],
+      [
+       "nube",
+       200,
+       72,
+       1.2,
+       "#64748B"
+      ],
+      [
+       "nube",
+       330,
+       66,
+       1.3,
+       "#64748B"
+      ],
+      [
+       "nube",
+       410,
+       80,
+       1,
+       "#64748B"
+      ],
+      [
+       "elip",
+       386,
+       226,
+       84,
+       20,
+       "#3E9BD1"
+      ],
+      [
+       "varios",
+       "pez",
+       [
+        [
+         348,
+         228,
+         0.55
+        ],
+        [
+         386,
+         222,
+         0.55
+        ],
+        [
+         420,
+         232,
+         0.55
+        ]
+       ],
+       0.55,
+       "#F59E0B"
+      ],
+      [
+       "varios",
+       "arbol",
+       [
+        [
+         258,
+         208,
+         0.8
+        ],
+        [
+         286,
+         204,
+         0.9
+        ],
+        [
+         314,
+         200,
+         0.8
+        ]
+       ],
+       0.9,
+       "#2E7D32"
+      ]
+     ],
+     "sola": 1
+    }
+   },
+   {
+    "situacion": "El lago está a 300 km y allí no hay fábricas. Explica por qué también cae lluvia ácida.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "El viento lleva los contaminantes a cientos de kilómetros",
+      "ok": 1,
+      "por": "Es un problema transfronterizo: exige acuerdos entre países."
+     },
+     {
+      "t": "Los peces producen el ácido",
+      "por": "El ácido viene de las emisiones de la ciudad."
+     },
+     {
+      "t": "El bosque libera SO₂ en grandes cantidades",
+      "por": "Los bosques sanos no son la causa."
+     }
+    ],
+    "escena": {
+     "nombre": "lluvia ácida sobre el bosque y el lago",
+     "medidas": [
+      84,
+      66
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       0,
+       480,
+       270,
+       "#B4BCC6"
+      ],
+      [
+       "ruta",
+       "M0 170Q60 120 130 150T280 128T480 160V270H0z",
+       "#A8CDB2"
+      ],
+      [
+       "rect",
+       0,
+       198,
+       480,
+       72,
+       "#A6CB7C"
+      ],
+      [
+       "texto",
+       78,
+       262,
+       "Ciudad",
+       "#15303D"
+      ],
+      [
+       "texto",
+       386,
+       262,
+       "Lago",
+       "#15303D"
+      ],
+      [
+       "edificio",
+       40,
+       206,
+       0.8
+      ],
+      [
+       "edificio",
+       82,
+       206,
+       0.9
+      ],
+      [
+       "fabrica",
+       136,
+       208,
+       0.9
+      ],
+      [
+       "humo",
+       152,
+       152,
+       0.9
+      ],
+      [
+       "humo",
+       150,
+       118,
+       1.1
+      ],
+      [
+       "ruta",
+       "M176 96C220 84 250 82 282 84",
+       "none",
+       "#FFFFFF",
+       4,
+       "8 8"
+      ],
+      [
+       "nube",
+       330,
+       66,
+       1.3,
+       "#475569"
+      ],
+      [
+       "nube",
+       410,
+       80,
+       1,
+       "#475569"
+      ],
+      [
+       "lluvia",
+       334,
+       112,
+       1.1
+      ],
+      [
+       "lluvia",
+       408,
+       120,
+       1
+      ],
+      [
+       "elip",
+       386,
+       226,
+       84,
+       20,
+       "#3E9BD1"
+      ],
+      [
+       "varios",
+       "pez",
+       [
+        [
+         348,
+         228,
+         0.55
+        ],
+        [
+         386,
+         222,
+         0.55
+        ],
+        [
+         420,
+         232,
+         0.55
+        ]
+       ],
+       0.55,
+       "#F59E0B"
+      ],
+      [
+       "varios",
+       "arbol",
+       [
+        [
+         258,
+         208,
+         0.8
+        ],
+        [
+         286,
+         204,
+         0.9
+        ],
+        [
+         314,
+         200,
+         0.8
+        ]
+       ],
+       0.9,
+       "#2E7D32"
+      ]
+     ],
+     "sola": 1
+    }
+   },
+   {
+    "situacion": "Cada año aparecen más peces muertos. Explica por qué.",
+    "xp": 16,
+    "opciones": [
+     {
+      "t": "La lluvia ácida arrastra aluminio del suelo, que daña sus branquias",
+      "ok": 1,
+      "por": "También se debilitan los invertebrados con concha."
+     },
+     {
+      "t": "Los peces se ahogan por exceso de lluvia",
+      "por": "Los peces respiran en el agua. El daño es químico."
+     },
+     {
+      "t": "El agua se congela por la acidez",
+      "por": "La acidez no congela el lago."
+     }
+    ],
+    "antes": {
+     "nombre": "peces muertos y árboles perdidos",
+     "medidas": [
+      84,
+      14
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       0,
+       480,
+       270,
+       "#B4BCC6"
+      ],
+      [
+       "ruta",
+       "M0 170Q60 120 130 150T280 128T480 160V270H0z",
+       "#A8CDB2"
+      ],
+      [
+       "rect",
+       0,
+       198,
+       480,
+       72,
+       "#A6CB7C"
+      ],
+      [
+       "texto",
+       78,
+       262,
+       "Ciudad",
+       "#15303D"
+      ],
+      [
+       "texto",
+       386,
+       262,
+       "Lago",
+       "#15303D"
+      ],
+      [
+       "edificio",
+       40,
+       206,
+       0.8
+      ],
+      [
+       "edificio",
+       82,
+       206,
+       0.9
+      ],
+      [
+       "fabrica",
+       136,
+       208,
+       0.9
+      ],
+      [
+       "humo",
+       152,
+       152,
+       0.9
+      ],
+      [
+       "humo",
+       150,
+       118,
+       1.1
+      ],
+      [
+       "nube",
+       330,
+       66,
+       1.3,
+       "#475569"
+      ],
+      [
+       "nube",
+       410,
+       80,
+       1,
+       "#475569"
+      ],
+      [
+       "lluvia",
+       334,
+       112,
+       1.1
+      ],
+      [
+       "lluvia",
+       408,
+       120,
+       1
+      ],
+      [
+       "elip",
+       386,
+       226,
+       84,
+       20,
+       "#7DB7C9"
+      ],
+      [
+       "varios",
+       "pezmuerto",
+       [
+        [
+         348,
+         228,
+         0.55
+        ],
+        [
+         386,
+         222,
+         0.55
+        ],
+        [
+         420,
+         232,
+         0.55
+        ]
+       ],
+       0.55,
+       "#F59E0B"
+      ],
+      [
+       "varios",
+       "tocon",
+       [
+        [
+         258,
+         208,
+         0.8
+        ],
+        [
+         286,
+         204,
+         0.9
+        ],
+        [
+         314,
+         200,
+         0.8
+        ]
+       ],
+       0.9,
+       "#2E7D32"
+      ]
+     ],
+     "sola": 1
+    }
+   },
+   {
+    "situacion": "Los vecinos quieren echar caliza al lago. Evalúa la idea.",
+    "xp": 18,
+    "opciones": [
+     {
+      "t": "Baja la acidez, pero es cara y hay que repetirla",
+      "ok": 1,
+      "por": "Restaura el lago, pero no detiene las emisiones."
+     },
+     {
+      "t": "Resuelve el problema para siempre",
+      "por": "La lluvia ácida seguirá cayendo mientras haya emisiones."
+     },
+     {
+      "t": "Empeora la acidez del agua",
+      "por": "La caliza neutraliza los ácidos."
+     }
+    ],
+    "escena": {
+     "nombre": "caliza blanca en el lago y un pez que regresa",
+     "medidas": [
+      80,
+      34
+     ],
+     "dibujo": [
+      [
+       "rect",
+       0,
+       0,
+       480,
+       270,
+       "#B4BCC6"
+      ],
+      [
+       "ruta",
+       "M0 170Q60 120 130 150T280 128T480 160V270H0z",
+       "#A8CDB2"
+      ],
+      [
+       "rect",
+       0,
+       198,
+       480,
+       72,
+       "#A6CB7C"
+      ],
+      [
+       "texto",
+       78,
+       262,
+       "Ciudad",
+       "#15303D"
+      ],
+      [
+       "texto",
+       386,
+       262,
+       "Lago",
+       "#15303D"
+      ],
+      [
+       "edificio",
+       40,
+       206,
+       0.8
+      ],
+      [
+       "edificio",
+       82,
+       206,
+       0.9
+      ],
+      [
+       "fabrica",
+       136,
+       208,
+       0.9
+      ],
+      [
+       "humo",
+       152,
+       152,
+       0.9
+      ],
+      [
+       "humo",
+       150,
+       118,
+       1.1
+      ],
+      [
+       "nube",
+       330,
+       66,
+       1.3,
+       "#475569"
+      ],
+      [
+       "nube",
+       410,
+       80,
+       1,
+       "#475569"
+      ],
+      [
+       "lluvia",
+       334,
+       112,
+       1.1
+      ],
+      [
+       "lluvia",
+       408,
+       120,
+       1
+      ],
+      [
+       "elip",
+       386,
+       226,
+       84,
+       20,
+       "#9CCFE6"
+      ],
+      [
+       "ruta",
+       "M330 222H440",
+       "none",
+       "#FFFFFF",
+       5,
+       "3 9"
+      ],
+      [
+       "pez",
+       386,
+       230,
+       0.55,
+       "#F59E0B"
+      ],
+      [
+       "varios",
+       "tocon",
+       [
+        [
+         258,
+         208,
+         0.8
+        ],
+        [
+         286,
+         204,
+         0.9
+        ],
+        [
+         314,
+         200,
+         0.8
+        ]
+       ],
+       0.9,
+       "#2E7D32"
+      ]
+     ],
+     "sola": 1
+    }
+   },
+   {
+    "situacion": "La ciudad y los vecinos del lago firman un acuerdo. Evalúa qué medida ataca mejor la causa.",
+    "xp": 18,
+    "opciones": [
+     {
+      "t": "Cambiar el carbón por energía eólica y más transporte público",
+      "ok": 1,
+      "por": "Es el nivel 1: se evita producir el contaminante."
+     },
+     {
+      "t": "Construir una chimenea más alta",
+      "por": "El humo viajaría todavía más lejos."
+     },
+     {
+      "t": "Echar más caliza cada año",
+      "por": "Repara, pero no quita la causa."
+     }
+    ],
+    "escena": {
+     "nombre": "ciudad con turbinas, cielo limpio, lago con peces y bosque nuevo",
+     "medidas": [
+      24,
+      80
+     ],
+     "dibujo": [
+      [
+       "edificio",
+       40,
+       206,
+       0.8
+      ],
+      [
+       "edificio",
+       82,
+       206,
+       0.9
+      ],
+      [
+       "turbina",
+       140,
+       208,
+       1
+      ],
+      [
+       "turbina",
+       186,
+       206,
+       0.9
+      ],
+      [
+       "bus",
+       60,
+       236,
+       0.7
+      ],
+      [
+       "elip",
+       386,
+       226,
+       84,
+       20,
+       "#3E9BD1"
+      ],
+      [
+       "varios",
+       "pez",
+       [
+        [
+         348,
+         228,
+         0.55
+        ],
+        [
+         386,
+         222,
+         0.55
+        ],
+        [
+         420,
+         232,
+         0.55
+        ]
+       ],
+       0.55,
+       "#F59E0B"
+      ],
+      [
+       "varios",
+       "arbol",
+       [
+        [
+         258,
+         208,
+         0.8
+        ],
+        [
+         286,
+         204,
+         0.9
+        ],
+        [
+         314,
+         200,
+         0.8
+        ]
+       ],
+       0.9,
+       "#2E7D32"
+      ]
+     ]
+    }
+   }
+  ],
+  "cierre": "El humo no respeta fronteras. Sigue los pasos desde la chimenea hasta el suelo.",
+  "diagrama": "8.3-lluvia"
+ },
+ "ib": {
+  "termino": "explica",
+  "pregunta": "Explica por qué la contaminación del aire de Lima se acumula, sobre todo en invierno.",
+  "pauta": [
+   [
+    "Causa:",
+    "el tráfico, con muchos vehículos antiguos y diésel, y la industria emiten gases y partículas."
+   ],
+   [
+    "Proceso 1:",
+    "casi no llueve, así que nada lava el aire."
+   ],
+   [
+    "Proceso 2:",
+    "en invierno, una inversión térmica atrapa el aire frío cerca del suelo."
+   ],
+   [
+    "Efecto:",
+    "los contaminantes se concentran y afectan a la salud."
+   ]
+  ],
+  "modelo": "En Lima, el tráfico, con muchos vehículos antiguos y a diésel, y la industria emiten gases y partículas. Como casi no llueve, nada lava el aire. Además, en invierno una inversión térmica mantiene una capa de aire frío y nubes bajas que atrapa los contaminantes cerca del suelo. Por eso se concentran donde respira la gente y aumentan los problemas respiratorios y cardíacos."
+ },
+ "insignia": {
+  "nombre": "Aire limpio",
+  "texto": "Sabes seguir un contaminante desde su origen hasta sus efectos."
+ }
+}
