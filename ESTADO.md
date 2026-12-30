@@ -167,9 +167,9 @@
 - **Fases:**
   - [x] FASE 1 · Piloto en la 1.2: bloques con reto, repetir, Empezar → 1.1, recompensas. **Entregado el 29-12-2026 y probado (30 grupos sin problemas); «APROBADO MISIÓN» recibido el 29-12-2026.**
   - [x] FASE 2 · Bloques y retos en TODAS las misiones, un tema por vez. Terminada el 30-12-2026.
-  - [ ] FASE 3 · Mapa de misiones, videos con tarjeta grande, tarjetas de repaso en el glosario, carrusel con vida. ⛔ «APROBADO EXPERIENCIA».
-  - [ ] FASE 4 · Intro animada (máx. 7 s): primero storyboard de 5 fotogramas. ⛔ «APROBADO STORYBOARD». Falta que el usuario ponga `referencia/intro_referencia.mp4`. El logo SVG existe (`logos/yatusas.svg`) con piezas separables; sus letras usan Segoe UI y hay que pasarlas a trazos.
-  - [ ] FASE 5 · Control de calidad (`revision/` con capturas y GIF, Lighthouse ≥ 90) y `CAMBIOS.md`.
+  - [x] FASE 3 · Mapa de misiones, videos con tarjeta grande, tarjetas de repaso en el glosario, carrusel con vida. ⛔ «APROBADO EXPERIENCIA».
+  - [x] FASE 4 · Intro animada (máx. 7 s): primero storyboard de 5 fotogramas. ⛔ «APROBADO STORYBOARD». Falta que el usuario ponga `referencia/intro_referencia.mp4`. El logo SVG existe (`logos/yatusas.svg`) con piezas separables; sus letras usan Segoe UI y hay que pasarlas a trazos.
+  - [x] FASE 5 · Control de calidad (`revision/` con capturas y GIF, Lighthouse ≥ 90) y `CAMBIOS.md`.
 - **Publicación adelantada:** el 29-12-2026 el usuario pidió publicar («PUBLICALO»): sale con la intro, videos con miniatura, tarjetas del glosario, carrusel con vida, recompensas y los bloques solo en la 1.2. Lo que sigue (bloques en las otras 26, mapa) se publica cuando lo pida.
 - **Cómo funcionan los bloques** (`v2/misiones/X.Y.json`): `bloques` = lista de `{t, pantallas}`; cada pantalla es el apartado (`1.2.8`), una tarjeta suya (`1.2.15:2`), `diagrama:1.2.10`, `caso`, `caso2` o `reto:clave`. `{"juego": 1}` pone el minijuego en ese punto. El constructor se detiene si un bloque no tiene 3 o 4 pantallas, no termina en un reto, repite o se salta una pantalla. `retosBloque` = retos nuevos (van al final de la numeración para no mover el XP ya guardado). `maximo` = palabras por tarjeta en un apartado, para partir listas largas. `insignia.icono` = dibujo de la insignia. Tipo de reto nuevo: `completa` (diagrama con huecos, arrastrar o tocar).
 - **1.2:** 10 bloques (antes, 34 pantallas seguidas), 2 retos nuevos, minijuego después del bloque 2; las tarjetas de memoria y la pregunta tipo IB van como «Repaso», antes del quiz.
@@ -211,3 +211,9 @@
   - El selector de los 8 temas es el de la cabecera, siempre a la vista; dentro de un tema lleva directo al mapa del otro (`tema-N.html#mapa`).
   - Pruebas: grupos `q1` a `q4` (8 temas en 5 anchos: estados, nada se tapa, el sendero llega a cada sello, todo se puede tocar) y `w6` (pulso en tiempo real).
   - **Sigue:** ⛔ espera «APROBADO EXPERIENCIA» → FASE 5 (control final, `revision/`, Lighthouse y `CAMBIOS.md`).
+- **30-12-2026, «APROBADO EXPERIENCIA» recibido y FASE 5 terminada.** Los 9 cambios están publicados (commit `49590f9`) por pedido del usuario («publícalo»). Resumen en `CAMBIOS.md`.
+  - Corregido en el control: el contenido saltaba al cargar. Causas: línea «Bloque… · Pantalla…» vacía, insignia de la portada, todas las pantallas visibles hasta que carga el código (`@media (scripting: enabled)` + `html.lista`), mazos del glosario y foto de portada sin lugar reservado (`--r`, una clase `rANCHOxALTO` por foto que escribe `construir.mjs`). También el corrimiento lateral en celular (`overflow-x: clip`).
+  - Pruebas nuevas: `c1` a `c5` (recorrido completo de un estudiante, uno por ancho; capturas en `revision/control/`), `c6` a `c9` (saltos al cargar, con las fotos retrasadas a propósito) y `w7` (celebración en tiempo real). Son 63 grupos en total.
+  - Si una prueba falla con «page.screenshot: Timeout», es la computadora cargada: repetir ese grupo. No dar por buena la causa sin repetirlo.
+  - Lighthouse: con PageSpeed Insights sobre el sitio publicado; las notas están en `CAMBIOS.md`.
+  - **Sigue:** nada pendiente de este pedido. Cuentas y base de datos en pausa hasta que el usuario las pida.

@@ -1,0 +1,44 @@
+# Cambios · YATUSAS · SAS
+
+Resumen de los 9 cambios pedidos el 29 de diciembre de 2026. Enlace: https://yatusas.github.io/yatusas-sas/
+
+## Los 9 cambios
+
+| N.º | Cambio | Qué hay ahora |
+|---|---|---|
+| 1 a 4 | Bloques, retos, repetir, «Empezar» y recompensas | Las 27 misiones van por bloques de 3 o 4 pantallas que terminan en un reto. Todo se puede volver a jugar y el XP solo sube si se supera la marca. «Empezar» lleva a la 1.1 y después dice «Continuar». Cada misión tiene su propia insignia, con confeti y sonido opcional. |
+| 5 | Mapa de misiones | Un paisaje ilustrado por tema, con un sendero que muestra lo completado, lo que está en curso y lo que falta. No bloquea ninguna misión. |
+| 6 | Videos | 75 tarjetas con miniatura y filtro por tema. YouTube se carga solo al tocar. |
+| 7 | Repaso en el glosario | 8 mazos de tarjetas que giran. Las que no se saben vuelven antes. |
+| 8 | Carrusel de temas | La tarjeta se eleva, se inclina y muestra una pregunta. En celular, el primer toque muestra la pregunta y el segundo entra. |
+| 9 | Intro animada | Dura 7 segundos como máximo, sale una vez por sesión y se puede saltar con el botón, Esc o un clic. |
+
+## Corregido en el control final
+
+- **Saltos al cargar:** el contenido se movía al abrir una misión o el glosario. Ahora el espacio está reservado desde el inicio. El peor caso bajó de 0,56 a 0,05 (lo recomendado es menos de 0,1). También se reservó el lugar de cada foto de portada, que en celular empujaba el texto al llegar.
+- **Corrimiento lateral:** en celular, la página se podía correr de lado por un instante al cambiar de pantalla. Ya no ocurre.
+
+## Control de calidad
+
+- **Recorrido completo** en 360, 390, 768, 1024 y 1440 px: intro y «Saltar», «Empezar», la misión 1.1 entera con sus 9 retos, insignia, mapa, video, repaso y carrusel. Capturas en `revision/control/`.
+- **GIF:** `revision/intro.gif` y `revision/carrusel.gif`.
+- **Consola:** sin errores en el recorrido.
+- **Seguridad:** la política de contenido (CSP) y HTTPS siguen activos. GitHub Pages no permite configurar las demás cabeceras (`X-Frame-Options`, `X-Content-Type-Options`, `Permissions-Policy`); detalle en `SEGURIDAD.md`.
+
+### Lighthouse (PageSpeed Insights, 30 de diciembre de 2026)
+
+| Página | Rendimiento, celular | Rendimiento, computadora | Accesibilidad |
+|---|---|---|---|
+| Misión 1.2 | 99 (antes 77) | 100 | 100 |
+| Mapa (Tema 6) | 100 | 100 | 100 |
+| Glosario | 100 | 100 | 100 |
+| Videos | 100 | 100 | 100 |
+| Inicio | 98 | 100 | 100 |
+
+Solo la Misión 1.2 se midió en la versión final. El mapa y el glosario se midieron en la publicación anterior del mismo día; Inicio y Videos, por la mañana, antes de publicar el mapa.
+
+## Pendiente
+
+- **[PENDIENTE]** Misión 3.3: falta en la separata un ejemplo de hábitat con gestión activa.
+- **[PENDIENTE]** Glosario: 206 de los 482 términos no tienen frase «En contexto», porque las separatas no traen una que sirva.
+- Cuentas y base de datos: en pausa por decisión del usuario.
