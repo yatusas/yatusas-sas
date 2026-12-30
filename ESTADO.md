@@ -219,7 +219,7 @@
   - **Sigue:** nada pendiente de este pedido. Cuentas y base de datos en pausa hasta que el usuario las pida.
 
 
-## 30-12-2026 · 13 modificaciones del usuario (sin publicar)
+## 30-12-2026 · 13 modificaciones del usuario (12 publicadas el 30-12; la 13, portadas 3D, en piloto)
 - Pedido literal en la conversación del 30-12. Resumen por pedido en `CAMBIOS.md`. Copia previa en `respaldo_v3/`.
 - **Misión:** `rotuloSig()` y `.al-inicio` (un solo botón); `rechaza()` en `piezas.js` (la equivocada se suelta a los 1,1 s; en el quiz no, porque gasta intento); `fijo()` en `construir.mjs` pinta el tema siempre arriba.
 - **Quiz:** `v2/quiz_fotos.json` asigna 5 fotos por misión; la construcción falla si falta una, si se repite o si no tiene crédito. Al cambiar una pregunta, revisar que su foto no dé la respuesta.
