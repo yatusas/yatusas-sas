@@ -1,0 +1,26 @@
+---
+name: portadas-3d-blender
+description: Crear la animación 3D en bucle de la portada de un tema con Blender, sin abrir su ventana. Usar cuando se pida una portada 3D nueva o cambiar una existente.
+---
+
+# Portadas 3D con Blender
+
+No existe una guía oficial de Blender para Claude; las que hay son de terceros y no se instalaron. Esta es propia y sale de lo que funcionó en esta laptop.
+
+## Programa
+Blender 4.5.9 LTS portátil, bajado de download.blender.org con su huella SHA256 comprobada:
+`D:\PROYECTOS CLAUDE\_herramientas\blender\blender-4.5.9-windows-x64\blender.exe`
+
+## Pasos
+1. Mirar la portada (`v2/recursos/img/tema-N-1280.webp`) y anotar qué la hace reconocible. La escena se modela; **no se mueve ni se deforma la foto** (el usuario lo rechazó).
+2. Escribir `temaN_nombre.py` a partir de `tema4_laguna.py`.
+3. Probar **un cuadro** y mirarlo: `blender.exe -b --factory-startup -P temaN_nombre.py -- <salida> 50 960 10`
+4. Renderizar el bucle: `… -- <salida> 1-120 960 10` (unos 16 s por cuadro con la laptop libre).
+5. Unir con ffmpeg (24 cuadros por segundo, sin sonido) y revisar que el último cuadro empalme con el primero.
+
+## Lo aprendido
+- Usar **Cycles con procesador**. EEVEE se queda sin responder con la Intel UHD de esta laptop.
+- Precalcular con numpy lo que no cambia: colores en los vértices y una textura de nubes que empalma. El ruido de Blender en cada píxel cuadruplica el tiempo.
+- Bucle sin corte: todo depende de `(frame-1)/N` con senos de vueltas enteras, texturas que avanzan un mosaico entero o dos copias que se relevan.
+- Color: vista «Standard». «AgX» deja la nieve gris.
+- Prioridad baja (`Idle`) si a la vez corren las pruebas del sitio.

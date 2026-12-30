@@ -41,13 +41,9 @@
     c.append(parte("Minutos por día", g), parte("Avance por tema", anillos));
 
     var ins = cods.map(function (k) { return [k, k, M[k].i, M[k].n + 4, M[k].d]; }).concat(T.filter(function (t) { return t.d; }).map(function (t) { return ["D" + t.n, "Desafío " + t.n, t.d, 1]; }));
-    c.append(parte("Insignias", h("ul", { class: "insignias" }, ins.map(function (x) { var si = A.insignia(x[0]); return h("li", { class: "t" + x[0].replace("D", "")[0] + (si ? " ganada" : "") }, Fiesta.insignia({ texto: x[0].replace("D", ""), icono: x[4], prog: A.partes(x[0]) / x[3], ganada: !!si }), h("span", {}, x[2]), h("small", {}, x[1] + (si ? " · Ganada" : " · Por desbloquear"))); }))));
+    c.append(parte("Insignias", h("ul", { class: "insignias" }, ins.map(function (x) { var si = A.insignia(x[0]); return h("li", { class: "t" + x[0].replace("D", "")[0] + (si ? " ganada" : "") }, Fiesta.insignia({ texto: x[0].replace("D", ""), icono: x[4], prog: A.partes(x[0]) / x[3], ganada: !!si }), h("span", {}, x[2]), h("small", {}, x[1] + (si ? " · Ganada · " : " · ") + Math.round(Math.min(1, A.partes(x[0]) / x[3]) * 100) + " %")); }))));
 
-    var dlg = h("dialog", { class: "confirma", "aria-labelledby": "h-borrar" }, h("h2", { id: "h-borrar" }, "¿Borrar todo tu progreso?"), h("p", {}, "Se borrarán tu XP, insignias, racha y tiempos de este navegador. No se puede deshacer."),
-      h("div", { class: "fila" }, h("button", { type: "button", class: "boton sec", clic: function () { dlg.close(); } }, "Conservarlo"), h("button", { type: "button", class: "boton peligro", clic: function () { dlg.close(); A.borrar(); UI.pintarXP(); pintar(); } }, "Borrar todo")));
-    c.append(parte("Tus datos", h("p", {}, "Tu avance se guarda solo en este navegador. Si cambias de equipo o borras los datos del navegador, empieza de cero."), h("div", { class: "fila" },
-      h("button", { type: "button", class: "boton sec", clic: function () { var a = h("a", { href: URL.createObjectURL(new Blob([A.datos()], { type: "application/json" })), download: "mi-progreso-yatusas.json" }); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); } }, "Descargar mis datos"),
-      h("button", { type: "button", class: "boton sec", clic: function () { dlg.showModal(); } }, "Borrar mi progreso")), dlg));
+    c.append(h("p", { class: "ayuda" }, "Tu avance se guarda solo en este navegador. Si cambias de equipo o borras los datos del navegador, empieza de cero."));
   }
   pintar();
 })();

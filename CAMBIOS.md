@@ -1,6 +1,25 @@
 # Cambios · YATUSAS · SAS
 
-Resumen de los 9 cambios pedidos el 29 de diciembre de 2026. Enlace: https://yatusas.github.io/yatusas-sas/
+Enlace: https://yatusas.github.io/yatusas-sas/
+
+## Modificaciones del 30 de diciembre de 2026
+
+| Pedido | Qué hay ahora |
+|---|---|
+| Un solo botón al empezar | Queda el botón de la barra de abajo: dice «Empezar la misión» y después «Siguiente». |
+| Reto de teoría | Una respuesta equivocada tiembla, explica por qué no va y se suelta sola. Solo queda marcada la correcta. |
+| Videos | Ocupan todo el ancho, en grilla de 3 columnas por 2 filas, con páginas. Se separan en Clases, En un minuto y Pruebas, y se filtran por tema. |
+| Tarjetas de repaso | Antes cada tema mostraba solo 10. Ahora se elige el subtema o todo el tema y pasan todas, en los 8 temas. |
+| Búsqueda | Salió de la cabecera. Está en el glosario, dentro de «Todos los términos». |
+| Tema fijo | El nombre del tema y de la misión queda siempre arriba en las misiones, las páginas de tema y los desafíos. |
+| Quiz | Las 135 preguntas llevan una foto de referencia con su autor. |
+| Insignias | Al pasar el mouse muestran el porcentaje de avance. En Mi progreso también se lee debajo de cada una. |
+| Mi progreso | Ya no tiene «Descargar mis datos» ni «Borrar mi progreso». |
+| Barras de desplazamiento | Más gruesas y visibles. La del carrusel también se arrastra. |
+| Carrusel | Avanza cuando el mouse se acerca al borde izquierdo o derecho. |
+| Animación 3D con Blender | Piloto del tema 4 en `revision/blender/`. Las otras 7 esperan aprobación. |
+
+# Los 9 cambios del 29 de diciembre de 2026
 
 ## Los 9 cambios
 

@@ -217,3 +217,13 @@
   - Si una prueba falla con «page.screenshot: Timeout», es la computadora cargada: repetir ese grupo. No dar por buena la causa sin repetirlo.
   - Lighthouse: con PageSpeed Insights sobre el sitio publicado; las notas están en `CAMBIOS.md`.
   - **Sigue:** nada pendiente de este pedido. Cuentas y base de datos en pausa hasta que el usuario las pida.
+
+
+## 30-12-2026 · 13 modificaciones del usuario (sin publicar)
+- Pedido literal en la conversación del 30-12. Resumen por pedido en `CAMBIOS.md`. Copia previa en `respaldo_v3/`.
+- **Misión:** `rotuloSig()` y `.al-inicio` (un solo botón); `rechaza()` en `piezas.js` (la equivocada se suelta a los 1,1 s; en el quiz no, porque gasta intento); `fijo()` en `construir.mjs` pinta el tema siempre arriba.
+- **Quiz:** `v2/quiz_fotos.json` asigna 5 fotos por misión; la construcción falla si falta una, si se repite o si no tiene crédito. Al cambiar una pregunta, revisar que su foto no dé la respuesta.
+- **Videos:** 6 por página (`videos.js`). **Glosario:** `buscador.js` solo se carga ahí; las tarjetas van por subtema y pasan todas.
+- **Carrusel:** barra que se arrastra y avance con el mouse en el 20 % de cada borde (no en pantallas angostas ni con movimiento reducido).
+- **Pruebas nuevas:** grupos u11 a u53 (`cambios`) y s5 a s8 (`barra`).
+- **Portadas 3D (Blender):** cambia la decisión «todo en 2D» del 29-12. Piloto del tema 4 en `revision/blender/`; guía en `herramientas/blender/SKILL.md`. **Faltan los otros 7 temas y ponerlas en el sitio: solo con el visto bueno del piloto.** Al ponerlas: `media-src 'self'` en la CSP (construir, publicar, probar), foto fija con movimiento reducido y cambiar la prueba `portadas`.

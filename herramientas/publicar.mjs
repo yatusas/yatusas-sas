@@ -20,7 +20,7 @@ const salto = (a, texto) => `<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta ch
 for (const f of html().filter((f) => /^mision-/.test(f))) fs.writeFileSync(path.join(DEST, f.replace("mision-", "subtema-")), salto(f, "Ir a la misión"));
 for (const f of ["buscar.html", "examenes.html"]) fs.writeFileSync(path.join(DEST, f), salto("index.html", "Ir al inicio"));
 // dirección que no existe: la sirve GitHub Pages desde cualquier ruta, por eso usa direcciones completas
-fs.writeFileSync(path.join(DEST, "404.html"), fs.readFileSync(path.join(DEST, "glosario.html"), "utf8").replace(/<main[\s\S]*<\/main>/, `<main id="contenido"><section class="bienvenida"><div><h1>Esta página no existe</h1><p>Quizá el enlace está incompleto o la página cambió de lugar.</p><a class="boton grande" href="index.html"><span>Ir al inicio</span></a></div></section></main>`).replace(/<title>.*?<\/title>/, "<title>Página no encontrada · YATUSAS</title>").replace(/<meta name="description"[^>]*>/, `<meta name="robots" content="noindex">`).replace(/<script src="glosario\.js[^>]*><\/script>/, "").replace(/<body class="p-glosario"/, `<body class="p-inicio"`).replace(/(href|src)="(?!#|https?:)([^"]+)"/g, `$1="${BASE}$2"`));
+fs.writeFileSync(path.join(DEST, "404.html"), fs.readFileSync(path.join(DEST, "glosario.html"), "utf8").replace(/<main[\s\S]*<\/main>/, `<main id="contenido"><section class="bienvenida"><div><h1>Esta página no existe</h1><p>Quizá el enlace está incompleto o la página cambió de lugar.</p><a class="boton grande" href="index.html"><span>Ir al inicio</span></a></div></section></main>`).replace(/<title>.*?<\/title>/, "<title>Página no encontrada · YATUSAS</title>").replace(/<meta name="description"[^>]*>/, `<meta name="robots" content="noindex">`).replace(/<script src="(glosario|buscador)\.js[^>]*><\/script>/g, "").replace(/<body class="p-glosario"/, `<body class="p-inicio"`).replace(/(href|src)="(?!#|https?:)([^"]+)"/g, `$1="${BASE}$2"`));
 
 // ------------------------------------------------------------------ revisión
 const existe = (u) => fs.existsSync(path.join(DEST, u)), ids = {}, externos = new Set(); let internos = 0;
@@ -39,7 +39,7 @@ for (const f of html()) {
   if (!/subtema-|buscar|examenes/.test(f) && !t.includes("no está afiliado ni avalado")) fallos.push(f + ": falta el aviso");
 }
 // el buscador también enlaza páginas
-for (const m of fs.readFileSync(path.join(DEST, "indice.js"), "utf8").matchAll(/"u":"([^"]+)"/g)) { const [r, a] = m[1].split("#"); internos++; if (!existe(r) || (a && !ids[r].has(decodeURIComponent(a)))) fallos.push("buscador: enlace roto " + m[1]); }
+for (const m of fs.readFileSync(path.join(DEST, "buscador.js"), "utf8").matchAll(/"u":"([^"]+)"/g)) { const [r, a] = m[1].split("#"); internos++; if (!existe(r) || (a && !ids[r].has(decodeURIComponent(a)))) fallos.push("buscador: enlace roto " + m[1]); }
 for (const f of fs.readdirSync(DEST, { recursive: true }).map(String)) {
   if (/\.(mp4|env|map|bak|docx?|pdf|csv|md)$/i.test(f)) fallos.push("no debería publicarse: " + f);
   if (!/\.(html|js|css|json)$/.test(f)) continue; const t = fs.readFileSync(path.join(DEST, f), "utf8");

@@ -8,17 +8,19 @@
   function mostrar(e) { e.scrollIntoView({ block: "nearest", behavior: UI.reducir ? "auto" : "smooth" }); }
   function resultado(ok, titulo, texto) { return h("div", { class: "resultado " + (ok ? "bien" : "mal"), role: "status" }, h("h3", {}, titulo), texto ? h("p", {}, texto) : null); }
   function tiembla(e) { e.classList.remove("tiembla"); void e.offsetWidth; e.classList.add("tiembla"); }
+  // una respuesta equivocada no queda seleccionada: avisa un momento y se suelta; solo la correcta se queda marcada
+  function rechaza(b) { b.classList.add("mal"); tiembla(b); clearTimeout(b.suelta); b.suelta = setTimeout(function () { b.classList.remove("mal", "tiembla"); }, 1100); }
   function boton(texto, clic, sec) { return h("button", { type: "button", class: "boton" + (sec ? " sec" : ""), clic: clic }, texto); }
 
   // botón con la flecha circular: volver a jugar sin recargar la página
   function repite(texto, clic, clase) { var b = h("button", { type: "button", class: clase || "boton sec", clic: clic }), s = svg("svg", { viewBox: "0 0 24 24", class: "ico", "aria-hidden": "true" }, b); svg("path", { d: "M20 12a8 8 0 1 1-2.500-5.800M20 3v5h-5" }, s); b.append(h("span", {}, texto)); return b; }
 
-  function elegir(op, correcta, alResponder) {
+  function elegir(op, correcta, alResponder, unaVez) { // unaVez: en el quiz la primera respuesta es la que vale
     var caja = h("div", { class: "opciones" }), fallos = 0;
     op.forEach(function (t, j) {
       caja.append(h("button", { type: "button", class: "opcion", clic: function (ev) {
         var b = ev.currentTarget, ok = j === correcta;
-        b.classList.add(ok ? "bien" : "mal"); b.disabled = true;
+        if (ok || unaVez) { b.classList.add(ok ? "bien" : "mal"); b.disabled = true; } else rechaza(b);
         if (!ok) fallos++;
         alResponder(ok, fallos, caja, j);
       } }, t));
@@ -61,7 +63,7 @@
             if (k === it.g) {
               $$("button", fila).forEach(function (b) { b.disabled = true; }); ev.currentTarget.classList.add("bien"); nota.textContent = it.por || "";
               if (!--faltan) alCompletar();
-            } else { falla(); ev.currentTarget.classList.add("mal"); ev.currentTarget.disabled = true; nota.textContent = "No es esa. " + (it.por || "Piensa si ayuda o perjudica."); }
+            } else { falla(); rechaza(ev.currentTarget); nota.textContent = "No es esa. " + (it.por || "Piensa si ayuda o perjudica."); }
           } }, g);
         })), nota);
         return fila;
@@ -73,8 +75,8 @@
       var quedan = puntosDe(R), op = h("div", { class: "opciones" });
       mezclar(R.opciones).forEach(function (o) {
         op.append(h("button", { type: "button", class: "opcion", clic: function (ev) {
-          ev.currentTarget.classList.add(o.ok ? "bien" : "mal"); ev.currentTarget.disabled = true;
-          if (!o.ok) { falla(); salida.replaceChildren(resultado(false, "Esa no", o.por)); return; }
+          if (!o.ok) { falla(); rechaza(ev.currentTarget); salida.replaceChildren(resultado(false, "Esa no", o.por)); return; }
+          ev.currentTarget.classList.add("bien"); ev.currentTarget.disabled = true;
           if (--quedan) { salida.replaceChildren(resultado(true, "¡Bien!", "Te falta" + (quedan === 1 ? " 1." : "n " + quedan + "."))); return; }
           $$("button", op).forEach(function (b) { b.disabled = true; }); salida.replaceChildren(resultado(true, "¡Correcto!", R.explicacion)); alTerminar(limpio);
         } }, o.t));
@@ -118,7 +120,7 @@
       mezclar(R.cadena.map(function (t) { return { t: t }; }).concat(R.trampas)).forEach(function (o) {
         pila.append(h("button", { type: "button", class: "opcion", clic: function (ev) {
           var b = ev.currentTarget;
-          if (o.por) { falla(); b.classList.add("mal"); b.disabled = true; salida.replaceChildren(resultado(false, "Esa frase no es parte de la explicación", o.por)); return; }
+          if (o.por) { falla(); rechaza(b); salida.replaceChildren(resultado(false, "Esa frase no es parte de la explicación", o.por)); return; }
           if (o.t !== R.cadena[va]) { falla(); tiembla(b); salida.replaceChildren(resultado(false, "Eso pasa después", va ? "¿Qué provoca directamente «" + R.cadena[va - 1] + "»?" : "Busca primero la causa que inicia todo.")); return; }
           $(".frase", huecos[va]).textContent = o.t; huecos[va].classList.remove("toca"); huecos[va].classList.add("puesto"); b.remove(); va++; salida.replaceChildren();
           if (va === N) { pila.remove(); salida.replaceChildren(modelo("¡Explicación completa!", R.modelo)); alTerminar(limpio); }

@@ -9,7 +9,7 @@
 
   // o = { texto, icono: [[trazo, clase]], prog: 0..1, ganada }. Es un dibujo: el texto accesible va al lado.
   function insignia(o) {
-    var s = svg("svg", { viewBox: "0 0 200 200", class: "insignia" + (o.ganada ? " ganada" : ""), "aria-hidden": "true" }), prog = o.ganada ? 1 : Math.min(1, o.prog || 0);
+    var s = svg("svg", { viewBox: "0 0 200 200", class: "insignia" + (o.ganada ? " ganada" : ""), "aria-hidden": "true", "data-pct": Math.round(100 * Math.min(1, o.real === undefined ? o.prog || 0 : o.real)) }), prog = o.ganada ? 1 : Math.min(1, o.prog || 0);
     svg("circle", { cx: 100, cy: 100, r: 93, class: "in-pista" }, s);
     if (prog) svg("circle", { cx: 100, cy: 100, r: 93, class: "in-arco", pathLength: 100, "stroke-dasharray": prog * 100 + " 100", transform: "rotate(-90 100 100)" }, s);
     var g = svg("g", { class: "in-sello" }, s);
@@ -19,6 +19,18 @@
     var c = svg("g", { class: "in-candado" }, s); svg("circle", { cx: 160, cy: 160, r: 27 }, c); svg("path", { d: "M147 158h26v18h-26zM152 158v-7a8 8 0 0 1 16 0v7" }, c);
     return s;
   }
+
+  // ---- al poner el cursor (o el foco, o el dedo) sobre una insignia, un globo dice el porcentaje de avance
+  var pista = h("div", { class: "pista-pct", role: "status", hidden: true }), quita = 0; document.body.append(pista);
+  function verPct(s) {
+    clearTimeout(quita); if (!s) { pista.hidden = true; return; }
+    var r = s.getBoundingClientRect(), n = s.dataset.pct; pista.textContent = (s.classList.contains("ganada") ? "Insignia ganada · " : "") + n + " % de avance"; pista.hidden = false;
+    var w = pista.offsetWidth, a = pista.offsetHeight; pista.style.setProperty("left", Math.max(8, Math.min(document.documentElement.clientWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px"); pista.style.setProperty("top", (r.top > a + 12 ? r.top - a - 8 : r.bottom + 8) + "px");
+  }
+  document.addEventListener("pointerover", function (ev) { if (ev.pointerType === "mouse") verPct(ev.target.closest(".insignia")); });
+  document.addEventListener("pointerup", function (ev) { if (ev.pointerType === "mouse") return; var s = ev.target.closest(".insignia"); verPct(s); if (s) quita = setTimeout(verPct, 2200); });
+  document.addEventListener("focusin", function (ev) { verPct(ev.target.matches(":focus-visible") && ev.target.matches("a, button") ? ev.target.querySelector(".insignia") : null); });
+  addEventListener("scroll", function () { verPct(null); }, { passive: true });
 
   // ---- confeti en el color del tema
   function confeti(cuantos) {
@@ -56,7 +68,7 @@
   // o = { codigo, sello, icono, insignia: {nombre, texto}, prog, falta, seguir: elemento, boton: [enlace, texto], extra: [elementos] }
   function premio(c, o) {
     var n = A.nivel(), gano = !!A.insignia(o.codigo), nueva = gano && A.fiesta(o.codigo), r = A.racha(), xp = A.xpDe(o.codigo), barra = h("span", {}), d = { texto: o.sello || o.codigo, icono: o.icono, prog: o.prog };
-    var marco = h("div", { class: "medalla" }); function dibuja(g) { marco.replaceChildren(insignia({ texto: d.texto, icono: d.icono, prog: g ? 1 : nueva ? 1 : d.prog, ganada: g })); }
+    var marco = h("div", { class: "medalla" }); function dibuja(g) { marco.replaceChildren(insignia({ texto: d.texto, icono: d.icono, prog: g ? 1 : nueva ? 1 : d.prog, real: d.prog === undefined ? 1 : d.prog, ganada: g })); }
     var vale = h("dd", {}, xp + " XP"), dato = function (a, b) { return h("div", {}, h("dt", {}, a), b); };
     c.classList.toggle("ganado", gano); dibuja(gano && (!nueva || reducir));
     c.replaceChildren(marco, h("div", {},

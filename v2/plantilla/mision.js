@@ -49,7 +49,7 @@
     var f = h("div", { class: "fin-reto" }, h("p", { class: "mejor", role: "status" }, mejorTxt(parte) + "." + extra), h("div", { class: "fila" }, h("button", { type: "button", class: "boton", clic: function () { siguiente(1); } }, rotuloSig()), Z.repite("Jugar de nuevo", repetir)));
     caja.append(f); if (!quieta) setTimeout(function () { Z.mostrar(f); }, UI.reducir ? 0 : 350);
   }
-  function rotuloSig() { var a = bloqueDe(act), b = act + 1 < pant.length ? bloqueDe(act + 1) : -1; return !BL || a === b || act === pant.length - 1 ? "Siguiente" : b >= 0 && BL[b].juego ? "¡A jugar!" : b >= 0 ? "Siguiente bloque" : "Siguiente"; }
+  function rotuloSig() { if (!act) return "Empezar la misión"; var a = bloqueDe(act), b = act + 1 < pant.length ? bloqueDe(act + 1) : -1; return !BL || a === b || act === pant.length - 1 ? "Siguiente" : b >= 0 && BL[b].juego ? "¡A jugar!" : b >= 0 ? "Siguiente bloque" : "Siguiente"; }
 
   // ---------------------------------------------------------------- recorrido horizontal
   function pasoDe(i) { return +pant[i].dataset.paso; }
@@ -61,7 +61,8 @@
     act = i;
     var paso = pasoDe(i), del = pant.filter(function (p) { return +p.dataset.paso === paso; });
     $$("[data-paso-ir]").forEach(function (b) { var n = +b.dataset.pasoIr; b.classList.toggle("hecho", n < paso); if (n === paso) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
-    if (BL) { $("[data-donde]").textContent = donde(i)[0]; $(".mandos [data-ir=sig] span").textContent = rotuloSig(); }
+    $(".mandos").classList.toggle("al-inicio", !i); $(".mandos [data-ir=sig] span").textContent = rotuloSig();
+    if (BL) $("[data-donde]").textContent = donde(i)[0];
     else { $("[data-avance]").style.setProperty("width", (i / (pant.length - 1)) * 100 + "%"); $("[data-cuenta]").textContent = del.length > 1 ? (del.indexOf(pant[i]) + 1) + " de " + del.length : ""; }
     pintaAvance(); $$(".retomas").forEach(function (r) { r.remove(); });
     $$(".mandos [data-ir]").forEach(function (b) { b.disabled = b.dataset.ir === "ant" ? i === 0 : i === pant.length - 1; });
@@ -165,13 +166,14 @@
     function marcador() { return h("div", { class: "intentos" }, h("p", {}, vidas === 1 ? "Te queda 1 intento" : "Te quedan " + vidas + " intentos"), Z.hojas(vidas)); }
     function pregunta() {
       var Q = L[n], salida = h("div", {});
-      zona.replaceChildren(h("div", { class: "quiz-cab" }, h("p", {}, "Pregunta " + (n + 1) + " de " + L.length), marcador()), h("h3", { tabindex: "-1" }, Q.pregunta),
+      var F = Q.foto, img = "recursos/img/" + F.k, foto = h("figure", { class: "quiz-foto" }, h("img", { src: img + "-640.webp", srcset: img + "-640.webp 640w, " + img + "-1280.webp 1280w", sizes: "(min-width: 900px) 400px, 90vw", width: F.w, height: F.h, alt: F.alt, decoding: "async" }), h("figcaption", {}, "Foto: ", h("a", { href: F.url, target: "_blank", rel: "noopener noreferrer" }, F.autor), ", " + F.lic));
+      zona.replaceChildren(h("div", { class: "quiz-cab" }, h("p", {}, "Pregunta " + (n + 1) + " de " + L.length), marcador()), h("div", { class: "quiz-cuerpo" }, foto, h("div", {}, h("h3", { tabindex: "-1" }, Q.pregunta),
         Z.elegir(Q.opciones, Q.correcta, function (ok, f, caja) {
           $$("button", caja).forEach(function (b, j) { b.disabled = true; if (j === Q.correcta) b.classList.add("bien"); });
           if (ok) buenas++; else { vidas--; $(".intentos", zona).replaceWith(marcador()); }
           var ultima = n === P.quiz.length - 1, b = Z.boton(!vidas || ultima ? "Ver resultado" : "Siguiente pregunta", function () { n++; if (!vidas || ultima) fin(); else { pregunta(); $("h3", zona).focus({ preventScroll: true }); } });
           salida.append(Z.resultado(ok, ok ? "¡Correcto!" : (vidas ? "No es esa: gastaste un intento" : "No es esa: era tu último intento"), Q.explicacion), b); b.focus({ preventScroll: true }); Z.mostrar(b);
-        }), salida);
+        }, true), salida)));
     }
     function fin() {
       sumar("quiz", buenas * 20); Almacen.quiz(COD, Math.round(buenas / P.quiz.length * 100));
