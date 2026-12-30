@@ -147,9 +147,11 @@ function partir(texto, nivel) {
 }
 
 // ------------------------------------------------------------------ piezas de página
+const PROPORCION = new Map(); // ancho/alto de cada portada: reserva su lugar antes de que llegue la foto
 const foto = (k, { clase = "", sizes = "(min-width:900px) 440px, 100vw", pronto = false } = {}) => {
   const c = CRED[k]; if (!c) throw new Error("Sin crédito: " + k);
-  return `<figure class="foto ${clase}"><div class="foto-marco"><img src="recursos/img/${k}-1280.webp" srcset="recursos/img/${k}-640.webp 640w, recursos/img/${k}-1280.webp 1280w" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}"${pronto ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div><figcaption>${credito(k)}</figcaption></figure>`;
+  const pr = pronto ? `r${c.w}x${c.h}` : ""; if (pr) PROPORCION.set(pr, (c.w / c.h).toFixed(4));
+  return `<figure class="foto ${clase}${pr}"><div class="foto-marco"><img src="recursos/img/${k}-1280.webp" srcset="recursos/img/${k}-640.webp 640w, recursos/img/${k}-1280.webp 1280w" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}"${pronto ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div><figcaption>${credito(k)}</figcaption></figure>`;
 };
 const credito = (k) => `${CRED[k].pie ? esc(CRED[k].pie) + " " : ""}Foto: <a href="${esc(CRED[k].url)}" target="_blank" rel="noopener noreferrer">${esc(CRED[k].autor)}</a>, ${esc(CRED[k].licencia)}`;
 const LEY = {}; // leyenda original de cada diagrama (contenido/*.md)
@@ -390,6 +392,7 @@ console.log(`Glosario: ${terminos.length} términos · Desafíos: ${Object.keys(
 
 fs.writeFileSync(path.join(SALIDA, "indice.js"), `"use strict";\nwindow.YTS_INDICE=${JSON.stringify(INDICE)};\nwindow.YTS_MISIONES=${JSON.stringify(INDICE_MISIONES)};\nwindow.YTS_TEMAS=${JSON.stringify(TEMAS.map((t) => ({ n: t.num, t: t.titulo, c: t.subtemas.map((s) => s.codigo), d: DESAFIOS[t.num]?.insignia.nombre })))};\n`);
 for (const f of fs.readdirSync(path.join(V2, "plantilla"))) fs.copyFileSync(path.join(V2, "plantilla", f), path.join(SALIDA, f));
+fs.appendFileSync(path.join(SALIDA, "estilos.css"), "\n/* proporción de cada portada */\n" + [...PROPORCION].map(([k, v]) => `.${k} { --r: ${v}; }`).join(" "));
 fs.appendFileSync(path.join(SALIDA, "estilos.css"), "\n/* lugares de los nodos del mapa (mapas.mjs) */\n" + cssMapas([...new Set(TEMAS.map((t) => t.subtemas.length + 1))].sort()));
 fs.copyFileSync(path.join(V2, "intro", "intro-antes.js"), path.join(SALIDA, "intro-antes.js"));
 { // la intro lleva dentro el logo separado en piezas

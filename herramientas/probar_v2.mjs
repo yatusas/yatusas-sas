@@ -54,7 +54,7 @@ const REVISA = () => {
 const revisa = async (p, donde) => { for (const x of await p.evaluate(REVISA)) mal(`${donde}: ${x}`); };
 // espera a que se pinten las fotos que se ven (las diferidas fuera de la vista no se cargan)
 const listas = (p) => p.waitForFunction(() => [...document.images].every((i) => { const b = i.getBoundingClientRect(); return !i.offsetParent || b.top >= innerHeight || b.bottom <= 0 || b.left >= innerWidth || b.right <= 0 || (i.complete && i.naturalWidth); })).then(() => p.evaluate(() => Promise.all([...document.images].filter((i) => i.complete && i.naturalWidth && i.offsetParent).map((i) => i.decode()))));
-const cap = async (p, n, op = {}) => (await listas(p), p.screenshot({ path: path.join(CAP, n + ".jpg"), type: "jpeg", quality: 78, ...op }));
+const cap = async (p, n, op = {}) => { await listas(p); const f = () => p.screenshot({ path: path.join(CAP, n + ".jpg"), type: "jpeg", quality: 78, ...op }); return f().catch((e) => { if (!/Timeout/.test(e.message)) throw e; return f(); }); }; // con la computadora cargada la foto puede tardar: un segundo intento
 
 // 1 · todas las páginas y todas las pantallas de la misión en los 5 anchos
 async function anchos(w, h, parte = 0) { // parte 1: páginas y tema 1; parte 2: los demás temas; 0: todo
@@ -539,13 +539,14 @@ async function saltos(w, h, par) {
   const L = fs.readdirSync(SITIO).filter((f, i) => f.endsWith(".html") && i % 2 === par), o = [];
   for (const f of L) {
     const p = await abrir(w, h, w < 700 ? { isMobile: true, hasTouch: true } : {}); await p.addInitScript(() => { window.SAL = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.SAL.push([e.value, e.sources.map((s) => s.node?.className || s.node?.nodeName).join(",")]))).observe({ type: "layout-shift", buffered: true }); });
+    await p.route(/\.webp/, async (r) => { await new Promise((s) => setTimeout(s, 450)); await r.continue().catch(() => {}); }); // las fotos llegan después del texto, como en un celular
     const k = await p.context().newCDPSession(p); await k.send("Network.enable"); await k.send("Network.emulateNetworkConditions", { offline: false, latency: 60, downloadThroughput: 400000, uploadThroughput: 93750 });
     await p.goto(B + f); await p.waitForTimeout(350); const s = await p.evaluate(() => window.SAL), v = s.reduce((a, x) => a + x[0], 0); o.push(v); if (v > .1) mal(`${w} salto ${f}: el contenido salta ${v.toFixed(2)} al cargar (${s.sort((a, b) => b[0] - a[0])[0][1].slice(0, 90)})`); await p.context().close();
   }
   dice(true, `saltos a ${w}: ${L.length} páginas, el mayor ${Math.max(...o).toFixed(3)}`); return L.length;
 }
 const GRUPOS = {
-  c6: [() => saltos(412, 823, 0), () => saltos(412, 823, 1)], c7: [() => saltos(1350, 940, 0), () => saltos(1350, 940, 1)],
+  c6: [() => saltos(412, 823, 0)], c8: [() => saltos(412, 823, 1)], c7: [() => saltos(1350, 940, 0)], c9: [() => saltos(1350, 940, 1)],
   c1: [() => recorrido(1440, 900)], c2: [() => recorrido(390, 844)], c3: [() => recorrido(360, 640)], c4: [() => recorrido(768, 1024)], c5: [() => recorrido(1024, 768)], // control final
   n1: [() => carrusel(1440, 900), () => carrusel(390, 844)], n2: [() => carrusel(1024, 768), () => carrusel(768, 1024), () => carrusel(360, 640)], n3: [() => paginaVideos(1440, 900), () => paginaVideos(390, 844), () => paginaVideos(768, 1024)], n4: [() => tarjetas(1440, 900), () => tarjetas(390, 844)], n5: [() => tarjetas(360, 640), () => tarjetas(768, 1024), () => tarjetas(1024, 768), () => paginaVideos(360, 640), () => paginaVideos(1024, 768)],
   q1: [() => mapa(1440, 900), () => mapa(390, 844), () => mapa(360, 640)], q2: [() => mapa(1440, 900, 2), () => mapa(390, 844, 2), () => mapa(360, 640, 2)], q3: [() => mapa(768, 1024), () => mapa(1024, 768)], q4: [() => mapa(768, 1024, 2), () => mapa(1024, 768, 2)],
