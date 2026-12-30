@@ -16,7 +16,7 @@ const srv = http.createServer((q, r) => {
 await new Promise((r) => srv.on("listening", r));
 const B = `http://127.0.0.1:${srv.address().port}/`, t0 = Date.now(), fallos = [], notas = [];
 const mal = (m) => fallos.push(m), dice = (ok, m) => (ok ? notas.push("✓ " + m) : mal(m));
-const nav = await chromium.launch({ ...(process.env.NAVEGADOR ? { executablePath: process.env.NAVEGADOR } : { channel: "chrome" }), headless: true, args: ["--no-proxy-server", ...(/^w\d/.test(process.argv[2] ?? "") ? [] : ["--disable-gpu-vsync", "--disable-frame-rate-limit"])] });
+const nav = await chromium.launch({ ...(process.env.NAVEGADOR ? { executablePath: process.env.NAVEGADOR } : { channel: "chrome" }), headless: true, args: ["--no-proxy-server", ...(/^[wc]\d/.test(process.argv[2] ?? "") ? [] : ["--disable-gpu-vsync", "--disable-frame-rate-limit"])] });
 async function abrir(w, h, extra = {}, conDemo = false, conIntro = false) {
   const c = await nav.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce", ...extra }), p = await c.newPage();
   if (!conDemo) await c.addInitScript((L) => localStorage.setItem("yts2-demo", L), JSON.stringify(MIS)); // la demo que se abre sola tiene su propia prueba
@@ -503,11 +503,54 @@ async function enlaces() {
   dice(true, `${n} enlaces de navegación en ${Object.keys(ids).length} páginas; llegan a ${vistos.size} páginas`); const sin = Object.keys(ids).filter((u) => !vistos.has(u)); if (sin.length) mal("páginas sin enlace: " + sin.join(", ")); await p.context().close(); return n;
 }
 // grupos independientes: se lanzan a la vez en procesos distintos (ver probar_v2.ps1)
+// control final: un estudiante nuevo hace todo el recorrido, de la intro al carrusel; deja las capturas en revision/control/
+async function recorrido(w, h) {
+  const DIR = path.join(RAIZ, "revision", "control"); fs.mkdirSync(DIR, { recursive: true }); let n = 0;
+  const p = await abrir(w, h, { reducedMotion: "no-preference" }, false, true), q = `recorrido ${w}`, foto = async (t) => { n++; await listas(p); await p.screenshot({ path: path.join(DIR, `${String(n).padStart(2, "0")}-${t}-${w}.jpg`), type: "jpeg", quality: 80 }); };
+  // 1 · intro y «Saltar»
+  await p.goto(B + "index.html"); await p.locator(".intro-capa").waitFor(); await p.waitForTimeout(1500); await foto("intro"); await p.locator(".intro-saltar").click(); await p.waitForFunction(() => !document.querySelector(".intro-capa") && !document.documentElement.classList.contains("intro")); await p.waitForTimeout(500); await foto("inicio"); dice(true, `${q}: la intro se salta y queda Inicio`);
+  // 2 · Empezar lleva a la 1.1
+  await p.locator("[data-continuar]").click(); await p.waitForURL(/mision-1-1\.html/); await foto("mision"); dice(true, `${q}: Empezar abre la 1.1`);
+  // 3 · la misión completa con sus bloques y retos; el primero con un error y repetido
+  const D = J("v2/misiones/1.1.json"), R = { ...D.retos, ...D.retosBloque }, K = [...Object.keys(D.retos), ...Object.keys(D.retosBloque ?? {})], xp = async () => { let a = "", b = await p.locator("[data-xp]").textContent(); while (a !== b) { await p.waitForTimeout(150); a = b; b = await p.locator("[data-xp]").textContent(); } return +(b.match(/(\d+) XP/) ?? [0, 0])[1]; }; let retos = 0, pantallas = 0;
+  const juego = async () => { for (const [i, ro] of D.juego.rondas.entries()) { for (let k = 0; k < ro.items.length; k++) { const t = await p.locator(".carta-juego").textContent(); await p.locator(`.cesto[data-g="${ro.items.find((x) => x.t === t).g}"] button`).click(); } if (!i) await foto("minijuego"); if (i < D.juego.rondas.length - 1) await p.getByRole("button", { name: "Siguiente ronda" }).click(); } await p.getByRole("button", { name: D.juego.boton_fin }).click(); };
+  for (;;) {
+    const id = await p.evaluate(() => document.querySelector(".pantalla:not([hidden])").id); pantallas++; await p.waitForTimeout(450); await revisa(p, `${w} recorrido ${id}`); if (id === "juego") await juego(); if (await p.locator("#" + id).getAttribute("data-paso") === "4") break; if (pantallas > 60) throw new Error("no llega al repaso");
+    const r = id.match(/^reto-(\d+)$/); if (pantallas === 3) await foto("bloque");
+    if (r) { const c = p.locator("#" + id), Q = R[K[r[1] - 1]]; await resuelve(p, c, Q, retos > 0); await c.locator(".fin-reto").waitFor(); if (!retos++) { const a = await xp(); await foto("reto"); await c.getByRole("button", { name: "Jugar de nuevo" }).click(); await resuelve(p, c, Q, true); await c.locator(".fin-reto").waitFor(); const b = await xp(); dice(b > a, `${q}: «Jugar de nuevo» mejora de ${a} a ${b} XP`); } }
+    await p.locator('.mandos [data-ir="sig"]').click(); await p.waitForFunction((v) => document.querySelector(".pantalla:not([hidden])").id !== v, id);
+  }
+  dice(retos === K.length, `${q}: ${pantallas} pantallas y ${retos} retos de la 1.1`);
+  await p.locator('[data-paso-ir="4"]').click(); await p.waitForTimeout(600); await foto("quiz"); await respondeQuiz(p, J("quiz/1.1.json")); await p.locator("canvas.confeti").waitFor({ state: "detached" });
+  // 4 · se desbloquea la insignia
+  await p.getByRole("button", { name: "Ver mi recompensa" }).click(); await p.locator(".medalla.voltea").waitFor(); await p.waitForTimeout(1200); await foto("celebracion"); await p.locator(".medalla .ganada").waitFor(); await p.locator("canvas.confeti").waitFor({ state: "detached" }); dice(await p.locator(".medalla .ganada").count() === 1, `${q}: insignia de la 1.1 desbloqueada`); await foto("insignia");
+  // 5 · mapa
+  await p.goto(B + "tema-1.html#mapa"); await p.locator(".mapa .hecha").waitFor({ state: "attached" }); await p.waitForTimeout(400); const e = await p.$$eval(".mapa li", (l) => l.map((x) => x.className)); dice(e[0] === "hecha" && e[1] === "por-hacer sigue", `${q}: el mapa marca la 1.1 y propone la 1.2`); await foto("mapa");
+  // 6 · un video
+  await p.goto(B + "videos.html"); await p.locator(".vtarj").nth(1).click(); await p.locator("dialog iframe").waitFor(); await p.waitForTimeout(1800); await p.screenshot({ path: path.join(DIR, `${String(++n).padStart(2, "0")}-video-${w}.jpg`), type: "jpeg", quality: 80 }); await p.keyboard.press("Escape"); dice(!(await p.locator("iframe").count()), `${q}: el video abre y se cierra`);
+  // 7 · repaso del glosario
+  await p.goto(B + "glosario.html"); await p.locator('[data-mazo="1"]').click(); await p.locator(".volteo button").click(); await p.waitForTimeout(800); await foto("repaso"); for (let i = 0; i < 40 && !(await p.locator(".sesion-fin").count()); i++) { if (i) await p.locator(".volteo button").click(); await p.getByRole("button", { name: "Lo sé" }).click(); } dice(/Supiste 10 de 10/.test(await p.locator(".sesion-fin").textContent()), `${q}: repaso de 10 tarjetas`);
+  // 8 · carrusel
+  await p.goto(B + "index.html"); await p.locator(".carrusel").scrollIntoViewIfNeeded(); await p.waitForTimeout(1200); const c = p.locator(".riel li").nth(w > 700 ? 1 : 0), b = await c.boundingBox(); await p.mouse.move(b.x + b.width * .7, b.y + 40, { steps: 5 }); await p.waitForTimeout(900); dice(await c.evaluate((l) => l.classList.contains("viva")), `${q}: la tarjeta del carrusel cobra vida`); await foto("carrusel");
+  await p.context().close(); return pantallas;
+}
+// saltos del contenido mientras carga, con red y procesador lentos (Lighthouse pide menos de 0,1)
+async function saltos(w, h, par) {
+  const L = fs.readdirSync(SITIO).filter((f, i) => f.endsWith(".html") && i % 2 === par), o = [];
+  for (const f of L) {
+    const p = await abrir(w, h, w < 700 ? { isMobile: true, hasTouch: true } : {}); await p.addInitScript(() => { window.SAL = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.SAL.push([e.value, e.sources.map((s) => s.node?.className || s.node?.nodeName).join(",")]))).observe({ type: "layout-shift", buffered: true }); });
+    const k = await p.context().newCDPSession(p); await k.send("Network.enable"); await k.send("Network.emulateNetworkConditions", { offline: false, latency: 60, downloadThroughput: 400000, uploadThroughput: 93750 });
+    await p.goto(B + f); await p.waitForTimeout(350); const s = await p.evaluate(() => window.SAL), v = s.reduce((a, x) => a + x[0], 0); o.push(v); if (v > .1) mal(`${w} salto ${f}: el contenido salta ${v.toFixed(2)} al cargar (${s.sort((a, b) => b[0] - a[0])[0][1].slice(0, 90)})`); await p.context().close();
+  }
+  dice(true, `saltos a ${w}: ${L.length} páginas, el mayor ${Math.max(...o).toFixed(3)}`); return L.length;
+}
 const GRUPOS = {
+  c6: [() => saltos(412, 823, 0), () => saltos(412, 823, 1)], c7: [() => saltos(1350, 940, 0), () => saltos(1350, 940, 1)],
+  c1: [() => recorrido(1440, 900)], c2: [() => recorrido(390, 844)], c3: [() => recorrido(360, 640)], c4: [() => recorrido(768, 1024)], c5: [() => recorrido(1024, 768)], // control final
   n1: [() => carrusel(1440, 900), () => carrusel(390, 844)], n2: [() => carrusel(1024, 768), () => carrusel(768, 1024), () => carrusel(360, 640)], n3: [() => paginaVideos(1440, 900), () => paginaVideos(390, 844), () => paginaVideos(768, 1024)], n4: [() => tarjetas(1440, 900), () => tarjetas(390, 844)], n5: [() => tarjetas(360, 640), () => tarjetas(768, 1024), () => tarjetas(1024, 768), () => paginaVideos(360, 640), () => paginaVideos(1024, 768)],
   q1: [() => mapa(1440, 900), () => mapa(390, 844), () => mapa(360, 640)], q2: [() => mapa(1440, 900, 2), () => mapa(390, 844, 2), () => mapa(360, 640, 2)], q3: [() => mapa(768, 1024), () => mapa(1024, 768)], q4: [() => mapa(768, 1024, 2), () => mapa(1024, 768, 2)],
   w1: [() => intro(1440, 900)], w2: [() => intro(390, 844)], w3: [() => intro(360, 640)], w4: [() => intro(768, 1024)], w5: [() => intro(1024, 768)], w6: [() => pulso(1440, 900), () => pulso(390, 844)], // uno por grupo: la intro mide tiempo real
-  x: [() => mision(1440, 900), () => mision(390, 844), () => mision(1024, 768)], y: [() => mision(360, 640), () => mision(768, 1024), ], z: [() => celebra(1440, 900), () => celebra(390, 844), enlaces],
+  x: [() => mision(1440, 900), () => mision(390, 844), () => mision(1024, 768)], y: [() => mision(360, 640), () => mision(768, 1024), ], z: [enlaces], w7: [() => celebra(1440, 900), () => celebra(390, 844)], // la celebración va en tiempo real
   // todas las misiones por bloques, un grupo por tema: r1 … r8 (celular pequeño y grande, tableta y laptop, alternados)
   ...Object.fromEntries("12345678".split("").map((t) => ["r" + t, MIS.filter((m) => m[0] === t && m !== "1.2").map((m, i) => () => mision(...[[360, 640], [1440, 900], [390, 844], [768, 1024]][(i + +t) % 4], m))])),
   l: [() => demos(1440, 900), () => demos(390, 844)], m: [() => demos(360, 640), () => demos(768, 1024), () => demos(1024, 768)],
