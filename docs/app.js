@@ -1,5 +1,5 @@
 "use strict";
-// Común a todas las páginas: búsqueda, XP, carrusel, paralaje y diagramas. Nunca usa innerHTML.
+// Común a todas las páginas: XP, videos, carrusel y diagramas. Nunca usa innerHTML.
 (function () {
   var D = document, reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $(s, r) { return (r || D).querySelector(s); }
@@ -14,7 +14,7 @@
     return e;
   }
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
-  window.UI = { $: $, $$: $$, h: h, reducir: reducir, pintarXP: pintarXP, cierraVideo: cierraVideo };
+  window.UI = { $: $, $$: $$, h: h, norm: norm, reducir: reducir, pintarXP: pintarXP, cierraVideo: cierraVideo };
 
   // ---- videos de YouTube: el reproductor (sin cookies) se crea al tocar y se quita al salir
   var tapas = []; // marcos con el reproductor puesto: [marco, tapa]
@@ -64,53 +64,10 @@
     if (m[3] === "recompensa" && window.Almacen.insignia(cod) && sig) { bc.href = M[sig].u; $("span", bc).textContent = "Continuar: " + sig + " " + M[sig].t; return; }
     bc.href = u.url; $("span", bc).textContent = "Continuar: " + cod + " " + M[cod].t + (u.donde ? " · " + u.donde : "");
   })();
-  // ---- búsqueda única
-  var q = $("#q"), panel = $("#resultados"), busca = $(".busca"), sel = -1;
-  var IDX = (window.YTS_INDICE || []).map(function (e) { return { e: e, t: norm(e.t), x: norm(e.x) }; });
-  function buscar(txt) {
-    var p = norm(txt).split(/[^a-z0-9.ñ]+/).filter(Boolean);
-    if (!p.length) return [];
-    return IDX.map(function (r) {
-      var s = 0;
-      var ok = p.every(function (w) {
-        if (r.t.indexOf(w) === 0) s += 12; else if ((" " + r.t).indexOf(" " + w) >= 0) s += 8; else if (r.t.indexOf(w) >= 0) s += 4; else if ((" " + r.x).indexOf(" " + w) >= 0) s += 1; else return false;
-        return true;
-      });
-      return ok ? { s: s, e: r.e } : null;
-    }).filter(Boolean).sort(function (a, b) { return b.s - a.s; }).slice(0, 7).map(function (r) { return r.e; });
-  }
-  function cerrarPanel() { panel.hidden = true; sel = -1; q.setAttribute("aria-expanded", "false"); q.removeAttribute("aria-activedescendant"); busca.classList.remove("abierta"); }
-  function pintar() {
-    var r = buscar(q.value); sel = -1; panel.replaceChildren();
-    if (!q.value.trim()) { panel.hidden = true; q.setAttribute("aria-expanded", "false"); return; }
-    if (!r.length) panel.append(h("p", {}, "No hay resultados para «" + q.value.trim() + "». Prueba con otra palabra."));
-    r.forEach(function (e, i) { panel.append(h("a", { href: e.u, role: "option", id: "res-" + i, "aria-selected": "false" }, h("span", {}, e.t), h("small", {}, e.c + (e.x ? ": " + e.x.slice(0, 90) + (e.x.length > 90 ? "…" : "") : "")))); });
-    panel.hidden = false; q.setAttribute("aria-expanded", "true");
-  }
-  function abrirBusca() { busca.classList.add("abierta"); q.focus(); q.select(); }
-  q.addEventListener("input", pintar);
-  q.addEventListener("focus", function () { if (q.value) pintar(); });
-  q.addEventListener("keydown", function (ev) {
-    var op = $$("a", panel);
-    if (ev.key === "Escape") { cerrarPanel(); q.blur(); }
-    else if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && op.length) {
-      ev.preventDefault(); sel = (sel + (ev.key === "ArrowDown" ? 1 : -1) + op.length) % op.length;
-      op.forEach(function (a, i) { a.setAttribute("aria-selected", i === sel ? "true" : "false"); });
-      q.setAttribute("aria-activedescendant", "res-" + sel);
-    } else if (ev.key === "Enter" && op.length) { ev.preventDefault(); op[Math.max(sel, 0)].click(); }
-  });
-  panel.addEventListener("click", function (ev) { if (ev.target.closest("a")) setTimeout(cerrarPanel, 0); });
-  $(".busca-abrir").addEventListener("click", abrirBusca);
-  D.addEventListener("click", function (ev) { if (!busca.contains(ev.target)) cerrarPanel(); });
-  D.addEventListener("focusin", function (ev) { if (!busca.contains(ev.target)) cerrarPanel(); });
-  D.addEventListener("keydown", function (ev) {
-    if (ev.key === "/" && !/^(INPUT|TEXTAREA)$/.test(ev.target.tagName) && !$("dialog[open]")) { ev.preventDefault(); abrirBusca(); }
-  });
-
   // ---- carrusel: flechas, arrastre, teclado e indicador
   var riel = $(".riel");
   if (riel) {
-    var cartas = $$("li", riel), pos = $("[data-car-pos]"), barra = $(".riel-pos span");
+    var cartas = $$("li", riel), pos = $("[data-car-pos]"), pista = $(".riel-pos"), barra = $("span", pista);
     var paso = function () { return cartas[1].offsetLeft - cartas[0].offsetLeft; };
     var mover = function (n) { riel.scrollBy({ left: n * paso(), behavior: reducir ? "auto" : "smooth" }); };
     var marcar = function () {
@@ -135,7 +92,34 @@
     var x0 = null, s0 = 0, arrastro = false;
     riel.addEventListener("pointerdown", function (ev) { if (ev.pointerType !== "mouse" || ev.button) return; x0 = ev.clientX; s0 = riel.scrollLeft; arrastro = false; });
     addEventListener("pointermove", function (ev) { if (x0 === null) return; var dx = ev.clientX - x0; if (Math.abs(dx) > 6) { arrastro = true; riel.classList.add("arrastrando"); } if (arrastro) riel.scrollLeft = s0 - dx; });
-    addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; riel.classList.remove("arrastrando"); });
+    // al soltar, se acomoda con suavidad en la tarjeta más cercana
+    var acomoda = function () { var s = riel.scrollLeft, max = riel.scrollWidth - riel.clientWidth, fin = Math.min(Math.round(s / paso()) * paso(), max); if (max - s < Math.abs(fin - s)) fin = max; clearTimeout(riel.espera); riel.scrollTo({ left: fin, behavior: reducir ? "auto" : "smooth" }); riel.espera = setTimeout(function () { riel.classList.remove("libre"); }, reducir ? 0 : 450); };
+    var libre = function () { clearTimeout(riel.espera); riel.classList.add("libre"); };
+    addEventListener("pointerup", function () { if (x0 === null) return; x0 = null; if (arrastro) { libre(); acomoda(); } riel.classList.remove("arrastrando"); });
+
+    // barra gruesa: se arrastra o se toca donde se quiera ir
+    var toma = null;
+    var lleva = function (ev) { var r = pista.getBoundingClientRect(), a = barra.offsetWidth; riel.scrollLeft = Math.max(0, Math.min(1, (ev.clientX - toma - r.left) / (r.width - a))) * (riel.scrollWidth - riel.clientWidth); };
+    pista.addEventListener("pointerdown", function (ev) { if (ev.button) return; ev.preventDefault(); var b = barra.getBoundingClientRect(); toma = ev.clientX >= b.left && ev.clientX <= b.right ? ev.clientX - b.left : b.width / 2; pista.setPointerCapture(ev.pointerId); pista.classList.add("tomada"); libre(); lleva(ev); });
+    pista.addEventListener("pointermove", function (ev) { if (toma !== null) lleva(ev); });
+    ["pointerup", "pointercancel"].forEach(function (t) { pista.addEventListener(t, function () { if (toma === null) return; toma = null; pista.classList.remove("tomada"); acomoda(); }); });
+
+    // con el mouse cerca del borde izquierdo o derecho, el carrusel avanza solo hacia ese lado; más rápido cuanto más al borde
+    var vel = 0, cuadro = 0, antes = 0, donde = 0;
+    var desliza = function (t) {
+      if (!vel || x0 !== null) { cuadro = 0; acomoda(); return; }
+      var dt = Math.min(.05, (t - antes) / 1000), max = riel.scrollWidth - riel.clientWidth; antes = t; donde = Math.max(0, Math.min(max, donde + vel * 600 * dt)); riel.scrollLeft = donde;
+      if (donde <= 0 && vel < 0 || donde >= max && vel > 0) { vel = 0; } cuadro = requestAnimationFrame(desliza);
+    };
+    if (!reducir) {
+      riel.addEventListener("pointermove", function (ev) {
+        if (ev.pointerType !== "mouse" || x0 !== null || riel.clientWidth < 700) { vel = 0; return; }
+        var r = riel.getBoundingClientRect(), a = (ev.clientX - r.left) / r.width, borde = .2, max = riel.scrollWidth - riel.clientWidth;
+        vel = a < borde && riel.scrollLeft > 1 ? -(.18 + .82 * (borde - a) / borde) : a > 1 - borde && riel.scrollLeft < max - 1 ? .18 + .82 * (a - 1 + borde) / borde : 0;
+        if (vel && !cuadro) { libre(); donde = riel.scrollLeft; antes = performance.now(); cuadro = requestAnimationFrame(desliza); }
+      });
+      riel.addEventListener("pointerleave", function () { vel = 0; });
+    }
     riel.addEventListener("click", function (ev) { if (arrastro) { ev.preventDefault(); arrastro = false; } }, true);
     marcar();
 

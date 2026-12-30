@@ -82,8 +82,6 @@
     demo: function (codigo, vista) {
       var L; try { L = JSON.parse(localStorage.getItem(DEMO) || "[]"); if (!Array.isArray(L)) L = []; if (vista && L.indexOf(codigo) < 0) localStorage.setItem(DEMO, JSON.stringify(L.concat(codigo))); } catch (e) { L = []; }
       return L.indexOf(codigo) >= 0;
-    },
-    datos: function () { return JSON.stringify(leer(), null, 1); },
-    borrar: function () { memoria = base(); try { localStorage.removeItem(CLAVE); localStorage.removeItem(DEMO); } catch (e) { /* nada que borrar */ } }
+    }
   };
 })();
