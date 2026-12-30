@@ -56,8 +56,7 @@
     setInterval(function () { if (D.visibilityState === "visible" && Date.now() - ultimaAct < 120000) window.Almacen.tiempo(temaPag, 10); }, 10000);
   }
   pintarXP();
-  $$("[data-sub]").forEach(function (a) { var x = window.Almacen.xpDe(a.dataset.sub), i = window.Almacen.insignia(a.dataset.sub); if (x) $(".cam-est", a).textContent = x + " XP" + (i ? " ★" : ""); });
-  // ---- botón del inicio: la primera vez, misión 1.1; después, el punto exacto donde se quedó (o la misión que sigue, si ya ganó la insignia)
+ // ---- botón del inicio: la primera vez, misión 1.1; después, el punto exacto donde se quedó (o la misión que sigue, si ya ganó la insignia)
   (function () {
     var bc = $("[data-continuar]"), u = window.Almacen.ultimo(), M = window.YTS_MISIONES || {}, m = u && /^mision-(\d)-(\d)\.html#([\w-]+)$/.exec(u.url);
     if (!bc || !m || !M[m[1] + "." + m[2]]) return;

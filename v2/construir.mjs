@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { paisajes, cssMapas } from "./mapas.mjs";
 
 const V2 = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.dirname(V2);
@@ -160,7 +161,7 @@ function diagrama(id) {
   return `<figure class="diagrama" data-diagrama><div class="diagrama-marco" tabindex="0" role="region" aria-label="${esc(t)}">${s}</div><p class="diagrama-info" aria-live="polite">Toca una parte del diagrama para ver qué hace.<span class="solo-movil"> Desliza para verlo completo.</span></p><figcaption>${LEY[id] ? esc(LEY[id]) + " " : ""}Diagrama propio de YATUSAS.</figcaption></figure>`;
 }
 const PIE = "© YATUSAS. Recurso de estudio independiente; no está afiliado ni avalado por la Organización del Bachillerato Internacional.";
-const numeros = (act) => `<nav class="numeros" aria-label="Temas del 1 al 8"><ol>${TEMAS.map((t) => `<li><a class="num t${t.num}" href="tema-${t.num}.html"${t.num === act ? ' aria-current="true"' : ""} aria-label="Tema ${t.num}: ${esc(t.titulo)}">${t.num}<span class="num-nombre" aria-hidden="true">${esc(t.titulo)}</span></a></li>`).join("")}</ol></nav>`;
+const numeros = (act, ancla = "") => `<nav class="numeros" aria-label="Temas del 1 al 8"><ol>${TEMAS.map((t) => `<li><a class="num t${t.num}" href="tema-${t.num}.html${ancla}"${t.num === act ? ' aria-current="true"' : ""} aria-label="Tema ${t.num}: ${esc(t.titulo)}">${t.num}<span class="num-nombre" aria-hidden="true">${esc(t.titulo)}</span></a></li>`).join("")}</ol></nav>`;
 function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [], antes = "" }) {
   return `<!DOCTYPE html>
 <html lang="es">
@@ -186,7 +187,7 @@ ${antes ? `<script src="${antes}.js?v=${V}"></script>\n` : ""}<link rel="stylesh
   </div>
   <nav class="menu" aria-label="Principal"><a href="videos.html">Videos</a><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></nav>
   <a class="xp" href="progreso.html" data-xp title="Ver mi progreso">Mi progreso</a>
-</div>${numeros(tema)}</header>
+</div>${numeros(tema, clase === "p-tema" ? "#mapa" : "")}</header>
 ${cuerpo}
 <footer class="pie"><p class="pie-enlaces"><a href="videos.html">Videos</a><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></p><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
 ${datos ? `<script type="application/json" id="datos">${JSON.stringify(datos).replace(/</g, "\\u003c")}</script>` : ""}
@@ -325,9 +326,10 @@ for (const t of TEMAS) {
   INDICE.push({ t: `Tema ${t.num}: ${t.titulo}`, c: "Tema", u: `tema-${t.num}.html`, x: t.subtemas.map((s) => s.titulo).join(" ") });
   t.subtemas.forEach((s) => INDICE.push({ t: `${s.codigo} ${s.titulo}`, c: `Tema ${t.num}`, u: pagSub(s) ?? `tema-${t.num}.html`, x: "" }));
   fs.writeFileSync(path.join(SALIDA, `tema-${t.num}.html`), pagina({
-    titulo: `Tema ${t.num}: ${t.titulo} · YATUSAS`, desc: `Misiones del tema ${t.num}: ${t.titulo}.`, clase: "p-tema", tema: t.num,
+    titulo: `Tema ${t.num}: ${t.titulo} · YATUSAS`, desc: `Misiones del tema ${t.num}: ${t.titulo}.`, clase: "p-tema", tema: t.num, guiones: ["piezas", "fiesta", "mapa"],
     cuerpo: `<main id="contenido"><section class="tema-cab">${foto(`tema-${t.num}`, { sizes: "(min-width:900px) 700px, 100vw", pronto: true })}<div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
-<ol class="camino">${t.subtemas.map((s) => { const u = pagSub(s), d = `<span class="cam-cod">${s.codigo}</span><span class="cam-tit">${esc(s.titulo)}</span>`; return `<li>${u ? `<a href="${u}" data-sub="${s.codigo}">${d}<span class="cam-est">Jugar</span></a>` : `<div class="cam-off">${d}<span class="cam-est">En construcción</span></div>`}</li>`; }).join("")}<li>${DESAFIOS[t.num] ? `<a class="cam-final" href="desafio-${t.num}.html" data-sub="D${t.num}">${ico("premio")}<span class="cam-tit">Desafío final: ${esc(DESAFIOS[t.num].titulo)}</span><span class="cam-est">Jugar</span></a>` : `<div class="cam-off cam-final">${ico("premio")}<span class="cam-tit">Desafío final del tema ${t.num}</span><span class="cam-est">En construcción</span></div>`}</li></ol></main>`,
+<section class="mapa-tema" id="mapa" aria-labelledby="h-mapa"><h2 id="h-mapa">Mapa de misiones: ${esc(t.titulo)}</h2><p data-mapa-cuenta>${t.subtemas.length} misiones y un desafío final. Puedes entrar a la que quieras.</p>
+<div class="mapa n${t.subtemas.length + 1}">${paisajes(t.num, t.subtemas.length + 1)}<ol class="camino">${[...t.subtemas.map((s) => [pagSub(s), s.codigo, s.codigo, s.titulo]), [`desafio-${t.num}.html`, `D${t.num}`, "", `Desafío final: ${DESAFIOS[t.num].titulo}`]].map(([u, sub, cod, tit]) => `<li><a href="${u}" data-sub="${sub}"${cod ? "" : ' class="cam-final"'}><span class="cam-sello"></span><span class="cam-cartel"><span class="cam-tit">${cod ? `<span class="cam-cod">${cod}</span> ` : ""}${esc(tit)}</span><span class="cam-est">Jugar</span></span></a></li>`).join("")}</ol></div></section></main>`,
   }));
 }
 
@@ -388,6 +390,7 @@ console.log(`Glosario: ${terminos.length} términos · Desafíos: ${Object.keys(
 
 fs.writeFileSync(path.join(SALIDA, "indice.js"), `"use strict";\nwindow.YTS_INDICE=${JSON.stringify(INDICE)};\nwindow.YTS_MISIONES=${JSON.stringify(INDICE_MISIONES)};\nwindow.YTS_TEMAS=${JSON.stringify(TEMAS.map((t) => ({ n: t.num, t: t.titulo, c: t.subtemas.map((s) => s.codigo), d: DESAFIOS[t.num]?.insignia.nombre })))};\n`);
 for (const f of fs.readdirSync(path.join(V2, "plantilla"))) fs.copyFileSync(path.join(V2, "plantilla", f), path.join(SALIDA, f));
+fs.appendFileSync(path.join(SALIDA, "estilos.css"), "\n/* lugares de los nodos del mapa (mapas.mjs) */\n" + cssMapas([...new Set(TEMAS.map((t) => t.subtemas.length + 1))].sort()));
 fs.copyFileSync(path.join(V2, "intro", "intro-antes.js"), path.join(SALIDA, "intro-antes.js"));
 { // la intro lleva dentro el logo separado en piezas
   const logo = leer(V2, "intro", "logo-trazos.svg").replace(/"(suelo|disco)"/g, '"intro-$1"').replace(/url\(#(suelo|disco)\)/g, "url(#intro-$1)").replace(/>\s+</g, "><"), js = leer(V2, "intro", "intro.js"); if (js.split('"%LOGO%"').length !== 2) throw new Error("intro.js: falta el lugar del logo");

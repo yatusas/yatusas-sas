@@ -204,5 +204,10 @@
   - `construir.mjs`: con `maximo`, las tablas largas se parten por filas (repiten el encabezado) y los párrafos largos, entre oraciones; `maximo` acepta también `caso`, `caso2`…; con `AVISAR=1` los errores de bloques se muestran sin detener la construcción. Con más de 11 tramos, la barra usa dos filas en celular (`.segmentos.largos`).
   - Pruebas: grupos `r1` a `r8` (cada misión completa, un grupo por tema) y `mision=X.Y@360x640` para una sola.
   - **Respaldos:** el usuario pidió borrar las versiones antiguas y luego dijo «No las borres». Se conservan.
-  - **Sigue:** cambio 5 (mapa de misiones) → ⛔ «APROBADO EXPERIENCIA» → FASE 5 (control final y `CAMBIOS.md`).
   - **Publicado el 30-12-2026** por pedido del usuario (commit `ca5cceb`): 48 grupos de pruebas y el enlace público revisado.
+- **30-12-2026, cambio 5: mapa de misiones** (sin publicar; el usuario dijo «Empieza el mapa»). Con esto los 9 cambios del revisor están hechos.
+  - Va en cada `tema-N.html`, sección `#mapa`. `v2/mapas.mjs` dibuja un paisaje propio por tema (`PAISAJE`: colores, piezas `bajo` y `alto`), acostado desde 1000 px y de pie en pantallas menores. `puntos()` decide el lugar de los nodos; `cssMapas()` los agrega al final de `estilos.css`, así sendero y nodos siempre coinciden.
+  - `v2/plantilla/mapa.js` pone los estados: completada (insignia a color y tramo pintado), en curso (anillo con el avance y pulso suave; no cuenta solo abrir la portada), por hacer (gris) y «Empieza aquí» / «Sigue aquí» en la que conviene. Nada se bloquea y sin JavaScript los nodos siguen siendo enlaces.
+  - El selector de los 8 temas es el de la cabecera, siempre a la vista; dentro de un tema lleva directo al mapa del otro (`tema-N.html#mapa`).
+  - Pruebas: grupos `q1` a `q4` (8 temas en 5 anchos: estados, nada se tapa, el sendero llega a cada sello, todo se puede tocar) y `w6` (pulso en tiempo real).
+  - **Sigue:** ⛔ espera «APROBADO EXPERIENCIA» → FASE 5 (control final, `revision/`, Lighthouse y `CAMBIOS.md`).
