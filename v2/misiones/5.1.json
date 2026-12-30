@@ -1,410 +1,277 @@
 {
- "lema": "Arma el sistema que sostiene toda la vida en tierra firme.",
- "portada": "5.1-lombriz",
- "fotoCaso": [
-  "5.1-guano",
-  "5.1-andenes"
- ],
- "fotos": {
-  "5.1.1": "5.1-raices",
-  "5.1.2": "5.1-hojarasca",
-  "5.1.3": "5.1-perfil",
-  "5.1.4": "5.1-fertilizante",
-  "5.1.5": "5.1-erosion",
-  "5.1.6": "5.1-salinizacion",
-  "5.1.9": "5.1-pradera",
-  "5.1.10": "5.1-hongos",
-  "5.1.11": "5.1-compost",
-  "5.1.12": "5.1-arcilla",
-  "5.1.14": "5.1-turbera"
- },
- "diagramas": {
-  "5.1.3": "5.1-perfil"
- },
- "retos": {
-  "5.1.2": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica a qué componente del suelo pertenece cada elemento.",
-   "grupos": [
-    "Minerales",
-    "Materia orgánica"
-   ],
-   "items": [
-    {
-     "t": "Arena",
-     "g": 0,
-     "por": "Viene de la roca meteorizada."
-    },
-    {
-     "t": "Humus",
-     "g": 1,
-     "por": "Son restos de seres vivos, oscuros y resistentes."
-    },
-    {
-     "t": "Arcilla",
-     "g": 0,
-     "por": "Son partículas minerales muy finas."
-    },
-    {
-     "t": "Una lombriz",
-     "g": 1,
-     "por": "Los organismos vivos también son materia orgánica."
-    }
-   ]
+  "lema": "Arma el sistema que sostiene toda la vida en tierra firme.",
+  "portada": "5.1-lombriz",
+  "fotoCaso": ["5.1-guano","5.1-andenes"],
+  "fotos": {
+    "5.1.1": "5.1-raices",
+    "5.1.2": "5.1-hojarasca",
+    "5.1.3": "5.1-perfil",
+    "5.1.4": "5.1-fertilizante",
+    "5.1.5": "5.1-erosion",
+    "5.1.6": "5.1-salinizacion",
+    "5.1.9": "5.1-pradera",
+    "5.1.10": "5.1-hongos",
+    "5.1.11": "5.1-compost",
+    "5.1.12": "5.1-arcilla",
+    "5.1.14": "5.1-turbera"
   },
-  "5.1.3": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica a qué horizonte corresponde cada descripción.",
-   "grupos": [
-    "O",
-    "A",
-    "C"
-   ],
-   "items": [
-    {
-     "t": "Oscuro y fértil, con humus y minerales",
-     "g": 1,
-     "por": "Es donde crecen muchas raíces."
+  "diagramas": {"5.1.3":"5.1-perfil"},
+  "maximo": {"5.1.2":90,"5.1.5":62,"5.1.14":75,"caso2":35},
+  "bloques": [
+    {"t":"Qué es y de qué está hecho","pantallas":["5.1.1","5.1.2","reto:5.1.2"]},
+    {"t":"El perfil del suelo","pantallas":["5.1.3","diagrama:5.1.3","reto:5.1.3"]},
+    {"t":"Lo que entra al suelo","pantallas":["5.1.4","reto:5.1.4"]},
+    {"t":"Lo que sale del suelo","pantallas":["5.1.5","reto:5.1.5"]},
+    {"t":"Transferencias y transformaciones","pantallas":["5.1.6","reto:5.1.6"]},
+    {"t":"El suelo sostiene las plantas","pantallas":["5.1.8","5.1.9","reto:5.1.9"]},
+    {"juego":1},
+    {"t":"Vida y reciclaje en el suelo","pantallas":["5.1.10","5.1.11","reto:5.1.11"]},
+    {"t":"Textura y productividad","pantallas":["5.1.12","reto:5.1.12"]},
+    {"t":"El suelo y el carbono","pantallas":["5.1.14","reto:5.1.14"]},
+    {"t":"Caso real: el guano del Perú","pantallas":["caso","reto:caso"]},
+    {"t":"Caso real: los andenes andinos","pantallas":["caso2","reto:caso2"]}
+  ],
+  "retosBloque": {
+    "5.1.11": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica qué hace cada uno en el reciclaje de nutrientes.",
+      "nodos": [
+        {"t":"Cae materia orgánica muerta al suelo"},
+        {"t":"Detritívoros, como la lombriz","r":"Fragmentan la hojarasca y la mezclan","pista":"La ingieren y revuelven el suelo."},
+        {"t":"Saprótrofos, como los hongos","r":"La descomponen en sustancias simples","pista":"Trabajan después de que la hojarasca se fragmenta."},
+        {"t":"Raíces de las plantas","r":"Vuelven a absorber los nutrientes","pista":"Es el paso que cierra el ciclo."}
+      ],
+      "trampas": [{"t":"Fabrican nutrientes con la luz","por":"La luz da energía para la fotosíntesis. Aquí los nutrientes salen de la materia orgánica muerta."}],
+      "explicacion": "Así, los nutrientes de una hoja caída terminan en una planta nueva."
     },
-    {
-     "t": "Hojas recién caídas",
-     "g": 0,
-     "por": "Es la capa orgánica, arriba del todo."
+    "caso": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica qué puede pasar con el guano en un año de El Niño.",
+      "cadena": ["Escasea la anchoveta","Las aves guaneras tienen menos alimento","Hay menos aves en las islas","Se acumula menos guano"],
+      "trampas": [{"t":"El agua cálida trae más anchoveta","por":"Al contrario: en un año de El Niño, la anchoveta escasea."}],
+      "modelo": "En un año de El Niño escasea la anchoveta. Entonces las aves guaneras tienen menos alimento y hay menos aves en las islas. Como resultado, se acumula menos guano y llegan menos nutrientes del mar a la tierra."
     },
-    {
-     "t": "Roca madre meteorizada",
-     "g": 2,
-     "por": "Está abajo: es la parte más mineral."
+    "caso2": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos efectos de los andenes en una ladera.",
+      "opciones": [
+        {"t":"Reducen la escorrentía","ok":1},
+        {"t":"Hacen más empinada la pendiente","por":"Hacen lo contrario: cortan la pendiente en escalones."},
+        {"t":"Retienen el agua y el suelo","ok":1},
+        {"t":"Aceleran la erosión hídrica","por":"La reducen, porque el agua corre más despacio."}
+      ],
+      "explicacion": "Por eso permiten cultivar donde antes sería imposible."
     }
-   ]
   },
-  "5.1.4": {
-   "termino": "evalua",
-   "tipo": "balance",
-   "pregunta": "Evalúa el uso de fertilizantes sintéticos en una chacra.",
-   "favor": [
-    "Reponen rápido los nutrientes",
-    "Aumentan la cosecha"
-   ],
-   "contra": [
-    "Lo que la planta no absorbe se lixivia y contamina el agua",
-    "Pueden cambiar el pH y matar microorganismos útiles"
-   ],
-   "veredictos": [
-    {
-     "t": "Conviene usar poco y en el momento justo, junto con compost",
-     "ok": 1
+  "retos": {
+    "5.1.2": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica a qué componente del suelo pertenece cada elemento.",
+      "grupos": ["Minerales","Materia orgánica"],
+      "items": [
+        {"t":"Arena","g":0,"por":"Viene de la roca meteorizada."},
+        {"t":"Humus","g":1,"por":"Son restos de seres vivos, oscuros y resistentes."},
+        {"t":"Arcilla","g":0,"por":"Son partículas minerales muy finas."},
+        {"t":"Una lombriz","g":1,"por":"Los organismos vivos también son materia orgánica."}
+      ]
     },
-    {
-     "t": "Conviene usar mucho, porque la planta absorbe todo lo que se le da",
-     "por": "Es falso: el exceso se pierde y contamina."
+    "5.1.3": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica a qué horizonte corresponde cada descripción.",
+      "grupos": ["O","A","C"],
+      "items": [
+        {"t":"Oscuro y fértil, con humus y minerales","g":1,"por":"Es donde crecen muchas raíces."},
+        {"t":"Hojas recién caídas","g":0,"por":"Es la capa orgánica, arriba del todo."},
+        {"t":"Roca madre meteorizada","g":2,"por":"Está abajo: es la parte más mineral."}
+      ]
     },
-    {
-     "t": "No se deben usar, porque no aportan nutrientes",
-     "por": "Sí los aportan: el problema es el exceso."
+    "5.1.4": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa el uso de fertilizantes sintéticos en una chacra.",
+      "favor": ["Reponen rápido los nutrientes","Aumentan la cosecha"],
+      "contra": ["Lo que la planta no absorbe se lixivia y contamina el agua","Pueden cambiar el pH y matar microorganismos útiles"],
+      "veredictos": [
+        {"t":"Conviene usar poco y en el momento justo, junto con compost","ok":1},
+        {"t":"Conviene usar mucho, porque la planta absorbe todo lo que se le da","por":"Es falso: el exceso se pierde y contamina."},
+        {"t":"No se deben usar, porque no aportan nutrientes","por":"Sí los aportan: el problema es el exceso."}
+      ],
+      "modelo": "A favor, los fertilizantes sintéticos reponen rápido los nutrientes y aumentan la cosecha. En contra, lo que las plantas no absorben se pierde por lixiviación o escorrentía y causa eutrofización; además, pueden cambiar el pH y matar microorganismos útiles. En conclusión, conviene usarlos en poca cantidad y en el momento justo, y combinarlos con compost, que además mejora la estructura del suelo."
+    },
+    "5.1.5": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos salidas del suelo.",
+      "opciones": [
+        {"t":"La erosión","ok":1},
+        {"t":"La meteorización de la roca","por":"Es una entrada: aporta minerales nuevos."},
+        {"t":"La lixiviación de nutrientes","ok":1},
+        {"t":"El riego","por":"Es una entrada humana de agua."}
+      ],
+      "explicacion": "También salen agua por evaporación, gases, calor y lo que absorben las raíces."
+    },
+    "5.1.6": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo el riego puede llenar de sal un suelo del desierto.",
+      "cadena": [
+        "El riego sube el nivel del agua subterránea",
+        "El agua llega a la superficie por capilaridad",
+        "El agua se evapora, pero las sales se quedan",
+        "Se forma una costra tóxica para las plantas"
+      ],
+      "trampas": [{"t":"La lluvia deja la sal sobre el suelo","por":"En el desierto casi no llueve: la sal sube desde abajo."}],
+      "modelo": "El riego hace subir el nivel del agua subterránea. Por capilaridad, esa agua llega a la superficie, donde el calor la evapora. Las sales que llevaba disueltas no se evaporan: se quedan y forman una costra tóxica para las plantas. Es la salinización."
+    },
+    "5.1.9": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica qué elemento no toman las plantas del suelo.",
+      "opciones": [
+        {"t":"Nitrógeno","por":"Lo absorben por las raíces."},
+        {"t":"Carbono","ok":1},
+        {"t":"Fósforo","por":"Lo absorben por las raíces."},
+        {"t":"Potasio","por":"Lo absorben por las raíces."}
+      ],
+      "explicacion": "El carbono de una planta viene del CO₂ de la atmósfera."
+    },
+    "5.1.12": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica qué tipo de suelo describe cada caso.",
+      "grupos": ["Arenoso","Arcilloso","Franco"],
+      "items": [
+        {"t":"El agua pasa rápido y se lleva los nutrientes","g":0,"por":"Tiene poros grandes."},
+        {"t":"Se encharca y a las raíces les falta aire","g":1,"por":"Tiene poros muy pequeños."},
+        {"t":"Guarda agua, drena bien y da la mejor cosecha","g":2,"por":"Tiene una mezcla equilibrada."}
+      ]
+    },
+    "5.1.14": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué el suelo de la tundra guarda más carbono que el de la selva.",
+      "cadena": ["En la tundra hace mucho frío","Los descomponedores trabajan muy lento","La materia orgánica se acumula en el suelo"],
+      "trampas": [{"t":"En la tundra crecen más plantas que en la selva","por":"La selva produce más. La diferencia está en la descomposición."}],
+      "modelo": "En la tundra hace frío y el suelo suele estar encharcado, así que los descomponedores trabajan muy lento. Aunque entre poca materia orgánica, se acumula como humus y turba. En la selva entra mucha hojarasca, pero el calor y la humedad la descomponen muy rápido, y el suelo guarda poco carbono."
     }
-   ],
-   "modelo": "A favor, los fertilizantes sintéticos reponen rápido los nutrientes y aumentan la cosecha. En contra, lo que las plantas no absorben se pierde por lixiviación o escorrentía y causa eutrofización; además, pueden cambiar el pH y matar microorganismos útiles. En conclusión, conviene usarlos en poca cantidad y en el momento justo, y combinarlos con compost, que además mejora la estructura del suelo."
   },
-  "5.1.5": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica dos salidas del suelo.",
-   "opciones": [
-    {
-     "t": "La erosión",
-     "ok": 1
+  "juego": {
+    "plantilla": "arma-el-sistema",
+    "titulo": "Arma el sistema del suelo",
+    "ayuda": "Arrastra cada pieza a su lugar. También puedes tocar una pieza y luego su casilla.",
+    "titulo_fin": "¡Suelo vivo!",
+    "boton_fin": "Ver el sistema completo",
+    "mapa": {
+      "bandas": [{"t":"Aire, plantas y lluvia","y":0,"h":54,"c":"aire"},{"t":"Roca madre","y":492,"h":46,"c":"roca"}],
+      "limite": [6,138,348,312],
+      "caja": [130,68],
+      "flechas": {"absorcion":"M236 154V62","infiltracion":"M312 60V152","descomposicion":"M80 228V360","meteorizacion":"M80 488V436","lixiviacion":"M338 228V488"},
+      "puntos": {
+        "materia": [80,190],
+        "agua": [278,190],
+        "minerales": [80,398],
+        "aire": [244,316],
+        "absorcion": [196,118],
+        "infiltracion": [300,86],
+        "descomposicion": [80,292],
+        "meteorizacion": [84,466],
+        "lixiviacion": [298,420]
+      },
+      "fijas": [{"t":"Hojarasca","x":80,"y":98,"d":"M80 60V152"}]
     },
-    {
-     "t": "La meteorización de la roca",
-     "por": "Es una entrada: aporta minerales nuevos."
-    },
-    {
-     "t": "La lixiviación de nutrientes",
-     "ok": 1
-    },
-    {
-     "t": "El riego",
-     "por": "Es una entrada humana de agua."
-    }
-   ],
-   "explicacion": "También salen agua por evaporación, gases, calor y lo que absorben las raíces."
+    "rondas": [
+      {
+        "titulo": "Primero, los cuatro componentes",
+        "pista": "Son las reservas del suelo, dentro de la línea punteada.",
+        "piezas": [
+          {
+            "id": "materia",
+            "t": "Materia orgánica",
+            "por": "Hojarasca, humus y organismos vivos. Es apenas del 2 al 6 % del suelo, pero es clave.",
+            "pista": "Recibe la hojarasca que cae."
+          },
+          {"id":"agua","t":"Agua","por":"Es la solución edáfica: lleva disueltos los nutrientes.","pista":"Está debajo de la lluvia y junto a las raíces."},
+          {"id":"minerales","t":"Minerales","por":"Arena, limo y arcilla que vienen de la roca.","pista":"Están cerca de la roca madre."},
+          {
+            "id": "aire",
+            "t": "Aire",
+            "por": "Ocupa los poros que no tienen agua: más agua, menos aire.",
+            "pista": "Es el componente que falta: llena los poros vacíos."
+          }
+        ]
+      },
+      {
+        "titulo": "Ahora, cómo se mueve todo",
+        "pista": "Son las flechas. Fíjate de dónde sale y a dónde llega cada una.",
+        "piezas": [
+          {
+            "id": "infiltracion",
+            "t": "Infiltración",
+            "f": 0,
+            "por": "Transferencia: el agua de lluvia o de riego entra al suelo.",
+            "pista": "Baja de la lluvia al agua del suelo."
+          },
+          {
+            "id": "absorcion",
+            "t": "Absorción",
+            "f": 0,
+            "por": "Transferencia: las raíces toman agua y minerales disueltos.",
+            "pista": "Sube del agua del suelo a las plantas."
+          },
+          {
+            "id": "descomposicion",
+            "t": "Descomposición",
+            "f": 1,
+            "por": "Transformación: la materia orgánica pasa a humus, minerales y CO₂.",
+            "pista": "Convierte la materia orgánica en minerales."
+          },
+          {
+            "id": "meteorizacion",
+            "t": "Meteorización",
+            "f": 1,
+            "por": "Transformación: la roca se rompe o cambia, y aporta minerales.",
+            "pista": "Sale de la roca madre."
+          },
+          {
+            "id": "lixiviacion",
+            "t": "Lixiviación",
+            "f": 0,
+            "por": "Transferencia: el agua arrastra nutrientes hacia abajo, fuera del alcance de las raíces.",
+            "pista": "El agua baja y se lleva nutrientes."
+          }
+        ]
+      }
+    ],
+    "cierre": "Si quitas la hojarasca o dejas el suelo desnudo, salen más nutrientes de los que entran. Toca cada parte para repasarla.",
+    "diagrama": "5.1-sistema"
   },
-  "5.1.6": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica cómo el riego puede llenar de sal un suelo del desierto.",
-   "cadena": [
-    "El riego sube el nivel del agua subterránea",
-    "El agua llega a la superficie por capilaridad",
-    "El agua se evapora, pero las sales se quedan",
-    "Se forma una costra tóxica para las plantas"
-   ],
-   "trampas": [
-    {
-     "t": "La lluvia deja la sal sobre el suelo",
-     "por": "En el desierto casi no llueve: la sal sube desde abajo."
-    }
-   ],
-   "modelo": "El riego hace subir el nivel del agua subterránea. Por capilaridad, esa agua llega a la superficie, donde el calor la evapora. Las sales que llevaba disueltas no se evaporan: se quedan y forman una costra tóxica para las plantas. Es la salinización."
+  "ib": {
+    "termino": "explica",
+    "pregunta": "Explica por qué el suelo fértil se considera un recurso no renovable a escala humana.",
+    "pauta": [
+      ["Causa:","se forma por la meteorización de la roca y la acumulación de humus."],
+      ["Proceso:","esos procesos son lentos: tardan miles de años."],
+      ["Contraste:","la erosión puede llevarse la capa fértil en pocos años."],
+      ["Efecto:","se pierde mucho más rápido de lo que se repone durante una vida humana."]
+    ],
+    "modelo": "El suelo fértil se forma cuando la roca se meteoriza y se acumula humus, y eso tarda miles de años. En cambio, si queda desnudo, la erosión puede llevarse la capa más fértil en pocos años. Como se pierde mucho más rápido de lo que se repone, a escala humana se considera un recurso no renovable, y por eso técnicas como los andenes son tan importantes."
   },
-  "5.1.9": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica qué elemento no toman las plantas del suelo.",
-   "opciones": [
-    {
-     "t": "Nitrógeno",
-     "por": "Lo absorben por las raíces."
-    },
-    {
-     "t": "Carbono",
-     "ok": 1
-    },
-    {
-     "t": "Fósforo",
-     "por": "Lo absorben por las raíces."
-    },
-    {
-     "t": "Potasio",
-     "por": "Lo absorben por las raíces."
-    }
-   ],
-   "explicacion": "El carbono de una planta viene del CO₂ de la atmósfera."
-  },
-  "5.1.12": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica qué tipo de suelo describe cada caso.",
-   "grupos": [
-    "Arenoso",
-    "Arcilloso",
-    "Franco"
-   ],
-   "items": [
-    {
-     "t": "El agua pasa rápido y se lleva los nutrientes",
-     "g": 0,
-     "por": "Tiene poros grandes."
-    },
-    {
-     "t": "Se encharca y a las raíces les falta aire",
-     "g": 1,
-     "por": "Tiene poros muy pequeños."
-    },
-    {
-     "t": "Guarda agua, drena bien y da la mejor cosecha",
-     "g": 2,
-     "por": "Tiene una mezcla equilibrada."
-    }
-   ]
-  },
-  "5.1.14": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué el suelo de la tundra guarda más carbono que el de la selva.",
-   "cadena": [
-    "En la tundra hace mucho frío",
-    "Los descomponedores trabajan muy lento",
-    "La materia orgánica se acumula en el suelo"
-   ],
-   "trampas": [
-    {
-     "t": "En la tundra crecen más plantas que en la selva",
-     "por": "La selva produce más. La diferencia está en la descomposición."
-    }
-   ],
-   "modelo": "En la tundra hace frío y el suelo suele estar encharcado, así que los descomponedores trabajan muy lento. Aunque entre poca materia orgánica, se acumula como humus y turba. En la selva entra mucha hojarasca, pero el calor y la humedad la descomponen muy rápido, y el suelo guarda poco carbono."
+  "insignia": {
+    "nombre": "Tierra viva",
+    "texto": "Sabes explicar el suelo como un sistema.",
+    "icono": [
+      ["M5 38h54v11H5z","tierra"],
+      ["M9 49h46v10H9z","tronco"],
+      ["M32 38V18","tallo"],
+      ["M32 28Q12 28 10 8Q32 8 32 28z","hoja"],
+      ["M32 22Q32 4 54 4Q54 22 32 22z","hoja"],
+      ["M18 44a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","tronco"],
+      ["M41 43a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z","tronco"]
+    ]
   }
- },
- "juego": {
-  "plantilla": "arma-el-sistema",
-  "titulo": "Arma el sistema del suelo",
-  "ayuda": "Arrastra cada pieza a su lugar. También puedes tocar una pieza y luego su casilla.",
-  "titulo_fin": "¡Suelo vivo!",
-  "boton_fin": "Ver el sistema completo",
-  "mapa": {
-   "bandas": [
-    {
-     "t": "Aire, plantas y lluvia",
-     "y": 0,
-     "h": 54,
-     "c": "aire"
-    },
-    {
-     "t": "Roca madre",
-     "y": 492,
-     "h": 46,
-     "c": "roca"
-    }
-   ],
-   "limite": [
-    6,
-    138,
-    348,
-    312
-   ],
-   "caja": [
-    130,
-    68
-   ],
-   "flechas": {
-    "absorcion": "M236 154V62",
-    "infiltracion": "M312 60V152",
-    "descomposicion": "M80 228V360",
-    "meteorizacion": "M80 488V436",
-    "lixiviacion": "M338 228V488"
-   },
-   "puntos": {
-    "materia": [
-     80,
-     190
-    ],
-    "agua": [
-     278,
-     190
-    ],
-    "minerales": [
-     80,
-     398
-    ],
-    "aire": [
-     244,
-     316
-    ],
-    "absorcion": [
-     196,
-     118
-    ],
-    "infiltracion": [
-     300,
-     86
-    ],
-    "descomposicion": [
-     80,
-     292
-    ],
-    "meteorizacion": [
-     84,
-     466
-    ],
-    "lixiviacion": [
-     298,
-     420
-    ]
-   },
-   "fijas": [
-    {
-     "t": "Hojarasca",
-     "x": 80,
-     "y": 98,
-     "d": "M80 60V152"
-    }
-   ]
-  },
-  "rondas": [
-   {
-    "titulo": "Primero, los cuatro componentes",
-    "pista": "Son las reservas del suelo, dentro de la línea punteada.",
-    "piezas": [
-     {
-      "id": "materia",
-      "t": "Materia orgánica",
-      "por": "Hojarasca, humus y organismos vivos. Es apenas del 2 al 6 % del suelo, pero es clave.",
-      "pista": "Recibe la hojarasca que cae."
-     },
-     {
-      "id": "agua",
-      "t": "Agua",
-      "por": "Es la solución edáfica: lleva disueltos los nutrientes.",
-      "pista": "Está debajo de la lluvia y junto a las raíces."
-     },
-     {
-      "id": "minerales",
-      "t": "Minerales",
-      "por": "Arena, limo y arcilla que vienen de la roca.",
-      "pista": "Están cerca de la roca madre."
-     },
-     {
-      "id": "aire",
-      "t": "Aire",
-      "por": "Ocupa los poros que no tienen agua: más agua, menos aire.",
-      "pista": "Es el componente que falta: llena los poros vacíos."
-     }
-    ]
-   },
-   {
-    "titulo": "Ahora, cómo se mueve todo",
-    "pista": "Son las flechas. Fíjate de dónde sale y a dónde llega cada una.",
-    "piezas": [
-     {
-      "id": "infiltracion",
-      "t": "Infiltración",
-      "f": 0,
-      "por": "Transferencia: el agua de lluvia o de riego entra al suelo.",
-      "pista": "Baja de la lluvia al agua del suelo."
-     },
-     {
-      "id": "absorcion",
-      "t": "Absorción",
-      "f": 0,
-      "por": "Transferencia: las raíces toman agua y minerales disueltos.",
-      "pista": "Sube del agua del suelo a las plantas."
-     },
-     {
-      "id": "descomposicion",
-      "t": "Descomposición",
-      "f": 1,
-      "por": "Transformación: la materia orgánica pasa a humus, minerales y CO₂.",
-      "pista": "Convierte la materia orgánica en minerales."
-     },
-     {
-      "id": "meteorizacion",
-      "t": "Meteorización",
-      "f": 1,
-      "por": "Transformación: la roca se rompe o cambia, y aporta minerales.",
-      "pista": "Sale de la roca madre."
-     },
-     {
-      "id": "lixiviacion",
-      "t": "Lixiviación",
-      "f": 0,
-      "por": "Transferencia: el agua arrastra nutrientes hacia abajo, fuera del alcance de las raíces.",
-      "pista": "El agua baja y se lleva nutrientes."
-     }
-    ]
-   }
-  ],
-  "cierre": "Si quitas la hojarasca o dejas el suelo desnudo, salen más nutrientes de los que entran. Toca cada parte para repasarla.",
-  "diagrama": "5.1-sistema"
- },
- "ib": {
-  "termino": "explica",
-  "pregunta": "Explica por qué el suelo fértil se considera un recurso no renovable a escala humana.",
-  "pauta": [
-   [
-    "Causa:",
-    "se forma por la meteorización de la roca y la acumulación de humus."
-   ],
-   [
-    "Proceso:",
-    "esos procesos son lentos: tardan miles de años."
-   ],
-   [
-    "Contraste:",
-    "la erosión puede llevarse la capa fértil en pocos años."
-   ],
-   [
-    "Efecto:",
-    "se pierde mucho más rápido de lo que se repone durante una vida humana."
-   ]
-  ],
-  "modelo": "El suelo fértil se forma cuando la roca se meteoriza y se acumula humus, y eso tarda miles de años. En cambio, si queda desnudo, la erosión puede llevarse la capa más fértil en pocos años. Como se pierde mucho más rápido de lo que se repone, a escala humana se considera un recurso no renovable, y por eso técnicas como los andenes son tan importantes."
- },
- "insignia": {
-  "nombre": "Tierra viva",
-  "texto": "Sabes explicar el suelo como un sistema."
- }
 }

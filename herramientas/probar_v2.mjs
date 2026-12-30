@@ -355,8 +355,9 @@ async function videos(w, h, m, corto) {
 }
 // la misión completa por bloques, como un estudiante: Empezar → 1.1; reto al final de cada bloque; repetir; volver a la misma pantalla; insignia y celebración
 async function mision(w, h, m = "1.2") {
+  const piloto = m === "1.2", sigue = MIS[MIS.indexOf(m) + 1];
   const tactil = w < 700, p = await abrir(w, h, { ...(tactil ? { hasTouch: true, isMobile: true } : {}) }), D = J("v2/misiones", m + ".json"), url = `mision-${m.replace(".", "-")}.html`, q = `${m} a ${w}`;
-  const xp = async () => +((await p.locator("[data-xp]").textContent()).match(/(\d+) XP/) ?? [0, 0])[1], foto = async (n) => { if (tactil || w === 1440) await cap(p, `p-${n}-${w}`); }, sig = p.locator('.mandos [data-ir="sig"]'), quietoXp = async () => { let a = -1, b = await xp(); while (a !== b) { await p.waitForTimeout(20); a = b; b = await xp(); } return b; };
+  const xp = async () => +((await p.locator("[data-xp]").textContent()).match(/(\d+) XP/) ?? [0, 0])[1], foto = async (n) => { if (piloto && (tactil || w === 1440)) await cap(p, `p-${n}-${w}`); }, sig = p.locator('.mandos [data-ir="sig"]'), quietoXp = async () => { let a = -1, b = await xp(); while (a !== b) { await p.waitForTimeout(20); a = b; b = await xp(); } return b; };
   await p.goto(B + "index.html"); const emp = p.locator("[data-continuar]"); dice((await emp.textContent()).trim() === "Empezar", `${q}: la primera vez el botón dice «Empezar»`); await emp.click(); await p.waitForURL(/mision-1-1\.html/); notas.push(`✓ ${q}: «Empezar» lleva a la misión 1.1`);
   dice(!/\b0 XP|2000/.test(await p.locator("body").innerText()), `${q}: no se muestra «0 XP» ni una meta lejana`);
   await p.goto(B + url); await p.locator("#intro [data-gana] .in-candado").waitFor(); await foto("intro");
@@ -376,15 +377,16 @@ async function mision(w, h, m = "1.2") {
         await revisa(p, `${w} ${e.id} resuelto`); if (n < 3) await foto("reto" + n + "-fin");
         if (n < 3 || Q.tipo === "completa") { // repetir: mejora de 5 a 10 y la segunda vez ya no suma
           await c.getByRole("button", { name: "Jugar de nuevo" }).click(); await resuelve(p, c, Q, true); await c.locator(".fin-reto").waitFor(); const y = await quietoXp(); if (y !== xpAntes + 10) mal(`${q} ${e.id}: al repetir, XP ${y}`); if (!(await c.locator(".fin-reto .mejor").textContent()).includes("Mejor puntaje: 10 XP")) mal(`${q}: no dice el mejor puntaje`); x = y;
-          if (n === 2) { await c.getByRole("button", { name: "Jugar de nuevo" }).click(); await c.locator(".clasifica .opcion, .opciones .opcion, .ficha").first().click(); await c.getByRole("button", { name: "Reiniciar" }).click(); dice(!(await c.locator(".opcion.bien, .opcion.mal, .puesto").count()), `${q}: «Reiniciar» deja el reto como al principio`); }
+          if (n === 2) { await c.getByRole("button", { name: "Jugar de nuevo" }).click(); await (Q.tipo === "marca" ? c.getByRole("button", { name: Q.opciones.find((o) => !o.ok).t, exact: true }) : c.locator(".clasifica .opcion, .opciones .opcion, .ficha")).first().click(); await c.getByRole("button", { name: "Reiniciar" }).click(); dice(!(await c.locator(".opcion.bien, .opcion.mal, .puesto").count()), `${q}: «Reiniciar» deja el reto como al principio`); }
         }
         xpAntes = x; if (!(await p.locator(`[data-bloque-ir="${e.b}"]`).getAttribute("class"))?.includes("hecho")) mal(`${q}: el tramo ${n} no se marca como hecho`);
       }
       if (n === 3 && j === 2) { // sale y vuelve: mismo bloque y misma pantalla, por el inicio y por el enlace de la misión
-        await foto("bloque"); await p.goto(B + "index.html"); const t = (await emp.textContent()).trim(); dice(/^Continuar: 1\.2 .+ · Bloque 3$/.test(t), `${q}: el inicio dice «${t}»`); await foto("inicio"); await emp.click(); await p.locator("#" + e.id).waitFor(); await p.goto(B + url); dice(await p.locator("#" + e.id).isVisible() && await p.locator(".retomas").isVisible(), `${q}: vuelve al mismo bloque y pantalla`); await revisa(p, `${w} retoma`); await foto("retoma");
+        await foto("bloque"); await p.goto(B + "index.html"); const t = (await emp.textContent()).trim(); dice(t.startsWith(`Continuar: ${m} `) && t.endsWith(" · Bloque 3"), `${q}: el inicio dice «${t}»`); await foto("inicio"); await emp.click(); await p.locator("#" + e.id).waitFor(); await p.goto(B + url); dice(await p.locator("#" + e.id).isVisible() && await p.locator(".retomas").isVisible(), `${q}: vuelve al mismo bloque y pantalla`); await revisa(p, `${w} retoma`); await foto("retoma");
       }
       previo = e.b;
-    } else if (e.b !== undefined) { // minijuego a mitad de la misión
+    } else if (e.b !== undefined && !piloto) previo = e.b; // los demás minijuegos los prueba juega()
+    else if (e.b !== undefined) { // minijuego a mitad de la misión
       const pieza = async () => { for (let v = 0; v < LUGAR.length; v++) { const k = await p.locator(".bandeja .ficha:visible").first().getAttribute("data-pieza"), f = p.locator(`[data-pieza="${k}"]`), c = p.locator(`.c-${k}`); await f.click(); await c.click(); } };
       await foto("juego"); await p.locator(".bandeja .ficha").first().click(); await p.locator(".casilla:not(:disabled)").first().click(); await p.locator("[data-juego]").getByRole("button", { name: "Reiniciar" }).click(); if (await p.locator(".casilla.puesta").count()) mal(`${q}: Reiniciar no limpia el juego`);
       await pieza(); let x = await quietoXp(); await p.locator("[data-juego]").getByRole("button", { name: "Jugar de nuevo" }).waitFor(); if (x !== xpAntes + 100) mal(`${q}: juego XP ${xpAntes} → ${x}`); await revisa(p, `${w} juego ganado`); await foto("juego-fin");
@@ -394,12 +396,12 @@ async function mision(w, h, m = "1.2") {
   }
   dice(n === N, `${q}: ${n} bloques, ${vistas} pantallas`);
   await p.locator('[data-paso-ir="5"]').click(); await p.locator(".medalla .in-candado").waitFor(); await revisa(p, `${w} recompensa por ganar`); await foto("premio-antes"); dice(/ XP para |% del camino|próximo nivel/.test(await p.locator("[data-premio]").textContent()) && await p.locator(".medalla .in-arco").count() === 1, `${q}: la insignia se ve a color con su anillo y la meta cercana`);
-  await p.locator("[data-premio]").getByRole("button", { name: "Hacer el quiz" }).click(); await respondeQuiz(p, J("quiz", m + ".json")); await p.getByRole("button", { name: "Ver mi recompensa" }).click();
+  if (piloto) await p.locator("[data-premio]").getByRole("button", { name: "Hacer el quiz" }).click(); else await p.locator('[data-paso-ir="4"]').click(); await respondeQuiz(p, J("quiz", m + ".json")); await p.getByRole("button", { name: "Ver mi recompensa" }).click();
   dice(!(await p.locator("canvas").count()), `${q}: con movimiento reducido no hay confeti`);
   await p.locator(".medalla .ganada").waitFor(); await revisa(p, `${w} recompensa`); await foto("premio");
   dice((await p.locator(".sonido").getAttribute("aria-pressed")) === "false", `${q}: el sonido empieza apagado`); await p.locator(".sonido").click(); dice((await p.locator(".sonido").getAttribute("aria-pressed")) === "true", `${q}: el sonido se puede activar`);
   await p.goto(B + "progreso.html"); await revisa(p, `${w} progreso`); dice(await p.locator(".insignias svg.ganada").count() === 1 && await p.locator(".insignias .in-candado:visible").count() === 34, `${q}: en Mi progreso, 1 insignia ganada y 34 a color con candado`); await p.locator(".insignias").scrollIntoViewIfNeeded(); await p.evaluate(() => document.querySelector(".insignias").scrollIntoView()); await foto("progreso");
-  await p.goto(B + "index.html"); await p.locator("[data-continuar]").waitFor(); dice((await emp.textContent()).includes("Continuar: 1.3"), `${q}: con la insignia ganada, el inicio ofrece la misión que sigue`); await p.context().close(); return vistas;
+  await p.goto(B + "index.html"); await p.locator("[data-continuar]").waitFor(); if (sigue) dice((await emp.textContent()).includes("Continuar: " + sigue), `${q}: con la insignia ganada, el inicio ofrece la misión que sigue`); await p.context().close(); return vistas;
 }
 // la celebración con movimiento: subir de nivel, ganar la insignia, confeti, giro y contador. Se celebra una sola vez
 async function celebra(w, h, m = "1.2") {
@@ -467,6 +469,8 @@ const GRUPOS = {
   n1: [() => carrusel(1440, 900), () => carrusel(390, 844)], n2: [() => carrusel(1024, 768), () => carrusel(768, 1024), () => carrusel(360, 640)], n3: [() => paginaVideos(1440, 900), () => paginaVideos(390, 844), () => paginaVideos(768, 1024)], n4: [() => tarjetas(1440, 900), () => tarjetas(390, 844)], n5: [() => tarjetas(360, 640), () => tarjetas(768, 1024), () => tarjetas(1024, 768), () => paginaVideos(360, 640), () => paginaVideos(1024, 768)],
   w1: [() => intro(1440, 900)], w2: [() => intro(390, 844)], w3: [() => intro(360, 640)], w4: [() => intro(768, 1024)], w5: [() => intro(1024, 768)], // uno por grupo: la intro mide tiempo real
   x: [() => mision(1440, 900), () => mision(390, 844), () => mision(1024, 768)], y: [() => mision(360, 640), () => mision(768, 1024), ], z: [() => celebra(1440, 900), () => celebra(390, 844), enlaces],
+  // todas las misiones por bloques, un grupo por tema: r1 … r8 (celular pequeño y grande, tableta y laptop, alternados)
+  ...Object.fromEntries("12345678".split("").map((t) => ["r" + t, MIS.filter((m) => m[0] === t && m !== "1.2").map((m, i) => () => mision(...[[360, 640], [1440, 900], [390, 844], [768, 1024]][(i + +t) % 4], m))])),
   l: [() => demos(1440, 900), () => demos(390, 844)], m: [() => demos(360, 640), () => demos(768, 1024), () => demos(1024, 768)],
   n: [() => portadas(1440, 900), () => portadas(390, 844)], o: [() => portadas(360, 780), () => portadas(768, 1024), () => portadas(1024, 768)],
   fotos: [() => demos(1440, 900, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.4", "2.5", "3.1", "4.2", "4.3"], true), () => demos(390, 844, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.4", "2.5", "3.1", "4.2", "4.3"], true)],
@@ -483,6 +487,8 @@ const GRUPOS = {
   e: [() => clasifica(1440, 900, "arrastre"), () => clasifica(390, 844, "tactil"), () => clasifica(1024, 768, "teclado"), () => decide(1440, 900), () => decide(390, 844), () => desafio(1440, 900), () => desafio(390, 844), () => retosDe("1.1"), () => retosDe("1.2"), () => retosDe("1.3"), progreso],
 };
 if (/^desafio=/.test(process.argv[2] ?? "")) { const n = +process.argv[2].slice(8); GRUPOS[process.argv[2]] = [() => desafio(1440, 900, n), () => desafio(1440, 900, n), () => desafio(1440, 900, n), () => desafio(390, 844, n)]; } // un solo desafío, repetido: desafio=2
+// una sola misión por bloques: probar_v2.mjs mision=4.1 (o mision=4.1@360x640)
+if (/^mision=/.test(process.argv[2] ?? "")) { const [m, d] = process.argv[2].slice(7).split("@"), [w, h] = (d ?? "390x844").split("x").map(Number); GRUPOS[process.argv[2]] = [() => mision(w, h, m)]; }
 // un solo minijuego: probar_v2.mjs juego=4.1
 if (/^juego=/.test(process.argv[2] ?? "")) { const m = process.argv[2].slice(6); GRUPOS[process.argv[2]] = [() => juega(m, 1440, 900), () => juega(m, 360, 780, "tactil"), () => juega(m, 1024, 768, "teclado")]; }
 const g = process.argv[2], tareas = g ? GRUPOS[g] : Object.values(GRUPOS).flat(), R = [];

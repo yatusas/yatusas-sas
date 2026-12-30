@@ -1,1356 +1,469 @@
 {
- "lema": "Diseña una reserva y mira cómo cambia la vida que hay dentro.",
- "portada": "3.3-bosque_nativo",
- "fotoCaso": [
-  "3.3-lobo",
-  "3.3-manu",
-  null
- ],
- "fotos": {
-  "3.3.1": "3.3-vinca",
-  "3.3.2": "3.3-jardin_botanico",
-  "3.3.3": "3.3-panda",
-  "3.3.4": "3.3-semillas",
-  "3.3.5": "3.3-ecoducto",
-  "3.3.7": "3.3-castor",
-  "3.3.9": "3.3-ecoturismo"
- },
- "diagramas": {
-  "3.3.5": "3.3-zonas"
- },
- "retos": {
-  "3.3.1": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica qué tipo de argumento para conservar es cada uno.",
-   "grupos": [
-    "Económico",
-    "Ecológico",
-    "Ético"
-   ],
-   "items": [
-    {
-     "t": "«Toda especie tiene derecho a existir»",
-     "g": 2,
-     "por": "Se apoya en el valor intrínseco."
-    },
-    {
-     "t": "«La vinca sirve para fabricar medicinas»",
-     "g": 0,
-     "por": "Habla de un producto con valor económico."
-    },
-    {
-     "t": "«El bosque evita inundaciones y guarda carbono»",
-     "g": 1,
-     "por": "Son servicios ecosistémicos."
-    }
-   ]
+  "lema": "Diseña una reserva y mira cómo cambia la vida que hay dentro.",
+  "portada": "3.3-bosque_nativo",
+  "fotoCaso": ["3.3-lobo","3.3-manu",null],
+  "fotos": {
+    "3.3.1": "3.3-vinca",
+    "3.3.2": "3.3-jardin_botanico",
+    "3.3.3": "3.3-panda",
+    "3.3.4": "3.3-semillas",
+    "3.3.5": "3.3-ecoducto",
+    "3.3.7": "3.3-castor",
+    "3.3.9": "3.3-ecoturismo"
   },
-  "3.3.2": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica si cada estrategia es ex situ o in situ.",
-   "grupos": [
-    "Ex situ",
-    "In situ"
-   ],
-   "items": [
-    {
-     "t": "Un banco de semillas",
-     "g": 0,
-     "por": "Guarda las semillas fuera del hábitat."
-    },
-    {
-     "t": "Un parque nacional",
-     "g": 1,
-     "por": "Protege el ecosistema en su lugar."
-    },
-    {
-     "t": "Criar anfibios en cuarentena",
-     "g": 0,
-     "por": "Viven bajo cuidado humano, lejos de su hábitat."
-    },
-    {
-     "t": "Un santuario en un bosque",
-     "g": 1,
-     "por": "Los animales viven en su hábitat."
-    }
-   ]
-  },
-  "3.3.3": {
-   "termino": "evalua",
-   "tipo": "balance",
-   "pregunta": "Evalúa el uso de una especie emblemática, como el panda gigante, para conservar.",
-   "favor": [
-    "Atrae público y dinero para la conservación",
-    "Al proteger su hábitat se protege a muchas otras especies"
-   ],
-   "contra": [
-    "Se prefieren las especies atractivas a otras más amenazadas",
-    "Criarlas en cautiverio es difícil"
-   ],
-   "veredictos": [
-    {
-     "t": "Es una buena estrategia si el dinero protege también su hábitat y a otras especies",
-     "ok": 1
-    },
-    {
-     "t": "Es la mejor siempre, porque la gente solo cuida lo que le parece bonito",
-     "por": "Olvida que otras especies menos vistosas pueden necesitar más ayuda."
-    },
-    {
-     "t": "No funciona: los pandas silvestres siguieron disminuyendo",
-     "por": "Es falso: el censo publicado en 2015 contó 268 más que en 2003."
-    }
-   ],
-   "modelo": "A favor, una especie emblemática atrae público y fondos, y al proteger su hábitat se cuida a muchas otras; el censo de 2015 contó 1864 pandas silvestres, 268 más que en 2003. En contra, se prefieren especies atractivas aunque otras estén más amenazadas, y la cría es difícil. En conclusión, es una buena estrategia si protege el ecosistema completo y no solo al animal famoso."
-  },
-  "3.3.4": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica dos funciones de la Convención sobre la Diversidad Biológica (CDB).",
-   "opciones": [
-    {
-     "t": "Pedir a cada país una estrategia nacional de conservación",
-     "ok": 1
-    },
-    {
-     "t": "Controlar el comercio internacional de especies amenazadas",
-     "por": "Eso lo hace CITES."
-    },
-    {
-     "t": "Repartir de forma justa los beneficios de los recursos genéticos",
-     "ok": 1
-    },
-    {
-     "t": "Publicar la Lista Roja",
-     "por": "La Lista Roja la publica la UICN."
-    }
-   ],
-   "explicacion": "La CDB aborda especies y hábitats. El comercio de especies lo regula CITES."
-  },
-  "3.3.5": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué una reserva alargada protege menos que una redonda del mismo tamaño.",
-   "cadena": [
-    "La forma alargada tiene mucho más borde",
-    "En el borde hay más viento, calor y acceso para cazadores",
-    "Queda poco hábitat interior para las especies del bosque"
-   ],
-   "trampas": [
-    {
-     "t": "En la reserva redonda caben menos hectáreas",
-     "por": "Las dos tienen el mismo tamaño. Lo que cambia es la proporción de borde."
-    }
-   ],
-   "modelo": "Una reserva alargada tiene mucho más borde en proporción a su tamaño. En el borde hay más viento, más calor, menos humedad, especies exóticas y más acceso para cazadores: es el efecto de borde. Por eso queda poco hábitat interior, y las especies que lo necesitan disminuyen."
-  },
-  "3.3.7": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica dos métodos de la resilvestración.",
-   "opciones": [
-    {
-     "t": "Reintroducir depredadores tope",
-     "ok": 1
-    },
-    {
-     "t": "Llevar a los animales a un zoológico",
-     "por": "Eso es conservación ex situ."
-    },
-    {
-     "t": "Reconectar hábitats con corredores",
-     "ok": 1
-    },
-    {
-     "t": "Sembrar un monocultivo",
-     "por": "Un monocultivo reduce la biodiversidad."
-    }
-   ],
-   "explicacion": "La resilvestración devuelve al ecosistema sus procesos naturales y después lo deja actuar."
-  },
-  "3.3.8": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica en qué nivel actúa cada medida.",
-   "grupos": [
-    "Individual",
-    "Nacional",
-    "Internacional"
-   ],
-   "items": [
-    {
-     "t": "No comprar animales silvestres",
-     "g": 0,
-     "por": "Es una decisión de cada persona."
-    },
-    {
-     "t": "Crear un parque nacional",
-     "g": 1,
-     "por": "Lo decide el gobierno de un país."
-    },
-    {
-     "t": "El acuerdo CITES",
-     "g": 2,
-     "por": "Lo firman muchos países."
-    }
-   ]
-  },
-  "3.3.9": {
-   "termino": "evalua",
-   "tipo": "balance",
-   "pregunta": "Evalúa la creación de un parque que obliga a mudarse a la comunidad que vive allí.",
-   "favor": [
-    "Reduce la presión humana sobre el ecosistema",
-    "Protege hábitats completos, no solo una especie"
-   ],
-   "contra": [
-    "Es injusto para quienes pierden su territorio",
-    "Sin apoyo local, la protección puede fracasar"
-   ],
-   "veredictos": [
-    {
-     "t": "Es mejor acordar con la comunidad zonas de uso sostenible alrededor del núcleo",
-     "ok": 1
-    },
-    {
-     "t": "Conviene mudarla: la naturaleza solo se conserva sin personas",
-     "por": "En el Manu, las zonas de amortiguamiento y transición permiten vivir y conservar."
-    },
-    {
-     "t": "No conviene crear el parque, porque conservar siempre perjudica a la gente",
-     "por": "Conservar también da empleo, agua limpia y turismo."
-    }
-   ],
-   "modelo": "A favor, el parque reduce la presión humana y protege hábitats completos. En contra, expulsar a una comunidad es injusto y, sin apoyo local, la protección puede fracasar. En conclusión, es mejor acordar con ella un núcleo protegido rodeado de zonas de uso sostenible, como en la Reserva de Biosfera del Manu."
-  }
- },
- "juego": {
-  "plantilla": "etapas",
-  "titulo": "Diseña la reserva",
-  "ayuda": "Un valle inventado visto desde arriba. Lo verde es bosque; lo amarillo, campos de cultivo.",
-  "titulo_fin": "¡Reserva lista!",
-  "boton_fin": "Comparar diseños",
-  "medidas": [
-   "Hábitat interior",
-   "Flujo de genes",
-   "Apoyo de la gente"
+  "diagramas": {"3.3.5":"3.3-zonas"},
+  "maximo": {"3.3.1":100,"3.3.2":105,"3.3.5":112,"3.3.7":42,"3.3.8":30,"3.3.9":55},
+  "bloques": [
+    {"t":"¿Por qué conservar?","pantallas":["3.3.1","reto:3.3.1"]},
+    {"t":"Ex situ e in situ","pantallas":["3.3.2:1","3.3.2:2","reto:3.3.2"]},
+    {"t":"CITES y los zoológicos","pantallas":["3.3.2:3","3.3.2:4","reto:3.3.2c"]},
+    {"t":"Especies emblemáticas","pantallas":["3.3.3","reto:3.3.3"]},
+    {"t":"Un acuerdo mundial y un buen diseño","pantallas":["3.3.4","3.3.5:1","reto:3.3.4"]},
+    {"t":"Diseñar áreas protegidas","pantallas":["3.3.5:2","diagrama:3.3.5","reto:3.3.5"]},
+    {"juego":1},
+    {"t":"Resilvestración","pantallas":["3.3.7","reto:3.3.7"]},
+    {"t":"Actuar en cuatro niveles","pantallas":["3.3.8","reto:3.3.8"]},
+    {"t":"Perspectivas y estrategias","pantallas":["3.3.9","reto:3.3.9"]},
+    {"t":"Caso real: los lobos de Yellowstone","pantallas":["caso","reto:caso"]},
+    {"t":"Casos reales: Manu y Zealandia","pantallas":["caso2","caso3","reto:caso2"]}
   ],
-  "fondo": [
-   [
-    "rect",
-    0,
-    0,
-    480,
-    270,
-    "#EFE3AE"
-   ],
-   [
-    "ruta",
-    "M0 60H480M0 120H480M0 180H480M0 235H480",
-    "none",
-    "#DCCB86",
-    3
-   ]
-  ],
-  "inicio": {
-   "nombre": "cinco parches pequeños de bosque entre cultivos",
-   "medidas": [
-    10,
-    5,
-    45
-   ],
-   "dibujo": [
-    [
-     "circ",
-     70,
-     70,
-     24,
-     "#F2A65A"
+  "retosBloque": {
+    "3.3.2c": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica en qué apéndice de CITES va cada caso.",
+      "grupos": ["Apéndice I","Apéndice II"],
+      "items": [
+        {"t":"Especies amenazadas de extinción","g":0,"por":"Tienen la protección más estricta."},
+        {"t":"Especies que se comercian con permisos","g":1,"por":"Se permite un comercio controlado."},
+        {"t":"Su venta comercial está prohibida, salvo casos excepcionales","g":0,"por":"Es la regla para las especies en mayor riesgo."},
+        {"t":"El comercio debe ser sostenible","g":1,"por":"Se busca que comerciar no ponga en peligro a la especie."}
+      ]
+    },
+    "caso": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo el regreso del lobo cambió las orillas de los ríos en Yellowstone, según el caso.",
+      "cadena": [
+        "Vuelven los lobos al parque",
+        "Los wapitíes cambian su comportamiento",
+        "Crece la vegetación de las orillas",
+        "Regresan los castores y aumentan otras especies"
+      ],
+      "trampas": [{"t":"Los wapitíes se multiplican sin control","por":"Eso ocurrió cuando no había lobos."}],
+      "modelo": "Al volver los lobos, los wapitíes cambiaron su comportamiento. Entonces creció la vegetación de las orillas, regresaron los castores y aumentaron otras especies. Es un efecto en cascada en la red trófica. Los científicos aún debaten cuánto de ese cambio se debe solo a los lobos."
+    },
+    "caso2": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica a qué lugar corresponde cada descripción.",
+      "grupos": ["Manu","Zealandia"],
+      "items": [
+        {"t":"Una zona núcleo rodeada de zonas de uso sostenible","g":0,"por":"Es una reserva de biosfera de la UNESCO."},
+        {"t":"Una valla no deja pasar ni a los ratones","g":1,"por":"Así se protege a las aves nativas de los mamíferos introducidos."},
+        {"t":"Alrededor se permiten turismo y manejo de recursos","g":0,"por":"Ocurre en las zonas de amortiguamiento y transición."},
+        {"t":"Volvieron especies que habían desaparecido de la ciudad","g":1,"por":"Se reintrodujeron cuando el área quedó libre de plagas."}
+      ]
+    }
+  },
+  "retos": {
+    "3.3.1": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica qué tipo de argumento para conservar es cada uno.",
+      "grupos": ["Económico","Ecológico","Ético"],
+      "items": [
+        {"t":"«Toda especie tiene derecho a existir»","g":2,"por":"Se apoya en el valor intrínseco."},
+        {"t":"«La vinca sirve para fabricar medicinas»","g":0,"por":"Habla de un producto con valor económico."},
+        {"t":"«El bosque evita inundaciones y guarda carbono»","g":1,"por":"Son servicios ecosistémicos."}
+      ]
+    },
+    "3.3.2": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada estrategia es ex situ o in situ.",
+      "grupos": ["Ex situ","In situ"],
+      "items": [
+        {"t":"Un banco de semillas","g":0,"por":"Guarda las semillas fuera del hábitat."},
+        {"t":"Un parque nacional","g":1,"por":"Protege el ecosistema en su lugar."},
+        {"t":"Criar anfibios en cuarentena","g":0,"por":"Viven bajo cuidado humano, lejos de su hábitat."},
+        {"t":"Un santuario en un bosque","g":1,"por":"Los animales viven en su hábitat."}
+      ]
+    },
+    "3.3.3": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa el uso de una especie emblemática, como el panda gigante, para conservar.",
+      "favor": ["Atrae público y dinero para la conservación","Al proteger su hábitat se protege a muchas otras especies"],
+      "contra": ["Se prefieren las especies atractivas a otras más amenazadas","Criarlas en cautiverio es difícil"],
+      "veredictos": [
+        {"t":"Es una buena estrategia si el dinero protege también su hábitat y a otras especies","ok":1},
+        {
+          "t": "Es la mejor siempre, porque la gente solo cuida lo que le parece bonito",
+          "por": "Olvida que otras especies menos vistosas pueden necesitar más ayuda."
+        },
+        {"t":"No funciona: los pandas silvestres siguieron disminuyendo","por":"Es falso: el censo publicado en 2015 contó 268 más que en 2003."}
+      ],
+      "modelo": "A favor, una especie emblemática atrae público y fondos, y al proteger su hábitat se cuida a muchas otras; el censo de 2015 contó 1864 pandas silvestres, 268 más que en 2003. En contra, se prefieren especies atractivas aunque otras estén más amenazadas, y la cría es difícil. En conclusión, es una buena estrategia si protege el ecosistema completo y no solo al animal famoso."
+    },
+    "3.3.4": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos funciones de la Convención sobre la Diversidad Biológica (CDB).",
+      "opciones": [
+        {"t":"Pedir a cada país una estrategia nacional de conservación","ok":1},
+        {"t":"Controlar el comercio internacional de especies amenazadas","por":"Eso lo hace CITES."},
+        {"t":"Repartir de forma justa los beneficios de los recursos genéticos","ok":1},
+        {"t":"Publicar la Lista Roja","por":"La Lista Roja la publica la UICN."}
+      ],
+      "explicacion": "La CDB aborda especies y hábitats. El comercio de especies lo regula CITES."
+    },
+    "3.3.5": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué una reserva alargada protege menos que una redonda del mismo tamaño.",
+      "cadena": [
+        "La forma alargada tiene mucho más borde",
+        "En el borde hay más viento, calor y acceso para cazadores",
+        "Queda poco hábitat interior para las especies del bosque"
+      ],
+      "trampas": [{"t":"En la reserva redonda caben menos hectáreas","por":"Las dos tienen el mismo tamaño. Lo que cambia es la proporción de borde."}],
+      "modelo": "Una reserva alargada tiene mucho más borde en proporción a su tamaño. En el borde hay más viento, más calor, menos humedad, especies exóticas y más acceso para cazadores: es el efecto de borde. Por eso queda poco hábitat interior, y las especies que lo necesitan disminuyen."
+    },
+    "3.3.7": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos métodos de la resilvestración.",
+      "opciones": [
+        {"t":"Reintroducir depredadores tope","ok":1},
+        {"t":"Llevar a los animales a un zoológico","por":"Eso es conservación ex situ."},
+        {"t":"Reconectar hábitats con corredores","ok":1},
+        {"t":"Sembrar un monocultivo","por":"Un monocultivo reduce la biodiversidad."}
+      ],
+      "explicacion": "La resilvestración devuelve al ecosistema sus procesos naturales y después lo deja actuar."
+    },
+    "3.3.8": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica en qué nivel actúa cada medida.",
+      "grupos": ["Individual","Nacional","Internacional"],
+      "items": [
+        {"t":"No comprar animales silvestres","g":0,"por":"Es una decisión de cada persona."},
+        {"t":"Crear un parque nacional","g":1,"por":"Lo decide el gobierno de un país."},
+        {"t":"El acuerdo CITES","g":2,"por":"Lo firman muchos países."}
+      ]
+    },
+    "3.3.9": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa la creación de un parque que obliga a mudarse a la comunidad que vive allí.",
+      "favor": ["Reduce la presión humana sobre el ecosistema","Protege hábitats completos, no solo una especie"],
+      "contra": ["Es injusto para quienes pierden su territorio","Sin apoyo local, la protección puede fracasar"],
+      "veredictos": [
+        {"t":"Es mejor acordar con la comunidad zonas de uso sostenible alrededor del núcleo","ok":1},
+        {
+          "t": "Conviene mudarla: la naturaleza solo se conserva sin personas",
+          "por": "En el Manu, las zonas de amortiguamiento y transición permiten vivir y conservar."
+        },
+        {"t":"No conviene crear el parque, porque conservar siempre perjudica a la gente","por":"Conservar también da empleo, agua limpia y turismo."}
+      ],
+      "modelo": "A favor, el parque reduce la presión humana y protege hábitats completos. En contra, expulsar a una comunidad es injusto y, sin apoyo local, la protección puede fracasar. En conclusión, es mejor acordar con ella un núcleo protegido rodeado de zonas de uso sostenible, como en la Reserva de Biosfera del Manu."
+    }
+  },
+  "juego": {
+    "plantilla": "etapas",
+    "titulo": "Diseña la reserva",
+    "ayuda": "Un valle inventado visto desde arriba. Lo verde es bosque; lo amarillo, campos de cultivo.",
+    "titulo_fin": "¡Reserva lista!",
+    "boton_fin": "Comparar diseños",
+    "medidas": ["Hábitat interior","Flujo de genes","Apoyo de la gente"],
+    "fondo": [["rect",0,0,480,270,"#EFE3AE"],["ruta","M0 60H480M0 120H480M0 180H480M0 235H480","none","#DCCB86",3]],
+    "inicio": {
+      "nombre": "cinco parches pequeños de bosque entre cultivos",
+      "medidas": [10,5,45],
+      "dibujo": [
+        ["circ",70,70,24,"#F2A65A"],
+        ["circ",180,200,24,"#F2A65A"],
+        ["circ",280,70,24,"#F2A65A"],
+        ["circ",380,190,24,"#F2A65A"],
+        ["circ",430,60,24,"#F2A65A"],
+        ["circ",70,70,13,"#6DB66B"],
+        ["circ",180,200,13,"#6DB66B"],
+        ["circ",280,70,13,"#6DB66B"],
+        ["circ",380,190,13,"#6DB66B"],
+        ["circ",430,60,13,"#6DB66B"]
+      ]
+    },
+    "etapas": [
+      {
+        "situacion": "El bosque quedó en parches pequeños y aislados. Indica qué conviene proteger.",
+        "xp": 16,
+        "opciones": [
+          {"t":"Una sola área grande","ok":1,"por":"Un área grande tiene más hábitats y poblaciones más grandes. La biogeografía insular lo explica."},
+          {"t":"Cinco parches pequeños y separados","por":"Las áreas pequeñas y aisladas tienen menos especies."},
+          {"t":"Solo el borde del río","por":"Una franja angosta es casi todo borde."}
+        ],
+        "escena": {
+          "nombre": "una franja larga de bosque",
+          "medidas": [35,15,45],
+          "dibujo": [
+            ["rect",40,105,400,64,"#F2A65A",12],
+            ["rect",54,119,372,36,"#6DB66B",8],
+            ["varios","arbol",[[80,150,0.5],[122,150,0.5],[164,150,0.5],[206,150,0.5],[248,150,0.5],[290,150,0.5],[332,150,0.5],[374,150,0.5],[416,150,0.5]]]
+          ]
+        }
+      },
+      {
+        "situacion": "La franja naranja es el borde: más viento, más calor y más cazadores. Indica qué forma reduce el efecto de borde.",
+        "xp": 16,
+        "opciones": [
+          {"t":"Redonda","ok":1,"por":"Con la misma superficie, el círculo tiene menos borde y más hábitat interior."},
+          {"t":"Más larga y delgada","por":"Tendría todavía más borde."},
+          {"t":"En forma de estrella","por":"Cada punta agrega borde."}
+        ],
+        "escena": {
+          "nombre": "un bosque redondo con un borde delgado",
+          "medidas": [68,15,45],
+          "dibujo": [
+            ["circ",235,137,92,"#F2A65A"],
+            ["circ",235,137,76,"#6DB66B"],
+            [
+              "varios",
+              "arbol",
+              [
+                [180,134,0.62],
+                [215,116,0.62],
+                [250,128,0.62],
+                [285,120,0.62],
+                [200,166,0.62],
+                [238,162,0.62],
+                [275,166,0.62],
+                [175,196,0.62],
+                [218,204,0.62],
+                [258,202,0.62],
+                [296,194,0.62]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "Hay otro bosque al este. Explica cómo ayudar a los animales de los dos lados.",
+        "xp": 16,
+        "opciones": [
+          {
+            "t": "Con un corredor, porque permite el flujo de genes",
+            "ok": 1,
+            "por": "Los individuos se mueven y se cruzan, y baja la endogamia. Ojo: también pueden pasar enfermedades."
+          },
+          {"t":"Con una valla, porque evita que se mezclen","por":"La valla los aísla: menos flujo de genes."},
+          {"t":"Con una carretera, porque los une más rápido","por":"Una carretera fragmenta el hábitat."}
+        ],
+        "escena": {
+          "nombre": "dos bosques unidos por un corredor",
+          "medidas": [72,70,45],
+          "dibujo": [
+            ["ruta","M296 108Q340 80 388 70","none","#6DB66B",26],
+            ["circ",420,60,46,"#6DB66B"],
+            ["varios","arbol",[[400,72,0.6],[425,60,0.6],[440,84,0.6]]],
+            ["circ",235,137,92,"#F2A65A"],
+            ["circ",235,137,76,"#6DB66B"],
+            [
+              "varios",
+              "arbol",
+              [
+                [180,134,0.62],
+                [215,116,0.62],
+                [250,128,0.62],
+                [285,120,0.62],
+                [200,166,0.62],
+                [238,162,0.62],
+                [275,166,0.62],
+                [175,196,0.62],
+                [218,204,0.62],
+                [258,202,0.62],
+                [296,194,0.62]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "Los cultivos llegan hasta el borde de la reserva. Indica qué falta alrededor del núcleo.",
+        "xp": 16,
+        "opciones": [
+          {
+            "t": "Una zona de amortiguamiento y otra de transición",
+            "ok": 1,
+            "por": "Protegen el núcleo de influencias externas y permiten actividades sostenibles."
+          },
+          {"t":"Un muro alto","por":"No frena el viento ni el calor, y corta el paso de los animales."},
+          {"t":"Una zona industrial","por":"Traería contaminación al borde mismo."}
+        ],
+        "escena": {
+          "nombre": "un núcleo rodeado de dos anillos de uso sostenible",
+          "medidas": [84,72,58],
+          "dibujo": [
+            ["circ",235,137,130,"#F6D98F"],
+            ["circ",235,137,108,"#B9DBA2"],
+            ["ruta","M296 108Q340 80 388 70","none","#6DB66B",26],
+            ["circ",420,60,46,"#6DB66B"],
+            ["varios","arbol",[[400,72,0.6],[425,60,0.6],[440,84,0.6]]],
+            ["circ",235,137,92,"#F2A65A"],
+            ["circ",235,137,76,"#6DB66B"],
+            [
+              "varios",
+              "arbol",
+              [
+                [180,134,0.62],
+                [215,116,0.62],
+                [250,128,0.62],
+                [285,120,0.62],
+                [200,166,0.62],
+                [238,162,0.62],
+                [275,166,0.62],
+                [175,196,0.62],
+                [218,204,0.62],
+                [258,202,0.62],
+                [296,194,0.62]
+              ]
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "Los ciervos se multiplicaron y se comen los brotes. Explica cómo recuperar el equilibrio.",
+        "xp": 18,
+        "opciones": [
+          {
+            "t": "Reintroducir al lobo, porque regula a los ciervos",
+            "ok": 1,
+            "por": "Es resilvestración: el depredador tope regula la red trófica, y los brotes vuelven a crecer."
+          },
+          {"t":"Llevar más ciervos, porque abonan el suelo","por":"Habría todavía menos brotes."},
+          {"t":"Dar alimento a los ciervos, porque así dejan los árboles","por":"Aumentarían aún más, y la gestión no terminaría nunca."}
+        ],
+        "escena": {
+          "nombre": "dos lobos, un ciervo y un bosque denso",
+          "medidas": [92,74,52],
+          "dibujo": [
+            ["circ",235,137,130,"#F6D98F"],
+            ["circ",235,137,108,"#B9DBA2"],
+            ["ruta","M296 108Q340 80 388 70","none","#6DB66B",26],
+            ["circ",420,60,46,"#6DB66B"],
+            ["varios","arbol",[[400,72,0.6],[425,60,0.6],[440,84,0.6]]],
+            ["circ",235,137,92,"#F2A65A"],
+            ["circ",235,137,76,"#6DB66B"],
+            [
+              "varios",
+              "arbol",
+              [
+                [180,134,0.62],
+                [215,116,0.62],
+                [250,128,0.62],
+                [285,120,0.62],
+                [200,166,0.62],
+                [238,162,0.62],
+                [275,166,0.62],
+                [175,196,0.62],
+                [218,204,0.62],
+                [258,202,0.62],
+                [296,194,0.62]
+              ]
+            ],
+            ["varios","lobo",[[205,215,0.8],[262,215,0.8]]],
+            ["ciervo",235,100,0.7]
+          ]
+        },
+        "antes": {
+          "nombre": "muchos ciervos y pocos brotes",
+          "medidas": [60,72,58],
+          "dibujo": [
+            ["circ",235,137,130,"#F6D98F"],
+            ["circ",235,137,108,"#B9DBA2"],
+            ["ruta","M296 108Q340 80 388 70","none","#6DB66B",26],
+            ["circ",420,60,46,"#6DB66B"],
+            ["varios","arbol",[[400,72,0.6],[425,60,0.6],[440,84,0.6]]],
+            ["circ",235,137,92,"#F2A65A"],
+            ["circ",235,137,76,"#A9C77F"],
+            ["varios","arbol",[[180,150,0.6],[285,120,0.6]]],
+            ["varios","ciervo",[[215,120,0.9],[255,150,0.9],[205,180,0.9],[265,195,0.9]]]
+          ]
+        }
+      },
+      {
+        "situacion": "Unos ganaderos temen perder ovejas y se oponen. Indica qué ayuda a que la reserva dure.",
+        "xp": 18,
+        "opciones": [
+          {
+            "t": "Compensar las pérdidas y crear empleo en turismo",
+            "ok": 1,
+            "por": "La justicia ambiental importa: sin apoyo local, la conservación puede fracasar. En Yellowstone se pagaron compensaciones."
+          },
+          {"t":"Prohibirles hablar del tema","por":"El conflicto seguiría y perderías su apoyo."},
+          {"t":"Quitarles sus tierras sin aviso","por":"Sería injusto y aumentaría el rechazo."}
+        ],
+        "escena": {
+          "nombre": "la reserva completa con casas y visitantes en la zona de transición",
+          "medidas": [92,78,92],
+          "dibujo": [
+            ["circ",235,137,130,"#F6D98F"],
+            ["circ",235,137,108,"#B9DBA2"],
+            ["ruta","M296 108Q340 80 388 70","none","#6DB66B",26],
+            ["circ",420,60,46,"#6DB66B"],
+            ["varios","arbol",[[400,72,0.6],[425,60,0.6],[440,84,0.6]]],
+            ["circ",235,137,92,"#F2A65A"],
+            ["circ",235,137,76,"#6DB66B"],
+            [
+              "varios",
+              "arbol",
+              [
+                [180,134,0.62],
+                [215,116,0.62],
+                [250,128,0.62],
+                [285,120,0.62],
+                [200,166,0.62],
+                [238,162,0.62],
+                [275,166,0.62],
+                [175,196,0.62],
+                [218,204,0.62],
+                [258,202,0.62],
+                [296,194,0.62]
+              ]
+            ],
+            ["varios","lobo",[[205,215,0.8]]],
+            ["varios","casa",[[60,100,0.9],[95,235,0.9]]],
+            ["persona",130,60,0.7],
+            ["persona",152,62,0.7,"#C2513B"],
+            ["vaca",420,235,0.9]
+          ]
+        }
+      }
     ],
-    [
-     "circ",
-     180,
-     200,
-     24,
-     "#F2A65A"
+    "cierre": "Grande, redonda, conectada, con zonas alrededor y con el apoyo de la gente. Toca cada diseño para compararlos.",
+    "diagrama": "3.3-diseno"
+  },
+  "ib": {
+    "termino": "evalua",
+    "pregunta": "Evalúa la conservación ex situ para salvar a una especie en peligro crítico.",
+    "pauta": [
+      ["A favor:","salva especies al borde de la extinción y las protege de enfermedades."],
+      ["A favor:","guarda diversidad genética y atrae atención y fondos."],
+      ["En contra:","si el hábitat se pierde, no hay adónde volver."],
+      ["En contra:","algunas especies no se reproducen en cautiverio o no se adaptan al ser liberadas."],
+      ["Conclusión:","una postura que se apoya en los argumentos anteriores."]
     ],
-    [
-     "circ",
-     280,
-     70,
-     24,
-     "#F2A65A"
-    ],
-    [
-     "circ",
-     380,
-     190,
-     24,
-     "#F2A65A"
-    ],
-    [
-     "circ",
-     430,
-     60,
-     24,
-     "#F2A65A"
-    ],
-    [
-     "circ",
-     70,
-     70,
-     13,
-     "#6DB66B"
-    ],
-    [
-     "circ",
-     180,
-     200,
-     13,
-     "#6DB66B"
-    ],
-    [
-     "circ",
-     280,
-     70,
-     13,
-     "#6DB66B"
-    ],
-    [
-     "circ",
-     380,
-     190,
-     13,
-     "#6DB66B"
-    ],
-    [
-     "circ",
-     430,
-     60,
-     13,
-     "#6DB66B"
+    "modelo": "A favor, la conservación ex situ salva especies que están por desaparecer, las protege de enfermedades, guarda su diversidad genética y atrae fondos. En contra, no sirve de mucho si el hábitat se pierde, y algunas especies no se reproducen en cautiverio o no se adaptan al ser liberadas. En conclusión, es útil como medida urgente, pero debe combinarse con la protección del hábitat, es decir, con un enfoque mixto."
+  },
+  "insignia": {
+    "nombre": "Diseño con vida",
+    "texto": "Sabes diseñar un área protegida y defender por qué conservar.",
+    "icono": [
+      ["M3 32a29 29 0 1 0 58 0a29 29 0 1 0 -58 0z","sol"],
+      ["M10 32a22 22 0 1 0 44 0a22 22 0 1 0 -44 0z","tema"],
+      ["M17 32a15 15 0 1 0 30 0a15 15 0 1 0 -30 0z","claro"],
+      ["M30 36h4v9h-4z","tronco"],
+      ["M32 19L42 37H22z","hoja"]
     ]
-   ]
-  },
-  "etapas": [
-   {
-    "situacion": "El bosque quedó en parches pequeños y aislados. Indica qué conviene proteger.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Una sola área grande",
-      "ok": 1,
-      "por": "Un área grande tiene más hábitats y poblaciones más grandes. La biogeografía insular lo explica."
-     },
-     {
-      "t": "Cinco parches pequeños y separados",
-      "por": "Las áreas pequeñas y aisladas tienen menos especies."
-     },
-     {
-      "t": "Solo el borde del río",
-      "por": "Una franja angosta es casi todo borde."
-     }
-    ],
-    "escena": {
-     "nombre": "una franja larga de bosque",
-     "medidas": [
-      35,
-      15,
-      45
-     ],
-     "dibujo": [
-      [
-       "rect",
-       40,
-       105,
-       400,
-       64,
-       "#F2A65A",
-       12
-      ],
-      [
-       "rect",
-       54,
-       119,
-       372,
-       36,
-       "#6DB66B",
-       8
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         80,
-         150,
-         0.5
-        ],
-        [
-         122,
-         150,
-         0.5
-        ],
-        [
-         164,
-         150,
-         0.5
-        ],
-        [
-         206,
-         150,
-         0.5
-        ],
-        [
-         248,
-         150,
-         0.5
-        ],
-        [
-         290,
-         150,
-         0.5
-        ],
-        [
-         332,
-         150,
-         0.5
-        ],
-        [
-         374,
-         150,
-         0.5
-        ],
-        [
-         416,
-         150,
-         0.5
-        ]
-       ]
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "La franja naranja es el borde: más viento, más calor y más cazadores. Indica qué forma reduce el efecto de borde.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Redonda",
-      "ok": 1,
-      "por": "Con la misma superficie, el círculo tiene menos borde y más hábitat interior."
-     },
-     {
-      "t": "Más larga y delgada",
-      "por": "Tendría todavía más borde."
-     },
-     {
-      "t": "En forma de estrella",
-      "por": "Cada punta agrega borde."
-     }
-    ],
-    "escena": {
-     "nombre": "un bosque redondo con un borde delgado",
-     "medidas": [
-      68,
-      15,
-      45
-     ],
-     "dibujo": [
-      [
-       "circ",
-       235,
-       137,
-       92,
-       "#F2A65A"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       76,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         180,
-         134,
-         0.62
-        ],
-        [
-         215,
-         116,
-         0.62
-        ],
-        [
-         250,
-         128,
-         0.62
-        ],
-        [
-         285,
-         120,
-         0.62
-        ],
-        [
-         200,
-         166,
-         0.62
-        ],
-        [
-         238,
-         162,
-         0.62
-        ],
-        [
-         275,
-         166,
-         0.62
-        ],
-        [
-         175,
-         196,
-         0.62
-        ],
-        [
-         218,
-         204,
-         0.62
-        ],
-        [
-         258,
-         202,
-         0.62
-        ],
-        [
-         296,
-         194,
-         0.62
-        ]
-       ]
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Hay otro bosque al este. Explica cómo ayudar a los animales de los dos lados.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Con un corredor, porque permite el flujo de genes",
-      "ok": 1,
-      "por": "Los individuos se mueven y se cruzan, y baja la endogamia. Ojo: también pueden pasar enfermedades."
-     },
-     {
-      "t": "Con una valla, porque evita que se mezclen",
-      "por": "La valla los aísla: menos flujo de genes."
-     },
-     {
-      "t": "Con una carretera, porque los une más rápido",
-      "por": "Una carretera fragmenta el hábitat."
-     }
-    ],
-    "escena": {
-     "nombre": "dos bosques unidos por un corredor",
-     "medidas": [
-      72,
-      70,
-      45
-     ],
-     "dibujo": [
-      [
-       "ruta",
-       "M296 108Q340 80 388 70",
-       "none",
-       "#6DB66B",
-       26
-      ],
-      [
-       "circ",
-       420,
-       60,
-       46,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         400,
-         72,
-         0.6
-        ],
-        [
-         425,
-         60,
-         0.6
-        ],
-        [
-         440,
-         84,
-         0.6
-        ]
-       ]
-      ],
-      [
-       "circ",
-       235,
-       137,
-       92,
-       "#F2A65A"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       76,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         180,
-         134,
-         0.62
-        ],
-        [
-         215,
-         116,
-         0.62
-        ],
-        [
-         250,
-         128,
-         0.62
-        ],
-        [
-         285,
-         120,
-         0.62
-        ],
-        [
-         200,
-         166,
-         0.62
-        ],
-        [
-         238,
-         162,
-         0.62
-        ],
-        [
-         275,
-         166,
-         0.62
-        ],
-        [
-         175,
-         196,
-         0.62
-        ],
-        [
-         218,
-         204,
-         0.62
-        ],
-        [
-         258,
-         202,
-         0.62
-        ],
-        [
-         296,
-         194,
-         0.62
-        ]
-       ]
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Los cultivos llegan hasta el borde de la reserva. Indica qué falta alrededor del núcleo.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Una zona de amortiguamiento y otra de transición",
-      "ok": 1,
-      "por": "Protegen el núcleo de influencias externas y permiten actividades sostenibles."
-     },
-     {
-      "t": "Un muro alto",
-      "por": "No frena el viento ni el calor, y corta el paso de los animales."
-     },
-     {
-      "t": "Una zona industrial",
-      "por": "Traería contaminación al borde mismo."
-     }
-    ],
-    "escena": {
-     "nombre": "un núcleo rodeado de dos anillos de uso sostenible",
-     "medidas": [
-      84,
-      72,
-      58
-     ],
-     "dibujo": [
-      [
-       "circ",
-       235,
-       137,
-       130,
-       "#F6D98F"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       108,
-       "#B9DBA2"
-      ],
-      [
-       "ruta",
-       "M296 108Q340 80 388 70",
-       "none",
-       "#6DB66B",
-       26
-      ],
-      [
-       "circ",
-       420,
-       60,
-       46,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         400,
-         72,
-         0.6
-        ],
-        [
-         425,
-         60,
-         0.6
-        ],
-        [
-         440,
-         84,
-         0.6
-        ]
-       ]
-      ],
-      [
-       "circ",
-       235,
-       137,
-       92,
-       "#F2A65A"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       76,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         180,
-         134,
-         0.62
-        ],
-        [
-         215,
-         116,
-         0.62
-        ],
-        [
-         250,
-         128,
-         0.62
-        ],
-        [
-         285,
-         120,
-         0.62
-        ],
-        [
-         200,
-         166,
-         0.62
-        ],
-        [
-         238,
-         162,
-         0.62
-        ],
-        [
-         275,
-         166,
-         0.62
-        ],
-        [
-         175,
-         196,
-         0.62
-        ],
-        [
-         218,
-         204,
-         0.62
-        ],
-        [
-         258,
-         202,
-         0.62
-        ],
-        [
-         296,
-         194,
-         0.62
-        ]
-       ]
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Los ciervos se multiplicaron y se comen los brotes. Explica cómo recuperar el equilibrio.",
-    "xp": 18,
-    "opciones": [
-     {
-      "t": "Reintroducir al lobo, porque regula a los ciervos",
-      "ok": 1,
-      "por": "Es resilvestración: el depredador tope regula la red trófica, y los brotes vuelven a crecer."
-     },
-     {
-      "t": "Llevar más ciervos, porque abonan el suelo",
-      "por": "Habría todavía menos brotes."
-     },
-     {
-      "t": "Dar alimento a los ciervos, porque así dejan los árboles",
-      "por": "Aumentarían aún más, y la gestión no terminaría nunca."
-     }
-    ],
-    "escena": {
-     "nombre": "dos lobos, un ciervo y un bosque denso",
-     "medidas": [
-      92,
-      74,
-      52
-     ],
-     "dibujo": [
-      [
-       "circ",
-       235,
-       137,
-       130,
-       "#F6D98F"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       108,
-       "#B9DBA2"
-      ],
-      [
-       "ruta",
-       "M296 108Q340 80 388 70",
-       "none",
-       "#6DB66B",
-       26
-      ],
-      [
-       "circ",
-       420,
-       60,
-       46,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         400,
-         72,
-         0.6
-        ],
-        [
-         425,
-         60,
-         0.6
-        ],
-        [
-         440,
-         84,
-         0.6
-        ]
-       ]
-      ],
-      [
-       "circ",
-       235,
-       137,
-       92,
-       "#F2A65A"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       76,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         180,
-         134,
-         0.62
-        ],
-        [
-         215,
-         116,
-         0.62
-        ],
-        [
-         250,
-         128,
-         0.62
-        ],
-        [
-         285,
-         120,
-         0.62
-        ],
-        [
-         200,
-         166,
-         0.62
-        ],
-        [
-         238,
-         162,
-         0.62
-        ],
-        [
-         275,
-         166,
-         0.62
-        ],
-        [
-         175,
-         196,
-         0.62
-        ],
-        [
-         218,
-         204,
-         0.62
-        ],
-        [
-         258,
-         202,
-         0.62
-        ],
-        [
-         296,
-         194,
-         0.62
-        ]
-       ]
-      ],
-      [
-       "varios",
-       "lobo",
-       [
-        [
-         205,
-         215,
-         0.8
-        ],
-        [
-         262,
-         215,
-         0.8
-        ]
-       ]
-      ],
-      [
-       "ciervo",
-       235,
-       100,
-       0.7
-      ]
-     ]
-    },
-    "antes": {
-     "nombre": "muchos ciervos y pocos brotes",
-     "medidas": [
-      60,
-      72,
-      58
-     ],
-     "dibujo": [
-      [
-       "circ",
-       235,
-       137,
-       130,
-       "#F6D98F"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       108,
-       "#B9DBA2"
-      ],
-      [
-       "ruta",
-       "M296 108Q340 80 388 70",
-       "none",
-       "#6DB66B",
-       26
-      ],
-      [
-       "circ",
-       420,
-       60,
-       46,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         400,
-         72,
-         0.6
-        ],
-        [
-         425,
-         60,
-         0.6
-        ],
-        [
-         440,
-         84,
-         0.6
-        ]
-       ]
-      ],
-      [
-       "circ",
-       235,
-       137,
-       92,
-       "#F2A65A"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       76,
-       "#A9C77F"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         180,
-         150,
-         0.6
-        ],
-        [
-         285,
-         120,
-         0.6
-        ]
-       ]
-      ],
-      [
-       "varios",
-       "ciervo",
-       [
-        [
-         215,
-         120,
-         0.9
-        ],
-        [
-         255,
-         150,
-         0.9
-        ],
-        [
-         205,
-         180,
-         0.9
-        ],
-        [
-         265,
-         195,
-         0.9
-        ]
-       ]
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Unos ganaderos temen perder ovejas y se oponen. Indica qué ayuda a que la reserva dure.",
-    "xp": 18,
-    "opciones": [
-     {
-      "t": "Compensar las pérdidas y crear empleo en turismo",
-      "ok": 1,
-      "por": "La justicia ambiental importa: sin apoyo local, la conservación puede fracasar. En Yellowstone se pagaron compensaciones."
-     },
-     {
-      "t": "Prohibirles hablar del tema",
-      "por": "El conflicto seguiría y perderías su apoyo."
-     },
-     {
-      "t": "Quitarles sus tierras sin aviso",
-      "por": "Sería injusto y aumentaría el rechazo."
-     }
-    ],
-    "escena": {
-     "nombre": "la reserva completa con casas y visitantes en la zona de transición",
-     "medidas": [
-      92,
-      78,
-      92
-     ],
-     "dibujo": [
-      [
-       "circ",
-       235,
-       137,
-       130,
-       "#F6D98F"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       108,
-       "#B9DBA2"
-      ],
-      [
-       "ruta",
-       "M296 108Q340 80 388 70",
-       "none",
-       "#6DB66B",
-       26
-      ],
-      [
-       "circ",
-       420,
-       60,
-       46,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         400,
-         72,
-         0.6
-        ],
-        [
-         425,
-         60,
-         0.6
-        ],
-        [
-         440,
-         84,
-         0.6
-        ]
-       ]
-      ],
-      [
-       "circ",
-       235,
-       137,
-       92,
-       "#F2A65A"
-      ],
-      [
-       "circ",
-       235,
-       137,
-       76,
-       "#6DB66B"
-      ],
-      [
-       "varios",
-       "arbol",
-       [
-        [
-         180,
-         134,
-         0.62
-        ],
-        [
-         215,
-         116,
-         0.62
-        ],
-        [
-         250,
-         128,
-         0.62
-        ],
-        [
-         285,
-         120,
-         0.62
-        ],
-        [
-         200,
-         166,
-         0.62
-        ],
-        [
-         238,
-         162,
-         0.62
-        ],
-        [
-         275,
-         166,
-         0.62
-        ],
-        [
-         175,
-         196,
-         0.62
-        ],
-        [
-         218,
-         204,
-         0.62
-        ],
-        [
-         258,
-         202,
-         0.62
-        ],
-        [
-         296,
-         194,
-         0.62
-        ]
-       ]
-      ],
-      [
-       "varios",
-       "lobo",
-       [
-        [
-         205,
-         215,
-         0.8
-        ]
-       ]
-      ],
-      [
-       "varios",
-       "casa",
-       [
-        [
-         60,
-         100,
-         0.9
-        ],
-        [
-         95,
-         235,
-         0.9
-        ]
-       ]
-      ],
-      [
-       "persona",
-       130,
-       60,
-       0.7
-      ],
-      [
-       "persona",
-       152,
-       62,
-       0.7,
-       "#C2513B"
-      ],
-      [
-       "vaca",
-       420,
-       235,
-       0.9
-      ]
-     ]
-    }
-   }
-  ],
-  "cierre": "Grande, redonda, conectada, con zonas alrededor y con el apoyo de la gente. Toca cada diseño para compararlos.",
-  "diagrama": "3.3-diseno"
- },
- "ib": {
-  "termino": "evalua",
-  "pregunta": "Evalúa la conservación ex situ para salvar a una especie en peligro crítico.",
-  "pauta": [
-   [
-    "A favor:",
-    "salva especies al borde de la extinción y las protege de enfermedades."
-   ],
-   [
-    "A favor:",
-    "guarda diversidad genética y atrae atención y fondos."
-   ],
-   [
-    "En contra:",
-    "si el hábitat se pierde, no hay adónde volver."
-   ],
-   [
-    "En contra:",
-    "algunas especies no se reproducen en cautiverio o no se adaptan al ser liberadas."
-   ],
-   [
-    "Conclusión:",
-    "una postura que se apoya en los argumentos anteriores."
-   ]
-  ],
-  "modelo": "A favor, la conservación ex situ salva especies que están por desaparecer, las protege de enfermedades, guarda su diversidad genética y atrae fondos. En contra, no sirve de mucho si el hábitat se pierde, y algunas especies no se reproducen en cautiverio o no se adaptan al ser liberadas. En conclusión, es útil como medida urgente, pero debe combinarse con la protección del hábitat, es decir, con un enfoque mixto."
- },
- "insignia": {
-  "nombre": "Diseño con vida",
-  "texto": "Sabes diseñar un área protegida y defender por qué conservar."
- }
+  }
 }

@@ -1,358 +1,165 @@
 {
- "lema": "Dale luz a una ciudad entera, también de noche.",
- "portada": "7.2-eolica",
- "fotoCaso": [
-  "7.2-texas"
- ],
- "fotos": {
-  "7.2.1": "7.2-geotermia",
-  "7.2.2": "7.2-carbon",
-  "7.2.3": "7.2-tierras_raras",
-  "7.2.4": "7.2-gasoducto",
-  "7.2.5": "7.2-bombeo",
-  "7.2.6": "7.2-led"
- },
- "diagramas": {
-  "7.2.5": "7.2-bombeo"
- },
- "retos": {
-  "7.2.1": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica si cada fuente es renovable o no renovable.",
-   "grupos": [
-    "Renovable",
-    "No renovable"
-   ],
-   "items": [
-    {
-     "t": "El uranio",
-     "g": 1,
-     "por": "Sus reservas se agotan, aunque emite poco carbono."
-    },
-    {
-     "t": "Las mareas",
-     "g": 0,
-     "por": "Vuelven todos los días."
-    },
-    {
-     "t": "El gas natural",
-     "g": 1,
-     "por": "Es un combustible fósil."
-    },
-    {
-     "t": "El calor de la Tierra",
-     "g": 0,
-     "por": "Es la energía geotérmica."
+  "lema": "Dale luz a una ciudad entera, también de noche.",
+  "portada": "7.2-eolica",
+  "fotoCaso": ["7.2-texas"],
+  "fotos": {"7.2.1":"7.2-geotermia","7.2.2":"7.2-carbon","7.2.3":"7.2-tierras_raras","7.2.4":"7.2-gasoducto","7.2.5":"7.2-bombeo","7.2.6":"7.2-led"},
+  "diagramas": {"7.2.5":"7.2-bombeo"},
+  "maximo": {"7.2.1":62,"7.2.3":110,"7.2.6":62},
+  "bloques": [
+    {"t":"Renovables y no renovables","pantallas":["7.2.1","reto:7.2.1"]},
+    {"t":"El consumo aumenta","pantallas":["7.2.2","reto:7.2.2"]},
+    {"t":"Todas tienen un costo","pantallas":["7.2.3","reto:7.2.3"]},
+    {"t":"Cómo elige un país","pantallas":["7.2.4","reto:7.2.4"]},
+    {"t":"Guardar la energía","pantallas":["7.2.5","diagrama:7.2.5","reto:7.2.5"]},
+    {"t":"Conservación y eficiencia","pantallas":["7.2.6","reto:7.2.6"]},
+    {"juego":1},
+    {"t":"Caso real: el apagón de Texas","pantallas":["caso","reto:caso"]}
+  ],
+  "retosBloque": {
+    "caso": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica qué pasó en cada parte del apagón de Texas.",
+      "nodos": [
+        {"t":"Febrero de 2021: llega una tormenta invernal histórica"},
+        {"t":"La demanda","r":"Subió por la calefacción eléctrica","pista":"Hacía un frío extremo."},
+        {"t":"La oferta","r":"Cayó: se congelaron pozos y gasoductos","pista":"Las centrales no estaban listas para el frío."},
+        {"t":"La consecuencia","r":"Más de 4 millones de clientes sin luz","pista":"Algunos estuvieron así durante días."},
+        {"t":"La lección","r":"Hacen falta varias fuentes y almacenamiento","pista":"También equipos adaptados al clima extremo."}
+      ],
+      "trampas": [{"t":"Casi toda la falla fue de la energía eólica","por":"Al principio se la culpó, pero la mayor parte de la energía perdida fue térmica."}],
+      "explicacion": "La demanda subió justo cuando la oferta caía. Con varias fuentes y almacenamiento, un sistema resiste mejor."
     }
-   ]
   },
-  "7.2.2": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica dos razones por las que aumenta el consumo mundial de energía.",
-   "opciones": [
-    {
-     "t": "Crece la población",
-     "ok": 1
+  "retos": {
+    "7.2.1": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada fuente es renovable o no renovable.",
+      "grupos": ["Renovable","No renovable"],
+      "items": [
+        {"t":"El uranio","g":1,"por":"Sus reservas se agotan, aunque emite poco carbono."},
+        {"t":"Las mareas","g":0,"por":"Vuelven todos los días."},
+        {"t":"El gas natural","g":1,"por":"Es un combustible fósil."},
+        {"t":"El calor de la Tierra","g":0,"por":"Es la energía geotérmica."}
+      ]
     },
-    {
-     "t": "Cada persona usa más energía",
-     "ok": 1
+    "7.2.2": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos razones por las que aumenta el consumo mundial de energía.",
+      "opciones": [
+        {"t":"Crece la población","ok":1},
+        {"t":"Cada persona usa más energía","ok":1},
+        {"t":"Los aparatos gastan más que antes","por":"Los modernos suelen ser más eficientes; el problema es que hay muchos más."}
+      ],
+      "explicacion": "Hay más personas y, además, cada una usa más energía."
     },
-    {
-     "t": "Los aparatos gastan más que antes",
-     "por": "Los modernos suelen ser más eficientes; el problema es que hay muchos más."
+    "7.2.3": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa la sostenibilidad de la energía solar.",
+      "favor": ["No emite CO₂ al funcionar","El sol no se agota"],
+      "contra": ["Los paneles necesitan minería y mucha energía para fabricarse","Duran unos 25 años y es difícil reciclarlos"],
+      "veredictos": [
+        {"t":"Es más sostenible que los fósiles, si se mejora su fabricación y su reciclaje","ok":1},
+        {"t":"Es totalmente limpia: no tiene ningún impacto","por":"Ninguna fuente lo es: los paneles requieren minería y reciclaje."},
+        {"t":"Es peor que el carbón","por":"El carbón emite CO₂ y SO₂ todo el tiempo que funciona."}
+      ],
+      "modelo": "A favor, la energía solar no emite CO₂ al funcionar y el sol no se agota. En contra, los paneles necesitan cuarzo, aluminio, cobre y plata, se fabrican con mucha energía, duran unos 25 años y es difícil reciclarlos. En conclusión, es más sostenible que los combustibles fósiles, sobre todo si se mejora su fabricación y su reciclaje."
+    },
+    "7.2.4": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué una sequía puede poner en riesgo la electricidad del Perú.",
+      "cadena": ["Llueve menos en los Andes","Baja el caudal de los ríos","Las hidroeléctricas producen menos","Hay que usar más gas o puede faltar electricidad"],
+      "trampas": [{"t":"Los paneles solares se apagan","por":"La sequía no afecta así al sol: afecta al agua."}],
+      "modelo": "Alrededor de la mitad de la electricidad del Perú es hidroeléctrica. Si llueve menos en los Andes, baja el caudal de los ríos y las centrales producen menos. Entonces hay que usar más gas o puede faltar electricidad. Por eso conviene tener varias fuentes."
+    },
+    "7.2.5": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué la energía solar necesita almacenamiento.",
+      "cadena": ["Los paneles solo producen de día","Al mediodía sobra electricidad","Se guarda en baterías o se bombea agua","Por la noche se usa lo guardado"],
+      "trampas": [{"t":"La gente deja de usar electricidad de noche","por":"Al contrario: se encienden luces y aparatos."}],
+      "modelo": "Los paneles solo producen de día, pero la gente también usa electricidad de noche. Al mediodía suele sobrar electricidad: se guarda en baterías o se usa para bombear agua a un embalse alto. Por la noche se aprovecha lo guardado. Así la oferta cubre la demanda."
+    },
+    "7.2.6": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada acción es conservación o eficiencia energética.",
+      "grupos": ["Conservación","Eficiencia"],
+      "items": [
+        {"t":"Apagar la luz al salir","g":0,"por":"Cambia un hábito."},
+        {"t":"Cambiar a focos LED","g":1,"por":"Da la misma luz con menos energía."},
+        {"t":"Aislar las paredes de una casa","g":1,"por":"Es una mejora técnica."},
+        {"t":"Bajar la calefacción","g":0,"por":"Es un cambio de comportamiento."}
+      ]
     }
-   ],
-   "explicacion": "Hay más personas y, además, cada una usa más energía."
   },
-  "7.2.3": {
-   "termino": "evalua",
-   "tipo": "balance",
-   "pregunta": "Evalúa la sostenibilidad de la energía solar.",
-   "favor": [
-    "No emite CO₂ al funcionar",
-    "El sol no se agota"
-   ],
-   "contra": [
-    "Los paneles necesitan minería y mucha energía para fabricarse",
-    "Duran unos 25 años y es difícil reciclarlos"
-   ],
-   "veredictos": [
-    {
-     "t": "Es más sostenible que los fósiles, si se mejora su fabricación y su reciclaje",
-     "ok": 1
-    },
-    {
-     "t": "Es totalmente limpia: no tiene ningún impacto",
-     "por": "Ninguna fuente lo es: los paneles requieren minería y reciclaje."
-    },
-    {
-     "t": "Es peor que el carbón",
-     "por": "El carbón emite CO₂ y SO₂ todo el tiempo que funciona."
-    }
-   ],
-   "modelo": "A favor, la energía solar no emite CO₂ al funcionar y el sol no se agota. En contra, los paneles necesitan cuarzo, aluminio, cobre y plata, se fabrican con mucha energía, duran unos 25 años y es difícil reciclarlos. En conclusión, es más sostenible que los combustibles fósiles, sobre todo si se mejora su fabricación y su reciclaje."
+  "juego": {
+    "plantilla": "plan",
+    "titulo": "Luz para Villa Brisa",
+    "ayuda": "Una ciudad inventada. Los números son un ejemplo.",
+    "titulo_fin": "¡Ciudad encendida!",
+    "boton_fin": "Ver un día de energía solar",
+    "encargo": "Elige fuentes para llegar a las tres metas",
+    "monedas": 13,
+    "pista": "Mira la noche: las fuentes intermitentes necesitan almacenamiento. Ahorrar también cuenta.",
+    "indicadores": [
+      {"t":"Demanda cubierta","inicio":40,"meta":100,"sentido":"sube"},
+      {"t":"Emisiones de CO₂","inicio":80,"meta":45,"sentido":"baja"},
+      {"t":"Electricidad de noche","inicio":20,"meta":55,"sentido":"sube"}
+    ],
+    "opciones": [
+      {"t":"Parque solar","costo":3,"efecto":[25,-10,0],"por":"Produce mucho al mediodía y nada de noche."},
+      {"t":"Parque eólico","costo":3,"efecto":[22,-10,8],"por":"Produce cuando hay viento, a veces de noche."},
+      {"t":"Baterías y bombeo de agua","costo":3,"efecto":[0,-5,30],"por":"Guardan lo que sobra de día."},
+      {"t":"Focos LED y casas aisladas","costo":2,"efecto":[15,-8,5],"por":"Eficiencia: el mismo servicio con menos energía."},
+      {"t":"Campaña para apagar luces","costo":1,"efecto":[5,-3,0],"por":"Conservación: barata y rápida."},
+      {"t":"Gran presa en el valle","costo":5,"efecto":[35,-14,25],"por":"Produce día y noche, pero inunda tierras y desplaza pueblos."},
+      {"t":"Central de carbón","costo":3,"efecto":[35,20,20],"por":"Es fiable, pero emite mucho CO₂ y SO₂."},
+      {"t":"Importar gas","costo":2,"efecto":[20,8,15],"por":"La ciudad depende de otro país."},
+      {"t":"Central nuclear","costo":9,"efecto":[45,-15,30],"por":"Emite poco, pero es muy cara y deja residuos radiactivos."}
+    ],
+    "logro": "Combinaste varias fuentes, almacenamiento y ahorro. Eso es seguridad energética.",
+    "preguntas": [
+      {
+        "pregunta": "Explica por qué conviene tener varias fuentes y no una sola.",
+        "opciones": [
+          {"t":"Si una falla, las otras siguen produciendo","ok":1,"por":"Es lo que faltó en Texas en 2021: fallaron muchas centrales a la vez."},
+          {"t":"Porque así se gasta más energía","por":"El objetivo es asegurar el servicio, no gastar más."},
+          {"t":"Porque está prohibido usar una sola","por":"No es una norma: es una forma de reducir el riesgo."}
+        ],
+        "xp": 20
+      },
+      {
+        "pregunta": "Indica qué fuente de la lista es no renovable y emite poco carbono.",
+        "opciones": [
+          {"t":"La nuclear","ok":1,"por":"Usa uranio, que se agota, pero casi no emite CO₂ al funcionar."},
+          {"t":"La eólica","por":"Emite poco, pero es renovable."},
+          {"t":"El carbón","por":"Es no renovable y emite mucho CO₂."}
+        ],
+        "xp": 20
+      }
+    ],
+    "cierre": "Mira cómo lo que sobra al mediodía cubre la noche.",
+    "diagrama": "7.2-intermitencia"
   },
-  "7.2.4": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué una sequía puede poner en riesgo la electricidad del Perú.",
-   "cadena": [
-    "Llueve menos en los Andes",
-    "Baja el caudal de los ríos",
-    "Las hidroeléctricas producen menos",
-    "Hay que usar más gas o puede faltar electricidad"
-   ],
-   "trampas": [
-    {
-     "t": "Los paneles solares se apagan",
-     "por": "La sequía no afecta así al sol: afecta al agua."
-    }
-   ],
-   "modelo": "Alrededor de la mitad de la electricidad del Perú es hidroeléctrica. Si llueve menos en los Andes, baja el caudal de los ríos y las centrales producen menos. Entonces hay que usar más gas o puede faltar electricidad. Por eso conviene tener varias fuentes."
+  "ib": {
+    "termino": "explica",
+    "pregunta": "Explica cómo la diversificación de fuentes y el almacenamiento habrían ayudado a Texas en 2021.",
+    "pauta": [
+      ["Causa:","el frío extremo aumentó la demanda y paró muchas centrales de gas."],
+      ["Proceso 1:","con más fuentes distintas, no todas fallan a la vez."],
+      ["Proceso 2:","con almacenamiento, hay reservas para las horas difíciles."],
+      ["Efecto:","menos hogares sin electricidad y más seguridad energética."]
+    ],
+    "modelo": "En febrero de 2021, el frío extremo aumentó el uso de calefacción eléctrica y, al mismo tiempo, congeló pozos y tuberías de gas, de modo que muchas centrales se detuvieron. Con una mayor diversidad de fuentes adaptadas al frío, no todas habrían fallado a la vez. Con almacenamiento, habría habido reservas para las horas de más demanda. Como resultado, menos hogares se habrían quedado sin electricidad y la seguridad energética habría sido mayor."
   },
-  "7.2.5": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué la energía solar necesita almacenamiento.",
-   "cadena": [
-    "Los paneles solo producen de día",
-    "Al mediodía sobra electricidad",
-    "Se guarda en baterías o se bombea agua",
-    "Por la noche se usa lo guardado"
-   ],
-   "trampas": [
-    {
-     "t": "La gente deja de usar electricidad de noche",
-     "por": "Al contrario: se encienden luces y aparatos."
-    }
-   ],
-   "modelo": "Los paneles solo producen de día, pero la gente también usa electricidad de noche. Al mediodía suele sobrar electricidad: se guarda en baterías o se usa para bombear agua a un embalse alto. Por la noche se aprovecha lo guardado. Así la oferta cubre la demanda."
-  },
-  "7.2.6": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica si cada acción es conservación o eficiencia energética.",
-   "grupos": [
-    "Conservación",
-    "Eficiencia"
-   ],
-   "items": [
-    {
-     "t": "Apagar la luz al salir",
-     "g": 0,
-     "por": "Cambia un hábito."
-    },
-    {
-     "t": "Cambiar a focos LED",
-     "g": 1,
-     "por": "Da la misma luz con menos energía."
-    },
-    {
-     "t": "Aislar las paredes de una casa",
-     "g": 1,
-     "por": "Es una mejora técnica."
-    },
-    {
-     "t": "Bajar la calefacción",
-     "g": 0,
-     "por": "Es un cambio de comportamiento."
-    }
-   ]
+  "insignia": {
+    "nombre": "Ingeniero de la luz",
+    "texto": "Sabes combinar fuentes, almacenamiento y ahorro.",
+    "icono": [["M32 2a21 21 0 0 1 11 39v7H21v-7A21 21 0 0 1 32 2z","sol"],["M22 50h20v5H22zM26 57h12v5H26z","oscuro"],["M35 10L21 28h9l-3 13 16-19h-10z","tema"]]
   }
- },
- "juego": {
-  "plantilla": "plan",
-  "titulo": "Luz para Villa Brisa",
-  "ayuda": "Una ciudad inventada. Los números son un ejemplo.",
-  "titulo_fin": "¡Ciudad encendida!",
-  "boton_fin": "Ver un día de energía solar",
-  "encargo": "Elige fuentes para llegar a las tres metas",
-  "monedas": 13,
-  "pista": "Mira la noche: las fuentes intermitentes necesitan almacenamiento. Ahorrar también cuenta.",
-  "indicadores": [
-   {
-    "t": "Demanda cubierta",
-    "inicio": 40,
-    "meta": 100,
-    "sentido": "sube"
-   },
-   {
-    "t": "Emisiones de CO₂",
-    "inicio": 80,
-    "meta": 45,
-    "sentido": "baja"
-   },
-   {
-    "t": "Electricidad de noche",
-    "inicio": 20,
-    "meta": 55,
-    "sentido": "sube"
-   }
-  ],
-  "opciones": [
-   {
-    "t": "Parque solar",
-    "costo": 3,
-    "efecto": [
-     25,
-     -10,
-     0
-    ],
-    "por": "Produce mucho al mediodía y nada de noche."
-   },
-   {
-    "t": "Parque eólico",
-    "costo": 3,
-    "efecto": [
-     22,
-     -10,
-     8
-    ],
-    "por": "Produce cuando hay viento, a veces de noche."
-   },
-   {
-    "t": "Baterías y bombeo de agua",
-    "costo": 3,
-    "efecto": [
-     0,
-     -5,
-     30
-    ],
-    "por": "Guardan lo que sobra de día."
-   },
-   {
-    "t": "Focos LED y casas aisladas",
-    "costo": 2,
-    "efecto": [
-     15,
-     -8,
-     5
-    ],
-    "por": "Eficiencia: el mismo servicio con menos energía."
-   },
-   {
-    "t": "Campaña para apagar luces",
-    "costo": 1,
-    "efecto": [
-     5,
-     -3,
-     0
-    ],
-    "por": "Conservación: barata y rápida."
-   },
-   {
-    "t": "Gran presa en el valle",
-    "costo": 5,
-    "efecto": [
-     35,
-     -14,
-     25
-    ],
-    "por": "Produce día y noche, pero inunda tierras y desplaza pueblos."
-   },
-   {
-    "t": "Central de carbón",
-    "costo": 3,
-    "efecto": [
-     35,
-     20,
-     20
-    ],
-    "por": "Es fiable, pero emite mucho CO₂ y SO₂."
-   },
-   {
-    "t": "Importar gas",
-    "costo": 2,
-    "efecto": [
-     20,
-     8,
-     15
-    ],
-    "por": "La ciudad depende de otro país."
-   },
-   {
-    "t": "Central nuclear",
-    "costo": 9,
-    "efecto": [
-     45,
-     -15,
-     30
-    ],
-    "por": "Emite poco, pero es muy cara y deja residuos radiactivos."
-   }
-  ],
-  "logro": "Combinaste varias fuentes, almacenamiento y ahorro. Eso es seguridad energética.",
-  "preguntas": [
-   {
-    "pregunta": "Explica por qué conviene tener varias fuentes y no una sola.",
-    "opciones": [
-     {
-      "t": "Si una falla, las otras siguen produciendo",
-      "ok": 1,
-      "por": "Es lo que faltó en Texas en 2021: fallaron muchas centrales a la vez."
-     },
-     {
-      "t": "Porque así se gasta más energía",
-      "por": "El objetivo es asegurar el servicio, no gastar más."
-     },
-     {
-      "t": "Porque está prohibido usar una sola",
-      "por": "No es una norma: es una forma de reducir el riesgo."
-     }
-    ],
-    "xp": 20
-   },
-   {
-    "pregunta": "Indica qué fuente de la lista es no renovable y emite poco carbono.",
-    "opciones": [
-     {
-      "t": "La nuclear",
-      "ok": 1,
-      "por": "Usa uranio, que se agota, pero casi no emite CO₂ al funcionar."
-     },
-     {
-      "t": "La eólica",
-      "por": "Emite poco, pero es renovable."
-     },
-     {
-      "t": "El carbón",
-      "por": "Es no renovable y emite mucho CO₂."
-     }
-    ],
-    "xp": 20
-   }
-  ],
-  "cierre": "Mira cómo lo que sobra al mediodía cubre la noche.",
-  "diagrama": "7.2-intermitencia"
- },
- "ib": {
-  "termino": "explica",
-  "pregunta": "Explica cómo la diversificación de fuentes y el almacenamiento habrían ayudado a Texas en 2021.",
-  "pauta": [
-   [
-    "Causa:",
-    "el frío extremo aumentó la demanda y paró muchas centrales de gas."
-   ],
-   [
-    "Proceso 1:",
-    "con más fuentes distintas, no todas fallan a la vez."
-   ],
-   [
-    "Proceso 2:",
-    "con almacenamiento, hay reservas para las horas difíciles."
-   ],
-   [
-    "Efecto:",
-    "menos hogares sin electricidad y más seguridad energética."
-   ]
-  ],
-  "modelo": "En febrero de 2021, el frío extremo aumentó el uso de calefacción eléctrica y, al mismo tiempo, congeló pozos y tuberías de gas, de modo que muchas centrales se detuvieron. Con una mayor diversidad de fuentes adaptadas al frío, no todas habrían fallado a la vez. Con almacenamiento, habría habido reservas para las horas de más demanda. Como resultado, menos hogares se habrían quedado sin electricidad y la seguridad energética habría sido mayor."
- },
- "insignia": {
-  "nombre": "Ingeniero de la luz",
-  "texto": "Sabes combinar fuentes, almacenamiento y ahorro."
- }
 }

@@ -165,8 +165,8 @@
 - **La FASE 4 de cuentas queda en pausa** por pedido del usuario («por ahora vamos a dejar en stop la fase 4»). Las fases de abajo son de este pedido y tienen su propia numeración.
 - **Copia de seguridad:** `respaldo_v2/` (v2, sitio_v2 y herramientas) y rama `respaldo_v2` en GitHub. No borrarlas.
 - **Fases:**
-  - [ ] FASE 1 · Piloto en la 1.2: bloques con reto, repetir, Empezar → 1.1, recompensas. **Entregado el 29-12-2026 y probado (30 grupos sin problemas); espera la revisión del usuario.** ⛔ «APROBADO MISIÓN».
-  - [ ] FASE 2 · Bloques y retos en TODAS las misiones, un tema por vez.
+  - [x] FASE 1 · Piloto en la 1.2: bloques con reto, repetir, Empezar → 1.1, recompensas. **Entregado el 29-12-2026 y probado (30 grupos sin problemas); «APROBADO MISIÓN» recibido el 29-12-2026.**
+  - [x] FASE 2 · Bloques y retos en TODAS las misiones, un tema por vez. Terminada el 30-12-2026.
   - [ ] FASE 3 · Mapa de misiones, videos con tarjeta grande, tarjetas de repaso en el glosario, carrusel con vida. ⛔ «APROBADO EXPERIENCIA».
   - [ ] FASE 4 · Intro animada (máx. 7 s): primero storyboard de 5 fotogramas. ⛔ «APROBADO STORYBOARD». Falta que el usuario ponga `referencia/intro_referencia.mp4`. El logo SVG existe (`logos/yatusas.svg`) con piezas separables; sus letras usan Segoe UI y hay que pasarlas a trazos.
   - [ ] FASE 5 · Control de calidad (`revision/` con capturas y GIF, Lighthouse ≥ 90) y `CAMBIOS.md`.
@@ -198,3 +198,10 @@
   - **Falta de la FASE 3:** cambio 5 (mapa de misiones). Sigue pendiente «APROBADO MISIÓN» para la FASE 2.
 - **29-12-2026, «APROBADO MISIÓN» recibido.** FASE 2 en curso: bloques, retos e insignia en las otras 26 misiones, un tema por vez. Avance por misión aquí abajo. La FASE 2 no se publica sin que el usuario lo pida.
   - El usuario apaga la laptop y pide seguir en la nube: instrucciones en `NUBE.md`. Al 29-12-2026 ninguna de las 26 misiones está pasada todavía. Al volver a la laptop: traer los cambios del repositorio (`v2/`, `herramientas/`, `ESTADO.md`) a `D:\PROYECTOS CLAUDE\VIDEO IB\yatusas-sas` ANTES de correr `guardar.ps1`, que copia en el otro sentido y los pisaría.
+- **30-12-2026, FASE 2 terminada en la laptop.** La sesión en la nube del 29-12 no dejó ningún cambio en GitHub.
+  - Las 27 misiones van por bloques de 3 o 4 pantallas que terminan en un reto (de 6 a 13 bloques por misión, con el minijuego a mitad). Cada insignia tiene su propio dibujo. Los casos reales y los apartados que no tenían reto ahora tienen uno (`retosBloque`), hecho solo con el contenido de la misión.
+  - Fuente de los bloques: `VIDEO IB\scripts\yatusas-sas\fase2\t1.mjs` a `t8.mjs` (se pueden volver a correr; escriben en `v2/misiones/`). `pal.mjs X.Y` cuenta palabras por pantalla.
+  - `construir.mjs`: con `maximo`, las tablas largas se parten por filas (repiten el encabezado) y los párrafos largos, entre oraciones; `maximo` acepta también `caso`, `caso2`…; con `AVISAR=1` los errores de bloques se muestran sin detener la construcción. Con más de 11 tramos, la barra usa dos filas en celular (`.segmentos.largos`).
+  - Pruebas: grupos `r1` a `r8` (cada misión completa, un grupo por tema) y `mision=X.Y@360x640` para una sola.
+  - **Respaldos:** el usuario pidió borrar las versiones antiguas y luego dijo «No las borres». Se conservan.
+  - **Sigue:** cambio 5 (mapa de misiones) → ⛔ «APROBADO EXPERIENCIA» → FASE 5 (control final y `CAMBIOS.md`).

@@ -1,1451 +1,426 @@
 {
- "lema": "Acompaña a un país durante cien años y mira cómo cambia su gente.",
- "portada": "8.1-multitud",
- "fotoCaso": [
-  "8.1-japon"
- ],
- "fotos": {
-  "8.1.1": "8.1-bebe",
-  "8.1.2": "8.1-ancianos",
-  "8.1.3": "8.1-censo",
-  "8.1.5": "8.1-aeropuerto",
-  "8.1.6": "8.1-escuela",
-  "8.1.7": "8.1-ninos",
-  "8.1.8": "8.1-vacunacion"
- },
- "diagramas": {
-  "8.1.7": "8.1-piramides"
- },
- "retos": {
-  "8.1.1": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica si cada hecho es una entrada o una salida de la población de un país.",
-   "grupos": [
-    "Entrada",
-    "Salida"
-   ],
-   "items": [
-    {
-     "t": "Nacen bebés",
-     "g": 0,
-     "por": "Es natalidad."
-    },
-    {
-     "t": "Jóvenes se van a trabajar a otro país",
-     "g": 1,
-     "por": "Es emigración."
-    },
-    {
-     "t": "Llegan familias de otro país",
-     "g": 0,
-     "por": "Es inmigración."
-    },
-    {
-     "t": "Mueren personas",
-     "g": 1,
-     "por": "Es mortalidad."
-    }
-   ]
+  "lema": "Acompaña a un país durante cien años y mira cómo cambia su gente.",
+  "portada": "8.1-multitud",
+  "fotoCaso": ["8.1-japon"],
+  "fotos": {
+    "8.1.1": "8.1-bebe",
+    "8.1.2": "8.1-ancianos",
+    "8.1.3": "8.1-censo",
+    "8.1.5": "8.1-aeropuerto",
+    "8.1.6": "8.1-escuela",
+    "8.1.7": "8.1-ninos",
+    "8.1.8": "8.1-vacunacion"
   },
-  "8.1.2": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué un país rico puede tener una tasa bruta de mortalidad más alta que uno joven.",
-   "cadena": [
-    "La gente vive muchos años",
-    "La población está envejecida",
-    "Hay muchas personas mayores",
-    "Cada año mueren más personas por cada mil"
-   ],
-   "trampas": [
-    {
-     "t": "Sus hospitales funcionan peor",
-     "por": "La tasa bruta no mide la salud: depende de la edad de la población."
+  "diagramas": {"8.1.7":"8.1-piramides"},
+  "maximo": {"8.1.6":120},
+  "bloques": [
+    {"t":"Los que llegan","pantallas":["8.1.1","reto:8.1.1"]},
+    {"t":"Los que se van","pantallas":["8.1.2","reto:8.1.2"]},
+    {"t":"Medir una población","pantallas":["8.1.3","reto:8.1.3"]},
+    {"t":"Un crecimiento muy rápido","pantallas":["8.1.4","reto:8.1.4"]},
+    {"t":"Políticas directas","pantallas":["8.1.5","reto:8.1.5"]},
+    {"t":"Políticas indirectas","pantallas":["8.1.6","reto:8.1.6"]},
+    {"t":"Pirámides de población","pantallas":["8.1.7","diagrama:8.1.7","reto:8.1.7"]},
+    {"t":"La transición demográfica","pantallas":["8.1.8","reto:8.1.8"]},
+    {"juego":1},
+    {"t":"Caso real: Japón","pantallas":["caso:1","caso:2","reto:caso"]},
+    {"t":"Caso real: el Perú","pantallas":["caso:3","caso:4","reto:casoperu"]}
+  ],
+  "retosBloque": {
+    "8.1.4": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos ideas correctas sobre el crecimiento de la población mundial.",
+      "opciones": [
+        {"t":"El ritmo de crecimiento se frena desde finales del siglo XX","ok":1},
+        {"t":"Pasar de 4000 a 8000 millones tomó más de un siglo","por":"Tomó 48 años: de 1974 a 2022."},
+        {"t":"Casi todo el crecimiento ocurre en países de ingresos bajos y medios","ok":1},
+        {"t":"La cifra proyectada para 2100 es exacta","por":"Cuanto más lejos se mira, más incierta es la proyección."}
+      ],
+      "explicacion": "La población sigue creciendo, pero más despacio, porque cada mujer tiene en promedio menos hijos."
+    },
+    "caso": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica los datos de la población de Japón en 2023.",
+      "nodos": [
+        {"t":"Nacimientos","r":"Unos 727 000: el mínimo histórico","pista":"Son menos de la mitad que las muertes."},
+        {"t":"Muertes","r":"Casi 1 576 000: el máximo histórico","pista":"Es una población envejecida."},
+        {"t":"Hijos por mujer","r":"1,20","pista":"Está muy por debajo del nivel de reemplazo."},
+        {"t":"Efecto de las políticas pronatalistas","r":"La natalidad no ha vuelto a subir","pista":"Subsidios y licencias no han bastado."}
+      ],
+      "trampas": [{"t":"2,1","por":"Ese es el nivel de reemplazo. Japón está muy por debajo."}],
+      "explicacion": "Mueren muchas más personas de las que nacen: Japón perdió casi 849 000 habitantes por esa diferencia en un año."
+    },
+    "casoperu": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica a qué país corresponde cada rasgo.",
+      "grupos": ["Japón","Perú"],
+      "items": [
+        {"t":"Su pirámide tiene forma de jarrón","g":0,"por":"Hay muchos ancianos y pocos niños."},
+        {"t":"Todavía tiene muchos jóvenes en edad de tener hijos","g":1,"por":"Por eso su población aún no disminuye, aunque nazcan menos niños."},
+        {"t":"Está en la etapa 5 de la transición demográfica","g":0,"por":"La mortalidad supera a la natalidad."},
+        {"t":"Tuvo 1,8 hijos por mujer en 2023","g":1,"por":"Ya está por debajo del nivel de reemplazo."},
+        {"t":"Avanza de la etapa 3 hacia la 4","g":1,"por":"La base de su pirámide se estrecha."}
+      ]
     }
-   ],
-   "modelo": "En un país rico la gente vive muchos años, así que la población está envejecida y hay muchas personas mayores. Por eso cada año mueren más personas por cada mil habitantes, aunque la salud sea buena. Para comparar la salud se usan tasas por edad, como la mortalidad infantil, o la esperanza de vida."
   },
-  "8.1.3": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Un país inventado tiene una natalidad de 24 ‰ y una mortalidad de 10 ‰. Indica su tiempo de duplicación.",
-   "opciones": [
-    {
-     "t": "50 años",
-     "ok": 1
+  "retos": {
+    "8.1.1": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada hecho es una entrada o una salida de la población de un país.",
+      "grupos": ["Entrada","Salida"],
+      "items": [
+        {"t":"Nacen bebés","g":0,"por":"Es natalidad."},
+        {"t":"Jóvenes se van a trabajar a otro país","g":1,"por":"Es emigración."},
+        {"t":"Llegan familias de otro país","g":0,"por":"Es inmigración."},
+        {"t":"Mueren personas","g":1,"por":"Es mortalidad."}
+      ]
     },
-    {
-     "t": "5 años",
-     "por": "Olvidaste dividir entre 10: el crecimiento es 1,4 %, no 14 %."
+    "8.1.2": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué un país rico puede tener una tasa bruta de mortalidad más alta que uno joven.",
+      "cadena": ["La gente vive muchos años","La población está envejecida","Hay muchas personas mayores","Cada año mueren más personas por cada mil"],
+      "trampas": [{"t":"Sus hospitales funcionan peor","por":"La tasa bruta no mide la salud: depende de la edad de la población."}],
+      "modelo": "En un país rico la gente vive muchos años, así que la población está envejecida y hay muchas personas mayores. Por eso cada año mueren más personas por cada mil habitantes, aunque la salud sea buena. Para comparar la salud se usan tasas por edad, como la mortalidad infantil, o la esperanza de vida."
     },
-    {
-     "t": "98 años",
-     "por": "La regla es 70 ÷ crecimiento, no 70 × 1,4."
+    "8.1.3": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Un país inventado tiene una natalidad de 24 ‰ y una mortalidad de 10 ‰. Indica su tiempo de duplicación.",
+      "opciones": [
+        {"t":"50 años","ok":1},
+        {"t":"5 años","por":"Olvidaste dividir entre 10: el crecimiento es 1,4 %, no 14 %."},
+        {"t":"98 años","por":"La regla es 70 ÷ crecimiento, no 70 × 1,4."}
+      ],
+      "explicacion": "Crecimiento natural: (24 − 10) ÷ 10 = 1,4 %. Duplicación: 70 ÷ 1,4 = 50 años."
+    },
+    "8.1.5": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica qué tipo de política es cada ejemplo.",
+      "grupos": ["Pronatalista","Antinatalista","Migratoria"],
+      "items": [
+        {"t":"Pagar un bono por cada nacimiento","g":0,"por":"Busca que nazcan más niños."},
+        {"t":"Dar visados de trabajo","g":2,"por":"Regula quién entra."},
+        {"t":"La política del hijo único","g":1,"por":"Buscaba reducir la natalidad."}
+      ]
+    },
+    "8.1.6": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo la educación de las niñas cambia la natalidad.",
+      "cadena": [
+        "Las niñas estudian más años",
+        "Más mujeres trabajan y deciden cuántos hijos tener",
+        "Tienen hijos más tarde y en menor número",
+        "Baja la tasa de fecundidad"
+      ],
+      "trampas": [{"t":"El gobierno prohíbe tener más hijos","por":"Eso sería una política directa; la educación actúa de forma indirecta."}],
+      "modelo": "Cuando las niñas estudian más años, más mujeres trabajan y deciden cuántos hijos tener. Suelen tenerlos más tarde y en menor número, así que baja la tasa de fecundidad. Es una política indirecta: su objetivo es la educación, pero también cambia la población."
+    },
+    "8.1.7": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica qué muestra una pirámide con la base muy ancha.",
+      "opciones": [
+        {"t":"Una natalidad alta","ok":1},
+        {"t":"Una mortalidad baja","por":"Eso se ve en los lados rectos."},
+        {"t":"Mucha emigración","por":"La emigración deja cortes en las edades de trabajar."}
+      ],
+      "explicacion": "La base son los niños pequeños: si es ancha, nacen muchos."
+    },
+    "8.1.8": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica a qué etapa del modelo de transición demográfica corresponde cada país.",
+      "grupos": ["Etapa 2","Etapa 4","Etapa 5"],
+      "items": [
+        {"t":"Nacen muchos niños y la mortalidad cae rápido","g":0,"por":"La población crece muy rápido."},
+        {"t":"Mueren más personas de las que nacen","g":2,"por":"La población disminuye, como en Japón."},
+        {"t":"Natalidad y mortalidad son bajas y parecidas","g":1,"por":"La población es estable."}
+      ]
     }
-   ],
-   "explicacion": "Crecimiento natural: (24 − 10) ÷ 10 = 1,4 %. Duplicación: 70 ÷ 1,4 = 50 años."
   },
-  "8.1.5": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica qué tipo de política es cada ejemplo.",
-   "grupos": [
-    "Pronatalista",
-    "Antinatalista",
-    "Migratoria"
-   ],
-   "items": [
-    {
-     "t": "Pagar un bono por cada nacimiento",
-     "g": 0,
-     "por": "Busca que nazcan más niños."
+  "juego": {
+    "plantilla": "etapas",
+    "titulo": "Cien años en Valverde",
+    "ayuda": "Un país inventado. Cada barra de la pirámide es un grupo de edad.",
+    "titulo_fin": "¡Un siglo completo!",
+    "boton_fin": "Ver el modelo completo",
+    "medidas": ["Natalidad","Mortalidad"],
+    "fondo": [
+      ["rect",0,0,480,270,"#FDF2F8"],
+      ["rect",0,236,480,34,"#F3D9E6"],
+      ["texto",120,28,"Hombres","#1D4ED8"],
+      ["texto",220,28,"Mujeres","#B45309"],
+      ["texto",398,28,"Población","#6B2145"],
+      ["texto",170,257,"0 a 9 años","#4B2A3B"],
+      ["texto",170,50,"70 o más","#4B2A3B"]
+    ],
+    "inicio": {
+      "nombre": "pirámide de base ancha y lados muy cóncavos, con poca población",
+      "medidas": [92,88],
+      "dibujo": [
+        ["rect",64,210,104,19,"#3B82F6",2],
+        ["rect",172,210,104,19,"#F59E0B",2],
+        ["rect",106,188,62,19,"#3B82F6",2],
+        ["rect",172,188,62,19,"#F59E0B",2],
+        ["rect",126,166,42,19,"#3B82F6",2],
+        ["rect",172,166,42,19,"#F59E0B",2],
+        ["rect",138,144,30,19,"#3B82F6",2],
+        ["rect",172,144,30,19,"#F59E0B",2],
+        ["rect",148,122,20,19,"#3B82F6",2],
+        ["rect",172,122,20,19,"#F59E0B",2],
+        ["rect",156,100,12,19,"#3B82F6",2],
+        ["rect",172,100,12,19,"#F59E0B",2],
+        ["rect",162,78,6,19,"#3B82F6",2],
+        ["rect",172,78,6,19,"#F59E0B",2],
+        ["rect",165,56,3,19,"#3B82F6",2],
+        ["rect",172,56,3,19,"#F59E0B",2],
+        ["varios","persona",[[348,228,0.95],[374,228,0.95],[400,228,0.95],[426,228,0.95]],0.95,"#9D174D"]
+      ]
     },
-    {
-     "t": "Dar visados de trabajo",
-     "g": 2,
-     "por": "Regula quién entra."
-    },
-    {
-     "t": "La política del hijo único",
-     "g": 1,
-     "por": "Buscaba reducir la natalidad."
-    }
-   ]
+    "etapas": [
+      {
+        "situacion": "En Valverde nacen muchos niños, pero también mueren muchos. Indica qué pasa con la población.",
+        "xp": 16,
+        "opciones": [
+          {"t":"Casi no cambia","ok":1,"por":"Las entradas y las salidas se compensan: es la etapa 1."},
+          {"t":"Crece muy rápido","por":"Para eso la mortalidad tendría que bajar."},
+          {"t":"Desaparece","por":"Nacen tantas personas como mueren."}
+        ]
+      },
+      {
+        "situacion": "Llegan el agua limpia y las vacunas. Explica por qué la población se dispara.",
+        "xp": 16,
+        "opciones": [
+          {"t":"Porque baja la mortalidad, pero la natalidad sigue alta","ok":1,"por":"Es la etapa 2: entran muchos más de los que salen."},
+          {"t":"Porque las familias deciden tener más hijos","por":"El número de hijos no aumentó: ahora sobreviven más."},
+          {"t":"Porque el agua limpia atrae turistas","por":"Los turistas no cuentan como población."}
+        ],
+        "escena": {
+          "nombre": "pirámide de base muy ancha y población que crece",
+          "medidas": [90,45],
+          "dibujo": [
+            ["rect",58,210,110,19,"#3B82F6",2],
+            ["rect",172,210,110,19,"#F59E0B",2],
+            ["rect",76,188,92,19,"#3B82F6",2],
+            ["rect",172,188,92,19,"#F59E0B",2],
+            ["rect",94,166,74,19,"#3B82F6",2],
+            ["rect",172,166,74,19,"#F59E0B",2],
+            ["rect",110,144,58,19,"#3B82F6",2],
+            ["rect",172,144,58,19,"#F59E0B",2],
+            ["rect",126,122,42,19,"#3B82F6",2],
+            ["rect",172,122,42,19,"#F59E0B",2],
+            ["rect",140,100,28,19,"#3B82F6",2],
+            ["rect",172,100,28,19,"#F59E0B",2],
+            ["rect",152,78,16,19,"#3B82F6",2],
+            ["rect",172,78,16,19,"#F59E0B",2],
+            ["rect",161,56,7,19,"#3B82F6",2],
+            ["rect",172,56,7,19,"#F59E0B",2],
+            [
+              "varios",
+              "persona",
+              [[348,228,0.95],[374,228,0.95],[400,228,0.95],[426,228,0.95],[452,228,0.95],[348,182,0.95],[374,182,0.95],[400,182,0.95],[426,182,0.95]],
+              0.95,
+              "#9D174D"
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "Las niñas estudian más años y las familias se mudan a la ciudad. Explica qué le pasa a la natalidad.",
+        "xp": 16,
+        "opciones": [
+          {"t":"Baja, porque las mujeres pueden elegir y criar hijos es más caro","ok":1,"por":"Es la etapa 3: la población crece, pero más lento."},
+          {"t":"Sube, porque en la ciudad hay más espacio","por":"En la ciudad los hijos dejan de ser mano de obra y cuestan más."},
+          {"t":"No cambia, porque solo depende de las leyes","por":"La educación y la vida urbana también influyen."}
+        ],
+        "escena": {
+          "nombre": "la base de la pirámide se estrecha",
+          "medidas": [48,25],
+          "dibujo": [
+            ["rect",98,210,70,19,"#3B82F6",2],
+            ["rect",172,210,70,19,"#F59E0B",2],
+            ["rect",86,188,82,19,"#3B82F6",2],
+            ["rect",172,188,82,19,"#F59E0B",2],
+            ["rect",80,166,88,19,"#3B82F6",2],
+            ["rect",172,166,88,19,"#F59E0B",2],
+            ["rect",88,144,80,19,"#3B82F6",2],
+            ["rect",172,144,80,19,"#F59E0B",2],
+            ["rect",104,122,64,19,"#3B82F6",2],
+            ["rect",172,122,64,19,"#F59E0B",2],
+            ["rect",122,100,46,19,"#3B82F6",2],
+            ["rect",172,100,46,19,"#F59E0B",2],
+            ["rect",140,78,28,19,"#3B82F6",2],
+            ["rect",172,78,28,19,"#F59E0B",2],
+            ["rect",154,56,14,19,"#3B82F6",2],
+            ["rect",172,56,14,19,"#F59E0B",2],
+            [
+              "varios",
+              "persona",
+              [
+                [348,228,0.95],
+                [374,228,0.95],
+                [400,228,0.95],
+                [426,228,0.95],
+                [452,228,0.95],
+                [348,182,0.95],
+                [374,182,0.95],
+                [400,182,0.95],
+                [426,182,0.95],
+                [452,182,0.95],
+                [348,136,0.95],
+                [374,136,0.95],
+                [400,136,0.95]
+              ],
+              0.95,
+              "#9D174D"
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "Ahora nacen pocos niños y casi todos llegan a adultos. Indica qué forma tiene la pirámide.",
+        "xp": 16,
+        "opciones": [
+          {"t":"Lados rectos","ok":1,"por":"Natalidad y mortalidad bajas: es la etapa 4 y la población es estable."},
+          {"t":"Base muy ancha","por":"Eso indicaría una natalidad alta."},
+          {"t":"Lados muy cóncavos","por":"Eso indicaría una mortalidad alta."}
+        ],
+        "escena": {
+          "nombre": "pirámide de lados rectos",
+          "medidas": [27,24],
+          "dibujo": [
+            ["rect",100,210,68,19,"#3B82F6",2],
+            ["rect",172,210,68,19,"#F59E0B",2],
+            ["rect",99,188,69,19,"#3B82F6",2],
+            ["rect",172,188,69,19,"#F59E0B",2],
+            ["rect",98,166,70,19,"#3B82F6",2],
+            ["rect",172,166,70,19,"#F59E0B",2],
+            ["rect",98,144,70,19,"#3B82F6",2],
+            ["rect",172,144,70,19,"#F59E0B",2],
+            ["rect",100,122,68,19,"#3B82F6",2],
+            ["rect",172,122,68,19,"#F59E0B",2],
+            ["rect",106,100,62,19,"#3B82F6",2],
+            ["rect",172,100,62,19,"#F59E0B",2],
+            ["rect",120,78,48,19,"#3B82F6",2],
+            ["rect",172,78,48,19,"#F59E0B",2],
+            ["rect",138,56,30,19,"#3B82F6",2],
+            ["rect",172,56,30,19,"#F59E0B",2],
+            [
+              "varios",
+              "persona",
+              [
+                [348,228,0.95],
+                [374,228,0.95],
+                [400,228,0.95],
+                [426,228,0.95],
+                [452,228,0.95],
+                [348,182,0.95],
+                [374,182,0.95],
+                [400,182,0.95],
+                [426,182,0.95],
+                [452,182,0.95],
+                [348,136,0.95],
+                [374,136,0.95],
+                [400,136,0.95],
+                [426,136,0.95]
+              ],
+              0.95,
+              "#9D174D"
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "Pasan los años y la natalidad baja todavía más. Explica por qué la población empieza a disminuir.",
+        "xp": 18,
+        "opciones": [
+          {"t":"Porque mueren más personas de las que nacen","ok":1,"por":"Es la etapa 5: hay muchas personas mayores y pocos niños, como en Japón."},
+          {"t":"Porque la gente vive menos años","por":"Vive más: por eso hay tantas personas mayores."},
+          {"t":"Porque una epidemia afectó a los jóvenes","por":"La causa es la baja natalidad, no una epidemia."}
+        ],
+        "escena": {
+          "nombre": "pirámide con forma de jarrón y menos población",
+          "medidas": [14,32],
+          "dibujo": [
+            ["rect",134,210,34,19,"#3B82F6",2],
+            ["rect",172,210,34,19,"#F59E0B",2],
+            ["rect",128,188,40,19,"#3B82F6",2],
+            ["rect",172,188,40,19,"#F59E0B",2],
+            ["rect",120,166,48,19,"#3B82F6",2],
+            ["rect",172,166,48,19,"#F59E0B",2],
+            ["rect",112,144,56,19,"#3B82F6",2],
+            ["rect",172,144,56,19,"#F59E0B",2],
+            ["rect",102,122,66,19,"#3B82F6",2],
+            ["rect",172,122,66,19,"#F59E0B",2],
+            ["rect",94,100,74,19,"#3B82F6",2],
+            ["rect",172,100,74,19,"#F59E0B",2],
+            ["rect",98,78,70,19,"#3B82F6",2],
+            ["rect",172,78,70,19,"#F59E0B",2],
+            ["rect",116,56,52,19,"#3B82F6",2],
+            ["rect",172,56,52,19,"#F59E0B",2],
+            [
+              "varios",
+              "persona",
+              [
+                [348,228,0.95],
+                [374,228,0.95],
+                [400,228,0.95],
+                [426,228,0.95],
+                [452,228,0.95],
+                [348,182,0.95],
+                [374,182,0.95],
+                [400,182,0.95],
+                [426,182,0.95],
+                [452,182,0.95],
+                [348,136,0.95]
+              ],
+              0.95,
+              "#9D174D"
+            ]
+          ]
+        }
+      },
+      {
+        "situacion": "El gobierno propone pagar un bono por cada nacimiento. Evalúa la medida.",
+        "xp": 18,
+        "opciones": [
+          {
+            "t": "Ayuda a las familias, pero por sí sola no suele elevar la natalidad",
+            "ok": 1,
+            "por": "Japón paga subsidios y su natalidad no ha vuelto a subir. También influyen el trabajo y el cuidado."
+          },
+          {"t":"Resolverá el problema en pocos años","por":"En Japón no ocurrió, a pesar de los subsidios y las campañas."},
+          {"t":"Es una política antinatalista","por":"Es pronatalista: busca aumentar la natalidad."}
+        ]
+      }
+    ],
+    "cierre": "Primero baja la mortalidad y después la natalidad. Mira las dos curvas juntas.",
+    "diagrama": "8.1-mtd"
   },
-  "8.1.6": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica cómo la educación de las niñas cambia la natalidad.",
-   "cadena": [
-    "Las niñas estudian más años",
-    "Más mujeres trabajan y deciden cuántos hijos tener",
-    "Tienen hijos más tarde y en menor número",
-    "Baja la tasa de fecundidad"
-   ],
-   "trampas": [
-    {
-     "t": "El gobierno prohíbe tener más hijos",
-     "por": "Eso sería una política directa; la educación actúa de forma indirecta."
-    }
-   ],
-   "modelo": "Cuando las niñas estudian más años, más mujeres trabajan y deciden cuántos hijos tener. Suelen tenerlos más tarde y en menor número, así que baja la tasa de fecundidad. Es una política indirecta: su objetivo es la educación, pero también cambia la población."
+  "ib": {
+    "termino": "explica",
+    "pregunta": "Explica por qué la población de Japón disminuye.",
+    "pauta": [
+      ["Causa:","criar hijos es caro y las jornadas de trabajo son largas."],
+      ["Proceso:","hay menos matrimonios y muchas mujeres posponen la maternidad: 1,20 hijos por mujer."],
+      ["Proceso:","la población envejece y aumentan las muertes."],
+      ["Efecto:","las muertes superan a los nacimientos: el crecimiento natural es negativo."]
+    ],
+    "modelo": "En Japón, criar hijos es caro, las jornadas de trabajo son largas y muchas mujeres posponen la maternidad por su carrera. Por eso la fecundidad es de solo 1,20 hijos por mujer, muy por debajo del nivel de reemplazo de 2,1. Al mismo tiempo, la población envejece y aumentan las muertes. En 2023 murieron más del doble de las personas que nacieron, así que las salidas superan a las entradas y la población disminuye."
   },
-  "8.1.7": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica qué muestra una pirámide con la base muy ancha.",
-   "opciones": [
-    {
-     "t": "Una natalidad alta",
-     "ok": 1
-    },
-    {
-     "t": "Una mortalidad baja",
-     "por": "Eso se ve en los lados rectos."
-    },
-    {
-     "t": "Mucha emigración",
-     "por": "La emigración deja cortes en las edades de trabajar."
-    }
-   ],
-   "explicacion": "La base son los niños pequeños: si es ancha, nacen muchos."
-  },
-  "8.1.8": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica a qué etapa del modelo de transición demográfica corresponde cada país.",
-   "grupos": [
-    "Etapa 2",
-    "Etapa 4",
-    "Etapa 5"
-   ],
-   "items": [
-    {
-     "t": "Nacen muchos niños y la mortalidad cae rápido",
-     "g": 0,
-     "por": "La población crece muy rápido."
-    },
-    {
-     "t": "Mueren más personas de las que nacen",
-     "g": 2,
-     "por": "La población disminuye, como en Japón."
-    },
-    {
-     "t": "Natalidad y mortalidad son bajas y parecidas",
-     "g": 1,
-     "por": "La población es estable."
-    }
-   ]
+  "insignia": {
+    "nombre": "Lector de poblaciones",
+    "texto": "Sabes leer la historia de un país en su pirámide.",
+    "icono": [
+      ["M31 50H3v10h28zM31 39H9v10h22zM31 28H15v10h16zM31 17H21v10h10zM31 6H26v10h5z","tema"],
+      ["M33 50h28v10H33zM33 39h22v10H33zM33 28h16v10H33zM33 17h10v10H33zM33 6h5v10h-5z","sol"]
+    ]
   }
- },
- "juego": {
-  "plantilla": "etapas",
-  "titulo": "Cien años en Valverde",
-  "ayuda": "Un país inventado. Cada barra de la pirámide es un grupo de edad.",
-  "titulo_fin": "¡Un siglo completo!",
-  "boton_fin": "Ver el modelo completo",
-  "medidas": [
-   "Natalidad",
-   "Mortalidad"
-  ],
-  "fondo": [
-   [
-    "rect",
-    0,
-    0,
-    480,
-    270,
-    "#FDF2F8"
-   ],
-   [
-    "rect",
-    0,
-    236,
-    480,
-    34,
-    "#F3D9E6"
-   ],
-   [
-    "texto",
-    120,
-    28,
-    "Hombres",
-    "#1D4ED8"
-   ],
-   [
-    "texto",
-    220,
-    28,
-    "Mujeres",
-    "#B45309"
-   ],
-   [
-    "texto",
-    398,
-    28,
-    "Población",
-    "#6B2145"
-   ],
-   [
-    "texto",
-    170,
-    257,
-    "0 a 9 años",
-    "#4B2A3B"
-   ],
-   [
-    "texto",
-    170,
-    50,
-    "70 o más",
-    "#4B2A3B"
-   ]
-  ],
-  "inicio": {
-   "nombre": "pirámide de base ancha y lados muy cóncavos, con poca población",
-   "medidas": [
-    92,
-    88
-   ],
-   "dibujo": [
-    [
-     "rect",
-     64,
-     210,
-     104,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     210,
-     104,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     106,
-     188,
-     62,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     188,
-     62,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     126,
-     166,
-     42,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     166,
-     42,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     138,
-     144,
-     30,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     144,
-     30,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     148,
-     122,
-     20,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     122,
-     20,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     156,
-     100,
-     12,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     100,
-     12,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     162,
-     78,
-     6,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     78,
-     6,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "rect",
-     165,
-     56,
-     3,
-     19,
-     "#3B82F6",
-     2
-    ],
-    [
-     "rect",
-     172,
-     56,
-     3,
-     19,
-     "#F59E0B",
-     2
-    ],
-    [
-     "varios",
-     "persona",
-     [
-      [
-       348,
-       228,
-       0.95
-      ],
-      [
-       374,
-       228,
-       0.95
-      ],
-      [
-       400,
-       228,
-       0.95
-      ],
-      [
-       426,
-       228,
-       0.95
-      ]
-     ],
-     0.95,
-     "#9D174D"
-    ]
-   ]
-  },
-  "etapas": [
-   {
-    "situacion": "En Valverde nacen muchos niños, pero también mueren muchos. Indica qué pasa con la población.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Casi no cambia",
-      "ok": 1,
-      "por": "Las entradas y las salidas se compensan: es la etapa 1."
-     },
-     {
-      "t": "Crece muy rápido",
-      "por": "Para eso la mortalidad tendría que bajar."
-     },
-     {
-      "t": "Desaparece",
-      "por": "Nacen tantas personas como mueren."
-     }
-    ]
-   },
-   {
-    "situacion": "Llegan el agua limpia y las vacunas. Explica por qué la población se dispara.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Porque baja la mortalidad, pero la natalidad sigue alta",
-      "ok": 1,
-      "por": "Es la etapa 2: entran muchos más de los que salen."
-     },
-     {
-      "t": "Porque las familias deciden tener más hijos",
-      "por": "El número de hijos no aumentó: ahora sobreviven más."
-     },
-     {
-      "t": "Porque el agua limpia atrae turistas",
-      "por": "Los turistas no cuentan como población."
-     }
-    ],
-    "escena": {
-     "nombre": "pirámide de base muy ancha y población que crece",
-     "medidas": [
-      90,
-      45
-     ],
-     "dibujo": [
-      [
-       "rect",
-       58,
-       210,
-       110,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       210,
-       110,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       76,
-       188,
-       92,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       188,
-       92,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       94,
-       166,
-       74,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       166,
-       74,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       110,
-       144,
-       58,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       144,
-       58,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       126,
-       122,
-       42,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       122,
-       42,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       140,
-       100,
-       28,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       100,
-       28,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       152,
-       78,
-       16,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       78,
-       16,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       161,
-       56,
-       7,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       56,
-       7,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "varios",
-       "persona",
-       [
-        [
-         348,
-         228,
-         0.95
-        ],
-        [
-         374,
-         228,
-         0.95
-        ],
-        [
-         400,
-         228,
-         0.95
-        ],
-        [
-         426,
-         228,
-         0.95
-        ],
-        [
-         452,
-         228,
-         0.95
-        ],
-        [
-         348,
-         182,
-         0.95
-        ],
-        [
-         374,
-         182,
-         0.95
-        ],
-        [
-         400,
-         182,
-         0.95
-        ],
-        [
-         426,
-         182,
-         0.95
-        ]
-       ],
-       0.95,
-       "#9D174D"
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Las niñas estudian más años y las familias se mudan a la ciudad. Explica qué le pasa a la natalidad.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Baja, porque las mujeres pueden elegir y criar hijos es más caro",
-      "ok": 1,
-      "por": "Es la etapa 3: la población crece, pero más lento."
-     },
-     {
-      "t": "Sube, porque en la ciudad hay más espacio",
-      "por": "En la ciudad los hijos dejan de ser mano de obra y cuestan más."
-     },
-     {
-      "t": "No cambia, porque solo depende de las leyes",
-      "por": "La educación y la vida urbana también influyen."
-     }
-    ],
-    "escena": {
-     "nombre": "la base de la pirámide se estrecha",
-     "medidas": [
-      48,
-      25
-     ],
-     "dibujo": [
-      [
-       "rect",
-       98,
-       210,
-       70,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       210,
-       70,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       86,
-       188,
-       82,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       188,
-       82,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       80,
-       166,
-       88,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       166,
-       88,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       88,
-       144,
-       80,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       144,
-       80,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       104,
-       122,
-       64,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       122,
-       64,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       122,
-       100,
-       46,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       100,
-       46,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       140,
-       78,
-       28,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       78,
-       28,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       154,
-       56,
-       14,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       56,
-       14,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "varios",
-       "persona",
-       [
-        [
-         348,
-         228,
-         0.95
-        ],
-        [
-         374,
-         228,
-         0.95
-        ],
-        [
-         400,
-         228,
-         0.95
-        ],
-        [
-         426,
-         228,
-         0.95
-        ],
-        [
-         452,
-         228,
-         0.95
-        ],
-        [
-         348,
-         182,
-         0.95
-        ],
-        [
-         374,
-         182,
-         0.95
-        ],
-        [
-         400,
-         182,
-         0.95
-        ],
-        [
-         426,
-         182,
-         0.95
-        ],
-        [
-         452,
-         182,
-         0.95
-        ],
-        [
-         348,
-         136,
-         0.95
-        ],
-        [
-         374,
-         136,
-         0.95
-        ],
-        [
-         400,
-         136,
-         0.95
-        ]
-       ],
-       0.95,
-       "#9D174D"
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Ahora nacen pocos niños y casi todos llegan a adultos. Indica qué forma tiene la pirámide.",
-    "xp": 16,
-    "opciones": [
-     {
-      "t": "Lados rectos",
-      "ok": 1,
-      "por": "Natalidad y mortalidad bajas: es la etapa 4 y la población es estable."
-     },
-     {
-      "t": "Base muy ancha",
-      "por": "Eso indicaría una natalidad alta."
-     },
-     {
-      "t": "Lados muy cóncavos",
-      "por": "Eso indicaría una mortalidad alta."
-     }
-    ],
-    "escena": {
-     "nombre": "pirámide de lados rectos",
-     "medidas": [
-      27,
-      24
-     ],
-     "dibujo": [
-      [
-       "rect",
-       100,
-       210,
-       68,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       210,
-       68,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       99,
-       188,
-       69,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       188,
-       69,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       98,
-       166,
-       70,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       166,
-       70,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       98,
-       144,
-       70,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       144,
-       70,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       100,
-       122,
-       68,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       122,
-       68,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       106,
-       100,
-       62,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       100,
-       62,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       120,
-       78,
-       48,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       78,
-       48,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       138,
-       56,
-       30,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       56,
-       30,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "varios",
-       "persona",
-       [
-        [
-         348,
-         228,
-         0.95
-        ],
-        [
-         374,
-         228,
-         0.95
-        ],
-        [
-         400,
-         228,
-         0.95
-        ],
-        [
-         426,
-         228,
-         0.95
-        ],
-        [
-         452,
-         228,
-         0.95
-        ],
-        [
-         348,
-         182,
-         0.95
-        ],
-        [
-         374,
-         182,
-         0.95
-        ],
-        [
-         400,
-         182,
-         0.95
-        ],
-        [
-         426,
-         182,
-         0.95
-        ],
-        [
-         452,
-         182,
-         0.95
-        ],
-        [
-         348,
-         136,
-         0.95
-        ],
-        [
-         374,
-         136,
-         0.95
-        ],
-        [
-         400,
-         136,
-         0.95
-        ],
-        [
-         426,
-         136,
-         0.95
-        ]
-       ],
-       0.95,
-       "#9D174D"
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "Pasan los años y la natalidad baja todavía más. Explica por qué la población empieza a disminuir.",
-    "xp": 18,
-    "opciones": [
-     {
-      "t": "Porque mueren más personas de las que nacen",
-      "ok": 1,
-      "por": "Es la etapa 5: hay muchas personas mayores y pocos niños, como en Japón."
-     },
-     {
-      "t": "Porque la gente vive menos años",
-      "por": "Vive más: por eso hay tantas personas mayores."
-     },
-     {
-      "t": "Porque una epidemia afectó a los jóvenes",
-      "por": "La causa es la baja natalidad, no una epidemia."
-     }
-    ],
-    "escena": {
-     "nombre": "pirámide con forma de jarrón y menos población",
-     "medidas": [
-      14,
-      32
-     ],
-     "dibujo": [
-      [
-       "rect",
-       134,
-       210,
-       34,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       210,
-       34,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       128,
-       188,
-       40,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       188,
-       40,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       120,
-       166,
-       48,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       166,
-       48,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       112,
-       144,
-       56,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       144,
-       56,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       102,
-       122,
-       66,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       122,
-       66,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       94,
-       100,
-       74,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       100,
-       74,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       98,
-       78,
-       70,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       78,
-       70,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "rect",
-       116,
-       56,
-       52,
-       19,
-       "#3B82F6",
-       2
-      ],
-      [
-       "rect",
-       172,
-       56,
-       52,
-       19,
-       "#F59E0B",
-       2
-      ],
-      [
-       "varios",
-       "persona",
-       [
-        [
-         348,
-         228,
-         0.95
-        ],
-        [
-         374,
-         228,
-         0.95
-        ],
-        [
-         400,
-         228,
-         0.95
-        ],
-        [
-         426,
-         228,
-         0.95
-        ],
-        [
-         452,
-         228,
-         0.95
-        ],
-        [
-         348,
-         182,
-         0.95
-        ],
-        [
-         374,
-         182,
-         0.95
-        ],
-        [
-         400,
-         182,
-         0.95
-        ],
-        [
-         426,
-         182,
-         0.95
-        ],
-        [
-         452,
-         182,
-         0.95
-        ],
-        [
-         348,
-         136,
-         0.95
-        ]
-       ],
-       0.95,
-       "#9D174D"
-      ]
-     ]
-    }
-   },
-   {
-    "situacion": "El gobierno propone pagar un bono por cada nacimiento. Evalúa la medida.",
-    "xp": 18,
-    "opciones": [
-     {
-      "t": "Ayuda a las familias, pero por sí sola no suele elevar la natalidad",
-      "ok": 1,
-      "por": "Japón paga subsidios y su natalidad no ha vuelto a subir. También influyen el trabajo y el cuidado."
-     },
-     {
-      "t": "Resolverá el problema en pocos años",
-      "por": "En Japón no ocurrió, a pesar de los subsidios y las campañas."
-     },
-     {
-      "t": "Es una política antinatalista",
-      "por": "Es pronatalista: busca aumentar la natalidad."
-     }
-    ]
-   }
-  ],
-  "cierre": "Primero baja la mortalidad y después la natalidad. Mira las dos curvas juntas.",
-  "diagrama": "8.1-mtd"
- },
- "ib": {
-  "termino": "explica",
-  "pregunta": "Explica por qué la población de Japón disminuye.",
-  "pauta": [
-   [
-    "Causa:",
-    "criar hijos es caro y las jornadas de trabajo son largas."
-   ],
-   [
-    "Proceso:",
-    "hay menos matrimonios y muchas mujeres posponen la maternidad: 1,20 hijos por mujer."
-   ],
-   [
-    "Proceso:",
-    "la población envejece y aumentan las muertes."
-   ],
-   [
-    "Efecto:",
-    "las muertes superan a los nacimientos: el crecimiento natural es negativo."
-   ]
-  ],
-  "modelo": "En Japón, criar hijos es caro, las jornadas de trabajo son largas y muchas mujeres posponen la maternidad por su carrera. Por eso la fecundidad es de solo 1,20 hijos por mujer, muy por debajo del nivel de reemplazo de 2,1. Al mismo tiempo, la población envejece y aumentan las muertes. En 2023 murieron más del doble de las personas que nacieron, así que las salidas superan a las entradas y la población disminuye."
- },
- "insignia": {
-  "nombre": "Lector de poblaciones",
-  "texto": "Sabes leer la historia de un país en su pirámide."
- }
 }

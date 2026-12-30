@@ -1,286 +1,227 @@
 {
- "lema": "Clasifica las amenazas y decide qué especie necesita ayuda primero.",
- "portada": "3.2-loros",
- "fotoCaso": [
-  "3.2-titicaca",
-  "3.2-lince"
- ],
- "fotos": {
-  "3.2.1": "3.2-pangolin",
-  "3.2.2": "3.2-palma",
-  "3.2.3": "3.2-pez_leon",
-  "3.2.4": "3.2-puya",
-  "3.2.5": "3.2-rinoceronte",
-  "3.2.6": "3.2-aguila",
-  "3.2.7": "3.2-plastico"
- },
- "diagramas": {
-  "3.2.1": "3.2-amenazas"
- },
- "retos": {
-  "3.2.1": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica si cada amenaza a la biodiversidad es directa o indirecta.",
-   "grupos": [
-    "Directa",
-    "Indirecta"
-   ],
-   "items": [
-    {
-     "t": "Capturan loros para venderlos como mascotas",
-     "g": 0,
-     "por": "Afecta a la especie de inmediato."
-    },
-    {
-     "t": "Un bosque se convierte en plantación de palma",
-     "g": 1,
-     "por": "Cambia el ambiente: es pérdida de hábitat."
-    },
-    {
-     "t": "Se pesca más bacalao del que nace",
-     "g": 0,
-     "por": "Es sobreexplotación."
-    },
-    {
-     "t": "Un derrame de petróleo llega a la playa",
-     "g": 1,
-     "por": "La contaminación cambia el ambiente."
-    }
-   ]
+  "lema": "Clasifica las amenazas y decide qué especie necesita ayuda primero.",
+  "portada": "3.2-loros",
+  "fotoCaso": ["3.2-titicaca","3.2-lince"],
+  "fotos": {
+    "3.2.1": "3.2-pangolin",
+    "3.2.2": "3.2-palma",
+    "3.2.3": "3.2-pez_leon",
+    "3.2.4": "3.2-puya",
+    "3.2.5": "3.2-rinoceronte",
+    "3.2.6": "3.2-aguila",
+    "3.2.7": "3.2-plastico"
   },
-  "3.2.2": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué dos impactos juntos pueden hacer más daño que la suma de cada uno.",
-   "cadena": [
-    "El cambio climático debilita un ecosistema",
-    "El ecosistema pierde resiliencia",
-    "Llega una especie invasora y causa un daño mayor"
-   ],
-   "trampas": [
-    {
-     "t": "El segundo impacto anula al primero",
-     "por": "No se anulan: se amplifican."
+  "diagramas": {"3.2.1":"3.2-amenazas"},
+  "maximo": {"3.2.1":90,"3.2.2":60,"3.2.4":100,"caso":72,"caso2":125},
+  "bloques": [
+    {"t":"Las amenazas","pantallas":["3.2.1:1","3.2.1:2","reto:3.2.1e"]},
+    {"t":"Directas o indirectas","pantallas":["3.2.1:3","diagrama:3.2.1","reto:3.2.1"]},
+    {"t":"Impactos que se suman","pantallas":["3.2.2","reto:3.2.2"]},
+    {"t":"Especies invasoras","pantallas":["3.2.3","reto:3.2.3"]},
+    {"t":"La Lista Roja","pantallas":["3.2.4","reto:3.2.4"]},
+    {"juego":1},
+    {"t":"Para qué sirve la Lista Roja","pantallas":["3.2.5","3.2.6","reto:3.2.5"]},
+    {"t":"La tragedia de los comunes","pantallas":["3.2.7","reto:3.2.7"]},
+    {"t":"Caso real: la carpa en el Titicaca","pantallas":["caso","reto:caso"]},
+    {"t":"Caso real: tres especies","pantallas":["caso2","reto:caso2"]}
+  ],
+  "retosBloque": {
+    "3.2.1e": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica qué ejemplo corresponde a cada amenaza.",
+      "nodos": [
+        {"t":"Sobreexplotación","r":"El bacalao del Atlántico Norte","pista":"Se pescó en exceso en los años sesenta y setenta."},
+        {"t":"Caza furtiva","r":"Los elefantes, por su marfil","pista":"Es una caza ilegal."},
+        {"t":"Pérdida de hábitat","r":"Las plantaciones de palma aceitera","pista":"Reemplazan a la selva en el Sudeste Asiático."},
+        {"t":"Cambio climático","r":"Los corales que se blanquean","pista":"Es un efecto del calentamiento del mar."}
+      ],
+      "trampas": [{"t":"Los corredores entre reservas","por":"No son una amenaza: ayudan a conservar porque unen hábitats."}],
+      "explicacion": "Las dos primeras afectan de inmediato a las especies. Las otras dos cambian su ambiente."
+    },
+    "caso": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica los datos clave del caso de la carpa en el Titicaca.",
+      "nodos": [
+        {"t":"De dónde viene","r":"De Asia","pista":"Es una especie alóctona en el lago."},
+        {"t":"Cómo suele llegar","r":"Por la acuicultura","pista":"Es una de las vías de escape de las especies introducidas."},
+        {"t":"Qué temen los especialistas","r":"Que compita con los peces nativos","pista":"El carachi, el mauri y el ispi sostienen la pesca artesanal."},
+        {"t":"Qué hizo la región Puno","r":"Aprobó una ordenanza sobre especies invasoras","pista":"Es una norma para proteger a los peces de la cuenca."}
+      ],
+      "trampas": [{"t":"Que la carpa se extinga","por":"Lo que preocupa son los peces nativos, no la carpa."}],
+      "explicacion": "Prevenir la llegada y actuar pronto importa: en un lago sin depredadores, una especie introducida puede crecer de forma exponencial."
+    },
+    "caso2": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica cuál es la situación de cada especie.",
+      "grupos": ["Extinta","En peligro crítico","Se recuperó"],
+      "items": [
+        {"t":"Lobo de las Malvinas","g":0,"por":"Los colonos lo envenenaron y cazaron. No se tomó ninguna medida a tiempo."},
+        {"t":"Mono choro de cola amarilla","g":1,"por":"Es endémico del Perú y lo amenazan la deforestación, la caza y la captura de crías."},
+        {"t":"Lince ibérico","g":2,"por":"Pasó de 62 adultos en 2001 a 648 en 2022, y la UICN lo pasó a Vulnerable."},
+        {"t":"Águila calva de EE. UU.","g":2,"por":"Se recuperó gracias a la prohibición del DDT."}
+      ]
     }
-   ],
-   "modelo": "El cambio climático debilita un ecosistema y reduce su resiliencia. Cuando después llega una especie invasora, el ecosistema ya no puede resistirla. Por eso el daño es mayor que si cada impacto hubiera actuado solo: los impactos se amplifican."
   },
-  "3.2.3": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué el pez león crece de forma exponencial en el Caribe.",
-   "cadena": [
-    "El pez león llega a un lugar donde no vivía",
-    "No encuentra depredadores, competidores ni enfermedades que lo controlen",
-    "Come mucho y se reproduce sin freno",
-    "Los peces nativos disminuyen"
-   ],
-   "trampas": [
-    {
-     "t": "Los peces nativos aprenden a cazarlo enseguida",
-     "por": "Las especies nativas no lo conocen: nada lo controla al principio."
+  "retos": {
+    "3.2.1": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada amenaza a la biodiversidad es directa o indirecta.",
+      "grupos": ["Directa","Indirecta"],
+      "items": [
+        {"t":"Capturan loros para venderlos como mascotas","g":0,"por":"Afecta a la especie de inmediato."},
+        {"t":"Un bosque se convierte en plantación de palma","g":1,"por":"Cambia el ambiente: es pérdida de hábitat."},
+        {"t":"Se pesca más bacalao del que nace","g":0,"por":"Es sobreexplotación."},
+        {"t":"Un derrame de petróleo llega a la playa","g":1,"por":"La contaminación cambia el ambiente."}
+      ]
+    },
+    "3.2.2": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué dos impactos juntos pueden hacer más daño que la suma de cada uno.",
+      "cadena": ["El cambio climático debilita un ecosistema","El ecosistema pierde resiliencia","Llega una especie invasora y causa un daño mayor"],
+      "trampas": [{"t":"El segundo impacto anula al primero","por":"No se anulan: se amplifican."}],
+      "modelo": "El cambio climático debilita un ecosistema y reduce su resiliencia. Cuando después llega una especie invasora, el ecosistema ya no puede resistirla. Por eso el daño es mayor que si cada impacto hubiera actuado solo: los impactos se amplifican."
+    },
+    "3.2.3": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué el pez león crece de forma exponencial en el Caribe.",
+      "cadena": [
+        "El pez león llega a un lugar donde no vivía",
+        "No encuentra depredadores, competidores ni enfermedades que lo controlen",
+        "Come mucho y se reproduce sin freno",
+        "Los peces nativos disminuyen"
+      ],
+      "trampas": [{"t":"Los peces nativos aprenden a cazarlo enseguida","por":"Las especies nativas no lo conocen: nada lo controla al principio."}],
+      "modelo": "El pez león es nativo del Indo-Pacífico y llegó al Caribe, probablemente desde acuarios. Allí no tiene depredadores, competidores ni enfermedades que lo controlen, y encuentra mucho alimento. Por eso su población crece de forma exponencial y disminuyen los peces nativos, incluidos los que mantienen el arrecife limpio de algas."
+    },
+    "3.2.4": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica tres factores que usa la UICN para asignar una categoría.",
+      "opciones": [
+        {"t":"El número de individuos","ok":1},
+        {"t":"Lo bonita que es la especie","por":"La Lista Roja usa datos científicos, no la belleza."},
+        {"t":"La extensión geográfica","ok":1},
+        {"t":"El precio de su piel","por":"El precio no es un criterio, aunque el comercio sí es una amenaza."},
+        {"t":"La disminución de la población","ok":1}
+      ],
+      "explicacion": "También considera las amenazas conocidas y el potencial reproductivo."
+    },
+    "3.2.5": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa la Lista Roja de la UICN como ayuda para decidir qué especies proteger.",
+      "favor": ["Usa criterios y datos precisos para todas las especies","Hace pública la vulnerabilidad y permite priorizar"],
+      "contra": ["No es una ley: no obliga a nadie a actuar","De algunas especies no hay datos suficientes"],
+      "veredictos": [
+        {"t":"Es una guía muy útil, pero la protección depende de leyes, dinero y apoyo","ok":1},
+        {"t":"Basta por sí sola: una especie en la lista ya está protegida","por":"La lista evalúa. Las leyes las dictan los gobiernos."},
+        {"t":"No sirve, porque cada quien inventa las categorías","por":"Es falso: usa criterios precisos, como el número de individuos y su tendencia."}
+      ],
+      "modelo": "A favor, la Lista Roja usa criterios y datos precisos, hace pública la vulnerabilidad de una especie y permite priorizar. En contra, no es una ley y para algunas especies faltan datos. En conclusión, es una guía muy útil para decidir, pero la protección depende de que gobiernos, ONG y personas actúen."
+    },
+    "3.2.7": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo se produce la tragedia de los bienes comunes en una pesquería.",
+      "cadena": [
+        "Nadie controla por completo el mar",
+        "Cada flota pesca lo más que puede para ganar hoy",
+        "Se saca más de lo que se repone",
+        "El recurso colapsa y todos pierden"
+      ],
+      "trampas": [{"t":"Cada flota cuida el mar porque es de todos","por":"Ese es el problema: como es de todos, nadie se hace cargo del costo."}],
+      "modelo": "El mar abierto es un bien común: nadie lo controla por completo. Cada flota busca su beneficio a corto plazo y pesca lo más que puede. Entre todas sacan más de lo que se repone, y el recurso colapsa. Pasó con el bacalao del Gran Banco de Terranova en 1992: el interés individual perjudicó a todos."
     }
-   ],
-   "modelo": "El pez león es nativo del Indo-Pacífico y llegó al Caribe, probablemente desde acuarios. Allí no tiene depredadores, competidores ni enfermedades que lo controlen, y encuentra mucho alimento. Por eso su población crece de forma exponencial y disminuyen los peces nativos, incluidos los que mantienen el arrecife limpio de algas."
   },
-  "3.2.4": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica tres factores que usa la UICN para asignar una categoría.",
-   "opciones": [
-    {
-     "t": "El número de individuos",
-     "ok": 1
-    },
-    {
-     "t": "Lo bonita que es la especie",
-     "por": "La Lista Roja usa datos científicos, no la belleza."
-    },
-    {
-     "t": "La extensión geográfica",
-     "ok": 1
-    },
-    {
-     "t": "El precio de su piel",
-     "por": "El precio no es un criterio, aunque el comercio sí es una amenaza."
-    },
-    {
-     "t": "La disminución de la población",
-     "ok": 1
-    }
-   ],
-   "explicacion": "También considera las amenazas conocidas y el potencial reproductivo."
+  "juego": {
+    "plantilla": "clasifica",
+    "titulo": "Alerta de especies",
+    "ayuda": "Arrastra cada tarjeta a su grupo o toca el nombre del grupo.",
+    "titulo_fin": "¡Prioridades claras!",
+    "boton_fin": "Ver la Lista Roja",
+    "rondas": [
+      {
+        "titulo": "Ronda 1: la amenaza",
+        "pista": "Indica si la amenaza es directa o indirecta.",
+        "grupos": ["Directa","Indirecta"],
+        "items": [
+          {"t":"Trampas para cazar pangolines","g":0,"por":"Es caza furtiva: afecta de inmediato.","pista":"¿Ataca a la especie o cambia el ambiente?"},
+          {
+            "t": "Un pantano se seca",
+            "g": 1,
+            "por": "Se pierde el hábitat. Así se extinguió el zanate de pico delgado.",
+            "pista": "¿Qué cambió: el animal o el lugar?"
+          },
+          {"t":"Venta de crías de mono","g":0,"por":"Es comercio ilegal de mascotas.","pista":"Alguien se lleva a los animales."},
+          {
+            "t": "El mar se calienta y los corales se blanquean",
+            "g": 1,
+            "por": "El cambio climático modifica el ambiente.",
+            "pista": "El impacto llega a través del ambiente."
+          },
+          {
+            "t": "La ardilla gris desplaza a la roja",
+            "g": 1,
+            "por": "Las especies invasivas son una amenaza indirecta.",
+            "pista": "Revisa la tabla: ¿dónde están las especies invasivas?"
+          }
+        ]
+      },
+      {
+        "titulo": "Ronda 2: la Lista Roja",
+        "pista": "Indica en qué parte de la escala está cada especie.",
+        "grupos": ["Casi amenazada","Amenazada","Extinta"],
+        "escala": true,
+        "items": [
+          {"t":"Colibrí cola de espátula","g":0,"por":"Pasó a Casi amenazado (NT) en 2023.","pista":"Mejoró de categoría en 2023, según la misión 3.1."},
+          {
+            "t": "Mono choro de cola amarilla",
+            "g": 1,
+            "por": "Está En peligro crítico (CR), una de las tres categorías amenazadas.",
+            "pista": "Vive en Amazonas y San Martín, y aún queda."
+          },
+          {"t":"Lobo de las Malvinas","g":2,"por":"Los colonos lo cazaron y envenenaron.","pista":"Darwin lo vio en 1833. Hoy ya no queda ninguno."},
+          {
+            "t": "Lince ibérico",
+            "g": 1,
+            "por": "Mejoró de En peligro a Vulnerable (VU): sigue siendo una categoría amenazada.",
+            "pista": "Se recuperó, pero todavía no está a salvo."
+          },
+          {"t":"Zanate de pico delgado","g":2,"por":"Vivía en un área pequeña y su pantano se secó.","pista":"Un solo impacto acabó con todos."}
+        ]
+      }
+    ],
+    "cierre": "VU, EN y CR son las tres categorías amenazadas. Toca cada categoría de la escala para repasarla.",
+    "diagrama": "3.2-uicn"
   },
-  "3.2.5": {
-   "termino": "evalua",
-   "tipo": "balance",
-   "pregunta": "Evalúa la Lista Roja de la UICN como ayuda para decidir qué especies proteger.",
-   "favor": [
-    "Usa criterios y datos precisos para todas las especies",
-    "Hace pública la vulnerabilidad y permite priorizar"
-   ],
-   "contra": [
-    "No es una ley: no obliga a nadie a actuar",
-    "De algunas especies no hay datos suficientes"
-   ],
-   "veredictos": [
-    {
-     "t": "Es una guía muy útil, pero la protección depende de leyes, dinero y apoyo",
-     "ok": 1
-    },
-    {
-     "t": "Basta por sí sola: una especie en la lista ya está protegida",
-     "por": "La lista evalúa. Las leyes las dictan los gobiernos."
-    },
-    {
-     "t": "No sirve, porque cada quien inventa las categorías",
-     "por": "Es falso: usa criterios precisos, como el número de individuos y su tendencia."
-    }
-   ],
-   "modelo": "A favor, la Lista Roja usa criterios y datos precisos, hace pública la vulnerabilidad de una especie y permite priorizar. En contra, no es una ley y para algunas especies faltan datos. En conclusión, es una guía muy útil para decidir, pero la protección depende de que gobiernos, ONG y personas actúen."
+  "ib": {
+    "termino": "evalua",
+    "pregunta": "Evalúa las medidas que se tomaron para recuperar al lince ibérico.",
+    "pauta": [
+      ["A favor:","la cría en cautiverio y la reintroducción aumentaron la población."],
+      ["A favor:","pasó de 62 adultos en 2001 a 648 en 2022, y mejoró de categoría."],
+      ["En contra:","sigue siendo Vulnerable y depende de que haya conejos y hábitat."],
+      ["En contra:","exige muchos años de trabajo y el apoyo de los propietarios."],
+      ["Conclusión:","una postura que se apoya en los argumentos anteriores."]
+    ],
+    "modelo": "A favor, la protección legal, la cría en cautiverio y la reintroducción aumentaron la población: de 62 adultos en 2001 a 648 en 2022, y en 2024 la UICN lo pasó a Vulnerable. En contra, sigue amenazado, depende de que haya conejos y hábitat, y exige un trabajo largo con los propietarios. En conclusión, las medidas funcionaron porque se combinaron, pero no se pueden abandonar todavía."
   },
-  "3.2.7": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica cómo se produce la tragedia de los bienes comunes en una pesquería.",
-   "cadena": [
-    "Nadie controla por completo el mar",
-    "Cada flota pesca lo más que puede para ganar hoy",
-    "Se saca más de lo que se repone",
-    "El recurso colapsa y todos pierden"
-   ],
-   "trampas": [
-    {
-     "t": "Cada flota cuida el mar porque es de todos",
-     "por": "Ese es el problema: como es de todos, nadie se hace cargo del costo."
-    }
-   ],
-   "modelo": "El mar abierto es un bien común: nadie lo controla por completo. Cada flota busca su beneficio a corto plazo y pesca lo más que puede. Entre todas sacan más de lo que se repone, y el recurso colapsa. Pasó con el bacalao del Gran Banco de Terranova en 1992: el interés individual perjudicó a todos."
+  "insignia": {
+    "nombre": "Guardián de especies",
+    "texto": "Sabes reconocer las amenazas y leer la Lista Roja.",
+    "icono": [
+      ["M32 3L58 12V30Q58 51 32 62Q6 51 6 30V12z","tema"],
+      ["M32 30q9 0 12 10t-7 9q-5-2-10 0-10 1-7-9t12-10z","claro"],
+      ["M14.5 28a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z","claro"],
+      ["M22.5 19a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z","claro"],
+      ["M32.5 19a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z","claro"],
+      ["M40.5 28a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z","claro"]
+    ]
   }
- },
- "juego": {
-  "plantilla": "clasifica",
-  "titulo": "Alerta de especies",
-  "ayuda": "Arrastra cada tarjeta a su grupo o toca el nombre del grupo.",
-  "titulo_fin": "¡Prioridades claras!",
-  "boton_fin": "Ver la Lista Roja",
-  "rondas": [
-   {
-    "titulo": "Ronda 1: la amenaza",
-    "pista": "Indica si la amenaza es directa o indirecta.",
-    "grupos": [
-     "Directa",
-     "Indirecta"
-    ],
-    "items": [
-     {
-      "t": "Trampas para cazar pangolines",
-      "g": 0,
-      "por": "Es caza furtiva: afecta de inmediato.",
-      "pista": "¿Ataca a la especie o cambia el ambiente?"
-     },
-     {
-      "t": "Un pantano se seca",
-      "g": 1,
-      "por": "Se pierde el hábitat. Así se extinguió el zanate de pico delgado.",
-      "pista": "¿Qué cambió: el animal o el lugar?"
-     },
-     {
-      "t": "Venta de crías de mono",
-      "g": 0,
-      "por": "Es comercio ilegal de mascotas.",
-      "pista": "Alguien se lleva a los animales."
-     },
-     {
-      "t": "El mar se calienta y los corales se blanquean",
-      "g": 1,
-      "por": "El cambio climático modifica el ambiente.",
-      "pista": "El impacto llega a través del ambiente."
-     },
-     {
-      "t": "La ardilla gris desplaza a la roja",
-      "g": 1,
-      "por": "Las especies invasivas son una amenaza indirecta.",
-      "pista": "Revisa la tabla: ¿dónde están las especies invasivas?"
-     }
-    ]
-   },
-   {
-    "titulo": "Ronda 2: la Lista Roja",
-    "pista": "Indica en qué parte de la escala está cada especie.",
-    "grupos": [
-     "Casi amenazada",
-     "Amenazada",
-     "Extinta"
-    ],
-    "escala": true,
-    "items": [
-     {
-      "t": "Colibrí cola de espátula",
-      "g": 0,
-      "por": "Pasó a Casi amenazado (NT) en 2023.",
-      "pista": "Mejoró de categoría en 2023, según la misión 3.1."
-     },
-     {
-      "t": "Mono choro de cola amarilla",
-      "g": 1,
-      "por": "Está En peligro crítico (CR), una de las tres categorías amenazadas.",
-      "pista": "Vive en Amazonas y San Martín, y aún queda."
-     },
-     {
-      "t": "Lobo de las Malvinas",
-      "g": 2,
-      "por": "Los colonos lo cazaron y envenenaron.",
-      "pista": "Darwin lo vio en 1833. Hoy ya no queda ninguno."
-     },
-     {
-      "t": "Lince ibérico",
-      "g": 1,
-      "por": "Mejoró de En peligro a Vulnerable (VU): sigue siendo una categoría amenazada.",
-      "pista": "Se recuperó, pero todavía no está a salvo."
-     },
-     {
-      "t": "Zanate de pico delgado",
-      "g": 2,
-      "por": "Vivía en un área pequeña y su pantano se secó.",
-      "pista": "Un solo impacto acabó con todos."
-     }
-    ]
-   }
-  ],
-  "cierre": "VU, EN y CR son las tres categorías amenazadas. Toca cada categoría de la escala para repasarla.",
-  "diagrama": "3.2-uicn"
- },
- "ib": {
-  "termino": "evalua",
-  "pregunta": "Evalúa las medidas que se tomaron para recuperar al lince ibérico.",
-  "pauta": [
-   [
-    "A favor:",
-    "la cría en cautiverio y la reintroducción aumentaron la población."
-   ],
-   [
-    "A favor:",
-    "pasó de 62 adultos en 2001 a 648 en 2022, y mejoró de categoría."
-   ],
-   [
-    "En contra:",
-    "sigue siendo Vulnerable y depende de que haya conejos y hábitat."
-   ],
-   [
-    "En contra:",
-    "exige muchos años de trabajo y el apoyo de los propietarios."
-   ],
-   [
-    "Conclusión:",
-    "una postura que se apoya en los argumentos anteriores."
-   ]
-  ],
-  "modelo": "A favor, la protección legal, la cría en cautiverio y la reintroducción aumentaron la población: de 62 adultos en 2001 a 648 en 2022, y en 2024 la UICN lo pasó a Vulnerable. En contra, sigue amenazado, depende de que haya conejos y hábitat, y exige un trabajo largo con los propietarios. En conclusión, las medidas funcionaron porque se combinaron, pero no se pueden abandonar todavía."
- },
- "insignia": {
-  "nombre": "Guardián de especies",
-  "texto": "Sabes reconocer las amenazas y leer la Lista Roja."
- }
 }

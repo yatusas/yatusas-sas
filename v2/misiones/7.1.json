@@ -1,350 +1,212 @@
 {
- "lema": "Aprende a usar la naturaleza sin gastar el capital.",
- "portada": "7.1-abeja",
- "fotoCaso": [
-  "7.1-mineria2"
- ],
- "fotos": {
-  "7.1.1": "7.1-uluru",
-  "7.1.2": "7.1-castano",
-  "7.1.4": "7.1-selva",
-  "7.1.5": "7.1-juncos",
-  "7.1.6": "7.1-turba",
-  "7.1.7": "7.1-fuji",
-  "7.1.8": "7.1-litio",
-  "7.1.9": "7.1-plastico",
-  "7.1.10": "7.1-haiti"
- },
- "diagramas": {
-  "7.1.2": "7.1-capital"
- },
- "retos": {
-  "7.1.1": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica por qué el uranio no siempre fue un recurso.",
-   "opciones": [
-    {
-     "t": "Nadie le encontraba un uso importante antes del siglo XX",
-     "ok": 1
-    },
-    {
-     "t": "No existía en la Tierra",
-     "por": "Existe desde hace millones de años."
-    },
-    {
-     "t": "Era demasiado abundante",
-     "por": "La abundancia no decide si algo es un recurso."
-    }
-   ],
-   "explicacion": "Algo es un recurso solo cuando resulta útil para las personas."
+  "lema": "Aprende a usar la naturaleza sin gastar el capital.",
+  "portada": "7.1-abeja",
+  "fotoCaso": ["7.1-mineria2"],
+  "fotos": {
+    "7.1.1": "7.1-uluru",
+    "7.1.2": "7.1-castano",
+    "7.1.4": "7.1-selva",
+    "7.1.5": "7.1-juncos",
+    "7.1.6": "7.1-turba",
+    "7.1.7": "7.1-fuji",
+    "7.1.8": "7.1-litio",
+    "7.1.9": "7.1-plastico",
+    "7.1.10": "7.1-haiti"
   },
-  "7.1.2": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica si cada ejemplo es capital natural o ingreso natural.",
-   "grupos": [
-    "Capital",
-    "Ingreso"
-   ],
-   "items": [
-    {
-     "t": "Un bosque",
-     "g": 0,
-     "por": "Es el stock."
-    },
-    {
-     "t": "La madera que crece en un año",
-     "g": 1,
-     "por": "Es lo que produce el bosque."
-    },
-    {
-     "t": "Los peces que nacen cada temporada",
-     "g": 1,
-     "por": "Es el rendimiento."
-    },
-    {
-     "t": "El banco de peces",
-     "g": 0,
-     "por": "Es el conjunto que se debe conservar."
+  "diagramas": {"7.1.2":"7.1-capital"},
+  "maximo": {"7.1.4":62,"7.1.6":75,"7.1.7":100,"7.1.8":58,"7.1.11":38},
+  "bloques": [
+    {"t":"Qué es un recurso","pantallas":["7.1.1","reto:7.1.1"]},
+    {"t":"Capital e ingreso natural","pantallas":["7.1.2","diagrama:7.1.2","reto:7.1.2"]},
+    {"t":"Una forma de ver la naturaleza","pantallas":["7.1.4","reto:7.1.4"]},
+    {"t":"Servicios ecosistémicos","pantallas":["7.1.5","reto:7.1.5"]},
+    {"t":"Renovables y no renovables","pantallas":["7.1.6","reto:7.1.6"]},
+    {"t":"Los valores de la naturaleza","pantallas":["7.1.7","reto:7.1.7"]},
+    {"juego":1},
+    {"t":"El valor cambia","pantallas":["7.1.8","reto:7.1.8"]},
+    {"t":"Gestionar y asegurar recursos","pantallas":["7.1.9","7.1.10","reto:7.1.10"]},
+    {"t":"Cómo se decide","pantallas":["7.1.11","reto:7.1.11"]},
+    {"t":"Caso real: Madre de Dios","pantallas":["caso","reto:caso"]}
+  ],
+  "retosBloque": {
+    "caso": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica qué efecto tuvo la minería ilegal en cada parte.",
+      "nodos": [
+        {"t":"El bosque de La Pampa","r":"Más de 1600 hectáreas taladas","pista":"Ocurrió en menos de dos años."},
+        {"t":"Los ríos","r":"Mercurio que se acumula en los peces","pista":"Se usa para separar el oro."},
+        {"t":"La comunidad de Boca Amigo","r":"Alta exposición de casi todas las personas analizadas","pista":"Fueron más del 93 %."},
+        {"t":"Después de la Operación Mercurio","r":"Menos deforestación allí, pero la actividad se desplazó","pista":"La minería no desapareció."}
+      ],
+      "trampas": [{"t":"El oro se regenera cada año","por":"El oro es no renovable: es capital que se gasta."}],
+      "explicacion": "La minería gasta el capital natural. La castaña, en cambio, usa el ingreso y deja el bosque en pie."
     }
-   ]
   },
-  "7.1.4": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica qué perspectiva hay detrás de cada frase.",
-   "grupos": [
-    "Ecocéntrica",
-    "Antropocéntrica",
-    "Tecnocéntrica"
-   ],
-   "items": [
-    {
-     "t": "«Si falta, se inventará un sustituto»",
-     "g": 2,
-     "por": "Confía en la tecnología."
+  "retos": {
+    "7.1.1": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica por qué el uranio no siempre fue un recurso.",
+      "opciones": [
+        {"t":"Nadie le encontraba un uso importante antes del siglo XX","ok":1},
+        {"t":"No existía en la Tierra","por":"Existe desde hace millones de años."},
+        {"t":"Era demasiado abundante","por":"La abundancia no decide si algo es un recurso."}
+      ],
+      "explicacion": "Algo es un recurso solo cuando resulta útil para las personas."
     },
-    {
-     "t": "«La naturaleza vale por sí misma»",
-     "g": 0,
-     "por": "Reconoce su valor intrínseco."
+    "7.1.2": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica si cada ejemplo es capital natural o ingreso natural.",
+      "grupos": ["Capital","Ingreso"],
+      "items": [
+        {"t":"Un bosque","g":0,"por":"Es el stock."},
+        {"t":"La madera que crece en un año","g":1,"por":"Es lo que produce el bosque."},
+        {"t":"Los peces que nacen cada temporada","g":1,"por":"Es el rendimiento."},
+        {"t":"El banco de peces","g":0,"por":"Es el conjunto que se debe conservar."}
+      ]
     },
-    {
-     "t": "«Usemos el bosque con normas claras»",
-     "g": 1,
-     "por": "Uso para las personas, con regulaciones."
+    "7.1.4": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica qué perspectiva hay detrás de cada frase.",
+      "grupos": ["Ecocéntrica","Antropocéntrica","Tecnocéntrica"],
+      "items": [
+        {"t":"«Si falta, se inventará un sustituto»","g":2,"por":"Confía en la tecnología."},
+        {"t":"«La naturaleza vale por sí misma»","g":0,"por":"Reconoce su valor intrínseco."},
+        {"t":"«Usemos el bosque con normas claras»","g":1,"por":"Uso para las personas, con regulaciones."}
+      ]
+    },
+    "7.1.5": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo un lecho de juncos protege a un río.",
+      "cadena": [
+        "Llega agua con nitratos y fosfatos de los campos",
+        "Los juncos absorben esos nutrientes y retienen sedimentos",
+        "El agua entra más limpia al río",
+        "Se evita la eutrofización"
+      ],
+      "trampas": [{"t":"Los juncos añaden oxígeno al fertilizante","por":"Su función aquí es absorber los nutrientes y retener sedimentos."}],
+      "modelo": "El agua que sale de los campos lleva nitratos y fosfatos. Al pasar por el lecho de juncos, las plantas absorben esos nutrientes y retienen los sedimentos. Así el agua llega más limpia al río y se evita la eutrofización. Es un servicio de regulación."
+    },
+    "7.1.6": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica cómo un recurso renovable puede volverse no renovable.",
+      "cadena": [
+        "La población de peces se reproduce cada año",
+        "Se pesca más de lo que nace",
+        "Quedan cada vez menos reproductores",
+        "La población ya no logra recuperarse"
+      ],
+      "trampas": [{"t":"Los peces dejan de ser seres vivos","por":"Siguen siéndolo: el problema es el ritmo de uso."}],
+      "modelo": "Una población de peces es renovable porque se reproduce cada año. Pero si se pesca más de lo que nace, quedan cada vez menos reproductores y nacen menos crías. Llega un momento en que la población no logra recuperarse. En la práctica, el recurso se ha vuelto no renovable."
+    },
+    "7.1.7": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica qué valor del capital natural muestra cada ejemplo.",
+      "grupos": ["Económico","Espiritual","Intrínseco"],
+      "items": [
+        {"t":"El precio de la madera","g":0,"por":"Se compra y se vende."},
+        {"t":"Un apu de los Andes","g":1,"por":"Es una montaña sagrada."},
+        {"t":"Una rana vale aunque nadie la use","g":2,"por":"Vale por sí misma."}
+      ]
+    },
+    "7.1.8": {
+      "termino": "explica",
+      "tipo": "cadena",
+      "pregunta": "Explica por qué subió el valor del litio.",
+      "cadena": ["Se venden más celulares y autos eléctricos","Todos necesitan baterías","Aumenta la demanda de litio","Sube su valor"],
+      "trampas": [{"t":"El litio reemplazó a las herramientas de piedra","por":"Eso le pasó al sílex, que perdió valor frente a los metales."}],
+      "modelo": "Cada vez se usan más celulares y autos eléctricos, y todos necesitan baterías. Las baterías llevan litio, así que aumenta su demanda y sube su valor. Esto muestra que el valor del capital natural es dinámico: cambia con la tecnología."
+    },
+    "7.1.10": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos causas de la inseguridad alimentaria de Haití.",
+      "opciones": [
+        {"t":"La deforestación y la erosión del suelo","ok":1},
+        {"t":"Un exceso de lluvias suaves todo el año","por":"Ese es el caso de Irlanda, que tiene alta seguridad alimentaria."},
+        {"t":"Los terremotos y huracanes","ok":1}
+      ],
+      "explicacion": "Se combinan la historia y la pobreza, los desastres, la deforestación, la erosión y la violencia."
+    },
+    "7.1.11": {
+      "termino": "evalua",
+      "tipo": "balance",
+      "pregunta": "Evalúa dejar de usar carbón en un país que tiene grandes minas.",
+      "favor": ["Reduce las emisiones de CO₂","Ayuda a cumplir los acuerdos internacionales"],
+      "contra": ["Muchas familias viven de la mina","Hay que invertir en otras fuentes de energía"],
+      "veredictos": [
+        {"t":"Conviene dejarlo por etapas, con nuevos empleos y otras energías","ok":1},
+        {"t":"Conviene cerrar todas las minas mañana","por":"Miles de familias perderían su ingreso y faltaría energía."},
+        {"t":"No conviene, porque el carbón es renovable","por":"El carbón es no renovable: se agota."}
+      ],
+      "modelo": "A favor, dejar el carbón reduce las emisiones de CO₂ y ayuda a cumplir los acuerdos internacionales. En contra, muchas familias viven de la mina y hay que invertir en otras fuentes. En conclusión, conviene dejarlo por etapas, con nuevos empleos y con energías que reemplacen al carbón."
     }
-   ]
   },
-  "7.1.5": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica cómo un lecho de juncos protege a un río.",
-   "cadena": [
-    "Llega agua con nitratos y fosfatos de los campos",
-    "Los juncos absorben esos nutrientes y retienen sedimentos",
-    "El agua entra más limpia al río",
-    "Se evita la eutrofización"
-   ],
-   "trampas": [
-    {
-     "t": "Los juncos añaden oxígeno al fertilizante",
-     "por": "Su función aquí es absorber los nutrientes y retener sedimentos."
-    }
-   ],
-   "modelo": "El agua que sale de los campos lleva nitratos y fosfatos. Al pasar por el lecho de juncos, las plantas absorben esos nutrientes y retienen los sedimentos. Así el agua llega más limpia al río y se evita la eutrofización. Es un servicio de regulación."
+  "juego": {
+    "plantilla": "clasifica",
+    "titulo": "El banco de la naturaleza",
+    "ayuda": "Arrastra cada tarjeta a su grupo o toca el nombre del grupo.",
+    "titulo_fin": "¡Cuentas claras!",
+    "boton_fin": "Ver los servicios",
+    "rondas": [
+      {
+        "titulo": "Ronda 1: ¿ingreso o capital?",
+        "pista": "Indica si cada acción vive de los ingresos o gasta el capital.",
+        "grupos": ["Vive del ingreso","Gasta el capital"],
+        "items": [
+          {"t":"Recoger castañas y dejar los árboles en pie","g":0,"por":"Los frutos vuelven a salir cada año.","pista":"¿El bosque queda igual?"},
+          {"t":"Quitar el bosque para sacar oro","g":1,"por":"Se pierden el bosque y el suelo.","pista":"¿Podrá producir algo el próximo año?"},
+          {"t":"Cortar solo la madera que creció este año","g":0,"por":"El stock del bosque no cambia.","pista":"Compara lo que se corta con lo que crece."},
+          {"t":"Pescar también a los peces jóvenes","g":1,"por":"No llegan a reproducirse y el stock baja.","pista":"Piensa en los peces del próximo año."},
+          {"t":"Sacar petróleo","g":1,"por":"No se regenera en una vida humana.","pista":"¿Cuánto tarda en formarse?"}
+        ]
+      },
+      {
+        "titulo": "Ronda 2: servicios ecosistémicos",
+        "pista": "Indica qué tipo de servicio es cada ejemplo.",
+        "grupos": ["Soporte","Regulación","Aprovisionamiento","Cultural"],
+        "items": [
+          {"t":"Se forma suelo nuevo","g":0,"por":"Es la base de todos los demás.","pista":"Sin esto no habría plantas."},
+          {"t":"Un humedal frena una inundación","g":1,"por":"Controla un proceso natural.","pista":"¿Qué controla el humedal?"},
+          {"t":"Un río da agua para beber","g":2,"por":"Es un bien que se usa.","pista":"¿Te llevas algo del ecosistema?"},
+          {
+            "t": "Las abejas polinizan los cultivos",
+            "g": 1,
+            "por": "En este curso, la polinización es de regulación.",
+            "pista": "No es un bien ni un paisaje: es un proceso."
+          },
+          {"t":"Caminar por un parque natural","g":3,"por":"Es un beneficio no material.","pista":"¿Qué obtienes: un objeto o una experiencia?"}
+        ]
+      }
+    ],
+    "cierre": "Los servicios de soporte sostienen a los demás. Toca cada tipo para ver sus ejemplos.",
+    "diagrama": "7.1-servicios"
   },
-  "7.1.6": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica cómo un recurso renovable puede volverse no renovable.",
-   "cadena": [
-    "La población de peces se reproduce cada año",
-    "Se pesca más de lo que nace",
-    "Quedan cada vez menos reproductores",
-    "La población ya no logra recuperarse"
-   ],
-   "trampas": [
-    {
-     "t": "Los peces dejan de ser seres vivos",
-     "por": "Siguen siéndolo: el problema es el ritmo de uso."
-    }
-   ],
-   "modelo": "Una población de peces es renovable porque se reproduce cada año. Pero si se pesca más de lo que nace, quedan cada vez menos reproductores y nacen menos crías. Llega un momento en que la población no logra recuperarse. En la práctica, el recurso se ha vuelto no renovable."
+  "ib": {
+    "termino": "explica",
+    "pregunta": "Explica, con las ideas de capital e ingreso natural, por qué la castaña puede ser sostenible y la minería de oro no.",
+    "pauta": [
+      ["Causa 1:","la castaña es un ingreso: el bosque la produce cada año."],
+      ["Efecto 1:","el capital, que es el bosque, sigue en pie."],
+      ["Causa 2:","la minería quita el bosque y el suelo, y añade mercurio."],
+      ["Efecto 2:","se gasta el capital y se pierden sus servicios."]
+    ],
+    "modelo": "La castaña es un ingreso natural: el bosque la produce cada año. Si no se recoge más de lo que produce, el capital, que es el bosque, sigue en pie y el uso es sostenible. En cambio, la minería de oro quita el bosque y remueve el suelo, y contamina los ríos con mercurio. Gasta el capital natural y destruye servicios como la protección del suelo, así que el lugar ya no puede producir ingresos."
   },
-  "7.1.7": {
-   "termino": "indica",
-   "tipo": "clasifica",
-   "pregunta": "Indica qué valor del capital natural muestra cada ejemplo.",
-   "grupos": [
-    "Económico",
-    "Espiritual",
-    "Intrínseco"
-   ],
-   "items": [
-    {
-     "t": "El precio de la madera",
-     "g": 0,
-     "por": "Se compra y se vende."
-    },
-    {
-     "t": "Un apu de los Andes",
-     "g": 1,
-     "por": "Es una montaña sagrada."
-    },
-    {
-     "t": "Una rana vale aunque nadie la use",
-     "g": 2,
-     "por": "Vale por sí misma."
-    }
-   ]
-  },
-  "7.1.8": {
-   "termino": "explica",
-   "tipo": "cadena",
-   "pregunta": "Explica por qué subió el valor del litio.",
-   "cadena": [
-    "Se venden más celulares y autos eléctricos",
-    "Todos necesitan baterías",
-    "Aumenta la demanda de litio",
-    "Sube su valor"
-   ],
-   "trampas": [
-    {
-     "t": "El litio reemplazó a las herramientas de piedra",
-     "por": "Eso le pasó al sílex, que perdió valor frente a los metales."
-    }
-   ],
-   "modelo": "Cada vez se usan más celulares y autos eléctricos, y todos necesitan baterías. Las baterías llevan litio, así que aumenta su demanda y sube su valor. Esto muestra que el valor del capital natural es dinámico: cambia con la tecnología."
-  },
-  "7.1.10": {
-   "termino": "indica",
-   "tipo": "marca",
-   "pregunta": "Indica dos causas de la inseguridad alimentaria de Haití.",
-   "opciones": [
-    {
-     "t": "La deforestación y la erosión del suelo",
-     "ok": 1
-    },
-    {
-     "t": "Un exceso de lluvias suaves todo el año",
-     "por": "Ese es el caso de Irlanda, que tiene alta seguridad alimentaria."
-    },
-    {
-     "t": "Los terremotos y huracanes",
-     "ok": 1
-    }
-   ],
-   "explicacion": "Se combinan la historia y la pobreza, los desastres, la deforestación, la erosión y la violencia."
-  },
-  "7.1.11": {
-   "termino": "evalua",
-   "tipo": "balance",
-   "pregunta": "Evalúa dejar de usar carbón en un país que tiene grandes minas.",
-   "favor": [
-    "Reduce las emisiones de CO₂",
-    "Ayuda a cumplir los acuerdos internacionales"
-   ],
-   "contra": [
-    "Muchas familias viven de la mina",
-    "Hay que invertir en otras fuentes de energía"
-   ],
-   "veredictos": [
-    {
-     "t": "Conviene dejarlo por etapas, con nuevos empleos y otras energías",
-     "ok": 1
-    },
-    {
-     "t": "Conviene cerrar todas las minas mañana",
-     "por": "Miles de familias perderían su ingreso y faltaría energía."
-    },
-    {
-     "t": "No conviene, porque el carbón es renovable",
-     "por": "El carbón es no renovable: se agota."
-    }
-   ],
-   "modelo": "A favor, dejar el carbón reduce las emisiones de CO₂ y ayuda a cumplir los acuerdos internacionales. En contra, muchas familias viven de la mina y hay que invertir en otras fuentes. En conclusión, conviene dejarlo por etapas, con nuevos empleos y con energías que reemplacen al carbón."
+  "insignia": {
+    "nombre": "Guardián del capital",
+    "texto": "Sabes vivir de los ingresos de la naturaleza sin gastar su capital.",
+    "icono": [
+      ["M3 33a29 29 0 1 0 58 0a29 29 0 1 0 -58 0z","sol"],
+      ["M10 33a22 22 0 1 0 44 0a22 22 0 1 0 -44 0z","claro"],
+      ["M18 47Q12 21 46 17Q50 49 18 47z","hoja"],
+      ["M16 50L38 27","blanca"]
+    ]
   }
- },
- "juego": {
-  "plantilla": "clasifica",
-  "titulo": "El banco de la naturaleza",
-  "ayuda": "Arrastra cada tarjeta a su grupo o toca el nombre del grupo.",
-  "titulo_fin": "¡Cuentas claras!",
-  "boton_fin": "Ver los servicios",
-  "rondas": [
-   {
-    "titulo": "Ronda 1: ¿ingreso o capital?",
-    "pista": "Indica si cada acción vive de los ingresos o gasta el capital.",
-    "grupos": [
-     "Vive del ingreso",
-     "Gasta el capital"
-    ],
-    "items": [
-     {
-      "t": "Recoger castañas y dejar los árboles en pie",
-      "g": 0,
-      "por": "Los frutos vuelven a salir cada año.",
-      "pista": "¿El bosque queda igual?"
-     },
-     {
-      "t": "Quitar el bosque para sacar oro",
-      "g": 1,
-      "por": "Se pierden el bosque y el suelo.",
-      "pista": "¿Podrá producir algo el próximo año?"
-     },
-     {
-      "t": "Cortar solo la madera que creció este año",
-      "g": 0,
-      "por": "El stock del bosque no cambia.",
-      "pista": "Compara lo que se corta con lo que crece."
-     },
-     {
-      "t": "Pescar también a los peces jóvenes",
-      "g": 1,
-      "por": "No llegan a reproducirse y el stock baja.",
-      "pista": "Piensa en los peces del próximo año."
-     },
-     {
-      "t": "Sacar petróleo",
-      "g": 1,
-      "por": "No se regenera en una vida humana.",
-      "pista": "¿Cuánto tarda en formarse?"
-     }
-    ]
-   },
-   {
-    "titulo": "Ronda 2: servicios ecosistémicos",
-    "pista": "Indica qué tipo de servicio es cada ejemplo.",
-    "grupos": [
-     "Soporte",
-     "Regulación",
-     "Aprovisionamiento",
-     "Cultural"
-    ],
-    "items": [
-     {
-      "t": "Se forma suelo nuevo",
-      "g": 0,
-      "por": "Es la base de todos los demás.",
-      "pista": "Sin esto no habría plantas."
-     },
-     {
-      "t": "Un humedal frena una inundación",
-      "g": 1,
-      "por": "Controla un proceso natural.",
-      "pista": "¿Qué controla el humedal?"
-     },
-     {
-      "t": "Un río da agua para beber",
-      "g": 2,
-      "por": "Es un bien que se usa.",
-      "pista": "¿Te llevas algo del ecosistema?"
-     },
-     {
-      "t": "Las abejas polinizan los cultivos",
-      "g": 1,
-      "por": "En este curso, la polinización es de regulación.",
-      "pista": "No es un bien ni un paisaje: es un proceso."
-     },
-     {
-      "t": "Caminar por un parque natural",
-      "g": 3,
-      "por": "Es un beneficio no material.",
-      "pista": "¿Qué obtienes: un objeto o una experiencia?"
-     }
-    ]
-   }
-  ],
-  "cierre": "Los servicios de soporte sostienen a los demás. Toca cada tipo para ver sus ejemplos.",
-  "diagrama": "7.1-servicios"
- },
- "ib": {
-  "termino": "explica",
-  "pregunta": "Explica, con las ideas de capital e ingreso natural, por qué la castaña puede ser sostenible y la minería de oro no.",
-  "pauta": [
-   [
-    "Causa 1:",
-    "la castaña es un ingreso: el bosque la produce cada año."
-   ],
-   [
-    "Efecto 1:",
-    "el capital, que es el bosque, sigue en pie."
-   ],
-   [
-    "Causa 2:",
-    "la minería quita el bosque y el suelo, y añade mercurio."
-   ],
-   [
-    "Efecto 2:",
-    "se gasta el capital y se pierden sus servicios."
-   ]
-  ],
-  "modelo": "La castaña es un ingreso natural: el bosque la produce cada año. Si no se recoge más de lo que produce, el capital, que es el bosque, sigue en pie y el uso es sostenible. En cambio, la minería de oro quita el bosque y remueve el suelo, y contamina los ríos con mercurio. Gasta el capital natural y destruye servicios como la protección del suelo, así que el lugar ya no puede producir ingresos."
- },
- "insignia": {
-  "nombre": "Guardián del capital",
-  "texto": "Sabes vivir de los ingresos de la naturaleza sin gastar su capital."
- }
 }

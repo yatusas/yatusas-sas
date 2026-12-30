@@ -20,16 +20,89 @@
     "1.3.20": "1.3-amsterdam",
     "1.3.21": "1.3-reparacion"
   },
-  "diagramas": { "1.3.1": "1.3-modelos" },
+  "diagramas": {"1.3.1":"1.3-modelos"},
+  "maximo": {"1.3.17":60},
+  "bloques": [
+    {"t":"Los tres pilares","pantallas":["1.3.1","diagrama:1.3.1","reto:1.3.1"]},
+    {"t":"Cuidar la naturaleza y las culturas","pantallas":["1.3.3","1.3.4","reto:1.3.3"]},
+    {"t":"Economía y desarrollo sostenible","pantallas":["1.3.5","1.3.6","reto:1.3.6"]},
+    {"t":"El problema del PIB","pantallas":["1.3.7","1.3.8","reto:1.3.8"]},
+    {"t":"Justicia ambiental","pantallas":["1.3.9","reto:1.3.9"]},
+    {"t":"Escalas e indicadores","pantallas":["1.3.11","1.3.12","reto:1.3.12"]},
+    {"t":"Huellas y biocapacidad","pantallas":["1.3.13","reto:1.3.13"]},
+    {"t":"Ciencia ciudadana y los ODS","pantallas":["1.3.16","1.3.17","reto:1.3.17"]},
+    {"t":"Los límites planetarios","pantallas":["1.3.19","reto:1.3.19"]},
+    {"t":"La economía rosquilla","pantallas":["1.3.20","reto:1.3.20"]},
+    {"juego":1},
+    {"t":"La economía circular","pantallas":["1.3.21","reto:1.3.21"]},
+    {"t":"Caso real: el bacalao de Terranova","pantallas":["caso","reto:caso"]}
+  ],
+  "retosBloque": {
+    "1.3.6": {
+      "termino": "indica",
+      "tipo": "marca",
+      "pregunta": "Indica dos ideas correctas sobre la economía y el desarrollo sostenible.",
+      "opciones": [
+        {"t":"La economía depende de los recursos naturales","ok":1},
+        {"t":"El mercado siempre logra la equidad por sí solo","por":"A veces no lo logra. Por eso los gobiernos usan impuestos, leyes o subsidios."},
+        {"t":"Hay que cubrir las necesidades de hoy sin quitarles esa posibilidad a las generaciones futuras","ok":1},
+        {
+          "t": "El desarrollo sostenible solo busca que la economía crezca",
+          "por": "Busca a la vez estabilidad económica, equidad social e integridad ecológica."
+        }
+      ],
+      "explicacion": "Sin sostenibilidad ambiental no hay sostenibilidad económica. El Informe Brundtland unió las tres ideas en 1987."
+    },
+    "1.3.12": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica a qué escala corresponde cada acción.",
+      "grupos": ["Individual","País","Global"],
+      "items": [
+        {"t":"Decides comprar menos ropa","g":0,"por":"Es una decisión sobre cómo vives y consumes."},
+        {"t":"Se aprueba una ley contra la contaminación","g":1,"por":"Las leyes y políticas se dan a escala de país."},
+        {"t":"Los miembros de la ONU adoptan los ODS","g":2,"por":"Son objetivos comunes para todo el mundo."},
+        {"t":"Un gobierno cambia su política de energía","g":1,"por":"Es una política nacional."}
+      ]
+    },
+    "1.3.20": {
+      "termino": "indica",
+      "tipo": "clasifica",
+      "pregunta": "Indica en qué anillo de la rosquilla va cada elemento.",
+      "grupos": ["Base social","Techo ecológico"],
+      "items": [
+        {"t":"Salud","g":0,"por":"Es una de las 12 necesidades mínimas."},
+        {"t":"Cambio climático","g":1,"por":"Es uno de los 9 límites planetarios."},
+        {"t":"Vivienda","g":0,"por":"Quien no la tiene está en el agujero de la rosquilla."},
+        {"t":"Acidificación del océano","g":1,"por":"Es un límite planetario: no conviene cruzarlo."},
+        {"t":"Igualdad de género","g":0,"por":"Forma parte de las necesidades tomadas de los ODS."}
+      ]
+    },
+    "caso": {
+      "termino": "indica",
+      "tipo": "completa",
+      "pregunta": "Indica qué se perdió en cada pilar con el colapso del bacalao.",
+      "nodos": [
+        {"t":"La pesca saca más bacalao del que se repone"},
+        {"t":"Pilar ambiental","r":"La población que se reproducía","pista":"Es el capital natural de la pesquería."},
+        {"t":"Pilar económico","r":"Una industria entera","pista":"La pesquería cerró en 1992."},
+        {"t":"Pilar social","r":"El empleo y el modo de vida de la costa","pista":"Miles de personas vivían de la pesca."}
+      ],
+      "trampas": [{"t":"Solo la renta natural","por":"Se gastó también el capital: la población que se reproducía. Por eso no se recuperó pronto."}],
+      "explicacion": "Los tres pilares cayeron juntos: sin el recurso no hubo pesca, y sin pesca no hubo empleo."
+    }
+  },
   "retos": {
     "1.3.1": {
       "termino": "explica",
       "tipo": "cadena",
       "pregunta": "En un bosque crecen 100 árboles nuevos al año y se cortan 150. Explica por qué se agota.",
-      "cadena": ["Se corta más de lo que crece cada año", "Se gasta el capital natural, no solo la renta", "Cada año quedan menos árboles, hasta que el bosque se agota"],
-      "trampas": [
-        {"t": "El bosque repone 150 árboles porque es un recurso renovable", "por": "Es renovable, pero a su propio ritmo: aquí, 100 árboles al año."}
+      "cadena": [
+        "Se corta más de lo que crece cada año",
+        "Se gasta el capital natural, no solo la renta",
+        "Cada año quedan menos árboles, hasta que el bosque se agota"
       ],
+      "trampas": [{"t":"El bosque repone 150 árboles porque es un recurso renovable","por":"Es renovable, pero a su propio ritmo: aquí, 100 árboles al año."}],
       "modelo": "Se cortan 150 árboles, pero solo crecen 100. Los 50 que faltan salen del capital natural, no de la renta. Por eso cada año quedan menos árboles y el bosque termina agotándose."
     },
     "1.3.3": {
@@ -37,10 +110,10 @@
       "tipo": "marca",
       "pregunta": "Indica dos recursos que pueden reponerse durante la vida de una persona.",
       "opciones": [
-        {"t": "El petróleo", "por": "Tarda millones de años en formarse."},
-        {"t": "Un cultivo", "ok": 1},
-        {"t": "Un bosque", "ok": 1},
-        {"t": "El carbón", "por": "Es un combustible fósil: tarda millones de años en formarse."}
+        {"t":"El petróleo","por":"Tarda millones de años en formarse."},
+        {"t":"Un cultivo","ok":1},
+        {"t":"Un bosque","ok":1},
+        {"t":"El carbón","por":"Es un combustible fósil: tarda millones de años en formarse."}
       ],
       "explicacion": "Un cultivo se renueva en meses y un bosque, en décadas. Cada recurso tiene su propio ritmo de reposición."
     },
@@ -48,10 +121,12 @@
       "termino": "explica",
       "tipo": "cadena",
       "pregunta": "Explica por qué guiarse solo por el PIB puede llevar a un desarrollo no sostenible.",
-      "cadena": ["El PIB solo mide valor monetario", "Talar un bosque lo hace subir, y la pérdida de agua, suelo y especies no se cuenta", "El país parece mejorar mientras destruye su naturaleza"],
-      "trampas": [
-        {"t": "El PIB resta los costos ambientales", "por": "Eso lo hace el PIB verde, no el PIB."}
+      "cadena": [
+        "El PIB solo mide valor monetario",
+        "Talar un bosque lo hace subir, y la pérdida de agua, suelo y especies no se cuenta",
+        "El país parece mejorar mientras destruye su naturaleza"
       ],
+      "trampas": [{"t":"El PIB resta los costos ambientales","por":"Eso lo hace el PIB verde, no el PIB."}],
       "modelo": "El PIB solo mide el valor monetario de lo que se produce. Si se tala un bosque, la venta de madera lo hace subir, pero la pérdida de agua limpia, suelo y biodiversidad no se cuenta. Por eso un país puede parecer más próspero mientras destruye la naturaleza de la que depende."
     },
     "1.3.9": {
@@ -59,10 +134,10 @@
       "tipo": "marca",
       "pregunta": "Indica dos casos de injusticia ambiental.",
       "opciones": [
-        {"t": "Ponen un vertedero tóxico junto al barrio más pobre", "ok": 1},
-        {"t": "Una ciudad planta árboles en todos sus parques", "por": "Beneficia a todos los barrios por igual."},
-        {"t": "Un grupo mide la calidad del agua de un lago", "por": "Es ciencia ciudadana, no una injusticia."},
-        {"t": "Un país rico envía sus residuos plásticos a otro en desarrollo", "ok": 1}
+        {"t":"Ponen un vertedero tóxico junto al barrio más pobre","ok":1},
+        {"t":"Una ciudad planta árboles en todos sus parques","por":"Beneficia a todos los barrios por igual."},
+        {"t":"Un grupo mide la calidad del agua de un lago","por":"Es ciencia ciudadana, no una injusticia."},
+        {"t":"Un país rico envía sus residuos plásticos a otro en desarrollo","ok":1}
       ],
       "explicacion": "En los dos casos, quienes sufren la contaminación tienen menos recursos o no la causaron. Todas las personas tienen derecho a un ambiente sano."
     },
@@ -70,23 +145,33 @@
       "termino": "indica",
       "tipo": "clasifica",
       "pregunta": "Indica qué huella mide cada caso.",
-      "grupos": ["Ecológica", "De carbono", "Hídrica"],
+      "grupos": ["Ecológica","De carbono","Hídrica"],
       "items": [
-        {"t": "El agua que se usa para producir carne de res", "g": 2, "por": "Mide agua, en m³ por año."},
-        {"t": "Los gases de efecto invernadero de una fábrica", "g": 1, "por": "Se mide en toneladas de CO₂ equivalente."},
-        {"t": "La tierra y el agua que hacen falta para abastecer a una ciudad", "g": 0, "por": "Es una superficie: se mide en hectáreas globales y se compara con la biocapacidad."}
+        {"t":"El agua que se usa para producir carne de res","g":2,"por":"Mide agua, en m³ por año."},
+        {"t":"Los gases de efecto invernadero de una fábrica","g":1,"por":"Se mide en toneladas de CO₂ equivalente."},
+        {
+          "t": "La tierra y el agua que hacen falta para abastecer a una ciudad",
+          "g": 0,
+          "por": "Es una superficie: se mide en hectáreas globales y se compara con la biocapacidad."
+        }
       ]
     },
     "1.3.17": {
       "termino": "evalua",
       "tipo": "balance",
       "pregunta": "Evalúa los ODS como guía para la sostenibilidad de un distrito.",
-      "favor": ["Dan una base común para crear políticas", "Se aplican a países desarrollados y en desarrollo"],
-      "contra": ["Tienden a ignorar los contextos locales", "Les faltan datos"],
+      "favor": ["Dan una base común para crear políticas","Se aplican a países desarrollados y en desarrollo"],
+      "contra": ["Tienden a ignorar los contextos locales","Les faltan datos"],
       "veredictos": [
-        {"t": "Son un buen punto de partida, pero el distrito debe adaptarlos a su realidad", "ok": 1},
-        {"t": "Son la guía perfecta, porque los adoptaron todos los países de la ONU", "por": "Que todos los adoptaran no elimina sus límites: son metas globales, de arriba hacia abajo."},
-        {"t": "No le sirven a un distrito, porque solo son para los países más pobres", "por": "Es falso: se aplican a todos los países, desarrollados y en desarrollo."}
+        {"t":"Son un buen punto de partida, pero el distrito debe adaptarlos a su realidad","ok":1},
+        {
+          "t": "Son la guía perfecta, porque los adoptaron todos los países de la ONU",
+          "por": "Que todos los adoptaran no elimina sus límites: son metas globales, de arriba hacia abajo."
+        },
+        {
+          "t": "No le sirven a un distrito, porque solo son para los países más pobres",
+          "por": "Es falso: se aplican a todos los países, desarrollados y en desarrollo."
+        }
       ],
       "modelo": "A favor, los ODS dan una base común para crear políticas y valen para todo tipo de países. En contra, son metas de arriba hacia abajo que tienden a ignorar los contextos locales, y les faltan datos. En conclusión, sirven como punto de partida, siempre que el distrito los adapte a sus propios problemas."
     },
@@ -94,12 +179,18 @@
       "termino": "evalua",
       "tipo": "balance",
       "pregunta": "Evalúa el modelo de los límites planetarios como guía para la acción local.",
-      "favor": ["Fija límites basados en la ciencia", "Alerta al público y a los gobiernos"],
-      "contra": ["No toma en cuenta la dimensión humana ni la justicia", "Un límite global orienta poco lo que debe hacer una ciudad"],
+      "favor": ["Fija límites basados en la ciencia","Alerta al público y a los gobiernos"],
+      "contra": ["No toma en cuenta la dimensión humana ni la justicia","Un límite global orienta poco lo que debe hacer una ciudad"],
       "veredictos": [
-        {"t": "Sirve para alertar, pero una ciudad necesita además metas locales y justas", "ok": 1},
-        {"t": "Basta por sí solo, porque sus límites son científicos y nunca cambian", "por": "Es un trabajo en curso: los límites cambian con datos nuevos. Además, no incluye lo social."},
-        {"t": "No vale la pena, porque solo habla del cambio climático", "por": "Es falso: describe nueve procesos, entre ellos el agua dulce y la biodiversidad."}
+        {"t":"Sirve para alertar, pero una ciudad necesita además metas locales y justas","ok":1},
+        {
+          "t": "Basta por sí solo, porque sus límites son científicos y nunca cambian",
+          "por": "Es un trabajo en curso: los límites cambian con datos nuevos. Además, no incluye lo social."
+        },
+        {
+          "t": "No vale la pena, porque solo habla del cambio climático",
+          "por": "Es falso: describe nueve procesos, entre ellos el agua dulce y la biodiversidad."
+        }
       ],
       "modelo": "A favor, el modelo fija límites basados en la ciencia, alerta a la gente y a los gobiernos, y muestra que hay problemas además del cambio climático. En contra, no considera la justicia ni las necesidades humanas, y sus límites globales orientan poco la acción local. En conclusión, es útil para alertar, pero una ciudad debe completarlo con metas propias."
     },
@@ -107,10 +198,12 @@
       "termino": "explica",
       "tipo": "cadena",
       "pregunta": "Explica cómo reparar una mochila rota ayuda a reducir los residuos.",
-      "cadena": ["La mochila se repara en vez de botarse", "Se usa durante más tiempo y sus materiales siguen circulando", "Hay menos residuos y se extraen menos recursos nuevos"],
-      "trampas": [
-        {"t": "La mochila se produce, se usa y se desecha", "por": "Esa es la economía lineal: extraer, producir y desechar."}
+      "cadena": [
+        "La mochila se repara en vez de botarse",
+        "Se usa durante más tiempo y sus materiales siguen circulando",
+        "Hay menos residuos y se extraen menos recursos nuevos"
       ],
+      "trampas": [{"t":"La mochila se produce, se usa y se desecha","por":"Esa es la economía lineal: extraer, producir y desechar."}],
       "modelo": "Al repararla en vez de botarla, la mochila se usa durante más tiempo y sus materiales siguen circulando. Por eso se generan menos residuos y hace falta extraer menos recursos para fabricar otra. Es el ciclo técnico de la economía circular."
     }
   },
@@ -125,45 +218,50 @@
         "t": "Pesca",
         "situacion": "Se sacan más peces de los que nacen.",
         "opciones": [
-          { "t": "Poner cuotas según lo que el mar repone", "s": 1, "e": 1, "por": "Se usa la renta natural y no el capital: habrá pesca hoy y mañana." },
-          { "t": "Dar más barcos a todos", "s": 1, "e": 0, "por": "Hay más trabajo por un tiempo, pero los peces pueden colapsar, como el bacalao de Terranova." },
-          { "t": "Prohibir la pesca sin apoyar a las familias", "s": 0, "e": 1, "por": "El mar descansa, pero muchas familias pierden su ingreso." }
+          {"t":"Poner cuotas según lo que el mar repone","s":1,"e":1,"por":"Se usa la renta natural y no el capital: habrá pesca hoy y mañana."},
+          {"t":"Dar más barcos a todos","s":1,"e":0,"por":"Hay más trabajo por un tiempo, pero los peces pueden colapsar, como el bacalao de Terranova."},
+          {"t":"Prohibir la pesca sin apoyar a las familias","s":0,"e":1,"por":"El mar descansa, pero muchas familias pierden su ingreso."}
         ]
       },
       {
         "t": "Energía",
         "situacion": "Hay barrios sin luz y la electricidad viene del carbón.",
         "opciones": [
-          { "t": "Poner paneles solares y una tarifa que todos puedan pagar", "s": 1, "e": 1, "por": "Llega la luz a cada hogar y bajan las emisiones." },
-          { "t": "Quemar más carbón para que alcance", "s": 1, "e": 0, "por": "Llega la luz, pero suben las emisiones y se agrava el cambio climático." },
-          { "t": "Subir mucho la tarifa a todos", "s": 0, "e": 1, "por": "Baja el consumo, pero quienes ganan menos se quedan sin energía." }
+          {"t":"Poner paneles solares y una tarifa que todos puedan pagar","s":1,"e":1,"por":"Llega la luz a cada hogar y bajan las emisiones."},
+          {"t":"Quemar más carbón para que alcance","s":1,"e":0,"por":"Llega la luz, pero suben las emisiones y se agrava el cambio climático."},
+          {"t":"Subir mucho la tarifa a todos","s":0,"e":1,"por":"Baja el consumo, pero quienes ganan menos se quedan sin energía."}
         ]
       },
       {
         "t": "Agua",
         "situacion": "El agua no alcanza para todos los barrios.",
         "opciones": [
-          { "t": "Cuidar la cuenca y asegurar agua para cada hogar", "s": 1, "e": 1, "por": "La fuente se conserva y el acceso es justo." },
-          { "t": "Privatizar el servicio y subir el precio", "s": 0, "e": 1, "por": "Se gasta menos agua, pero las familias con menos dinero no pueden pagarla." },
-          { "t": "Perforar pozos sin límite", "s": 1, "e": 0, "por": "Hay agua por ahora, pero se saca más de la que se repone." }
+          {"t":"Cuidar la cuenca y asegurar agua para cada hogar","s":1,"e":1,"por":"La fuente se conserva y el acceso es justo."},
+          {"t":"Privatizar el servicio y subir el precio","s":0,"e":1,"por":"Se gasta menos agua, pero las familias con menos dinero no pueden pagarla."},
+          {"t":"Perforar pozos sin límite","s":1,"e":0,"por":"Hay agua por ahora, pero se saca más de la que se repone."}
         ]
       },
       {
         "t": "Residuos",
         "situacion": "Casi todo lo que se compra termina en un vertedero.",
         "opciones": [
-          { "t": "Abrir talleres de reparación y reciclaje", "s": 1, "e": 1, "por": "Es economía circular: los materiales siguen en uso y hay nuevos empleos." },
-          { "t": "Llevar el vertedero al barrio más pobre", "s": 0, "e": 0, "por": "La contaminación sigue y ahora es también una injusticia ambiental." },
-          { "t": "Enviar los residuos a otro país", "s": 0, "e": 0, "por": "El problema solo cambia de lugar, y lo sufre gente que no lo causó." }
+          {"t":"Abrir talleres de reparación y reciclaje","s":1,"e":1,"por":"Es economía circular: los materiales siguen en uso y hay nuevos empleos."},
+          {"t":"Llevar el vertedero al barrio más pobre","s":0,"e":0,"por":"La contaminación sigue y ahora es también una injusticia ambiental."},
+          {"t":"Enviar los residuos a otro país","s":0,"e":0,"por":"El problema solo cambia de lugar, y lo sufre gente que no lo causó."}
         ]
       },
       {
         "t": "Bosque",
         "situacion": "Quieren talar el bosque para que suba el PIB.",
         "opciones": [
-          { "t": "Cosechar, junto con la comunidad, solo lo que crece cada año", "s": 1, "e": 1, "por": "El bosque sigue en pie y la comunidad conserva su sustento y su cultura." },
-          { "t": "Talarlo todo y vender la madera", "s": 1, "e": 0, "por": "El PIB sube, pero se pierden agua limpia, suelo y biodiversidad." },
-          { "t": "Cerrarlo a la comunidad que vive de él", "s": 0, "e": 1, "por": "Los árboles quedan, pero la gente pierde su sustento y parte de su cultura." }
+          {
+            "t": "Cosechar, junto con la comunidad, solo lo que crece cada año",
+            "s": 1,
+            "e": 1,
+            "por": "El bosque sigue en pie y la comunidad conserva su sustento y su cultura."
+          },
+          {"t":"Talarlo todo y vender la madera","s":1,"e":0,"por":"El PIB sube, pero se pierden agua limpia, suelo y biodiversidad."},
+          {"t":"Cerrarlo a la comunidad que vive de él","s":0,"e":1,"por":"Los árboles quedan, pero la gente pierde su sustento y parte de su cultura."}
         ]
       }
     ],
@@ -173,8 +271,24 @@
   "ib": {
     "termino": "evalua",
     "pregunta": "Evalúa la economía rosquilla como guía para que una ciudad sea sostenible.",
-    "pauta": [["A favor:", "une lo ecológico y lo social, y apoya la justicia ambiental."], ["A favor:", "se puede aplicar a varias escalas; Ámsterdam la adoptó en 2020."], ["En contra:", "da principios generales, pero no propone políticas concretas."], ["En contra:", "todavía es un trabajo en curso."], ["Conclusión:", "una postura que se apoya en los argumentos anteriores."]],
+    "pauta": [
+      ["A favor:","une lo ecológico y lo social, y apoya la justicia ambiental."],
+      ["A favor:","se puede aplicar a varias escalas; Ámsterdam la adoptó en 2020."],
+      ["En contra:","da principios generales, pero no propone políticas concretas."],
+      ["En contra:","todavía es un trabajo en curso."],
+      ["Conclusión:","una postura que se apoya en los argumentos anteriores."]
+    ],
     "modelo": "A favor, la economía rosquilla une la base social y el techo ecológico, así que apoya la justicia ambiental; además, se aplica a varias escalas y Ámsterdam la adoptó en 2020. En contra, da principios generales, pero no propone políticas concretas, y todavía es un trabajo en curso. En conclusión, es una buena brújula para una ciudad, siempre que la acompañe con medidas propias, como cuotas de pesca o tarifas justas de energía."
   },
-  "insignia": { "nombre": "Equilibrio justo", "texto": "Sabes decidir pensando en las personas y en la naturaleza a la vez." }
+  "insignia": {
+    "nombre": "Equilibrio justo",
+    "texto": "Sabes decidir pensando en las personas y en la naturaleza a la vez.",
+    "icono": [
+      ["M32 9V54M19 55H45M12 17H52","trazo"],
+      ["M12 17L4 35M12 17L20 35M52 17L44 35M52 17L60 35","fino"],
+      ["M2 35h20a10 10 0 0 1-20 0z","hoja"],
+      ["M42 35h20a10 10 0 0 1-20 0z","tema"],
+      ["M27 10a5 5 0 1 0 10 0a5 5 0 1 0 -10 0z","sol"]
+    ]
+  }
 }

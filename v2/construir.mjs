@@ -57,6 +57,8 @@ const enRango = (tit, ap) => { const m = tit.match(/^(\d\.\d)\.(\d+)(?:–\d\.\d
 // ------------------------------------------------------------------ Markdown -> bloques
 // Un término en **negrita** se muestra en el color del tema solo si está en el glosario (la primera vez) y se puede tocar.
 // Las demás negritas del texto original pasan a peso normal. Los rótulos de lista («Entradas:») van en color.
+// corta un párrafo entre oraciones; no corta tras siglas ni iniciales (EE. UU., E. O. Wilson)
+const oraciones = (x) => x.split(/(?<=[a-záéíóúñ0-9)»%*][.!?]\**)\s+(?=[*«¿¡]*[A-ZÁÉÍÓÚÑ])/);
 function lector(glosario) {
   const claves = new Map();
   const raiz = (s) => norm(s).replace(/\(.*?\)/g, "").trim().split(/\s+/).map((p) => p.replace(/(es|s)$/, "")).join(" ");
@@ -79,7 +81,7 @@ function lector(glosario) {
   function bloques(texto, suelta) { // suelta: cada elemento de una lista con viñetas puede ir en su propia tarjeta
     const L = texto.replace(/\r/g, "").split("\n"), out = [];
     let i = 0, p = [];
-    const cierra = () => { if (p.length) { const x = p.join(" "); out.push({ html: `<p>${enLinea(x)}</p>`, n: pal(x), intro: /:$/.test(x) }); p = []; } };
+    const cierra = () => { if (p.length) { const x = p.join(" "), g = [[]]; for (const o of suelta && pal(x) > suelta ? oraciones(x) : [x]) { if (g.at(-1).length && pal(g.at(-1).join(" ") + " " + o) > suelta) g.push([]); g.at(-1).push(o); } for (const o of g) { const y = o.join(" "); out.push({ html: `<p>${enLinea(y)}</p>`, n: pal(y), intro: /:$/.test(y) }); } p = []; } };
     while (i < L.length) {
       const t = L[i].trim();
       let m;
@@ -99,7 +101,10 @@ function lector(glosario) {
         while (i < L.length && L[i].trim().startsWith("|")) f.push(L[i++].trim());
         const c = (r) => r.replace(/^\||\|$/g, "").split("|").map((x) => x.trim());
         const cab = c(f[0]);
-        out.push({ n: pal(f.join(" ").replace(/[|-]/g, " ")), solo: true, html: `<table><thead><tr>${cab.map((x) => `<th scope="col">${enLinea(x)}</th>`).join("")}</tr></thead><tbody>${f.slice(2).map((r) => `<tr>${c(r).map((x, k) => (k ? `<td data-l="${esc(sinMarcas(cab[k]))}">${enLinea(x)}</td>` : `<th scope="row">${enLinea(x)}</th>`)).join("")}</tr>`).join("")}</tbody></table>` });
+        // con un máximo propio, una tabla larga se parte por filas y repite su encabezado
+        const cuenta = (r) => pal(r.replace(/[|-]/g, " ")), partes = [[]]; let suma = 0;
+        for (const r of f.slice(2)) { const w = cuenta(r); if (suelta && partes.at(-1).length && suma + w > suelta) { partes.push([]); suma = 0; } partes.at(-1).push(r); suma += w; }
+        for (const filas of partes) out.push({ n: cuenta(f[0]) + filas.reduce((a, r) => a + cuenta(r), 0), solo: true, html: `<table><thead><tr>${cab.map((x) => `<th scope="col">${enLinea(x)}</th>`).join("")}</tr></thead><tbody>${filas.map((r) => `<tr>${c(r).map((x, k) => (k ? `<td data-l="${esc(sinMarcas(cab[k]))}">${enLinea(x)}</td>` : `<th scope="row">${enLinea(x)}</th>`)).join("")}</tr>`).join("")}</tbody></table>` });
         continue;
       }
       if (/^(-|\d+\.)\s+/.test(t)) {
@@ -119,7 +124,7 @@ function lector(glosario) {
   function tarjetas(texto, max = 105, suelta = false) {
     const out = []; let act = [], n = 0;
     const corta = () => { if (act.length) out.push(act.map((x) => x.html).join("\n")); act = []; n = 0; };
-    const bs = bloques(texto, suelta);
+    const bs = bloques(texto, suelta && max);
     bs.forEach((b, k) => {
       const previaEsIntro = act.length === 1 && act[0].intro;
       if (act.length && n + b.n > max && !previaEsIntro) {
@@ -256,7 +261,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   for (const v of cortos) if (!puestos.has(v)) throw new Error(`${cod}: el video corto ${v.apartado} no tiene apartado`);
   for (const g of ["fotos", "diagramas", "retos"]) for (const k of Object.keys(M[g])) if (!usadasM.has(k)) throw new Error(`${cod}: ${g} apunta a ${k}, que no existe`);
   const fotosCaso = [M.fotoCaso].flat();
-  partir(sec["caso-de-estudio"], 3).forEach((caso, q) => { const partesCaso = R.tarjetas(caso.texto, 130), pre = q ? `caso${q + 1}` : "caso", fc = fotosCaso[q];
+  partir(sec["caso-de-estudio"], 3).forEach((caso, q) => { const pre = q ? `caso${q + 1}` : "caso", partesCaso = R.tarjetas(caso.texto, max[pre] ?? 130, !!max[pre]), fc = fotosCaso[q];
   partesCaso.forEach((h, i) => pon(pre, `<div class="tarjeta${i || !fc ? "" : " con-foto"}"><div class="tarjeta-txt"><p class="ruta">Caso real${partesCaso.length > 1 && !tramos ? ` · ${i + 1} de ${partesCaso.length}` : ""}</p><h2>${esc(caso.titulo)}</h2>${h}</div>${i || !fc ? "" : foto(fc)}</div>`, i ? `${pre}-${i + 1}` : pre)); });
   for (const [k, r] of Object.entries(M.retosBloque ?? {})) ponReto(k, r); // retos nuevos: van después para no cambiar el número de los que ya tienen XP guardado
   if (process.env.VOLCAR) { fs.mkdirSync(process.env.VOLCAR, { recursive: true }); fs.writeFileSync(path.join(process.env.VOLCAR, cod + ".json"), JSON.stringify(teo.map((x) => ({ c: x.clave, id: x.id, h: x.html })))); } // para armar los bloques: node v2/construir.mjs con VOLCAR=<carpeta>
@@ -265,10 +270,10 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const ponMemoria = (paso) => add(paso, `<div class="reto" data-memoria><p class="ruta">Repaso</p><h2>Tarjetas de memoria</h2></div>`, "tarjetas"), ponIB = (paso) => add(paso, `<div class="reto" data-ib><p class="ruta">Pregunta tipo IB</p></div>`, "pregunta-ib");
   let datosBloques;
   if (tramos) {
-    const mal = (m) => { throw new Error(`${cod}: bloques: ${m}`); }, resto = [...teo]; let ult = -1;
+    const mal = (m) => { if (!process.env.AVISAR) throw new Error(`${cod}: bloques: ${m}`); console.log(`  ${cod}: ${m}`); }, resto = [...teo]; let ult = -1;
     datosBloques = tramos.map((b, n) => {
       if (b.juego) { ponJuego(n); return { juego: 1, t: M.juego.titulo }; }
-      const mias = b.pantallas.flatMap((c) => { const [, base, , i] = c.match(/^((?:reto:|diagrama:)?[^:]+)(:(\d+))?$/), todas = teo.filter((x) => x.clave === base), x = i ? [todas[i - 1]] : todas; if (!x[0]) mal(`no existe ${c}`); return x; });
+      const mias = b.pantallas.flatMap((c) => { const [, base, , i] = c.match(/^((?:reto:|diagrama:)?[^:]+)(:(\d+))?$/), todas = teo.filter((x) => x.clave === base), x = i ? [todas[i - 1]] : todas; if (!x[0]) mal(`no existe ${c}`); return x.filter(Boolean); });
       for (const x of mias) { const q = resto.indexOf(x); if (q < 0) mal(`${x.id} está repetida`); resto.splice(q, 1); if (!x.clave.startsWith("reto:")) { const o = teo.indexOf(x); if (o < ult) mal(`${x.id} cambia el orden`); ult = o; } }
       if (mias.length < 3 || mias.length > 4) mal(`«${b.t}» tiene ${mias.length} pantallas`); if (!mias.at(-1).clave.startsWith("reto:")) mal(`«${b.t}» no termina en un reto`);
       for (const x of mias) add(2, x.html, x.id, "", n);
@@ -287,14 +292,14 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const todo = plano(pant.join(" ") + " " + glos.map((g) => `${g.t} ${g.d}`).join(" ")), usadas = ["en-1-minuto", "apuntes", "caso-de-estudio", "glosario", "errores-frecuentes", "conexiones", "terminos-de-instruccion", "fuentes", "diagrama"];
   for (const [k, t] of Object.entries(sec)) {
     if (!usadas.includes(k)) { console.log(`  ${cod}: sección sin usar «${k}» (${t.trim().split(/\s+/).length} palabras)`); continue; }
-    for (const l of t.split("\n").map((x) => x.trim()).filter((x) => x && !/^(:::$|\|[\s|:-]+$|#{3} \d)/.test(x))) for (const c of l.startsWith("::") && !l.startsWith(":::") ? [l.split("|")[l.startsWith("::foto") ? 2 : 1] ?? ""] : l.startsWith("|") ? l.split("|") : [l.replace(/^(-|\d+\.|#+|:::\w*)\s*/, "").replace(/^\[(\d\.\d)\]/, "$1")]) { const f = plano(sinMarcas(c)); if (f && !todo.includes(f)) console.log(`  ${cod}: FALTA en ${k}: ${c.slice(0, 110)}`); }
+    for (const l of t.split("\n").map((x) => x.trim()).filter((x) => x && !/^(:::$|\|[\s|:-]+$|#{3} \d)/.test(x))) for (const c of l.startsWith("::") && !l.startsWith(":::") ? [l.split("|")[l.startsWith("::foto") ? 2 : 1] ?? ""] : l.startsWith("|") ? l.split("|") : [l.replace(/^(-|\d+\.|#+|:::\w*)\s*/, "").replace(/^\[(\d\.\d)\]/, "$1")].flatMap((x) => (todo.includes(plano(sinMarcas(x))) ? [] : oraciones(x)))) { const f = plano(sinMarcas(c)); if (f && !todo.includes(f)) console.log(`  ${cod}: FALTA en ${k}: ${c.slice(0, 110)}`); }
   }
 
   const PASOS = [["intro", "Intro"], ["teoria", "Teoría"], ["juego", "Juego"], ["quiz", "Quiz"], ["premio", "Recompensa"]];
   fs.mkdirSync(SALIDA, { recursive: true });
   fs.writeFileSync(path.join(SALIDA, url), pagina({
     titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", "fiesta", "demo", `juego-${M.juego.plantilla}`, "mision"],
-    cuerpo: `<div class="pasos"><ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol>${datosBloques ? `<p class="donde" data-donde aria-live="polite"></p><ol class="segmentos">${(() => { let n = 0; const nb = datosBloques.filter((b) => !b.juego).length; return datosBloques.map((b, k) => { const r = b.juego ? `Minijuego: ${b.t}` : `Bloque ${++n} de ${nb}: ${b.t}`; return `<li${b.juego ? ' class="es-juego"' : ""}><button type="button" data-bloque-ir="${k}" data-rotulo="${esc(r)}" title="${esc(r)}" aria-label="${esc(r)}">${b.juego ? ico("juego") : ""}<span><i></i></span></button></li>`; }).join(""); })()}</ol>` : `<div class="avance"><span data-avance></span></div>`}</div>
+    cuerpo: `<div class="pasos"><ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol>${datosBloques ? `<p class="donde" data-donde aria-live="polite"></p><ol class="segmentos${datosBloques.length > 11 ? " largos" : ""}">${(() => { let n = 0; const nb = datosBloques.filter((b) => !b.juego).length; return datosBloques.map((b, k) => { const r = b.juego ? `Minijuego: ${b.t}` : `Bloque ${++n} de ${nb}: ${b.t}`; return `<li${b.juego ? ' class="es-juego"' : ""}><button type="button" data-bloque-ir="${k}" data-rotulo="${esc(r)}" title="${esc(r)}" aria-label="${esc(r)}">${b.juego ? ico("juego") : ""}<span><i></i></span></button></li>`; }).join(""); })()}</ol>` : `<div class="avance"><span data-avance></span></div>`}</div>
 <main id="contenido" class="mision">${pant.join("\n")}</main>
 <div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Glosario</span></button>${datosBloques ? "" : `<p class="cuenta" data-cuenta aria-live="polite"></p>`}<button type="button" class="boton" data-ir="sig"><span>Siguiente</span>${ico("sig")}</button></div>
 <dialog class="mochila" aria-labelledby="h-moch"><div class="mochila-cab"><h2 id="h-moch">Glosario de la misión</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">${ico("cerrar")}</button></div><dl>${glos.map((g, i) => `<div id="glosario-${i}" tabindex="-1"><dt>${esc(g.t)}</dt><dd>${esc(g.d)}</dd></div>`).join("")}</dl></dialog>
