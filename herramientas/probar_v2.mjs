@@ -6,12 +6,14 @@ const { chromium } = createRequire(process.env.PLAYWRIGHT ?? "D:/PROYECTOS CLAUD
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url))), SITIO = path.join(RAIZ, "sitio_v2"), CAP = path.join(RAIZ, "capturas_v2");
 fs.mkdirSync(CAP, { recursive: true });
 const J = (...f) => JSON.parse(fs.readFileSync(path.join(RAIZ, ...f), "utf8").replace(/^\uFEFF/, "")), MIS = fs.readdirSync(path.join(RAIZ, "v2/misiones")).map((f) => f.replace(".json", ""));
-const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".woff": "font/woff" };
-const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const TIPOS = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".mp4": "video/mp4", ".png": "image/png", ".woff": "font/woff" };
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 const srv = http.createServer((q, r) => {
   const f = path.join(SITIO, decodeURIComponent(q.url.split("?")[0]));
   if (!f.startsWith(SITIO) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
-  r.writeHead(200, { "Content-Type": TIPOS[path.extname(f)] ?? "application/octet-stream", "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff" }); fs.createReadStream(f).pipe(r);
+  const cab = { "Content-Type": TIPOS[path.extname(f)] ?? "application/octet-stream", "Content-Security-Policy": CSP, "X-Content-Type-Options": "nosniff" }, tam = fs.statSync(f).size, ran = /^bytes=(\d+)-(\d*)$/.exec(q.headers.range ?? "");
+  if (ran) { const a = +ran[1], b = ran[2] ? Math.min(+ran[2], tam - 1) : tam - 1; r.writeHead(206, { ...cab, "Accept-Ranges": "bytes", "Content-Range": `bytes ${a}-${b}/${tam}`, "Content-Length": b - a + 1 }); return fs.createReadStream(f, { start: a, end: b }).pipe(r); }
+  r.writeHead(200, cab); fs.createReadStream(f).pipe(r);
 }).listen(0, "127.0.0.1");
 await new Promise((r) => srv.on("listening", r));
 const B = `http://127.0.0.1:${srv.address().port}/`, t0 = Date.now(), fallos = [], notas = [];
@@ -94,12 +96,32 @@ async function demos(w, h, lista = MIS, foto = false) {
   for (const id of ["#reto-1", "#reto-2", "#reto-3"]) { await p.goto(`${B}mision-1-2.html${id}`); const b = p.locator(`${id} .demo-ver`); await b.click(); while (await p.locator("dialog.demo[open]").count()) { n++; await revisa(p, `${w} demo ${id}`); if (foto) await cap(p, `demo${id.slice(1)}-${await p.locator("dialog.demo[open]").getAttribute("data-paso")}-${w}`); await p.locator(".demo-globo .boton").first().click(); } }
   await p.context().close(); return n;
 }
-// portadas: la foto entera, con su proporción real, fija y sin video
+// portadas 3D: la animación calza con su imagen, avanza, se repite, solo corre a la vista, se puede detener y respeta «menos movimiento»
+async function animaciones(w, h) {
+  const p = await abrir(w, h, { reducedMotion: "no-preference" }), est = () => p.evaluate(() => [...document.querySelectorAll("video.vivo")].map((v) => { const a = v.getBoundingClientRect(), b = v.previousElementSibling.getBoundingClientRect(), W = innerWidth, x = Math.max(0, Math.min(a.right, W) - Math.max(a.left, 0)) / a.width, y = Math.max(0, Math.min(a.bottom, innerHeight) - Math.max(a.top, 0)) / a.height; return { n: v.dataset.src, ve: x * y, corre: !v.paused && v.readyState > 2, t: v.currentTime, dur: v.duration, op: +getComputedStyle(v).opacity, calza: Math.abs(a.width - b.width) + Math.abs(a.height - b.height) + Math.abs(a.left - b.left) + Math.abs(a.top - b.top), ra: v.videoWidth / v.videoHeight, ri: v.previousElementSibling.naturalWidth / v.previousElementSibling.naturalHeight, mudo: v.muted && !v.controls }; }));
+  await p.goto(B + "index.html"); if ((await est()).length !== 8) mal(`${w}: hay ${(await est()).length} portadas animadas de 8`);
+  await p.locator(".riel").scrollIntoViewIfNeeded(); await p.locator(".riel").evaluate((r) => { r.style.scrollBehavior = "auto"; r.scrollIntoView({ block: "center" }); });
+  const vistas = new Set();
+  for (let i = 0; i < 8; i++) {
+    await p.locator(".riel li").nth(i).evaluate((l) => l.scrollIntoView({ inline: "center", block: "center" })); await p.waitForTimeout(1500);
+    for (const x of await est()) { if (x.ve > .6 && !x.corre) mal(`${w}: ${x.n} se ve y no se mueve`); if (x.ve < .3 && x.corre) mal(`${w}: ${x.n} corre sin verse`); if (x.corre && x.ve > .6) { vistas.add(x.n); if (x.op < .99) mal(`${w}: ${x.n} no se muestra`); if (x.calza > 2) mal(`${w}: ${x.n} no calza con su imagen (${x.calza})`); if (Math.abs(x.ra - x.ri) > .02) mal(`${w}: ${x.n} proporción`); if (!x.mudo) mal(`${w}: ${x.n} con sonido o controles`); } }
+  }
+  dice(vistas.size === 8, `${w}: se mueven ${vistas.size} portadas de 8 en el carrusel`);
+  const bt = p.locator(".carrusel [data-quieto]"); await bt.scrollIntoViewIfNeeded(); await bt.click(); await p.waitForTimeout(300); dice(!(await est()).some((x) => x.corre) && (await bt.getAttribute("aria-label")) === "Mover las animaciones", `${w}: el botón detiene las animaciones`);
+  await p.goto(B + "tema-4.html"); await p.waitForTimeout(700); dice(!(await est())[0].corre, `${w}: siguen detenidas al cambiar de página`); await p.locator("[data-quieto]").click();
+  for (let n = 1; n < 9; n++) {
+    await p.goto(`${B}tema-${n}.html`); await p.locator("video.vivo.va").waitFor(); await p.waitForTimeout(600); const [a] = await est(); await p.waitForTimeout(700); const [b] = await est(); if (!b.corre || a.t === b.t || b.calza > 2) mal(`${w} tema ${n}: la portada no avanza o no calza`); if (Math.abs(b.dur - (n === 1 ? 15 : 5)) > .15) mal(`${w} tema ${n}: dura ${b.dur}`);
+    await p.locator("video.vivo").evaluate((v) => { v.currentTime = v.duration - .3; }); await p.waitForTimeout(1100); const [c] = await est(); if (!c.corre || c.t > 2) mal(`${w} tema ${n}: no se repite (${c.t})`); await revisa(p, `${w} tema-${n}`); await cap(p, `anim-tema-${n}-${w}`);
+  }
+  await p.context().close();
+  const q = await abrir(w, h), ped = []; q.on("request", (r) => { if (/\.mp4/.test(r.url())) ped.push(r.url()); }); for (const u of ["index", "tema-1", "tema-5"]) { await q.goto(`${B}${u}.html`); await q.waitForTimeout(500); if (await q.locator("[data-quieto]").isVisible()) mal(`${w} ${u}: botón de más`); } dice(!ped.length, `${w}: con «menos movimiento» no se baja ningún video`); await q.context().close(); return 8;
+}
+// portadas: la imagen entera, con su proporción real, y video solo en el inicio y en los temas
 async function portadas(w, h) {
   const p = await abrir(w, h, { reducedMotion: "no-preference" }); let n = 0;
   for (const u of ["index", ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => "tema-" + i), ...MIS.map((m) => "mision-" + m.replace(".", "-")), ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => "desafio-" + i)]) {
     await p.goto(`${B}${u}.html`); n++;
-    for (const x of await p.evaluate(async () => { const L = [...document.querySelectorAll(".carta img,.tema-cab img,.portada-mision img")], o = []; if (!L.length) o.push("sin portada"); if (document.querySelector("main video")) o.push("hay video"); for (const i of L) { i.loading = "eager"; await i.decode(); const s = getComputedStyle(i), m = i.parentElement.getBoundingClientRect(), b = i.getBoundingClientRect(); if (s.objectFit !== "contain" && Math.abs(b.width / b.height - i.naturalWidth / i.naturalHeight) > .03) o.push("recortada"); if (b.width > m.width + 1 || b.height > m.height + 1) o.push("tapada por el marco"); if (b.width < 200) o.push("muy chica"); if (s.transform !== "none" || i.getAnimations().length || i.parentElement.getAnimations().length) o.push("con movimiento"); } return o; })) mal(`${w} ${u}: portada ${x}`);
+    for (const x of await p.evaluate(async () => { const L = [...document.querySelectorAll(".carta img,.tema-cab img,.portada-mision img")], o = []; if (!L.length) o.push("sin portada"); if (document.querySelector("main video:not(.vivo)") || (document.querySelector("main video") && !document.querySelector(".p-inicio,.p-tema"))) o.push("hay video"); for (const i of L) { i.loading = "eager"; await i.decode(); const s = getComputedStyle(i), m = i.parentElement.getBoundingClientRect(), b = i.getBoundingClientRect(); if (s.objectFit !== "contain" && Math.abs(b.width / b.height - i.naturalWidth / i.naturalHeight) > .03) o.push("recortada"); if (b.width > m.width + 1 || b.height > m.height + 1) o.push("tapada por el marco"); if (b.width < 200) o.push("muy chica"); if (s.transform !== "none" || i.getAnimations().length || i.parentElement.getAnimations().length) o.push("con movimiento"); } return o; })) mal(`${w} ${u}: portada ${x}`);
     if (/^(index|tema-.|mision-3-1|desafio-2)$/.test(u)) { await p.waitForTimeout(400); await revisa(p, `${w} ${u}`); await cap(p, `portada-${u}-${w}`); }
   }
   if (w > 1000) { await p.goto(B + "index.html"); await p.locator(".riel").screenshot({ path: path.join(CAP, `riel-${w}-a.jpg`), type: "jpeg", quality: 80 }); await p.locator(".riel").evaluate((r) => { r.style.scrollBehavior = "auto"; r.scrollLeft = r.scrollWidth; }); await p.waitForTimeout(500); await p.locator(".riel").screenshot({ path: path.join(CAP, `riel-${w}-b.jpg`), type: "jpeg", quality: 80 }); }
@@ -598,7 +620,7 @@ const GRUPOS = {
   // todas las misiones por bloques, un grupo por tema: r1 … r8 (celular pequeño y grande, tableta y laptop, alternados)
   ...Object.fromEntries("12345678".split("").map((t) => ["r" + t, MIS.filter((m) => m[0] === t && m !== "1.2").map((m, i) => () => mision(...[[360, 640], [1440, 900], [390, 844], [768, 1024]][(i + +t) % 4], m))])),
   l: [() => demos(1440, 900), () => demos(390, 844)], m: [() => demos(360, 640), () => demos(768, 1024), () => demos(1024, 768)],
-  n: [() => portadas(1440, 900), () => portadas(390, 844)], o: [() => portadas(360, 780), () => portadas(768, 1024), () => portadas(1024, 768)],
+  p1: [() => animaciones(1440, 900)], p2: [() => animaciones(390, 844)], p3: [() => animaciones(360, 780)], p4: [() => animaciones(768, 1024)], n: [() => portadas(1440, 900), () => portadas(390, 844)], o: [() => portadas(360, 780), () => portadas(768, 1024), () => portadas(1024, 768)],
   fotos: [() => demos(1440, 900, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.4", "2.5", "3.1", "4.2", "4.3"], true), () => demos(390, 844, ["1.1", "1.2", "1.3", "2.1", "2.2", "2.4", "2.5", "3.1", "4.2", "4.3"], true)],
   a: [() => anchos(360, 780, 1), () => anchos(360, 780, 2)], i: [() => anchos(390, 844, 1), () => anchos(390, 844, 2)], j: [() => anchos(768, 1024, 1), () => anchos(768, 1024, 2)], b: [resto, () => anchos(1024, 768, 1), () => anchos(1024, 768, 2)], c: [() => anchos(1440, 900, 1), () => anchos(1440, 900, 2)],
   f: [() => recaptura(1440, 900, "raton"), () => recaptura(390, 844, "tactil"), () => recaptura(1024, 768, "teclado"), () => piramide(1440, 900, "arrastre"), () => piramide(360, 780, "tactil"), () => piramide(1024, 768, "teclado"), () => ciclo(1440, 900, "arrastre"), () => ciclo(390, 844, "tactil"), () => ciclo(360, 780, "tactil"), () => bioma(1440, 900), () => bioma(390, 844), () => bioma(360, 780), () => sucesion(1440, 900, "teclado"), () => sucesion(390, 844, "tactil")],

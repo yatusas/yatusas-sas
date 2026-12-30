@@ -34,7 +34,7 @@ const I = {
   hoja: '<path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15zM5 19l8-8"/>',
   mochila: '<path d="M6 9a6 6 0 0112 0v11H6zM9 5a3 3 0 016 0M9 13h6v4H9z"/>',
   check: '<path d="M4 12.500l5 5L20 6.500"/>',
-  ver: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
+  ver: '<path d="M8 5v14l11-7z" fill="currentColor"/>', pausa: '<path d="M8.500 5.500v13M15.500 5.500v13"/>',
 };
 const ico = (n, c = "") => `<svg class="ico ${c}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${I[n]}</svg>`;
 
@@ -154,6 +154,13 @@ const foto = (k, { clase = "", sizes = "(min-width:900px) 440px, 100vw", pronto 
   return `<figure class="foto ${clase}${pr}"><div class="foto-marco"><img src="recursos/img/${k}-1280.webp" srcset="recursos/img/${k}-640.webp 640w, recursos/img/${k}-1280.webp 1280w" sizes="${sizes}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}"${pronto ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></div><figcaption>${credito(k)}</figcaption></figure>`;
 };
 const credito = (k) => `${CRED[k].pie ? esc(CRED[k].pie) + " " : ""}Foto: <a href="${esc(CRED[k].url)}" target="_blank" rel="noopener noreferrer">${esc(CRED[k].autor)}</a>, ${esc(CRED[k].licencia)}`;
+// portada 3D de cada tema (herramientas/blender): imagen fija y, encima, su animación; si aún no está hecha se usa la foto
+const ANIM = (n) => ["", "-640"].every((s) => fs.existsSync(path.join(V2, "recursos/anim", `tema-${n}${s}.mp4`))) && ["-640", "-960"].every((s) => fs.existsSync(path.join(V2, "recursos/anim", `tema-${n}${s}.webp`)));
+const creditoTema = (n) => { const k = `tema-${n}`; return ANIM(n) ? `Animación 3D de YATUSAS, inspirada en la foto de <a href="${esc(CRED[k].url)}" target="_blank" rel="noopener noreferrer">${esc(CRED[k].autor)}</a> (${esc(CRED[k].licencia)}).${n === 1 ? ' Costas: <a href="https://www.naturalearthdata.com/" target="_blank" rel="noopener noreferrer">Natural Earth</a> (dominio público).' : ""}` : credito(k); };
+const altTema = (n) => { const a = CRED[`tema-${n}`].alt; return ANIM(n) ? `Recreación en 3D: ${a[0].toLowerCase()}${a.slice(1)}` : a; };
+const imgTema = (n, sizes, alt, resto) => { const k = `tema-${n}`, c = CRED[k], a = ANIM(n), w = a ? 960 : c.w, h = a ? Math.round(960 * c.h / c.w / 2) * 2 : c.h, r = a ? `recursos/anim/${k}` : `recursos/img/${k}`, g = a ? 960 : 1280; return `<img src="${r}-640.webp" srcset="${r}-640.webp 640w, ${r}-${g}.webp ${g}w" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}"${resto}>`; };
+const vivo = (n, chico) => ANIM(n) ? `<video class="vivo" data-src="recursos/anim/tema-${n}${chico ? "-640" : ""}.mp4" muted loop playsinline disablepictureinpicture preload="none" tabindex="-1" aria-hidden="true"></video>` : "";
+const pausa = `<button type="button" class="quieto" data-quieto hidden aria-label="Detener las animaciones">${ico("pausa", "i-pausa")}${ico("ver", "i-ver")}</button>`;
 const LEY = {}; // leyenda original de cada diagrama (contenido/*.md)
 function diagrama(id) {
   let s = leer(RAIZ, "diagramas", `${id}.svg`).replace(/<\?xml[^>]*>\s*/, "");
@@ -315,20 +322,20 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
 const pagSub = (s) => MISIONES[s.codigo]?.url;
 // pregunta que aparece al pasar por la tarjeta de cada tema; cada dato está en contenido/ (3.2, 4.1, 5.1, 6.1, 7.1, 8.2)
 const GANCHOS = ["Una mina: ¿progreso o despojo? Depende de quién mira.","¿Por qué el 90 % de la energía se pierde en cada paso?","El lince ibérico casi desaparece y hoy hay más de 2400. ¿Cómo volvió?","Ríos y lagos: apenas el 0,02 % del agua. ¿Alcanza para todos?","En el siglo XIX, el Perú vivió de vender guano. ¿Por qué valía tanto?","Sin efecto invernadero, la Tierra estaría a −18 °C. ¿Entonces cuál es el problema?","Solo el 9 % de los residuos plásticos se recicla. ¿Y el resto?","Las ciudades ocupan el 3 % de la tierra y emiten el 75 % del carbono. ¿Cómo?"];
-const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria-labelledby="h-temas"><div class="carrusel-cab"><h2 id="h-temas">Elige tu tema</h2><p data-car-pos aria-live="polite">Tema 1 de 8</p><div class="flechas"><button type="button" data-car="-1" aria-label="Temas anteriores">${ico("ant")}</button><button type="button" data-car="1" aria-label="Temas siguientes">${ico("sig")}</button></div></div>
-<ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false"><span class="carta-foto"><img src="recursos/img/tema-${t.num}-640.webp" srcset="recursos/img/tema-${t.num}-640.webp 640w, recursos/img/tema-${t.num}-1280.webp 1280w" sizes="(min-width:700px) 40vw, 82vw" width="${CRED[`tema-${t.num}`].w}" height="${CRED[`tema-${t.num}`].h}" alt="" draggable="false"${t.num < 4 ? "" : ' loading="lazy"'}><span class="carta-gancho">${GANCHOS[t.num - 1]}<small class="solo-tacto" aria-hidden="true">Toca otra vez para entrar</small></span></span><span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
+const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria-labelledby="h-temas"><div class="carrusel-cab"><h2 id="h-temas">Elige tu tema</h2><p data-car-pos aria-live="polite">Tema 1 de 8</p><div class="flechas"><button type="button" data-car="-1" aria-label="Temas anteriores">${ico("ant")}</button><button type="button" data-car="1" aria-label="Temas siguientes">${ico("sig")}</button></div>${pausa}</div>
+<ul class="riel" tabindex="0" aria-label="Temas; usa las flechas del teclado para moverte">${TEMAS.map((t) => `<li><a class="carta t${t.num}" href="tema-${t.num}.html" draggable="false"><span class="carta-foto">${imgTema(t.num, "(min-width:700px) 40vw, 82vw", "", ` draggable="false"${t.num < 4 ? "" : ' loading="lazy"'}`)}${vivo(t.num, true)}<span class="carta-gancho">${GANCHOS[t.num - 1]}<small class="solo-tacto" aria-hidden="true">Toca otra vez para entrar</small></span></span><span class="carta-num">${t.num}</span><span class="carta-tit">${esc(t.titulo)}</span><span class="carta-sub">${t.subtemas.length} misiones</span></a></li>`).join("")}</ul>
 <div class="riel-pos" aria-hidden="true"><span></span></div></section>`;
 fs.writeFileSync(path.join(SALIDA, "index.html"), pagina({
   titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio", antes: "intro-antes", guiones: ["intro"],
   cuerpo: `<main id="contenido"><section class="bienvenida"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high"><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-1.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
-<details class="creditos"><summary>Créditos de las fotos</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${credito(`tema-${t.num}`)}</li>`).join("")}</ul></details></main>`,
+<details class="creditos"><summary>Créditos de las portadas</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${creditoTema(t.num)}</li>`).join("")}</ul></details></main>`,
 }));
 for (const t of TEMAS) {
   INDICE.push({ t: `Tema ${t.num}: ${t.titulo}`, c: "Tema", u: `tema-${t.num}.html`, x: t.subtemas.map((s) => s.titulo).join(" ") });
   t.subtemas.forEach((s) => INDICE.push({ t: `${s.codigo} ${s.titulo}`, c: `Tema ${t.num}`, u: pagSub(s) ?? `tema-${t.num}.html`, x: "" }));
   fs.writeFileSync(path.join(SALIDA, `tema-${t.num}.html`), pagina({
     titulo: `Tema ${t.num}: ${t.titulo} · YATUSAS`, desc: `Misiones del tema ${t.num}: ${t.titulo}.`, clase: "p-tema", tema: t.num, franja: fijo(t.num, t.titulo, false), guiones: ["piezas", "fiesta", "mapa"],
-    cuerpo: `<main id="contenido"><section class="tema-cab">${foto(`tema-${t.num}`, { sizes: "(min-width:900px) 700px, 100vw", pronto: true })}<div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
+    cuerpo: `<main id="contenido"><section class="tema-cab"><figure class="foto"><div class="foto-marco">${imgTema(t.num, "(min-width:900px) 700px, 100vw", altTema(t.num), ' fetchpriority="high" decoding="async"')}${vivo(t.num)}${pausa}</div><figcaption>${creditoTema(t.num)}</figcaption></figure><div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
 <section class="mapa-tema" id="mapa" aria-labelledby="h-mapa"><h2 id="h-mapa">Mapa de misiones: ${esc(t.titulo)}</h2><p data-mapa-cuenta>${t.subtemas.length} misiones y un desafío final. Puedes entrar a la que quieras.</p>
 <div class="mapa n${t.subtemas.length + 1}">${paisajes(t.num, t.subtemas.length + 1)}<ol class="camino">${[...t.subtemas.map((s) => [pagSub(s), s.codigo, s.codigo, s.titulo]), [`desafio-${t.num}.html`, `D${t.num}`, "", `Desafío final: ${DESAFIOS[t.num].titulo}`]].map(([u, sub, cod, tit]) => `<li><a href="${u}" data-sub="${sub}"${cod ? "" : ' class="cam-final"'}><span class="cam-sello"></span><span class="cam-cartel"><span class="cam-tit">${cod ? `<span class="cam-cod">${cod}</span> ` : ""}${esc(tit)}</span><span class="cam-est">Jugar</span></span></a></li>`).join("")}</ol></div></section></main>`,
   }));

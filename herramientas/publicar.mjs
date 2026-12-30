@@ -6,7 +6,7 @@ if (!process.argv[2]) throw new Error("Falta la carpeta de destino"); if (fs.exi
 const BASE = "https://yatusas.github.io/yatusas-sas/", fallos = [];
 // GitHub Pages no deja configurar cabeceras: la política va en cada página. frame-ancestors, nosniff y Permissions-Policy solo existen como cabecera (ver SEGURIDAD.md)
 const CSP = (extra = "") => `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; ${extra}base-uri 'none'; form-action 'none'; upgrade-insecure-requests">`;
-const SITIO = CSP("script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src https://www.youtube-nocookie.com; ");
+const SITIO = CSP("script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; frame-src https://www.youtube-nocookie.com; ");
 const REF = `<meta name="referrer" content="strict-origin-when-cross-origin">`; // YouTube exige saber de qué sitio viene el video
 
 fs.cpSync(ORIGEN, DEST, { recursive: true }); fs.writeFileSync(path.join(DEST, ".nojekyll"), "");
@@ -29,7 +29,7 @@ for (const f of html()) {
   const t = fs.readFileSync(path.join(DEST, f), "utf8");
   if (!t.includes("Content-Security-Policy")) fallos.push(f + ": sin política de seguridad");
   if (/<script(?![^>]*(src=|type="application\/json"))/.test(t) || /\son[a-z]+="/.test(t.replace(/<script[\s\S]*?<\/script>/g, "")) || /<[^>]+\sstyle="/.test(t.replace(/<script[\s\S]*?<\/script>/g, "")) || /<style/.test(t)) fallos.push(f + ": código o estilo en línea");
-  for (const m of t.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, "").matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const m of t.replace(/<script type="application\/json"[\s\S]*?<\/script>/g, "").matchAll(/\s(?:href|src|data-src)="([^"]+)"/g)) {
     const u = m[1].replace(/&amp;/g, "&"); if (/^https?:/.test(u) && !u.startsWith(BASE)) { externos.add(u); if (u.startsWith("http:")) fallos.push(`${f}: enlace sin https ${u}`); continue; }
     const [ruta, ancla] = u.replace(BASE, "").split("#"), r = decodeURIComponent(ruta.split("?")[0]) || f; internos++;
     if (!existe(r)) fallos.push(`${f}: enlace roto ${u}`); else if (ancla && ids[r] && !ids[r].has(decodeURIComponent(ancla))) fallos.push(`${f}: ancla inexistente ${u}`);
@@ -41,7 +41,8 @@ for (const f of html()) {
 // el buscador también enlaza páginas
 for (const m of fs.readFileSync(path.join(DEST, "buscador.js"), "utf8").matchAll(/"u":"([^"]+)"/g)) { const [r, a] = m[1].split("#"); internos++; if (!existe(r) || (a && !ids[r].has(decodeURIComponent(a)))) fallos.push("buscador: enlace roto " + m[1]); }
 for (const f of fs.readdirSync(DEST, { recursive: true }).map(String)) {
-  if (/\.(mp4|env|map|bak|docx?|pdf|csv|md)$/i.test(f)) fallos.push("no debería publicarse: " + f);
+  if (/\.mp4$/i.test(f) && !/^recursos[\\/]anim[\\/]tema-[1-8](-640)?\.mp4$/.test(f)) fallos.push("video que no es una portada: " + f);
+  if (/\.(env|map|bak|docx?|pdf|csv|md)$/i.test(f)) fallos.push("no debería publicarse: " + f);
   if (!/\.(html|js|css|json)$/.test(f)) continue; const t = fs.readFileSync(path.join(DEST, f), "utf8");
   for (const [n, re] of [["correo", /[\w.+-]+@(?!2x)[\w-]+\.(com|org|net|edu|pe)\b/i], ["ruta local", /[CD]:[\\/]+(Users|PROYECTOS)/i], ["pendiente", /\[PENDIENTE/], ["material privado", /referencia_privada/], ["clave", /(api[_-]?key|service_role|client_?secret|secret_?key|BEGIN [A-Z ]*PRIVATE)/i]]) { const m = t.match(re); if (m) fallos.push(`${f}: ${n} «${m[0]}»`); }
   if (f.endsWith(".js")) for (const re of [/\.innerHTML/, /\.outerHTML/, /insertAdjacentHTML/, /\beval\(/, /new Function/, /document\.write/, /\bfetch\(|XMLHttpRequest|sendBeacon/]) { const m = t.replace(/\/\/.*$/gm, "").match(re); if (m) fallos.push(`${f}: uso de ${m[0]}`); }

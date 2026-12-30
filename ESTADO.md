@@ -227,3 +227,10 @@
 - **Carrusel:** barra que se arrastra y avance con el mouse en el 20 % de cada borde (no en pantallas angostas ni con movimiento reducido).
 - **Pruebas nuevas:** grupos u11 a u53 (`cambios`) y s5 a s8 (`barra`).
 - **Portadas 3D (Blender):** cambia la decisión «todo en 2D» del 29-12. Piloto del tema 4 en `revision/blender/`; guía en `herramientas/blender/SKILL.md`. **Faltan los otros 7 temas y ponerlas en el sitio: solo con el visto bueno del piloto.** Al ponerlas: `media-src 'self'` en la CSP (construir, publicar, probar), foto fija con movimiento reducido y cambiar la prueba `portadas`.
+
+## Portadas 3D · las 8 (30-12-2026)
+- **«Apruebo el estilo»** (30-12-2026): respondió a «¿Apruebas este estilo para que haga las otras 7 y las ponga en el sitio?». Incluye publicarlas.
+- Escenas en `herramientas/blender/`: `comun.py` (base) y `tema1_tierra.py` … `tema8_lima.py`. La Tierra necesita antes `mapa_tierra.py` (costas de Natural Earth, dominio público) y dura 15 s (360 cuadros); las demás, 5 s (120).
+- Cuadros en `revision/blender/tema-N/`. Si el render se corta, el mismo comando sigue donde quedó (`… -- <salida> 1-120 960 10`).
+- Al terminar: `herramientas/blender/arma.py 1 2 3 5 6 7 8` deja videos e imágenes en `v2/recursos/anim/`; construir; pruebas p1–p4 (portadas animadas) y todas las demás; publicar.
+- El sitio ya las admite: tarjetas del inicio y cabecera de cada tema, solo se mueven a la vista, botón para detenerlas, imagen fija con «menos movimiento». Donde falte la animación se usa la foto.

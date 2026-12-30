@@ -1,0 +1,21 @@
+# Tema 1: la Tierra da una vuelta completa (15 s) con nubes, brillo del Sol en el mar y el borde azul de la atmósfera.
+# Antes hay que preparar las texturas con mapa_tierra.py (quedan en revision/blender/tierra.npz).
+import sys, os; os.environ["CUADROS"] = "360"; aqui = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, aqui)
+from comun import *
+D = np.load(os.path.join(aqui, "..", "..", "revision", "blender", "tierra.npz")); sup, mar, nub = textura("sup", D["sup"]), textura("mar", D["mar"]), textura("nub", D["nub"]); avisa("texturas")
+SOL = np.array([-.42, -.80, .36]); SOL = SOL / np.linalg.norm(SOL)
+def esfera(nombre, r, mat, n=256):
+    la, lo = np.meshgrid(np.linspace(-pi / 2, pi / 2, n), np.linspace(0, 2 * pi, 2 * n, endpoint=False), indexing="ij"); return malla(nombre, r * np.stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)], -1), caras(n, 2 * n, True), None, mat)
+def uv(K): x, y, z = K.xyz(K.n("ShaderNodeTexCoord").outputs["Object"]); return K.m("ADD", K.m("DIVIDE", K.m("ARCTAN2", y, x), 2 * pi), .5), K.m("ADD", K.m("DIVIDE", K.m("ARCSINE", z), pi), .5)
+eje = bpy.data.objects.new("eje", None); S.collection.objects.link(eje); eje.rotation_euler = (math.radians(-16), math.radians(-8), 0)
+m, K = material("tierra"); u, v = uv(K); a = K.lee(mar, u, v); K.sale(K.principled(Base_Color=K.imagen(sup, u, v), Roughness=K.m("SUBTRACT", .95, K.m("MULTIPLY", a, .55)), Specular_IOR_Level=K.m("MULTIPLY", a, .45)).outputs[0]); t = esfera("tierra", 1, m); t.parent = eje
+m, K = material("nubes"); u, v = uv(K); d = K.lee(nub, u, v); mx = K.n("ShaderNodeMixShader"); K.une(K.m("MULTIPLY", d, .96), mx.inputs[0]); K.une(K.n("ShaderNodeBsdfTransparent").outputs[0], mx.inputs[1]); K.une(K.principled(Base_Color=(.97, .98, 1.0), Roughness=1.0, Specular_IOR_Level=0.0).outputs[0], mx.inputs[2]); K.sale(mx.outputs[0]); nb = esfera("nubes", 1.0045, m); nb.parent = eje
+INI = -math.radians(90 + 28)  # al empezar mira a África, como la foto
+guia(t, "rotation_euler", f"{INI}+2*pi*T", 2); guia(nb, "rotation_euler", f"{INI}+2*pi*T+0.05*sin(2*pi*T)", 2)
+# atmósfera: cáscara que brilla más en el borde y solo del lado del día
+R2 = 1.035; mu0 = math.sqrt(1 - 1 / R2**2); m, K = material("aire"); g = K.n("ShaderNodeNewGeometry"); dt = K.n("ShaderNodeVectorMath", operation="DOT_PRODUCT"); K.une(g.outputs["Normal"], dt.inputs[0]); K.une(g.outputs["Incoming"], dt.inputs[1]); mu = K.m("ABSOLUTE", dt.outputs["Value"]); ds = K.n("ShaderNodeVectorMath", operation="DOT_PRODUCT"); K.une(g.outputs["Normal"], ds.inputs[0]); ds.inputs[1].default_value = tuple(SOL)
+f = K.m("MULTIPLY", K.m("MULTIPLY", K.rango(mu, 0.0, mu0), K.rango(mu, .72, mu0 * .9, .0, .72)), K.rango(ds.outputs["Value"], -.25, .45)); em = K.n("ShaderNodeEmission"); K.une(K.mez(K.rango(mu, mu0 * .5, .62), (.30, .62, 1.0), (.10, .34, .90)), em.inputs[0]); em.inputs[1].default_value = .95; mx = K.n("ShaderNodeMixShader"); K.une(K.m("MULTIPLY", f, K.m("SUBTRACT", 1.0, g.outputs["Backfacing"])), mx.inputs[0]); K.une(K.n("ShaderNodeBsdfTransparent").outputs[0], mx.inputs[1]); K.une(em.outputs[0], mx.inputs[2]); K.sale(mx.outputs[0]); ai = esfera("aire", R2, m); ai.visible_shadow = False; ai.visible_diffuse = False; ai.visible_glossy = False
+W = bpy.data.worlds.new("espacio"); S.world = W; W.use_nodes = True; W.cycles.sampling_method = "NONE"; K = Nodos(W.node_tree); fo = K.n("ShaderNodeBackground"); fo.inputs[0].default_value = (.0012, .0022, .0060, 1); K.une(fo.outputs[0], K.n("ShaderNodeOutputWorld").inputs[0])
+st = rng.normal(size=(2600, 3)); st[:, 1] = np.abs(st[:, 1]) + .8; st /= np.linalg.norm(st, axis=1, keepdims=True); me, K = material("estrella"); e = K.n("ShaderNodeEmission"); e.inputs[1].default_value = .9; K.sale(e.outputs[0]); v, q, c = dispersa([(-1, 0, 0), (0, -1, 0), (1, 0, 0), (0, 1, 0)], [(0, 1, 2, 3)], st * 90, np.cross(st, [0, 0, 1.0]), -st, rng.uniform(.018, .055, len(st)), np.ones((len(st), 3))); malla("estrellas", v, q, None, me)
+l = sol((0, 0, 0), 4.0, (1, .97, .92), .01); from mathutils import Vector; l.rotation_euler = Vector(SOL).to_track_quat("Z", "Y").to_euler()
+camara((0, -8, 0), (0, 0, 0), 125, dx=0, dz=0); render(1.0, exposicion=.0, rebotes=2, transp=6)

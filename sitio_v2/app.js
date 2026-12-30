@@ -148,6 +148,18 @@
     }
   }
 
+  // ---- portadas 3D: se mueven solo mientras se ven. Quien pide menos movimiento o ahorra datos ve la imagen fija, y un botón las detiene todas
+  var vivos = $$("video[data-src]"), red = navigator.connection;
+  if (vivos.length && !reducir && !(red && red.saveData) && "IntersectionObserver" in window) {
+    var QUIETO = "yts2-quieto", quieto = false; try { quieto = sessionStorage.getItem(QUIETO) === "1"; } catch (e) { /* modo privado */ }
+    var anima = function (v) { if (quieto || !v.cerca || D.hidden) { v.pause(); return; } if (!v.src) v.src = v.dataset.src; var r = v.play(); if (r) r.catch(function () { /* el navegador no la deja: queda la imagen */ }); };
+    var pinta = function () { $$("[data-quieto]").forEach(function (b) { b.hidden = false; b.classList.toggle("parado", quieto); b.setAttribute("aria-label", quieto ? "Mover las animaciones" : "Detener las animaciones"); }); vivos.forEach(anima); };
+    vivos.forEach(function (v) { v.muted = true; v.addEventListener("playing", function () { v.classList.add("va"); }); });
+    $$("[data-quieto]").forEach(function (b) { b.addEventListener("click", function () { quieto = !quieto; try { sessionStorage.setItem(QUIETO, quieto ? "1" : "0"); } catch (e) { /* modo privado */ } pinta(); }); });
+    var mira = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.cerca = e.intersectionRatio >= .5; anima(e.target); }); }, { threshold: [0, .5] });
+    pinta(); vivos.forEach(function (v) { mira.observe(v); }); D.addEventListener("visibilitychange", function () { vivos.forEach(anima); });
+  }
+
   // ---- diagramas: se dibujan al entrar en pantalla y se pueden tocar
   $$("[data-diagrama]").forEach(function (f) {
     var info = $(".diagrama-info", f), zonas = $$("[data-titulo]", f);
