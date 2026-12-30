@@ -205,3 +205,4 @@
   - Pruebas: grupos `r1` a `r8` (cada misión completa, un grupo por tema) y `mision=X.Y@360x640` para una sola.
   - **Respaldos:** el usuario pidió borrar las versiones antiguas y luego dijo «No las borres». Se conservan.
   - **Sigue:** cambio 5 (mapa de misiones) → ⛔ «APROBADO EXPERIENCIA» → FASE 5 (control final y `CAMBIOS.md`).
+  - **Publicado el 30-12-2026** por pedido del usuario (commit `ca5cceb`): 48 grupos de pruebas y el enlace público revisado.
