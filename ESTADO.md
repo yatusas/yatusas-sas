@@ -237,7 +237,7 @@
 - **31-12-2026:** las 8 terminadas, revisadas (ninguna salta al repetirse) y puestas en el sitio. Pruebas: 86 grupos; 3 fallaron por demora de la laptop y salieron limpios al repetirlos. No correr pruebas junto con un render ni con otras capturas. **PUBLICADO** (docs 81398c3) y comprobado en línea: las 8 se mueven a 1440 y 390 px.
 
 ## 31-12-2026 · 10 modificaciones del usuario
-- **Estado:** hechas; falta que el usuario las vea y diga si se publican. La FASE 4 (cuentas) espera detrás.
+- **Estado:** **PUBLICADAS el 31-12-2026** con su «Sí, publícala» (docs b3c147d) y comprobadas en línea. Sigue la FASE 4 (cuentas), cuando el usuario la retome.
 - **Colores:** paleta de la intro con regla 60-30-10. Azul noche `--noche` #0A2A3A / #04121A (fondo), celeste claro `--k` #E2F3F9 y blanco (paneles), amarillo `--sol` #FFD23F (botones y lo activo). `.t1`–`.t8` solo cambian `--c`; las variables de texto se redefinen en los paneles claros (lista de selectores en `estilos.css`). El 8 usa el coral de su casa, porque el gris del logo se confundía con «sin empezar».
 - **Botones:** `.mandos` va dentro de `.mision` (sticky abajo).
 - **Buscador:** `buscador.js` lleva `YTS_FRASES` (todas las frases de cada misión). Sin enlaces al buscar.
