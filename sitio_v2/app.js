@@ -16,6 +16,12 @@
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   window.UI = { $: $, $$: $$, h: h, norm: norm, reducir: reducir, pintarXP: pintarXP, cierraVideo: cierraVideo };
 
+  // al volver a Inicio con un enlace del sitio, la intro no se repite (la lee intro-antes.js)
+  D.addEventListener("click", function (ev) {
+    var a = ev.target.closest("a[href]"); if (!a || a.origin !== location.origin || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+    if (/(\/|index\.html)$/.test(a.pathname)) try { sessionStorage.setItem("yts2-intro", "1"); } catch (e) { /* sin permiso de guardar */ }
+  });
+
   // ---- videos de YouTube: el reproductor (sin cookies) se crea al tocar y se quita al salir
   var tapas = []; // marcos con el reproductor puesto: [marco, tapa]
   function reproductor(a) {

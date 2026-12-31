@@ -74,7 +74,7 @@
     scrollTo(0, 0); requestAnimationFrame(function () { scrollTo(0, 0); }); // el navegador intenta bajar hasta el ancla
     if (foco) pant[i].focus({ preventScroll: true });
   }
-  function siguiente(d) { ir(act + d, true); }
+  function siguiente(d) { if (act + d >= 0 && act + d < pant.length) Z.suena("paso"); ir(act + d, true); }
   $$("[data-ir]").forEach(function (b) { b.addEventListener("click", function () { siguiente(b.dataset.ir === "sig" ? 1 : -1); }); });
   $$("[data-paso-ir]").forEach(function (b) { b.addEventListener("click", function () { var n = b.dataset.pasoIr, q = n === "2" && BL ? pendiente()[0] : -1; ir(q >= 0 && pasoDe(q) === 2 ? q : pant.findIndex(function (p) { return n === "4" ? p.id === "quiz" : p.dataset.paso === n; }), true); }); });
   $$("[data-bloque-ir]").forEach(function (b) { b.addEventListener("click", function () { ir(pant.findIndex(function (p) { return p.dataset.bloque === b.dataset.bloqueIr; }), true); }); });
@@ -170,7 +170,7 @@
       zona.replaceChildren(h("div", { class: "quiz-cab" }, h("p", {}, "Pregunta " + (n + 1) + " de " + L.length), marcador()), h("div", { class: "quiz-cuerpo" }, foto, h("div", {}, h("h3", { tabindex: "-1" }, Q.pregunta),
         Z.elegir(Q.opciones, Q.correcta, function (ok, f, caja) {
           $$("button", caja).forEach(function (b, j) { b.disabled = true; if (j === Q.correcta) b.classList.add("bien"); });
-          if (ok) buenas++; else { vidas--; $(".intentos", zona).replaceWith(marcador()); }
+          if (!ok) { vidas--; $(".intentos", zona).replaceWith(marcador()); } else buenas++;
           var ultima = n === P.quiz.length - 1, b = Z.boton(!vidas || ultima ? "Ver resultado" : "Siguiente pregunta", function () { n++; if (!vidas || ultima) fin(); else { pregunta(); $("h3", zona).focus({ preventScroll: true }); } });
           salida.append(Z.resultado(ok, ok ? "¡Correcto!" : (vidas ? "No es esa: gastaste un intento" : "No es esa: era tu último intento"), Q.explicacion), b); b.focus({ preventScroll: true }); Z.mostrar(b);
         }, true), salida)));

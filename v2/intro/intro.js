@@ -1,11 +1,10 @@
 "use strict";
-// Intro de YATUSAS (7 s): energía → figuras de los 8 temas → destello → logo pieza por pieza → Inicio. Solo en la página de inicio, una vez por sesión.
+// Intro de YATUSAS (7 s): energía → figuras de los 8 temas → destello → logo pieza por pieza → Inicio. Solo en la página de inicio: al llegar y cada vez que se recarga.
 // %LOGO% lo pone construir.mjs: es logo-trazos.svg, el logo original separado en piezas.
 (function () {
   var D = document, raiz = D.documentElement, LOGO = "%LOGO%", arranque = performance.now(); if (!raiz.classList.contains("intro")) return;
   var reducir = matchMedia("(prefers-reduced-motion: reduce)").matches, marca = D.querySelector(".marca img"), meta = D.querySelector('meta[name="theme-color"]'), color = meta && meta.content;
-  try { sessionStorage.setItem("yts2-intro", "1"); } catch (e) { /* sin permiso de guardar */ }
-  var S = "http://www.w3.org/2000/svg", COL = ["#F06595", "#69DB7C", "#FFD43B", "#4DABF7", "#E0A46A", "#B197FC", "#FFA94D", "#DEE2E6"], CHISPA = ["#FFD23F", "#7FD3F0", "#8EDB6B", "#17B3B0"]; // colores del logo
+  var S = "http://www.w3.org/2000/svg", CHISPA = ["#FFD23F", "#7FD3F0", "#8EDB6B", "#17B3B0"]; // colores del logo
 
   // ---- capa, botón y formas de saltarla
   var capa = D.createElement("div"), porta = D.createElement("div"), saltar = D.createElement("button"), svg = D.importNode(new DOMParser().parseFromString(LOGO, "image/svg+xml").documentElement, true), fin = false, reloj = 0;
@@ -107,15 +106,10 @@
     if (apaga) brillo(cx, cy, H * .55, "#17B3B0", .3 * apaga * lim(t / .4));
     var nace = suave(tramo(t, 2.1, 3.7)) * (1 - tramo(t, 3.8, 4)); if (nace) brillo(cx, cy, L * (.12 + .3 * nace), "#5ACDE6", nace * .75); // en el centro se reúne la luz de la que nacerá el logo
 
-    // un halo del color de cada tema
-    var sis = tramo(t, 1.6, 2) * (1 - tramo(t, 3.6, 4)); if (sis) {
-      N.forEach(function (n, i) { brillo(n[0], n[1], TH * 1.15 * rebote(tramo(t, 1.6 + i * .07, 2 + i * .07)), COL[i], sis * .5); });
-    }
 
     // destello, estelas de las piezas y del logo al volar
     var v = logo(t); if (luz) brillo(v[0], v[1], L * .8, "#5ACDE6", luz * .5);
     if (pico > .01) { brillo(cx, cy, Math.max(ancho, H) * .6, "#FFF8DC", pico); x.globalAlpha = pico * .9; var gl = x.createLinearGradient(0, 0, ancho, 0); gl.addColorStop(0, "#FFF6D000"); gl.addColorStop(.5, "#FFF6D0"); gl.addColorStop(1, "#FFF6D000"); x.fillStyle = gl; x.fillRect(0, cy - 3, ancho, 6); }
-    pz.forEach(function (q) { if (q.n == null || t <= q.v || t >= q.v + .85) return; var k = tramo(t, q.v, q.v + .85); for (var j = 1; j < 9; j++) { var c = donde(q, suave(Math.max(0, k - j * .035))); brillo(cx - L / 2 + c[0] * ES, cy - L / 2 + c[1] * ES, TH * (.5 - j * .04), COL[q.n], (1 - j / 9) * .24 * Math.sin(k * Math.PI)); } }); // estela del color del tema
     if (v[3] > 0 && v[3] < 1) { x.globalCompositeOperation = "source-over"; for (i = 1; i < 26; i++) { var e = vuelo(Math.max(0, v[3] - i * .018)), z = azar(i); brillo(e[0] + (z() - .5) * v[2] * .5, e[1] + (z() - .5) * v[2] * .5, 5 + z() * 9, i % 3 ? "#FFD23F" : "#17B3B0", (1 - i / 26) * .9); } }
     saltar.style.opacity = va; tapa.style.opacity = 1 - suave(tramo(t, 6.55, 7)); if (t >= 6.7) raiz.classList.add("intro-llega"); // el logo ya está en la cabecera; aparece el logo grande de Inicio
   }

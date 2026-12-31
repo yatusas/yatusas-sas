@@ -16,6 +16,15 @@
       h("div", { class: "nivel" }, barra), h("p", { class: "ayuda" }, A.cerca()));
     barra.style.setProperty("width", (n.sig ? (n.total - n.desde) / (n.sig[1] - n.desde) * 100 : 100) + "%");
 
+    // lo que ya empezó, a primera vista: cada misión con su porcentaje. Lo demás de la página queda sin color hasta que se empiece.
+    function parteDe(k) { return Math.min(1, A.partes(k) / (M[k].n + 4)); }
+    function empezada(k) { var p = A.pos(k); return A.partes(k) > 0 || !!A.quiz(k) || !!A.insignia(k) || !!p && p !== "intro"; }
+    var van = cods.filter(empezada);
+    if (van.length) c.append(parte("Lo que llevas avanzado", h("ul", { class: "avanzadas" }, van.map(function (k) {
+      var pct = Math.round(parteDe(k) * 100), b = h("span", {}), pos = A.pos(k), listo = !!A.insignia(k); b.style.setProperty("width", pct + "%");
+      return h("li", { class: "t" + k[0] }, h("a", { class: "avanzada", href: M[k].u + (pos && !listo ? "#" + pos : "") }, Fiesta.insignia({ texto: k, icono: M[k].d, prog: parteDe(k), ganada: listo }), h("h3", {}, k + " " + M[k].t), h("div", { class: "nivel", "aria-hidden": "true" }, b), h("p", {}, pct + " % avanzado" + (listo ? " · Insignia ganada" : "")), h("p", { class: "seguir" }, listo ? "Volver a jugar" : "Seguir")));
+    }))));
+
     // qué reforzar: último quiz por debajo de 60 %
     var flojos = hechos.filter(function (x) { return x[1].ultimo < 60; }).sort(function (a, b) { return a[1].ultimo - b[1].ultimo; });
     var prom = hechos.length ? Math.round(hechos.reduce(function (s, x) { return s + x[1].ultimo; }, 0) / hechos.length) : null;
@@ -33,15 +42,15 @@
     });
     // misiones con insignia por tema
     var anillos = h("ul", { class: "anillos" }, T.map(function (t) {
-      var listas = t.c.filter(function (k) { return A.insignia(k); }).length, s = svg("svg", { viewBox: "0 0 72 72", "aria-hidden": "true" }), seg = A.tiempoTotal(t.n);
-      svg("circle", { cx: 36, cy: 36, r: 30, class: "a-fondo" }, s); if (listas) svg("circle", { cx: 36, cy: 36, r: 30, class: "a-arco", pathLength: 100, "stroke-dasharray": listas / t.c.length * 100 + " 100", transform: "rotate(-90 36 36)" }, s);
+      var listas = t.c.filter(function (k) { return A.insignia(k); }).length, vivas = t.c.filter(empezada).length, va = t.c.reduce(function (x, k) { return x + parteDe(k); }, 0) / t.c.length, s = svg("svg", { viewBox: "0 0 72 72", "aria-hidden": "true" }), seg = A.tiempoTotal(t.n);
+      svg("circle", { cx: 36, cy: 36, r: 30, class: "a-fondo" }, s); if (va) svg("circle", { cx: 36, cy: 36, r: 30, class: "a-arco", pathLength: 100, "stroke-dasharray": va * 100 + " 100", transform: "rotate(-90 36 36)" }, s);
       svg("text", { x: 36, y: 44 }, s).textContent = t.n;
-      return h("li", {}, h("a", { class: "t" + t.n, href: "tema-" + t.n + ".html" }, s, h("span", {}, t.t), h("small", {}, listas + " de " + t.c.length + " misiones" + (seg >= 60 ? " · " + min(seg) : ""))));
+      return h("li", {}, h("a", { class: "t" + t.n + (vivas ? "" : " sin-empezar"), href: "tema-" + t.n + ".html" }, s, h("span", {}, t.t), h("small", {}, vivas ? Math.round(va * 100) + " % · " + listas + " de " + t.c.length + " misiones completas" + (seg >= 60 ? " · " + min(seg) : "") : "Sin empezar")));
     }));
     c.append(parte("Minutos por día", g), parte("Avance por tema", anillos));
 
     var ins = cods.map(function (k) { return [k, k, M[k].i, M[k].n + 4, M[k].d]; }).concat(T.filter(function (t) { return t.d; }).map(function (t) { return ["D" + t.n, "Desafío " + t.n, t.d, 1]; }));
-    c.append(parte("Insignias", h("ul", { class: "insignias" }, ins.map(function (x) { var si = A.insignia(x[0]); return h("li", { class: "t" + x[0].replace("D", "")[0] + (si ? " ganada" : "") }, Fiesta.insignia({ texto: x[0].replace("D", ""), icono: x[4], prog: A.partes(x[0]) / x[3], ganada: !!si }), h("span", {}, x[2]), h("small", {}, x[1] + (si ? " · Ganada · " : " · ") + Math.round(Math.min(1, A.partes(x[0]) / x[3]) * 100) + " %")); }))));
+    c.append(parte("Insignias", h("ul", { class: "insignias" }, ins.map(function (x) { var si = A.insignia(x[0]), vive = M[x[0]] ? empezada(x[0]) : si || A.partes(x[0]) > 0; return h("li", { class: "t" + x[0].replace("D", "")[0] + (si ? " ganada" : vive ? "" : " sin-empezar") }, Fiesta.insignia({ texto: x[0].replace("D", ""), icono: x[4], prog: A.partes(x[0]) / x[3], ganada: !!si }), h("span", {}, x[2]), h("small", {}, x[1] + (si ? " · Ganada · " : " · ") + Math.round(Math.min(1, A.partes(x[0]) / x[3]) * 100) + " %")); }))));
 
     c.append(h("p", { class: "ayuda" }, "Tu avance se guarda solo en este navegador. Si cambias de equipo o borras los datos del navegador, empieza de cero."));
   }

@@ -6,8 +6,9 @@
   function svg(tag, a, padre) { var e = document.createElementNS(S, tag); Object.keys(a || {}).forEach(function (k) { e.setAttribute(k, a[k]); }); if (padre) padre.append(e); return e; }
   // lleva a la vista lo que acaba de aparecer, sin que lo tape la barra inferior
   function mostrar(e) { e.scrollIntoView({ block: "nearest", behavior: UI.reducir ? "auto" : "smooth" }); }
-  function resultado(ok, titulo, texto) { return h("div", { class: "resultado " + (ok ? "bien" : "mal"), role: "status" }, h("h3", {}, titulo), texto ? h("p", {}, texto) : null); }
-  function tiembla(e) { e.classList.remove("tiembla"); void e.offsetWidth; e.classList.add("tiembla"); }
+  function suena(tipo) { if (window.Fiesta) window.Fiesta.suena(tipo); }
+  function resultado(ok, titulo, texto) { suena(ok ? "bien" : "mal"); return h("div", { class: "resultado " + (ok ? "bien" : "mal"), role: "status" }, h("h3", {}, titulo), texto ? h("p", {}, texto) : null); }
+  function tiembla(e) { suena("mal"); e.classList.remove("tiembla"); void e.offsetWidth; e.classList.add("tiembla"); }
   // una respuesta equivocada no queda seleccionada: avisa un momento y se suelta; solo la correcta se queda marcada
   function rechaza(b) { b.classList.add("mal"); tiembla(b); clearTimeout(b.suelta); b.suelta = setTimeout(function () { b.classList.remove("mal", "tiembla"); }, 1100); }
   function boton(texto, clic, sec) { return h("button", { type: "button", class: "boton" + (sec ? " sec" : ""), clic: clic }, texto); }
@@ -32,7 +33,7 @@
   var TERMINO = { indica: ["Indica", "Respuesta breve, sin explicar."], explica: ["Explica", "Da las causas y sus efectos, en orden."], evalua: ["Evalúa", "Pesa lo que está a favor y en contra, y concluye."] };
   function puntosDe(R) { return R.tipo === "marca" ? R.opciones.filter(function (o) { return o.ok; }).length : R.tipo === "clasifica" ? R.items.length : R.tipo === "completa" ? R.nodos.filter(function (n) { return n.r; }).length : R.tipo === "cadena" ? R.cadena.length : R.tipo === "balance" ? R.favor.length + R.contra.length + 1 : R.pauta.length; }
   function consigna(R) { var T = TERMINO[R.termino], n = puntosDe(R); return h("p", { class: "consigna" }, h("span", { class: "instr instr-" + R.termino }, T[0]), h("span", {}, T[1]), h("span", { class: "valor" }, "[" + n + (n === 1 ? " punto]" : " puntos]"))); }
-  function modelo(titulo, texto) { return h("div", { class: "resultado bien", role: "status" }, h("h3", {}, titulo), h("p", { class: "modelo-rot" }, "Respuesta modelo"), h("p", {}, texto)); }
+  function modelo(titulo, texto) { suena("completo"); return h("div", { class: "resultado bien", role: "status" }, h("h3", {}, titulo), h("p", { class: "modelo-rot" }, "Respuesta modelo"), h("p", {}, texto)); }
 
   // pregunta abierta: el estudiante escribe, compara con la pauta y marca los puntos que sí incluyó. El texto no se guarda.
   function abierta(R, c, alTerminar) {
@@ -61,7 +62,7 @@
         var fila = h("li", {}, h("p", {}, it.t), h("div", { class: "grupos", role: "group", "aria-label": it.t }, grupos.map(function (g, k) {
           return h("button", { type: "button", class: "opcion", clic: function (ev) {
             if (k === it.g) {
-              $$("button", fila).forEach(function (b) { b.disabled = true; }); ev.currentTarget.classList.add("bien"); nota.textContent = it.por || "";
+              $$("button", fila).forEach(function (b) { b.disabled = true; }); ev.currentTarget.classList.add("bien"); nota.textContent = it.por || ""; suena("bien");
               if (!--faltan) alCompletar();
             } else { falla(); rechaza(ev.currentTarget); nota.textContent = "No es esa. " + (it.por || "Piensa si ayuda o perjudica."); }
           } }, g);
@@ -93,7 +94,7 @@
       var poner = function (b, hu) {
         var n = R.nodos.filter(function (x) { return x.r; })[huecosC.indexOf(hu)], o = b.pieza; tomar(null);
         if (o.t !== n.r) { falla(); tiembla(hu); salida.replaceChildren(resultado(false, "Ahí no va", o.por || n.pista)); return; }
-        hu.textContent = o.t; hu.disabled = true; hu.removeAttribute("aria-label"); hu.parentNode.classList.add("puesto"); b.remove(); salida.replaceChildren();
+        hu.textContent = o.t; hu.disabled = true; hu.removeAttribute("aria-label"); hu.parentNode.classList.add("puesto"); suena("pieza"); b.remove(); salida.replaceChildren();
         if (--libres) { $(".ficha", ban).focus({ preventScroll: true }); return; }
         ban.remove(); salida.replaceChildren(resultado(true, "¡Diagrama completo!", R.explicacion)); alTerminar(limpio);
       };
@@ -122,7 +123,7 @@
           var b = ev.currentTarget;
           if (o.por) { falla(); rechaza(b); salida.replaceChildren(resultado(false, "Esa frase no es parte de la explicación", o.por)); return; }
           if (o.t !== R.cadena[va]) { falla(); tiembla(b); salida.replaceChildren(resultado(false, "Eso pasa después", va ? "¿Qué provoca directamente «" + R.cadena[va - 1] + "»?" : "Busca primero la causa que inicia todo.")); return; }
-          $(".frase", huecos[va]).textContent = o.t; huecos[va].classList.remove("toca"); huecos[va].classList.add("puesto"); b.remove(); va++; salida.replaceChildren();
+          $(".frase", huecos[va]).textContent = o.t; huecos[va].classList.remove("toca"); huecos[va].classList.add("puesto"); suena("pieza"); b.remove(); va++; salida.replaceChildren();
           if (va === N) { pila.remove(); salida.replaceChildren(modelo("¡Explicación completa!", R.modelo)); alTerminar(limpio); }
           else { huecos[va].classList.add("toca"); $("button:not(:disabled)", pila).focus({ preventScroll: true }); }
         } }, o.t));
@@ -181,5 +182,5 @@
   }
 
   window.JUEGOS = {}; // cada plantilla de minijuego (juego-*.js) se registra aquí
-  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, repite: repite, elegir: elegir, reto: reto, abierta: abierta, preguntas: preguntas, hojas: hojas, arrastrable: arrastrable };
+  window.Piezas = { mezclar: mezclar, svg: svg, mostrar: mostrar, resultado: resultado, tiembla: tiembla, boton: boton, repite: repite, elegir: elegir, reto: reto, abierta: abierta, preguntas: preguntas, hojas: hojas, arrastrable: arrastrable, suena: suena };
 })();

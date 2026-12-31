@@ -26,6 +26,7 @@ const I = {
   buscar: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>',
   sig: '<path d="M5 12h14M13 6l6 6-6 6"/>', ant: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
   cerrar: '<path d="M6 6l12 12M18 6L6 18"/>',
+  sonido: '<path d="M4 9.500v5h4l5 4v-13l-5 4z"/><path class="so-si" d="M16 9a4.200 4.200 0 010 6M18.500 6.500a8 8 0 010 11"/><path class="so-no" d="M16.500 9.500l5 5M21.500 9.500l-5 5"/>',
   intro: '<path d="M3 19l6-9 4 5 3-4 5 8z"/><circle cx="16.5" cy="6.5" r="2"/>',
   teoria: '<path d="M12 6c-2-1.6-5-2-8-1.6V18c3-.4 6 0 8 1.6 2-1.6 5-2 8-1.6V4.400C17 4 14 4.400 12 6zM12 6v13.600"/>',
   juego: '<path d="M4 4h6v3a2 2 0 104 0V4h6v6h-3a2 2 0 100 4h3v6h-6v-3a2 2 0 10-4 0v3H4v-6h3a2 2 0 100-4H4z"/>',
@@ -181,7 +182,7 @@ function pagina({ titulo, desc, cuerpo, clase, tema = 0, datos, guiones = [], an
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#04121A">
 <link rel="icon" href="recursos/marca/favicon-64.png">
 <link rel="preload" href="recursos/fonts/SourceSerif4-Semibold.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="recursos/fonts/SourceSans3-Regular.woff" as="font" type="font/woff" crossorigin>
@@ -192,15 +193,19 @@ ${antes ? `<script src="${antes}.js?v=${V}"></script>\n` : ""}<link rel="stylesh
 <header class="cab"><div class="cab-in">
   <a class="marca" href="index.html"><img src="recursos/marca/logo-160.webp" width="167" height="160" alt=""><span><span class="marca-1">YATUSAS</span><span class="marca-2">Sistemas Ambientales y Sociedades</span></span></a>
   <nav class="menu" aria-label="Principal"><a href="videos.html">Videos</a><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></nav>
-  <a class="xp" href="progreso.html" data-xp title="Ver mi progreso">Mi progreso</a>
+  <a class="xp" href="progreso.html" data-xp title="Tu nivel y tus puntos">Pionero I</a>
 </div><div class="cab-fija">${numeros(tema, clase === "p-tema" ? "#mapa" : "")}${franja}</div></header>
 ${cuerpo}
-<footer class="pie"><p class="pie-enlaces"><a href="videos.html">Videos</a><a href="glosario.html">Glosario</a><a href="progreso.html">Mi progreso</a></p><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
+<footer class="pie"><p>${PIE}</p><p>Nivel Medio. Contenido basado en las separatas y guiones del curso.</p></footer>
 ${datos ? `<script type="application/json" id="datos">${JSON.stringify(datos).replace(/</g, "\\u003c")}</script>` : ""}
 <script src="indice.js?v=${V}" defer></script><script src="almacen.js?v=${V}" defer></script><script src="app.js?v=${V}" defer></script>${guiones.map((g) => `<script src="${g}.js?v=${V}" defer></script>`).join("")}
 </body>
 </html>`;
 }
+
+const botonSonido = `<button type="button" class="mochila-abrir" data-sonido aria-pressed="false" hidden>${ico("sonido")}<span>Activar sonido</span></button>`;
+// filtro por tema con los nombres, para que no se confunda con los números de arriba, que siempre llevan al tema
+const eligeTema = (rotulo, dato) => `<label class="elige"><span>${rotulo}</span><select ${dato}><option value="">Todos los temas</option>${TEMAS.map((t) => `<option value="${t.num}">${esc(t.titulo)}</option>`).join("")}</select></label>`;
 
 // ------------------------------------------------------------------ misiones
 // cada reto lleva un término de instrucción y un formato que le corresponde
@@ -228,7 +233,18 @@ function revisaJuego(cod, J) {
 const QUIZ_FOTOS = json(V2, "quiz_fotos.json");
 function fotoQuiz(cod, i) { const L = QUIZ_FOTOS[cod] ?? [], c = CRED[L[i]]; if (!c || new Set(L).size !== 5) throw new Error(`quiz_fotos.json: ${cod} pregunta ${i + 1}`); return { k: L[i], w: c.w, h: c.h, alt: c.alt, autor: c.autor, url: c.url, lic: c.licencia }; }
 const MISIONES = {};
-const INDICE = [], INDICE_MISIONES = {};
+const INDICE_MISIONES = {}, FRASES_MISION = {};
+// todas las frases de una misión, sin marcas, para el buscador del glosario. Las del glosario van al final.
+function frasesDe(sec) {
+  const o = [], pon = (x) => { const y = sinMarcas(x).replace(/\s+/g, " ").trim(); if (y.length > 2 && !o.includes(y)) o.push(y); };
+  for (const k of ["en-1-minuto", "apuntes", "caso-de-estudio", "errores-frecuentes", "glosario"]) for (const l of (sec[k] ?? "").split("\n").map((x) => x.trim())) {
+    if (!l || /^(:::$|\|[\s|:-]+$)/.test(l)) continue;
+    if (l.startsWith("::") && !l.startsWith(":::")) { pon(l.split("|")[l.startsWith("::foto") ? 2 : 1] ?? ""); continue; }
+    if (l.startsWith("|")) { pon(l.replace(/^\||\|$/g, "").split("|").map((x) => x.trim()).filter(Boolean).join(" · ")); continue; }
+    const t = l.replace(/^(-|\d+\.|#+|:::\w*)\s*/, ""); if (l.startsWith("#") || k === "glosario") pon(t.replace(/^\d\.\d\.\d+(–\d\.\d\.\d+)?\s*/, "")); else oraciones(t).forEach(pon);
+  }
+  return o;
+}
 for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWith(".json"))) {
   const cod = f.replace(".json", ""), M = json(V2, "misiones", f), tema = TEMAS.find((t) => t.num === +cod[0]);
   const crudo = leer(RAIZ, "contenido", `T${cod[0]}`, `${cod}.md`).replace(/\r/g, "");
@@ -239,6 +255,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   MISIONES[cod] = { url, lema: M.lema };
   INDICE_MISIONES[cod] = { t: fm.titulo, u: url, i: M.insignia.nombre, n: Object.keys(M.retos).length + Object.keys(M.retosBloque ?? {}).length, d: M.insignia.icono };
   for (const m of (sec.diagrama ?? "").matchAll(/^::diagrama\s+(\S+)\s*\|\s*(.+)$/gm)) LEY[m[1]] = sinMarcas(m[2]).trim();
+  FRASES_MISION[cod] = frasesDe(sec);
   const usadasM = new Set();
   const pant = []; // pantallas de la misión: {paso, html, id}
   const add = (paso, html, id, cl = "", b = -1) => pant.push(`<section class="pantalla ${cl}" data-paso="${paso}"${b < 0 ? "" : ` data-bloque="${b}"`} id="${id}" tabindex="-1">${html}</section>`);
@@ -248,7 +265,7 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   add(1, `<div class="portada-mision">${foto(M.portada, { sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Misión ${cod} · Tema ${tema.num} ${esc(tema.titulo)}</p><h1>${esc(fm.titulo)}</h1><p class="lema">${esc(M.lema)}</p><p class="guia">${esc(fm.pregunta_guia)}</p><div class="gana"><span data-gana></span><p>Gana la insignia <span class="rotulo">${esc(M.insignia.nombre)}</span></p></div></div></div>`, "intro", "ancha");
   add(1, `<h2>La misión en 1 minuto</h2><ol class="minuto">${min.map((x) => `<li>${R.enLinea(x)}</li>`).join("")}</ol>`, "resumen");
   const clase = VIDEOS.find((v) => v.sub === cod && v.tipo === "clase"), cortos = VIDEOS.filter((v) => v.sub === cod && v.tipo === "corto"), puestos = new Set();
-  if (clase) { add(1, `<h2>La clase en video</h2>${videoGrande(clase, M.portada)}`, "video"); INDICE.push({ t: `Video: ${clase.titulo}`, c: `Misión ${cod}`, u: `${url}#video`, x: `Clase en video de ${fm.titulo}` }); }
+  if (clase) { add(1, `<h2>La clase en video</h2>${videoGrande(clase, M.portada)}`, "video"); }
 
   // 2 · teoría en tarjetas breves, con un reto entre ellas
   // con «bloques», la teoría se reparte en tramos de 3 o 4 pantallas que terminan en un reto; sin ellos, va seguida
@@ -257,7 +274,6 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   const prefijo = (t) => (t.match(/^\d\.\d\.\d+/) ?? [""])[0], limpio = (t) => t.replace(/^\d\.\d\.\d+(–\d\.\d\.\d+)?\s*/, "");
   for (const a of partir(sec.apuntes, 3)) {
     const k = prefijo(a.titulo); usadasM.add(k); const ts = R.tarjetas(a.texto, max[k], !!max[k]), id = `t-${slug(a.titulo)}`;
-    INDICE.push({ t: limpio(a.titulo), c: `Misión ${cod}`, u: `${url}#${id}`, x: sinMarcas(a.texto).replace(/[|:#>-]+/g, " ").replace(/\s+/g, " ").slice(0, 500) });
     const vs = cortos.filter((v) => enRango(a.titulo, v.apartado)); vs.forEach((v) => puestos.add(v));
     ts.forEach((h, i) => {
       if (vs.length && i === ts.length - 1) h += `<p class="cortos">${vs.map((v) => enlaceVideo(v, "corto", `<span class="vt-foto">${mini(v)}${jugar}</span><span>${esc(v.titulo)}<small>${dura(v.seg)}</small></span>`)).join("")}</p>`;
@@ -309,9 +325,9 @@ for (const f of fs.readdirSync(path.join(V2, "misiones")).filter((x) => x.endsWi
   fs.writeFileSync(path.join(SALIDA, url), pagina({
     titulo: `Misión ${cod}: ${fm.titulo} · YATUSAS`, desc: M.lema, clase: "p-mision", tema: tema.num, guiones: ["piezas", "fiesta", "demo", `juego-${M.juego.plantilla}`, "mision"],
     cuerpo: `<div class="pasos"><div class="pasos-fila">${fijo(tema.num, `${cod} ${fm.titulo}`)}<ol>${PASOS.map(([i, t], k) => `<li><button type="button" data-paso-ir="${k + 1}">${ico(i)}<span>${t}</span></button></li>`).join("")}</ol></div>${datosBloques ? `<p class="donde" data-donde aria-live="polite"></p><ol class="segmentos${datosBloques.length > 11 ? " largos" : ""}">${(() => { let n = 0; const nb = datosBloques.filter((b) => !b.juego).length; return datosBloques.map((b, k) => { const r = b.juego ? `Minijuego: ${b.t}` : `Bloque ${++n} de ${nb}: ${b.t}`; return `<li${b.juego ? ' class="es-juego"' : ""}><button type="button" data-bloque-ir="${k}" data-rotulo="${esc(r)}" title="${esc(r)}" aria-label="${esc(r)}">${b.juego ? ico("juego") : ""}<span><i></i></span></button></li>`; }).join(""); })()}</ol>` : `<div class="avance"><span data-avance></span></div>`}</div>
-<main id="contenido" class="mision">${pant.join("\n")}</main>
-<div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Glosario</span></button>${datosBloques ? "" : `<p class="cuenta" data-cuenta aria-live="polite"></p>`}<button type="button" class="boton" data-ir="sig"><span>Empezar la misión</span>${ico("sig")}</button></div>
-<dialog class="mochila" aria-labelledby="h-moch"><div class="mochila-cab"><h2 id="h-moch">Glosario de la misión</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">${ico("cerrar")}</button></div><dl>${glos.map((g, i) => `<div id="glosario-${i}" tabindex="-1"><dt>${esc(g.t)}</dt><dd>${esc(g.d)}</dd></div>`).join("")}</dl></dialog>
+<main id="contenido" class="mision">${pant.join("\n")}
+<div class="mandos"><button type="button" class="boton sec" data-ir="ant">${ico("ant")}<span>Anterior</span></button><div class="ayudas"><button type="button" class="mochila-abrir" data-mochila aria-haspopup="dialog">${ico("mochila")}<span>Palabras</span></button>${botonSonido}</div>${datosBloques ? "" : `<p class="cuenta" data-cuenta aria-live="polite"></p>`}<button type="button" class="boton" data-ir="sig"><span>Empezar la misión</span>${ico("sig")}</button></div></main>
+<dialog class="mochila" aria-labelledby="h-moch"><div class="mochila-cab"><h2 id="h-moch">Palabras de la misión</h2><button type="button" class="cerrar" data-cerrar aria-label="Cerrar">${ico("cerrar")}</button></div><dl>${glos.map((g, i) => `<div id="glosario-${i}" tabindex="-1"><dt>${esc(g.t)}</dt><dd>${esc(g.d)}</dd></div>`).join("")}</dl></dialog>
 <div class="globo" role="status" hidden></div>`,
     datos: { codigo: cod, titulo: fm.titulo, url, tema: tema.num, retos, bloques: datosBloques, juego: M.juego, ib: M.ib, insignia: M.insignia, glosario: glos, memoria: json(RAIZ, "flashcards", `${cod}.json`).map((c) => ({ f: sinMarcas(c.frente), r: sinMarcas(c.reverso) })), quiz: json(RAIZ, "quiz", `${cod}.json`).map((q, i) => ({ ...q, foto: fotoQuiz(cod, i), pregunta: sinMarcas(q.pregunta), opciones: q.opciones.map(sinMarcas), explicacion: sinMarcas(q.explicacion) })) },
   }));
@@ -327,12 +343,10 @@ const carrusel = `<section class="carrusel" aria-roledescription="carrusel" aria
 <div class="riel-pos" aria-hidden="true"><span></span></div></section>`;
 fs.writeFileSync(path.join(SALIDA, "index.html"), pagina({
   titulo: "YATUSAS · SAS: aprende jugando", desc: "Misiones, minijuegos y retos de los 8 temas de Sistemas Ambientales y Sociedades (Nivel Medio).", clase: "p-inicio", antes: "intro-antes", guiones: ["intro"],
-  cuerpo: `<main id="contenido"><section class="bienvenida"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high"><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-1.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
+  cuerpo: `<main id="contenido"><section class="bienvenida"><div class="logo-caja"><img class="logo-grande" src="recursos/marca/logo-800.webp" width="836" height="800" alt="Logo YA TU SAS: un planeta rodeado por los 8 temas de Sistemas Ambientales y Sociedades" fetchpriority="high">${TEMAS.map((t) => `<a class="lp${t.num}" href="tema-${t.num}.html" title="${esc(t.titulo)}" tabindex="-1" aria-hidden="true"></a>`).join("")}</div><div><h1>El planeta es un sistema. Juega a entenderlo.</h1><p>8 temas y 27 misiones, cada una con su minijuego.</p><a class="boton grande" data-continuar href="mision-1-1.html"><span>Empezar</span>${ico("sig")}</a></div></section>${carrusel}
 <details class="creditos"><summary>Créditos de las portadas</summary><ul>${TEMAS.map((t) => `<li>${t.num}. ${esc(CRED[`tema-${t.num}`].alt)}. ${creditoTema(t.num)}</li>`).join("")}</ul></details></main>`,
 }));
 for (const t of TEMAS) {
-  INDICE.push({ t: `Tema ${t.num}: ${t.titulo}`, c: "Tema", u: `tema-${t.num}.html`, x: t.subtemas.map((s) => s.titulo).join(" ") });
-  t.subtemas.forEach((s) => INDICE.push({ t: `${s.codigo} ${s.titulo}`, c: `Tema ${t.num}`, u: pagSub(s) ?? `tema-${t.num}.html`, x: "" }));
   fs.writeFileSync(path.join(SALIDA, `tema-${t.num}.html`), pagina({
     titulo: `Tema ${t.num}: ${t.titulo} · YATUSAS`, desc: `Misiones del tema ${t.num}: ${t.titulo}.`, clase: "p-tema", tema: t.num, franja: fijo(t.num, t.titulo, false), guiones: ["piezas", "fiesta", "mapa"],
     cuerpo: `<main id="contenido"><section class="tema-cab"><figure class="foto"><div class="foto-marco">${imgTema(t.num, "(min-width:900px) 700px, 100vw", altTema(t.num), ' fetchpriority="high" decoding="async"')}${vivo(t.num)}${pausa}</div><figcaption>${creditoTema(t.num)}</figcaption></figure><div><p class="ruta">Tema ${t.num}</p><h1>${esc(t.titulo)}</h1></div></section>
@@ -345,10 +359,9 @@ for (const t of TEMAS) {
 for (const [n, D] of Object.entries(DESAFIOS)) {
   D.escenas.forEach((s, i) => revisaReto(`desafío ${n}.${i + 1}`, s.reto));
   const t = TEMAS.find((x) => x.num === +n);
-  INDICE.push({ t: `Desafío final: ${D.titulo}`, c: `Tema ${n}`, u: `desafio-${n}.html`, x: D.intro });
   fs.writeFileSync(path.join(SALIDA, `desafio-${n}.html`), pagina({
     titulo: `Desafío final del tema ${n}: ${D.titulo} · YATUSAS`, desc: D.intro, clase: "p-desafio", tema: t.num, guiones: ["piezas", "fiesta", "demo", "desafio"],
-    cuerpo: `<div class="franja-fija">${fijo(t.num, `Desafío final: ${D.titulo}`)}</div><main id="contenido" class="mision"><div class="portada-mision" data-intro>${foto(D.portada, { sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Desafío final · Tema ${n} ${esc(t.titulo)}</p><h1>${esc(D.titulo)}</h1><p class="lema">${esc(D.intro)}</p><p class="guia">${D.escenas.length} escenas y 3 hojas. Cada escena con errores te cuesta una hoja.</p><button type="button" class="boton" data-empezar>Aceptar el desafío ${ico("sig")}</button></div></div><div class="desafio" data-desafio hidden></div></main>`,
+    cuerpo: `<div class="franja-fija">${fijo(t.num, `Desafío final: ${D.titulo}`)}${botonSonido}</div><main id="contenido" class="mision"><div class="portada-mision" data-intro>${foto(D.portada, { sizes: "100vw", pronto: true })}<div class="portada-txt"><p class="ruta">Desafío final · Tema ${n} ${esc(t.titulo)}</p><h1>${esc(D.titulo)}</h1><p class="lema">${esc(D.intro)}</p><p class="guia">${D.escenas.length} escenas y 3 hojas. Cada escena con errores te cuesta una hoja.</p><button type="button" class="boton" data-empezar>Aceptar el desafío ${ico("sig")}</button></div></div><div class="desafio" data-desafio hidden></div></main>`,
     datos: { tema: t.num, escenas: D.escenas, cierre: D.cierre, insignia: D.insignia },
   }));
 }
@@ -376,14 +389,16 @@ const inicial = (t) => (norm(t.n).match(/[a-z]/) ?? ["#"])[0].toUpperCase(), LET
 fs.writeFileSync(path.join(SALIDA, "glosario.html"), pagina({
   titulo: "Glosario · YATUSAS", desc: `${terminos.length} términos de los 8 temas de Sistemas Ambientales y Sociedades.`, clase: "p-glosario", guiones: ["buscador", "glosario"],
   datos: Object.fromEntries(terminos.map((t) => [t.k, t.defs.map((d) => d.s.map((c) => contexto(c, t.n)).find(Boolean) ?? "")]).filter(([, v]) => v.some(Boolean))),
-  cuerpo: `<main id="contenido" class="glosario"><h1>Glosario</h1><section class="repaso" data-repaso aria-labelledby="h-repaso"><h2 id="h-repaso">Repasa con tarjetas</h2><noscript><p>Activa JavaScript para usar las tarjetas.</p></noscript><div><p>Elige un tema. Las que no sepas volverán antes.</p><ul class="mazos">${TEMAS.map((t) => `<li class="t${t.num}"><button type="button" class="mazo" disabled><span class="mazo-n">${t.num}</span><span class="mazo-t">${esc(t.titulo)}</span><small>&nbsp;</small><span class="mazo-barra" aria-hidden="true"><span></span></span></button></li>`).join("")}</ul></div></section><h2 id="h-terminos">Todos los términos</h2><div class="glo-busca" role="search"><label class="oculto" for="q">Buscar un término del glosario</label>${ico("buscar")}<input id="q" type="search" placeholder="Buscar un término" autocomplete="off" aria-describedby="glo-cuenta"></div><div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-glo="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-glo="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}<p id="glo-cuenta" data-glo-cuenta aria-live="polite">${terminos.length} términos</p></div><div class="glo-hallazgos" data-glo-hallazgos hidden></div>
+  cuerpo: `<main id="contenido" class="glosario"><h1>Glosario</h1><div class="glo-busca" role="search"><label class="oculto" for="q">Buscar una palabra en los 8 temas</label>${ico("buscar")}<input id="q" type="search" placeholder="Busca una palabra. Por ejemplo: hielo" autocomplete="off" aria-describedby="glo-cuenta"></div><p class="glo-cuenta" id="glo-cuenta" data-glo-cuenta aria-live="polite">Verás solo los temas donde aparece.</p><ul class="hallados" data-hallados hidden></ul>
+<section class="repaso" data-repaso aria-labelledby="h-repaso"><h2 id="h-repaso">Repasa con tarjetas</h2><noscript><p>Activa JavaScript para usar las tarjetas.</p></noscript><div><p>Elige un tema. Las que no sepas volverán antes.</p><ul class="mazos">${TEMAS.map((t) => `<li class="t${t.num}"><button type="button" class="mazo" disabled><span class="mazo-t">${esc(t.titulo)}</span><small>&nbsp;</small><span class="mazo-barra" aria-hidden="true"><span></span></span></button></li>`).join("")}</ul></div></section>
+<section class="panel terminos" aria-labelledby="h-terminos"><div class="panel-cab"><h2 id="h-terminos">Todos los términos</h2>${eligeTema("Ver términos de", "data-glo")}<p data-glo-total aria-live="polite">${terminos.length} términos</p></div>
 <nav class="letras" aria-label="Letras">${LETRAS.map((l) => `<a href="#letra-${l}">${l}</a>`).join("")}</nav>
-${LETRAS.map((l) => `<section class="letra" id="letra-${l}"><h2>${l}</h2><dl>${terminos.filter((t) => inicial(t) === l).map((t) => { const cs = [...new Set(t.defs.flatMap((d) => d.s))]; return `<div id="g-${t.k}" data-temas="${[...new Set(cs.map((c) => c[0]))].join(" ")}"><dt>${esc(t.n)}</dt>${t.defs.map((d) => `<dd>${esc(d.d)} ${d.s.map((c) => `<a class="glo-cod t${c[0]}" href="${MISIONES[c]?.url ?? `tema-${c[0]}.html`}" aria-label="Ir a ${c}">${c}</a>`).join(" ")}</dd>`).join("")}</div>`; }).join("")}</dl></section>`).join("\n")}</main>`,
+${LETRAS.map((l) => `<section class="letra" id="letra-${l}"><h2>${l}</h2><dl>${terminos.filter((t) => inicial(t) === l).map((t) => { const cs = [...new Set(t.defs.flatMap((d) => d.s))]; return `<div id="g-${t.k}" data-temas="${[...new Set(cs.map((c) => c[0]))].join(" ")}"><dt>${esc(t.n)}</dt>${t.defs.map((d) => `<dd>${esc(d.d)} ${d.s.map((c) => `<a class="glo-cod t${c[0]}" href="${MISIONES[c]?.url ?? `tema-${c[0]}.html`}" aria-label="Ir a ${c}">${c}</a>`).join(" ")}</dd>`).join("")}</div>`; }).join("")}</dl></section>`).join("\n")}</section></main>`,
 }));
 const VTIPOS = [["clase", "Clases", "Clases"], ["corto", "En un minuto", "Una idea en un minuto"], ["evaluacion", "Pruebas", "Prepárate para las pruebas"]].map((x) => [...x, VIDEOS.filter((v) => v.tipo === x[0]).length]);
 fs.writeFileSync(path.join(SALIDA, "videos.html"), pagina({
   titulo: "Videos · YATUSAS", desc: "Las 27 clases en video del canal YATUSAS y cómo resolver las pruebas 1 y 2.", clase: "p-videos", guiones: ["videos"],
-  cuerpo: `<main id="contenido" class="videos"><div class="vcab"><h1>Videos</h1><div class="vtipos" role="group" aria-label="Tipo de video">${VTIPOS.map(([k, t, , n], i) => `<button type="button" data-vtipo="${k}" aria-pressed="${!i}">${t} <small>${n}</small></button>`).join("")}</div><div class="glo-filtros" role="group" aria-label="Filtrar por tema"><button type="button" class="num glo-todos" data-vid="" aria-pressed="true">Todos</button>${TEMAS.map((t) => `<button type="button" class="num t${t.num}" data-vid="${t.num}" aria-pressed="false" aria-label="Solo tema ${t.num}: ${esc(t.titulo)}">${t.num}</button>`).join("")}</div><p data-vid-cuenta aria-live="polite">${VTIPOS[0][3]} videos</p></div>
+  cuerpo: `<main id="contenido" class="videos"><div class="vcab"><h1>Videos</h1><div class="vtipos" role="group" aria-label="Tipo de video">${VTIPOS.map(([k, t, , n], i) => `<button type="button" data-vtipo="${k}" aria-pressed="${!i}">${t} <small>${n}</small></button>`).join("")}</div>${eligeTema("Ver videos de", "data-vid")}<p data-vid-cuenta aria-live="polite">${VTIPOS[0][3]} videos</p></div>
 ${VTIPOS.map(([k, , t]) => `<section data-vgrupo="${k}"><h2>${t}</h2><ul class="vgrupo${k === "corto" ? " altos" : ""}">${VIDEOS.filter((v) => v.tipo === k).map(tarjetaVideo).join("")}</ul></section>`).join("\n")}
 <p class="vnada" hidden></p><nav class="paginas" data-paginas aria-label="Páginas de videos"></nav><p class="vcanal"><a class="boton sec" href="https://www.youtube.com/@yatusas" target="_blank" rel="noopener">Ir al canal YATUSAS</a></p></main>`,
 }));
@@ -394,7 +409,7 @@ fs.writeFileSync(path.join(SALIDA, "progreso.html"), pagina({
 console.log(`Glosario: ${terminos.length} términos · Desafíos: ${Object.keys(DESAFIOS).join(", ")}`);
 
 fs.writeFileSync(path.join(SALIDA, "indice.js"), `"use strict";\nwindow.YTS_MISIONES=${JSON.stringify(INDICE_MISIONES)};\nwindow.YTS_TEMAS=${JSON.stringify(TEMAS.map((t) => ({ n: t.num, t: t.titulo, c: t.subtemas.map((s) => s.codigo), d: DESAFIOS[t.num]?.insignia.nombre })))};\n`);
-fs.writeFileSync(path.join(SALIDA, "buscador.js"), `"use strict";\nwindow.YTS_INDICE=${JSON.stringify(INDICE)};\n`);
+fs.writeFileSync(path.join(SALIDA, "buscador.js"), `"use strict";\nwindow.YTS_FRASES=${JSON.stringify(FRASES_MISION)};\n`);
 for (const f of fs.readdirSync(path.join(V2, "plantilla"))) fs.copyFileSync(path.join(V2, "plantilla", f), path.join(SALIDA, f));
 fs.appendFileSync(path.join(SALIDA, "estilos.css"), "\n/* proporción de cada portada */\n" + [...PROPORCION].map(([k, v]) => `.${k} { --r: ${v}; }`).join(" "));
 fs.appendFileSync(path.join(SALIDA, "estilos.css"), "\n/* lugares de los nodos del mapa (mapas.mjs) */\n" + cssMapas([...new Set(TEMAS.map((t) => t.subtemas.length + 1))].sort()));
@@ -417,4 +432,4 @@ for (const f of fs.readdirSync(SALIDA).filter((x) => x.endsWith(".html"))) {
     if (!fs.existsSync(d)) { console.log("roto", f, u); mal++; } else if (id && !leer(d).includes(`id="${id}"`)) { console.log("ancla", f, u); mal++; }
   }
 }
-console.log(`Sitio v2 en ${SALIDA} · ${INDICE.length} entradas de búsqueda · ${mal} problemas`);
+console.log(`Sitio v2 en ${SALIDA} · ${Object.values(FRASES_MISION).flat().length} frases de búsqueda · ${mal} problemas`);

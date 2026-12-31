@@ -235,3 +235,13 @@
 - Al terminar: `herramientas/blender/arma.py 1 2 3 5 6 7 8` deja videos e imágenes en `v2/recursos/anim/`; construir; pruebas p1–p4 (portadas animadas) y todas las demás; publicar.
 - El sitio ya las admite: tarjetas del inicio y cabecera de cada tema, solo se mueven a la vista, botón para detenerlas, imagen fija con «menos movimiento». Donde falte la animación se usa la foto.
 - **31-12-2026:** las 8 terminadas, revisadas (ninguna salta al repetirse) y puestas en el sitio. Pruebas: 86 grupos; 3 fallaron por demora de la laptop y salieron limpios al repetirlos. No correr pruebas junto con un render ni con otras capturas. **PUBLICADO** (docs 81398c3) y comprobado en línea: las 8 se mueven a 1440 y 390 px.
+
+## 31-12-2026 · 10 modificaciones del usuario
+- **Estado:** hechas; falta que el usuario las vea y diga si se publican. La FASE 4 (cuentas) espera detrás.
+- **Colores:** paleta de la intro con regla 60-30-10. Azul noche `--noche` #0A2A3A / #04121A (fondo), celeste claro `--k` #E2F3F9 y blanco (paneles), amarillo `--sol` #FFD23F (botones y lo activo). `.t1`–`.t8` solo cambian `--c`; las variables de texto se redefinen en los paneles claros (lista de selectores en `estilos.css`). El 8 usa el coral de su casa, porque el gris del logo se confundía con «sin empezar».
+- **Botones:** `.mandos` va dentro de `.mision` (sticky abajo).
+- **Buscador:** `buscador.js` lleva `YTS_FRASES` (todas las frases de cada misión). Sin enlaces al buscar.
+- **Filtro por tema:** `<select>` con nombres; los números solo se usan para ir al tema.
+- **Sonido:** `Fiesta.suena(tipo)`; se llama desde `piezas.js` y `mision.js`. Apagado hasta que el estudiante lo activa.
+- **Intro:** sale al abrir o recargar Inicio; `app.js` deja la marca `yts2-intro` al volver con un enlace del sitio y `intro-antes.js` la consume.
+- **Pruebas nuevas:** grupos `e11` a `e52` (botones, sonido medido, menú y números). Suite completa del 31-12: todos los grupos limpios. Reparto medido en 8 páginas a 1440 px: 58 % oscuro, 28 % claro, el resto amarillo, colores de tema e imágenes.
