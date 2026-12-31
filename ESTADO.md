@@ -219,14 +219,14 @@
   - **Sigue:** nada pendiente de este pedido. Cuentas y base de datos en pausa hasta que el usuario las pida.
 
 
-## 30-12-2026 · 13 modificaciones del usuario (12 publicadas el 30-12; la 13, portadas 3D, en piloto)
+## 30-12-2026 · 13 modificaciones del usuario (12 publicadas el 30-12; la 13, portadas 3D, el 31-12)
 - Pedido literal en la conversación del 30-12. Resumen por pedido en `CAMBIOS.md`. Copia previa en `respaldo_v3/`.
 - **Misión:** `rotuloSig()` y `.al-inicio` (un solo botón); `rechaza()` en `piezas.js` (la equivocada se suelta a los 1,1 s; en el quiz no, porque gasta intento); `fijo()` en `construir.mjs` pinta el tema siempre arriba.
 - **Quiz:** `v2/quiz_fotos.json` asigna 5 fotos por misión; la construcción falla si falta una, si se repite o si no tiene crédito. Al cambiar una pregunta, revisar que su foto no dé la respuesta.
 - **Videos:** 6 por página (`videos.js`). **Glosario:** `buscador.js` solo se carga ahí; las tarjetas van por subtema y pasan todas.
 - **Carrusel:** barra que se arrastra y avance con el mouse en el 20 % de cada borde (no en pantallas angostas ni con movimiento reducido).
 - **Pruebas nuevas:** grupos u11 a u53 (`cambios`) y s5 a s8 (`barra`).
-- **Portadas 3D (Blender):** cambia la decisión «todo en 2D» del 29-12. Piloto del tema 4 en `revision/blender/`; guía en `herramientas/blender/SKILL.md`. **Faltan los otros 7 temas y ponerlas en el sitio: solo con el visto bueno del piloto.** Al ponerlas: `media-src 'self'` en la CSP (construir, publicar, probar), foto fija con movimiento reducido y cambiar la prueba `portadas`.
+- **Portadas 3D (Blender):** cambia la decisión «todo en 2D» del 29-12. Piloto del tema 4 en `revision/blender/`; guía en `herramientas/blender/SKILL.md`. Estilo aprobado el 30-12; las 8 están en el sitio (sección siguiente).
 
 ## Portadas 3D · las 8 (30-12-2026)
 - **«Apruebo el estilo»** (30-12-2026): respondió a «¿Apruebas este estilo para que haga las otras 7 y las ponga en el sitio?». Incluye publicarlas.
@@ -234,3 +234,4 @@
 - Cuadros en `revision/blender/tema-N/`. Si el render se corta, el mismo comando sigue donde quedó (`… -- <salida> 1-120 960 10`).
 - Al terminar: `herramientas/blender/arma.py 1 2 3 5 6 7 8` deja videos e imágenes en `v2/recursos/anim/`; construir; pruebas p1–p4 (portadas animadas) y todas las demás; publicar.
 - El sitio ya las admite: tarjetas del inicio y cabecera de cada tema, solo se mueven a la vista, botón para detenerlas, imagen fija con «menos movimiento». Donde falte la animación se usa la foto.
+- **31-12-2026:** las 8 terminadas, revisadas (ninguna salta al repetirse) y puestas en el sitio. Pruebas: 86 grupos; 3 fallaron por demora de la laptop y salieron limpios al repetirlos. No correr pruebas junto con un render ni con otras capturas.

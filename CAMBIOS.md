@@ -17,7 +17,7 @@ Enlace: https://yatusas.github.io/yatusas-sas/
 | Mi progreso | Ya no tiene «Descargar mis datos» ni «Borrar mi progreso». |
 | Barras de desplazamiento | Más gruesas y visibles. La del carrusel también se arrastra. |
 | Carrusel | Avanza cuando el mouse se acerca al borde izquierdo o derecho. |
-| Animación 3D con Blender | Piloto del tema 4 en `revision/blender/`. Las otras 7 esperan aprobación. |
+| Animación 3D con Blender | Las 8 portadas son escenas 3D propias, inspiradas en su foto. Se mueven en el carrusel del inicio y en la cabecera de cada tema, solo cuando están a la vista. Un botón las detiene. Con «menos movimiento» o ahorro de datos se ve la imagen fija. |
 
 # Los 9 cambios del 29 de diciembre de 2026
 
