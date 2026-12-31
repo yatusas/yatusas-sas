@@ -49,18 +49,18 @@
     });
   }
 
-  // ---- sonido corto, hecho en el navegador. Apagado hasta que el estudiante lo active
-  var audio = null;
-  function suena(notas) {
-    if (!A.sonido()) return; var C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-    audio = audio || new C(); if (audio.state === "suspended") audio.resume();
-    notas.forEach(function (f, i) { var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + i * .11; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.16, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .34); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .36); });
+  // ---- sonidos cortos, hechos en el navegador. Apagados hasta que el estudiante los active; desde ahí suenan en cada respuesta
+  var audio = null, ultimo = {}, NOTAS = { bien: [[660, 880], .1], mal: [[233, 185], .13], pieza: [[784], .1], paso: [[523], .1, .4], completo: [[523, 659, 784], .1], insignia: [[523, 659, 784, 1047], .11], nivel: [[587, 784, 988], .11] };
+  function suena(tipo) {
+    if (!A.sonido()) return; var ya = Date.now(), N = NOTAS[tipo]; if (ya - (ultimo[tipo] || 0) < 120) return; ultimo[tipo] = ya; // un mismo aviso no suena dos veces
+    var C = window.AudioContext || window.webkitAudioContext; if (!C) return; audio = audio || new C();
+    function toca() { N[0].forEach(function (f, i) { var o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + .02 + i * N[1]; o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.4 * (N[2] || 1), t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + .36); o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + .38); }); }
+    if (audio.state === "running") toca(); else audio.resume().then(toca, function () { /* el navegador aún no lo permite */ });
   }
-  function botonSonido() {
-    var b = h("button", { type: "button", class: "demo-ver sonido", clic: function () { A.sonido(!A.sonido()); pinta(); suena([660, 880]); } });
-    function pinta() { var si = A.sonido(); b.textContent = si ? "Sonido activado" : "Activar sonido"; b.setAttribute("aria-pressed", si ? "true" : "false"); }
-    pinta(); return b;
-  }
+  function pintaSonido() { var si = A.sonido(); UI.$$("[data-sonido]").forEach(function (b) { b.hidden = false; b.setAttribute("aria-pressed", si ? "true" : "false"); b.title = si ? "Tocar para quitar el sonido" : "Tocar para oír aciertos y errores"; (b.querySelector("span") || b).textContent = si ? "Sonido activado" : "Activar sonido"; }); }
+  document.addEventListener("click", function (ev) { if (!ev.target.closest("[data-sonido]")) return; A.sonido(!A.sonido()); pintaSonido(); suena("completo"); });
+  function botonSonido() { var b = h("button", { type: "button", class: "demo-ver sonido", "data-sonido": true }); setTimeout(pintaSonido, 0); return b; }
+  pintaSonido();
 
   function cuenta(e, de, a, pie) { if (reducir || a <= de) { e.textContent = a + pie; return; } var t0 = null; e.textContent = de + pie; requestAnimationFrame(function c(t) { if (t0 === null) t0 = t; var k = Math.min(1, (t - t0) / 1100); e.textContent = Math.round(de + (a - de) * (1 - Math.pow(1 - k, 3))) + pie; if (k < 1) requestAnimationFrame(c); }); }
 
@@ -79,9 +79,9 @@
     requestAnimationFrame(function () { barra.style.setProperty("width", (n.sig ? (n.total - n.desde) / (n.sig[1] - n.desde) * 100 : 100) + "%"); });
     if (!nueva) return;
     A.fiesta(o.codigo, false); cuenta(vale, 0, xp, " XP");
-    if (reducir) { suena([523, 659, 784, 1047]); return; }
-    marco.classList.add("voltea"); setTimeout(function () { dibuja(true); confeti(150); suena([523, 659, 784, 1047]); }, 620);
+    if (reducir) { suena("insignia"); return; }
+    marco.classList.add("voltea"); setTimeout(function () { dibuja(true); confeti(150); suena("insignia"); }, 620);
   }
 
-  window.Fiesta = { insignia: insignia, premio: premio, confeti: confeti, suena: suena, botonSonido: botonSonido, nivel: function () { confeti(60); suena([587, 784, 988]); } };
+  window.Fiesta = { insignia: insignia, premio: premio, confeti: confeti, suena: suena, botonSonido: botonSonido, nivel: function () { confeti(60); suena("nivel"); } };
 })();

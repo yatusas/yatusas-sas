@@ -2,6 +2,20 @@
 
 Enlace: https://yatusas.github.io/yatusas-sas/
 
+## Modificaciones del 31 de diciembre de 2026
+
+| Pedido | Qué hay ahora |
+|---|---|
+| Anterior y Siguiente dentro | Cada misión es un panel claro y los botones van dentro de él, en su borde de abajo, siempre a la vista. |
+| Sin palabras repetidas | Videos, Glosario y Mi progreso salen solo arriba. El botón de la misión ahora se llama «Palabras». |
+| Buscar una palabra | Quedan solo los temas que la contienen; los demás desaparecen. Cada tema muestra las frases con la palabra resaltada, sin enlaces. Busca en todo el texto de las misiones. |
+| Dos accesos a los temas | Los números 1 a 8 de arriba siempre llevan al tema. Para filtrar videos o términos hay una lista con los nombres de los temas, sin números. |
+| Sonido | Suena al acertar, al fallar, al colocar una pieza, al pasar de pantalla y al ganar. Se activa en la barra de cada misión y se recuerda. |
+| Mi progreso | Arriba, «Lo que llevas avanzado» con el porcentaje de cada misión. Solo tiene color lo empezado; lo demás va en gris. |
+| Número → tema | Comprobado desde todos los tipos de página. En Inicio, los números del logo también llevan a su tema. |
+| Colores de la intro | Azul noche de fondo (60 %), paneles celeste claro (30 %) y amarillo en lo que se toca o está activo (10 %). Cada tema usa el color de su número. |
+| Intro sin sombras | Los íconos ya no llevan el halo de color ni la estela antes de formar el logo. |
+| Intro en cada recarga | Sale siempre que se abre o se recarga Inicio. No se repite al volver desde otra página del sitio. |
 ## Modificaciones del 30 de diciembre de 2026
 
 | Pedido | Qué hay ahora |
@@ -30,7 +44,7 @@ Enlace: https://yatusas.github.io/yatusas-sas/
 | 6 | Videos | 75 tarjetas con miniatura y filtro por tema. YouTube se carga solo al tocar. |
 | 7 | Repaso en el glosario | 8 mazos de tarjetas que giran. Las que no se saben vuelven antes. |
 | 8 | Carrusel de temas | La tarjeta se eleva, se inclina y muestra una pregunta. En celular, el primer toque muestra la pregunta y el segundo entra. |
-| 9 | Intro animada | Dura 7 segundos como máximo, sale una vez por sesión y se puede saltar con el botón, Esc o un clic. |
+| 9 | Intro animada | Dura 7 segundos como máximo, sale al abrir o recargar Inicio y se puede saltar con el botón, Esc o un clic. |
 
 ## Corregido en el control final
 
