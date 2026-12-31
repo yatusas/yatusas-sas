@@ -234,4 +234,4 @@
 - Cuadros en `revision/blender/tema-N/`. Si el render se corta, el mismo comando sigue donde quedó (`… -- <salida> 1-120 960 10`).
 - Al terminar: `herramientas/blender/arma.py 1 2 3 5 6 7 8` deja videos e imágenes en `v2/recursos/anim/`; construir; pruebas p1–p4 (portadas animadas) y todas las demás; publicar.
 - El sitio ya las admite: tarjetas del inicio y cabecera de cada tema, solo se mueven a la vista, botón para detenerlas, imagen fija con «menos movimiento». Donde falte la animación se usa la foto.
-- **31-12-2026:** las 8 terminadas, revisadas (ninguna salta al repetirse) y puestas en el sitio. Pruebas: 86 grupos; 3 fallaron por demora de la laptop y salieron limpios al repetirlos. No correr pruebas junto con un render ni con otras capturas.
+- **31-12-2026:** las 8 terminadas, revisadas (ninguna salta al repetirse) y puestas en el sitio. Pruebas: 86 grupos; 3 fallaron por demora de la laptop y salieron limpios al repetirlos. No correr pruebas junto con un render ni con otras capturas. **PUBLICADO** (docs 81398c3) y comprobado en línea: las 8 se mueven a 1440 y 390 px.
