@@ -244,4 +244,5 @@
 - **Filtro por tema:** `<select>` con nombres; los números solo se usan para ir al tema.
 - **Sonido:** `Fiesta.suena(tipo)`; se llama desde `piezas.js` y `mision.js`. Apagado hasta que el estudiante lo activa.
 - **Intro:** sale al abrir o recargar Inicio; `app.js` deja la marca `yts2-intro` al volver con un enlace del sitio y `intro-antes.js` la consume.
+- **Ajustes del mismo día (pedidos tras publicar):** teclas 1 a 8 llevan al tema (`app.js`; no al escribir ni con una ventana abierta) y la búsqueda del glosario va debajo de las tarjetas; al buscar, la barra sube a 16 px del borde. Suite completa limpia (6 grupos se repitieron por demoras de la laptop). **PUBLICADO** (docs ce03079).
 - **Pruebas nuevas:** grupos `e11` a `e52` (botones, sonido medido, menú y números). Suite completa del 31-12: todos los grupos limpios. Reparto medido en 8 páginas a 1440 px: 58 % oscuro, 28 % claro, el resto amarillo, colores de tema e imágenes.

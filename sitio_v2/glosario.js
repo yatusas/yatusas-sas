@@ -1,7 +1,8 @@
 "use strict";
 // Glosario general: buscador, filtro por tema y tarjetas de repaso por subtema. Sin JavaScript se ve la lista completa.
 (function () {
-  var $ = UI.$, $$ = UI.$$, h = UI.h, norm = UI.norm, cuenta = $("[data-glo-cuenta]"), total = $("[data-glo-total]"), elige = $("[data-glo]"), q = $("#q"), hallados = $("[data-hallados]"), AYUDA = cuenta.textContent;
+  var $ = UI.$, $$ = UI.$$, h = UI.h, norm = UI.norm, cuenta = $("[data-glo-cuenta]"), total = $("[data-glo-total]"), elige = $("[data-glo]"), q = $("#q"), hallados = $("[data-hallados]"), AYUDA = cuenta.textContent, barra = $(".glo-busca"), quedan = null; // quedan: los temas que tienen la palabra buscada; null si no se busca
+  function pintaMazos() { var L = $$(".mazos > li[data-de]", $("[data-repaso]")); L.forEach(function (li) { li.hidden = !!quedan && quedan.indexOf(+li.dataset.de) < 0; }); $("[data-repaso]").hidden = !!L.length && !!quedan && !quedan.length; }
   var LISTA = $$("[data-temas]").map(function (d) { return { d: d, temas: d.dataset.temas.split(" "), n: " " + norm($("dt", d).textContent), x: " " + norm($$("dd", d).map(function (e) { return e.firstChild.textContent; }).join(" ")) }; });
   function patron(w) { return "[^a-zñ0-9]" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
   function tiene(txt, P) { return P.every(function (w) { return new RegExp(patron(w)).test(txt); }); }
@@ -19,16 +20,19 @@
     hallados.replaceChildren(); T.forEach(function (x) {
       hallados.append(h("li", { class: "hallado t" + x.t.n, "data-tema": x.t.n }, h("h2", {}, h("span", { class: "hallado-num" }, String(x.t.n)), h("span", {}, x.t.t)), x.m.map(function (m) { return h("div", {}, h("h3", {}, m.c + " " + window.YTS_MISIONES[m.c].t + " ", h("small", {}, m.f.length === 1 ? "1 frase" : m.f.length + " frases")), m.f.slice(0, 2).map(function (f) { return resalta(f, P); })); })));
     });
-    var pal = "«" + q.value.trim() + "»", L = T.map(function (x) { return x.t.n; });
+    var pal = "«" + q.value.trim() + "»", L = quedan = T.map(function (x) { return x.t.n; });
     cuenta.textContent = !L.length ? pal + " no aparece en ningún tema. Prueba con otra palabra." : pal + (L.length === 1 ? " aparece en el tema " + L[0] : " aparece en los temas " + L.slice(0, -1).join(", ") + " y " + L[L.length - 1]) + ".";
   }
   function filtrar() {
+    var antes = barra.getBoundingClientRect().top;
     var P = palabras(), n = 0, tema = P.length ? "" : elige.value, nombres = LISTA.some(function (e) { return P.length && tiene(e.n, P); });
     LISTA.forEach(function (e) { e.d.hidden = !(P.length ? tiene(nombres ? e.n : e.x, P) : !tema || e.temas.indexOf(tema) >= 0); if (!e.d.hidden) n++; });
     $$(".letra").forEach(function (s) { s.hidden = !$("[data-temas]:not([hidden])", s); });
     $$(".letras a").forEach(function (a) { a.classList.toggle("vacia", $(a.getAttribute("href")).hidden); });
-    total.textContent = n + (n === 1 ? " término" : " términos"); hallados.hidden = !P.length; $("[data-repaso]").hidden = $(".letras").hidden = elige.parentNode.hidden = !!P.length; $(".terminos").hidden = !n; $(".terminos").classList.toggle("sin-enlaces", !!P.length); $$(".glo-cod").forEach(function (a) { if (P.length) { if (a.href) { a.dataset.va = a.getAttribute("href"); a.removeAttribute("href"); } } else if (a.dataset.va) a.setAttribute("href", a.dataset.va); }); $("#h-terminos").textContent = P.length ? "En el glosario" : "Todos los términos";
-    if (P.length) buscar(P); else cuenta.textContent = AYUDA;
+    total.textContent = n + (n === 1 ? " término" : " términos"); hallados.hidden = !P.length; $(".letras").hidden = elige.parentNode.hidden = !!P.length; $(".terminos").hidden = !n; $(".terminos").classList.toggle("sin-enlaces", !!P.length); $$(".glo-cod").forEach(function (a) { if (P.length) { if (a.href) { a.dataset.va = a.getAttribute("href"); a.removeAttribute("href"); } } else if (a.dataset.va) a.setAttribute("href", a.dataset.va); }); $("#h-terminos").textContent = P.length ? "En el glosario" : "Todos los términos";
+    if (P.length) buscar(P); else { cuenta.textContent = AYUDA; quedan = null; }
+    // arriba, las tarjetas también se quedan solo con esos temas; la barra sube para que se vean los resultados y al borrar no se mueve
+    $("main").classList.toggle("buscando", !!P.length); pintaMazos(); var d = barra.getBoundingClientRect().top - (P.length ? 16 : antes); if (d) scrollBy({ top: d, behavior: "instant" });
   }
   elige.addEventListener("change", filtrar); q.addEventListener("input", filtrar);
   q.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { q.value = ""; filtrar(); } });
@@ -51,10 +55,10 @@
   function pon(e) { caja.replaceChildren(titulo, e); }
   function tarjetaMazo(t, clave, num, nombre, L, clic) {
     var s = sabidas(L), n = L.length, b = h("span", {}); b.style.setProperty("width", s / n * 100 + "%");
-    return h("li", { class: "t" + t }, h("button", { type: "button", class: "mazo", "data-mazo": clave, clic: clic }, num ? h("span", { class: "mazo-n" }, num) : null, h("span", { class: "mazo-t" }, nombre), h("small", {}, s ? "Sabes " + s + " de " + n : n + " tarjetas"), h("span", { class: "mazo-barra", "aria-hidden": "true" }, b)));
+    return h("li", { class: "t" + t, "data-de": num ? null : t }, h("button", { type: "button", class: "mazo", "data-mazo": clave, clic: clic }, num ? h("span", { class: "mazo-n" }, num) : null, h("span", { class: "mazo-t" }, nombre), h("small", {}, s ? "Sabes " + s + " de " + n : n + " tarjetas"), h("span", { class: "mazo-barra", "aria-hidden": "true" }, b)));
   }
   function verMazos(foco) {
-    pon(h("div", {}, h("p", {}, "Elige un tema y después el subtema que quieras repasar."), h("ul", { class: "mazos" }, TEMAS.map(function (T) { return tarjetaMazo(T.n, String(T.n), "", T.t, mazo(T.n), function () { verSubtemas(T); }); }))));
+    pon(h("div", {}, h("p", {}, "Elige un tema y después el subtema que quieras repasar."), h("ul", { class: "mazos" }, TEMAS.map(function (T) { return tarjetaMazo(T.n, String(T.n), "", T.t, mazo(T.n), function () { verSubtemas(T); }); })))); pintaMazos();
     if (foco) $("[data-mazo='" + foco + "']").focus();
   }
   function verSubtemas(T, foco) {

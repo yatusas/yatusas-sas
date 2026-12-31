@@ -16,6 +16,12 @@
   function norm(s) { return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
   window.UI = { $: $, $$: $$, h: h, norm: norm, reducir: reducir, pintarXP: pintarXP, cierraVideo: cierraVideo };
 
+  // teclas 1 a 8 (las de arriba o las del teclado numérico): llevan a ese tema desde cualquier página
+  D.addEventListener("keydown", function (ev) {
+    if (!/^[1-8]$/.test(ev.key) || ev.repeat || ev.ctrlKey || ev.metaKey || ev.altKey || ev.target.closest && ev.target.closest("input, textarea, select") || $("dialog[open]")) return; // al escribir, el número es solo un número
+    var a = $(".num.t" + ev.key); if (a) { ev.preventDefault(); a.click(); }
+  });
+
   // al volver a Inicio con un enlace del sitio, la intro no se repite (la lee intro-antes.js)
   D.addEventListener("click", function (ev) {
     var a = ev.target.closest("a[href]"); if (!a || a.origin !== location.origin || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
